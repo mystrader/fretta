@@ -1660,7 +1660,8 @@ body[data-tab="plan"] .stage, body[data-tab="plan"] .legend, body[data-tab="plan
 .pl-step.cur { background: var(--surf); box-shadow: 0 1px 2px rgba(var(--shd), .06), 0 8px 22px -12px rgba(var(--shd), .25); }
 .pl-step .n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 600; background: rgba(var(--ov), .08); color: var(--muted); }
 .pl-step.cur .n { background: var(--ink); color: var(--onink); }
-.pl-step.done .n { background: color-mix(in oklab, var(--ink) 14%, transparent); color: var(--ink); }
+.pl-step.done .n { background: oklch(0.9 0.07 155); color: oklch(0.4 0.13 155); }
+html[data-theme="dark"] .pl-step.done .n { background: oklch(0.38 0.09 155); color: oklch(0.88 0.12 155); }
 .pl-step h3 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -.01em; padding-top: 3px; }
 .pl-step.done h3 { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(var(--ov), .3); }
 .pl-step p { margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; max-width: 62ch; }
