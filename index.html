@@ -49,6 +49,10 @@ h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.12}
 .rail a.home.now::before{background-color:oklch(.6 .15 45);box-shadow:none}
 .rail a.now{color:#15171B;font-weight:600;background:#E6EEFA;margin-left:-15.5px;padding-left:6px;gap:15.5px}
 .rail a.now::before{background-color:oklch(.6 .13 48);box-shadow:0 0 0 6px #E6EEFA;width:30px;height:30px;background-size:16px 16px;background-position:center;background-repeat:no-repeat}
+.rail .party{display:inline-block;opacity:0}
+.rail li:last-child a.now .party{animation:party .3s cubic-bezier(.16,1,.3,1) both}
+@keyframes party{from{opacity:0;transform:translateY(4px) scale(.4)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rail .party{opacity:1}}
 .rail a.now::after{content:"";position:absolute;left:-1px;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:conic-gradient(oklch(.6 .13 48) calc(var(--sp,0) * 360deg),#15171B1f calc(var(--sp,0) * 360deg + .1deg),#15171B1f);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));pointer-events:none}
 .rail li:nth-child(1) a.now::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2011l9-7%209%207v9a1%201%200%200%201-1%201h-5v-6h-6v6H4a1%201%200%200%201-1-1z%27%2F%3E%3C%2Fsvg%3E")}
 .rail li:nth-child(2) a.now::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%206h10M4%2012h10M4%2018h10M16%206l2%202%203-3%27%2F%3E%3C%2Fsvg%3E")}
@@ -822,7 +826,7 @@ footer b{font-weight:500;color:var(--ink)}
 <li><a href="#sintetizador">Sintetizador</a></li>
 <li><a href="#aparencia">Aparência</a></li>
 <li><a href="#ferramentas">Ferramentas</a></li>
-<li><a href="#fim">Começar</a></li>
+<li><a href="#fim"><span>Começar<span class="party" aria-hidden="true"> 🎉</span></span></a></li>
 </ol>
 <span class="ptr" aria-hidden="true"><svg viewBox="0 0 12 22"><path d="M0 0C3 0 6.4 8.1 8.5 9.9Q11.6 11 8.5 12.1C6.4 13.9 3 22 0 22Z" fill="rgba(255,255,255,.9)"/></svg></span></nav>
 <a class="totop" href="#top" aria-label="Voltar ao topo"><svg class="ring" viewBox="0 0 46 46" aria-hidden="true"><circle class="bg" cx="23" cy="23" r="21" pathLength="100"/><circle class="fg" cx="23" cy="23" r="21" pathLength="100"/></svg><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
