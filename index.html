@@ -32,6 +32,33 @@ h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.12}
 .btn.ghost:focus-visible{outline:2px solid #3B6BD6;outline-offset:2px}
 .shot{border-radius:20px;box-shadow:var(--shd);background:var(--surf);width:100%;height:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* índice lateral + voltar ao topo */
+.rail{position:fixed;left:40px;top:50%;transform:translateY(-50%);z-index:40;display:none;animation:rin .9s .7s cubic-bezier(.2,.7,.2,1) both}
+@media (min-width:1440px){.rail{display:block}}
+@keyframes rin{from{opacity:0;transform:translate(-10px,-50%)}to{opacity:1;transform:translate(0,-50%)}}
+.rail ol{list-style:none;margin:0;padding:0;position:relative}
+.rail ol::before,.rail ol::after{content:"";position:absolute;left:4px;top:14px;bottom:14px;width:1px}
+.rail ol::before{background:#15171B1f}
+.rail ol::after{background:#1E3A8A;transform-origin:0 0;transform:scaleY(var(--p,0));transition:transform .35s linear}
+.rail a{position:relative;display:flex;align-items:center;gap:12px;height:28px;text-decoration:none;color:#15171B73;font-size:13px;font-weight:500;letter-spacing:-.005em;transition:color .3s,transform .3s;white-space:nowrap}
+.rail a::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px #15171B38;transition:background .3s,box-shadow .3s,transform .3s}
+.rail a.done{color:#15171B99}
+.rail a.done::before{background:#1E3A8A;box-shadow:none}
+.rail a.now{color:#15171B;font-weight:600;transform:translateX(3px)}
+.rail a.now::before{background:#fff;box-shadow:inset 0 0 0 2px #1E3A8A,0 0 0 4px #1E3A8A24;transform:scale(1.15)}
+.rail a:hover{color:#15171B}
+.rail a:focus-visible{outline:2px solid #3B6BD6;outline-offset:3px;border-radius:6px}
+.totop{position:fixed;right:22px;bottom:22px;z-index:45;width:46px;height:46px;border-radius:50%;background:#fff;color:#15171B;display:grid;place-items:center;text-decoration:none;box-shadow:0 1px 2px #15171B14,0 12px 28px -10px #15171B4d;opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .35s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{transform:translateY(-2px)}
+.totop:focus-visible{outline:2px solid #3B6BD6;outline-offset:3px}
+.totop .ring{position:absolute;inset:0;width:46px;height:46px;transform:rotate(-90deg)}
+.totop .ring circle{fill:none;stroke-width:2}
+.totop .ring .bg{stroke:#15171B1a}
+.totop .ring .fg{stroke:#1E3A8A;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p,0) * 100);transition:stroke-dashoffset .3s linear}
+.totop .ar{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){.rail,.rail ol::after,.rail a,.rail a::before,.totop,.totop .ring .fg{animation:none!important;transition:none!important}}
 </style>
 <style>
 .demo .view{position:relative;background:var(--bg);border-radius:14px;overflow:hidden}
@@ -205,7 +232,7 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 .swap img.s2{opacity:0}
 .plano .shot{background:transparent;box-shadow:0 1px 2px #15171B14,0 24px 60px -24px #15171B3a}
 </style>
-<section class="wrap feat plano" style="--h:150">
+<section class="wrap feat plano" id="plano" style="--h:150">
   <input class="sr" type="radio" name="plano" id="pl-a" checked>
   <input class="sr" type="radio" name="plano" id="pl-b">
   <div class="txt">
@@ -285,7 +312,7 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 </section>
 
 
-<section class="wrap feat rev" style="--h:300">
+<section class="wrap feat rev" id="escalas" style="--h:300">
   <div class="txt">
     <div class="tag"><i></i>Escalas</div>
     <h2>A escala inteira, com a função de cada nota.</h2>
@@ -401,7 +428,7 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 </section>
 
 
-<section class="wrap feat rev" style="--h:160">
+<section class="wrap feat rev" id="pauta" style="--h:160">
   <div class="txt">
     <div class="tag"><i></i>Partitura</div>
     <h2>Aprenda a ler a nota e achar no braço.</h2>
@@ -556,7 +583,7 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 .sound .c .t{display:flex;flex-direction:column}
 .sound .amo{display:block;width:100%;height:36px;margin-top:auto;padding-top:14px}
 </style>
-<section class="wrap sound">
+<section class="wrap sound" id="som">
   <div class="tag"><i style="width:10px;height:10px;border-radius:50%;background:oklch(.58 .15 190);display:inline-block"></i>Som</div>
   <h2>Ouvir faz parte do estudo.</h2>
   <div class="row">
@@ -625,7 +652,7 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
   </div>
 </div>
 </section>
-<section class="wrap feat rev aparencia" style="--h:262">
+<section class="wrap feat rev aparencia" id="aparencia" style="--h:262">
   <input class="sr" type="radio" name="tema" id="te-a" checked>
   <input class="sr" type="radio" name="tema" id="te-b">
   <div class="txt">
@@ -704,7 +731,7 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 .close footer b{color:#fff}
 @media (max-width:860px){.close{background-size:auto 100%;background-position:60% 0;min-height:640px}}
 </style>
-<section class="wrap train">
+<section class="wrap train" id="ferramentas">
   <div class="tag"><i style="width:10px;height:10px;border-radius:50%;background:oklch(.58 .15 25);display:inline-block"></i>Treino</div>
   <h2>Além do estudo, ferramentas para o dia a dia.</h2>
   <p>No menu Treino ficam as ferramentas de prática. Experimente o metrônomo e o afinador aqui mesmo: o som sai quando você pede.</p>
@@ -757,6 +784,25 @@ footer b{font-weight:500;color:var(--ink)}
 </div>
 
 <div class="pbar" id="pbar" aria-hidden="true"></div>
+<nav class="rail" aria-label="Seções da página"><ol>
+<li><a href="#top">Início</a></li>
+<li><a href="#plano">Plano</a></li>
+<li><a href="#clique-na-nota">Notas</a></li>
+<li><a href="#dicionario">Dicionário</a></li>
+<li><a href="#escalas">Escalas</a></li>
+<li><a href="#cadencias">Cadências</a></li>
+<li><a href="#ritmos">Ritmos</a></li>
+<li><a href="#pauta">Pauta</a></li>
+<li><a href="#intervalos">Intervalos</a></li>
+<li><a href="#interacoes">Interações</a></li>
+<li><a href="#som">Som</a></li>
+<li><a href="#sintetizador">Sintetizador</a></li>
+<li><a href="#aparencia">Aparência</a></li>
+<li><a href="#ferramentas">Ferramentas</a></li>
+<li><a href="#fim">Começar</a></li>
+</ol></nav>
+<a class="totop" href="#top" aria-label="Voltar ao topo"><svg class="ring" viewBox="0 0 46 46" aria-hidden="true"><circle class="bg" cx="23" cy="23" r="21" pathLength="100"/><circle class="fg" cx="23" cy="23" r="21" pathLength="100"/></svg><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
+
 <script>
 (function(){
 var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -959,6 +1005,33 @@ addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(o
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!t.hidden)close(true)});
   document.addEventListener("click",function(e){if(!t.hidden&&!t.contains(e.target)&&e.target!==b&&!b.contains(e.target))close()});
   addEventListener("resize",function(){if(!t.hidden)place()});
+})();
+</script>
+<script>
+(function(){
+  var root=document.documentElement, rail=document.querySelector('.rail'), top=document.querySelector('.totop');
+  if(!rail) return;
+  var links=[].slice.call(rail.querySelectorAll('a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  var ticking=false;
+  function upd(){
+    ticking=false;
+    var max=root.scrollHeight-innerHeight, y=window.scrollY;
+    var p=max>0?Math.min(1,y/max):0;
+    root.style.setProperty('--p',p.toFixed(4));
+    var cur=0;
+    secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top<innerHeight*0.4) cur=i; });
+    links.forEach(function(a,i){
+      a.classList.toggle('done',i<cur);
+      a.classList.toggle('now',i===cur);
+      if(i===cur) a.setAttribute('aria-current','location'); else a.removeAttribute('aria-current');
+    });
+    if(top) top.classList.toggle('on', y>600);
+  }
+  function req(){ if(!ticking){ ticking=true; requestAnimationFrame(upd); } }
+  addEventListener('scroll',req,{passive:true});
+  addEventListener('resize',req);
+  upd();
 })();
 </script>
 </body>
