@@ -1594,7 +1594,7 @@ button.b.tgl.ib svg { width: 17px; height: 17px; flex: none; opacity: .8; }
 .cad-drop[hidden] { display: none; }
 .cs.land { animation: csLand .45s cubic-bezier(.2, .9, .3, 1.2); }
 @keyframes csLand { 0% { transform: scale(.9); } 60% { transform: scale(1.04); } 100% { transform: none; } }
-.cad-tb { position: absolute; z-index: 8; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 14px; background: var(--surf); box-shadow: 0 10px 28px rgba(var(--shd), .18), 0 0 0 1px rgba(var(--shd), .05); transform-origin: 20px 100%; animation: tbIn .16s cubic-bezier(.2, .8, .3, 1) both; }
+.cad-tb { position: absolute; z-index: 40; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 14px; background: var(--surf); box-shadow: 0 10px 28px rgba(var(--shd), .18), 0 0 0 1px rgba(var(--shd), .05); transform-origin: 20px 100%; animation: tbIn .16s cubic-bezier(.2, .8, .3, 1) both; }
 .cad-tb[hidden] { display: none; }
 @keyframes tbIn { from { opacity: 0; transform: translateY(5px) scale(.96); } to { opacity: 1; transform: none; } }
 .tb-b { width: 30px; height: 30px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--ink); cursor: pointer; transition: background .12s, color .12s, transform .12s; }
@@ -1618,6 +1618,19 @@ button.b.tgl.ib svg { width: 17px; height: 17px; flex: none; opacity: .8; }
 .tm-i:disabled { opacity: .35; cursor: default; }
 @media (prefers-reduced-motion: reduce) { .cad-tb, .tb-menu, .cs.land { animation: none; } .cad-drop { transition: none; } }
 @media (max-width: 640px) { .cad-ed { padding: 2px 12px 4px; } .cs strong { font-size: 21px; } .cad-pre { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* polegar: alvos de toque de pelo menos 44px no pop-up de edição do acorde */
+@media (max-width: 720px) {
+  .cad-tb { padding: 5px; border-radius: 16px; gap: 4px; }
+  .cad-tb .tb-b { width: 44px; height: 44px; border-radius: 13px; }
+  .cad-tb .tb-b svg { width: 20px; height: 20px; }
+  .cad-tb .tb-d { min-width: 74px; font-size: 15px; }
+  .cad-tb .tb-sep { margin: 0 2px; }
+  .tb-menu { min-width: 248px; }
+  .tm-r { gap: 6px; }
+  .tm-r button { min-height: 44px; padding: 0 16px; font-size: 15px; }
+  .tm-i { min-height: 44px; padding: 0 12px; font-size: 15px; display: flex; align-items: center; }
+  .tm-h { font-size: 13px; }
+}
 @media (prefers-reduced-motion: reduce) { .cs, .cb .tks i { transition: none; } }
 
 .cbo { position: relative; }
@@ -7159,6 +7172,18 @@ if (typeof module !== 'undefined') {
   function ctbMenu(on) { ctq('ctb-menu').hidden = !on; ctb.querySelector('[data-a="more"]').setAttribute('aria-expanded', String(on)); }
   function ctbClose() { clearTimeout(ctbT); ctb.hidden = true; ctbI = -1; ctbMenu(false); }
   function ctbSync() { if (ctb.hidden) return; if (ctbI < 0 || ctbI >= S.cad.chords.length) ctbClose(); else ctbShow(ctbI); }
+  /* o pop-up fica fixo no viewport: o board com rolagem corta o que sai dele. Acima do acorde; abaixo, se não couber */
+  function ctbPlace(seg) {
+    var r = seg.getBoundingClientRect(), w = ctb.offsetWidth, h = ctb.offsetHeight, up = r.top - h - 2;
+    ctb.style.position = 'fixed';
+    ctb.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left - 4)) + 'px';
+    ctb.style.top = (up < 8 ? r.bottom + 8 : up) + 'px';
+  }
+  window.addEventListener('scroll', function () {
+    if (ctb.hidden || ctbI < 0) return;
+    var seg = cdb.querySelector('.cs[data-i="' + ctbI + '"]');
+    if (seg) ctbPlace(seg);
+  }, { passive: true });
   function ctbShow(i) {
     if (cdr.on) return;
     var C = S.cad, c = C.chords[i], seg = cdb.querySelector('.cs[data-i="' + i + '"]');
@@ -7171,10 +7196,8 @@ if (typeof module !== 'undefined') {
     dis('dm', c.b <= 1); dis('dp', c.b >= 32); dis('del', C.chords.length <= 1); dis('left', i === 0); dis('right', i === C.chords.length - 1);
     [].forEach.call(ctq('ctb-durs').children, function (b) { b.classList.toggle('cur', +b.dataset.d === c.b); });
     ctb.hidden = false;
-    if (ctb.parentNode !== cdb) cdb.appendChild(ctb);
-    var br = cdb.getBoundingClientRect(), r = seg.getBoundingClientRect(), w = ctb.offsetWidth, h = ctb.offsetHeight;
-    ctb.style.left = Math.max(0, Math.min(br.width - w, r.left - br.left - 4)) + 'px';
-    ctb.style.top = Math.max(-14, r.top - br.top - h - 2) + 'px';
+    if (ctb.parentNode !== document.body) document.body.appendChild(ctb);
+    ctbPlace(seg);
   }
   cdb.addEventListener('mouseover', function (e) {
     if (cdr.on || !e.target.closest) return;
@@ -8298,9 +8321,11 @@ if (typeof module !== 'undefined') {
     var stage = document.querySelector('.stage'), ph = $('stage-ph'), pb = $('btn-stick'), on = true, stuck = false;
     function can() { return on && ((window.innerWidth >= 1081 && window.innerHeight >= 760) || (window.innerWidth <= 720 && window.innerHeight >= 520)) && getComputedStyle(stage).display !== 'none'; }
     function place() { var r = ph.getBoundingClientRect(); stage.style.left = r.left + 'px'; stage.style.width = r.width + 'px'; }
+    /* no braço fixo, o centro do braço (os trastes do meio) fica no centro do bloco */
+    function centerNeck() { var ns = document.querySelector('.stage.stuck .neck-scroll'); if (ns) ns.scrollLeft = Math.max(0, (ns.scrollWidth - ns.clientWidth) / 2); }
     function set(v) {
       if (v === stuck) return;
-      if (v) { ph.style.height = stage.offsetHeight + 'px'; stage.classList.add('stuck'); place(); }
+      if (v) { ph.style.height = stage.offsetHeight + 'px'; stage.classList.add('stuck'); place(); centerNeck(); }
       else { stage.classList.remove('stuck'); stage.style.left = stage.style.width = ''; ph.style.height = '0'; }
       stuck = v; if (typeof fit === 'function') fit();
     }
@@ -8727,8 +8752,9 @@ html[data-theme="dark"] .cad-ed .sg-l button.b em { color: oklch(0.8 0.12 calc(v
   .stage.stuck .chord .name { margin: 0; flex: none; }
   .stage.stuck .chord .pt, .stage.stuck .chord .tap-hint, .stage.stuck .chord .cbtns, .stage.stuck .chord .go, .stage.stuck .chord #c-ton { display: none !important; }
   .stage.stuck .chord #c-tones { flex: 1; min-width: 0; display: flex; gap: 6px; margin: 0; overflow: hidden; transform: scale(.82); transform-origin: left center; }
-  .stage.stuck .neck-scroll { height: 132px; overflow-x: auto; overflow-y: hidden; margin: 0; padding: 0; }
-  .stage.stuck #neck { height: 100%; width: auto; min-width: 0; max-width: none; margin: 0; }
+  .stage.stuck .neck-scroll { height: 176px; overflow-x: auto; overflow-y: hidden; margin: 0; padding: 0; scrollbar-width: none; }
+  .stage.stuck .neck-scroll::-webkit-scrollbar { display: none; }
+  .stage.stuck #neck { height: 100%; width: auto; min-width: 0; max-width: none; margin: 0 auto; }
   .stage.stuck .pbar, .stage.stuck .tpanel { display: none; }
 
   /* reprodução: botão central do menu (tocar, pausar, parar) */
