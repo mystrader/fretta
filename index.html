@@ -482,6 +482,25 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 .sound .c{background:var(--surf);border-radius:22px;overflow:hidden;box-shadow:0 1px 2px #15171B14,0 2px 6px #15171B0A;display:flex;flex-direction:column}
 .sound .c img{width:100%;height:auto;aspect-ratio:10/9;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .sound .c:hover img{transform:scale(1.04)}
+.sound{position:relative}
+.sound .c.hp{position:relative}
+.sound .help{position:absolute;top:12px;right:12px;z-index:2;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:#fffffff2;color:#3B6BD6;cursor:pointer;box-shadow:0 1px 2px #15171B26,0 4px 12px #15171B1F;transition:transform .2s,background .2s,color .2s}
+.sound .help:hover{transform:scale(1.08)}
+.sound .help[aria-expanded="true"]{background:#3B6BD6;color:#fff}
+.sound .help:focus-visible,.tip a:focus-visible,.tip .tx:focus-visible{outline:2px solid #3B6BD6;outline-offset:2px}
+.tip{position:absolute;z-index:5;width:min(440px,100%);background:#fff;border-radius:20px;padding:24px 26px 22px;box-shadow:0 2px 4px #15171B14,0 24px 60px #15171B33;transform-origin:top right}
+.tip:not([hidden]){animation:tipin .28s cubic-bezier(.2,.7,.2,1) both}
+@keyframes tipin{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+.tip h3{margin:0 34px 14px 0;font-size:18px;font-weight:600;letter-spacing:-.02em}
+.tip ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}
+.tip li{counter-increment:s;position:relative;padding-left:32px;font-size:14.5px;line-height:1.5;color:var(--mut)}
+.tip li::before{content:counter(s);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:#E4ECFA;color:#3B6BD6;font-size:12.5px;font-weight:600;display:grid;place-items:center}
+.tip li b{color:var(--ink);font-weight:600}
+.tip li i{font-style:normal;color:var(--ink);background:var(--bg);border-radius:6px;padding:1px 6px;font-size:13.5px}
+.tip .tl{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-weight:500;font-size:14.5px;color:#3B6BD6;text-decoration:none}
+.tip .tl:hover{text-decoration:underline}
+.nota .tip .tx,.tip .tx{position:absolute;top:14px;right:14px;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:var(--bg);color:var(--mut);cursor:pointer}
+@media (prefers-reduced-motion:reduce){.tip:not([hidden]){animation:none}.sound .help{transition:none}}
 .sound .c .t{display:flex;flex-direction:column;gap:6px;padding:0 24px 26px;margin-top:-40px;position:relative}
 .sound .c b{font-size:18px;font-weight:600;letter-spacing:-.02em}
 .sound .c span{color:var(--mut);font-size:14.5px}
@@ -494,7 +513,19 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
     <div class="c"><img src="assets/card-piano.webp" width="720" height="648" alt="Foto de um piano de cauda" loading="lazy"><div class="t"><b>Piano</b><span>Amostras de um piano de cauda, o mesmo som em todos os módulos.</span></div></div>
     <div class="c"><img src="assets/card-violao.webp" width="720" height="648" alt="Foto do tampo de um violão de nylon" loading="lazy"><div class="t"><b>Violão de nylon</b><span>Para ouvir o acorde como ele soa no braço.</span></div></div>
     <div class="c"><img src="assets/card-rhodes.webp" width="720" height="648" alt="Foto de um piano elétrico Rhodes" loading="lazy"><div class="t"><b>Rhodes</b><span>O piano elétrico para as cadências de jazz.</span></div></div>
-    <div class="c"><img src="assets/card-synth.webp" width="720" height="648" alt="Foto de um sintetizador compacto" loading="lazy"><div class="t"><b>Sintetizador externo</b><span>Mande acordes e bateria para um aparelho MIDI por USB-C.</span></div></div>
+    <div class="c hp"><button type="button" class="help" id="fm-help" aria-label="Como ligar o FM-1 ao Fretta" aria-expanded="false" aria-controls="fm-tip"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.600 7.800a2.500 2.500 0 1 1 3.600 2.250c-.8.45-1.200.95-1.200 1.850"/><path d="M10 15.200h.01"/></svg></button><img src="assets/card-synth.webp" width="720" height="648" alt="Foto de um sintetizador compacto" loading="lazy"><div class="t"><b>Sintetizador externo</b><span>Mande acordes e bateria para um aparelho MIDI por USB-C.</span></div></div>
+  </div>
+  <div class="tip" id="fm-tip" role="region" aria-label="Como ligar o FM-1 ao Fretta" hidden>
+    <button type="button" class="tx" id="fm-x" aria-label="Fechar"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    <h3>Como ligar o FM-1 ao Fretta</h3>
+    <ol>
+      <li><b>Conecte e ligue.</b> Ligue o FM-1 no USB-C do computador e passe a chave traseira para ON. Não precisa instalar driver.</li>
+      <li><b>Abra no Chrome ou no Edge.</b> No computador ou no Android. O Fretta avisa se o navegador não tiver Web MIDI.</li>
+      <li><b>Escolha a saída.</b> Na engrenagem “Configurações de som”, marque <i>FM-1</i> ou <i>Os dois</i> e toque em <i>Conectar</i>. Libere o acesso ao MIDI quando o navegador pedir.</li>
+      <li><b>Selecione o aparelho.</b> Em <i>Aparelho</i>, escolha o FM-1. Confira se os canais de notas, baixo e bateria batem com os que o FM-1 está recebendo.</li>
+      <li><b>Teste e ajuste.</b> Toque em <i>Testar acorde</i>. Se o som chegar atrasado, mexa em <i>Adiantar o FM-1</i>. Se a bateria soar trocada, acerte os números em <i>Notas da bateria</i>.</li>
+    </ol>
+    <a class="tl" href="https://www-cuvave-com.translate.goog/product?id=fm-1&amp;_x_tr_sl=en&amp;_x_tr_tl=pt&amp;_x_tr_hl=pt&amp;_x_tr_pto=tc" target="_blank" rel="noopener noreferrer">Ver o FM-1 no site da M-VAVE<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3H3.500v9.500H13V10M9 3h4v4M13 3L7.500 8.500"/></svg></a>
   </div>
 </section>
 
@@ -847,6 +878,25 @@ addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(o
     pick(0,false);
     if(reduce){nd.style.left="50%";big.classList.add("ok");gg.classList.add("ok");ss.textContent="Mi grave · afinado"}
   }
+})();
+</script>
+<script>
+(function(){
+  var b=document.getElementById("fm-help"),t=document.getElementById("fm-tip"),x=document.getElementById("fm-x");if(!b||!t)return;
+  var sec=b.closest(".sound");
+  function place(){
+    var sr=sec.getBoundingClientRect(),br=b.getBoundingClientRect(),w=Math.min(440,sr.width);
+    var left=Math.max(0,Math.min(sr.width-w,br.right-sr.left-w));
+    t.style.left=left+"px";t.style.top=(br.bottom-sr.top+10)+"px";
+  }
+  function open(){t.hidden=false;b.setAttribute("aria-expanded","true");place();
+    var r=t.getBoundingClientRect();if(r.bottom>innerHeight-12||r.top<12)t.scrollIntoView({block:"center",behavior:"smooth"})}
+  function close(f){t.hidden=true;b.setAttribute("aria-expanded","false");if(f)b.focus()}
+  b.addEventListener("click",function(e){e.stopPropagation();t.hidden?open():close()});
+  x.addEventListener("click",function(){close(true)});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!t.hidden)close(true)});
+  document.addEventListener("click",function(e){if(!t.hidden&&!t.contains(e.target)&&e.target!==b&&!b.contains(e.target))close()});
+  addEventListener("resize",function(){if(!t.hidden)place()});
 })();
 </script>
 </body>
