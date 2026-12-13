@@ -1031,7 +1031,7 @@ addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(o
     });
     if(top) top.classList.toggle('on', y>600);
     var pl=document.getElementById('plano');
-    if(pl){ var r=pl.getBoundingClientRect(); rail.classList.toggle('on', r.top<innerHeight*0.5 && r.bottom>innerHeight*0.5); }
+    if(pl){ var r=pl.getBoundingClientRect(); rail.classList.toggle('on', r.top<innerHeight*0.5); }
   }
   function req(){ if(!ticking){ ticking=true; requestAnimationFrame(upd); } }
   addEventListener('scroll',req,{passive:true});
