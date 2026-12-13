@@ -187,30 +187,38 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 .nota .cap{margin:14px 0 0;color:var(--mut);font-size:14.5px}
 </style>
 <style>
+.sr{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;margin:0}
 .swap{display:grid;position:relative}
 .swap>img{grid-area:1/1;transition:opacity .45s ease}
-.swap>img:not(.on){opacity:0;pointer-events:none}
 .tg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#EDEEF1;margin-top:26px}
-.tg button{font:inherit;font-size:14.5px;font-weight:500;color:var(--mut);background:none;border:0;border-radius:999px;padding:8px 16px 8px 10px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:background .2s,color .2s}
-.tg button .i{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:oklch(.93 .045 var(--h));color:oklch(.48 .15 var(--h))}
-.tg button .i svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.tg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px #15171B14,0 4px 12px -4px #15171B26}
-.tg button:focus-visible{outline:2px solid oklch(.58 .15 var(--h));outline-offset:2px}
+.tg label{font-size:14.5px;font-weight:500;color:var(--mut);border-radius:999px;padding:8px 16px 8px 10px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:background .2s,color .2s}
+.tg .i{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:oklch(.93 .045 var(--h));color:oklch(.48 .15 var(--h))}
+.tg .i svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.plano #pl-b:checked ~ .txt label[for="pl-b"],.plano #pl-a:checked ~ .txt label[for="pl-a"],
+.aparencia #te-b:checked ~ .txt label[for="te-b"],.aparencia #te-a:checked ~ .txt label[for="te-a"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px #15171B14,0 4px 12px -4px #15171B26}
+#pl-a:focus-visible ~ .txt label[for="pl-a"],#pl-b:focus-visible ~ .txt label[for="pl-b"],#te-a:focus-visible ~ .txt label[for="te-a"],#te-b:focus-visible ~ .txt label[for="te-b"]{outline:2px solid oklch(.58 .15 var(--h));outline-offset:2px}
+.plano #pl-b:checked ~ .swap img.s1,.aparencia #te-b:checked ~ .swap img.s1{opacity:0}
+.plano #pl-b:checked ~ .swap img.s2,.aparencia #te-b:checked ~ .swap img.s2{opacity:1}
+.plano #pl-a:checked ~ .swap img.s2,.aparencia #te-a:checked ~ .swap img.s2{opacity:0}
+.plano #pl-a:checked ~ .swap img.s1,.aparencia #te-a:checked ~ .swap img.s1{opacity:1}
+.swap img.s2{opacity:0}
 .plano .shot{background:transparent;box-shadow:0 1px 2px #15171B14,0 24px 60px -24px #15171B3a}
 </style>
-<section class="wrap feat plano" id="plano" style="--h:150">
+<section class="wrap feat plano" style="--h:150">
+  <input class="sr" type="radio" name="plano" id="pl-a" checked>
+  <input class="sr" type="radio" name="plano" id="pl-b">
   <div class="txt">
     <div class="tag"><i></i>Plano de estudo</div>
     <h2>Não sabe por onde começar? Siga um caminho.</h2>
     <p>Cada plano leva você, etapa por etapa, a uma ferramenta do Fretta. São poucos minutos por etapa, e o progresso fica salvo no seu navegador.</p>
-    <div class="tg" role="group" aria-label="Telas do plano" data-swap="plano">
-      <button type="button" aria-pressed="true" data-i="0"><span class="i"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="6" height="6" rx="1.6"/><rect x="11" y="3" width="6" height="6" rx="1.6"/><rect x="3" y="11" width="6" height="6" rx="1.6"/><rect x="11" y="11" width="6" height="6" rx="1.6"/></svg></span>Caminhos</button>
-      <button type="button" aria-pressed="false" data-i="1"><span class="i"><svg viewBox="0 0 20 20"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"/></svg></span>Etapas</button>
+    <div class="tg" role="group" aria-label="Telas do plano">
+      <label for="pl-a"><span class="i"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="6" height="6" rx="1.6"/><rect x="11" y="3" width="6" height="6" rx="1.6"/><rect x="3" y="11" width="6" height="6" rx="1.6"/><rect x="11" y="11" width="6" height="6" rx="1.6"/></svg></span>Caminhos</label>
+      <label for="pl-b"><span class="i"><svg viewBox="0 0 20 20"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"/></svg></span>Etapas</label>
     </div>
   </div>
-  <div class="swap" id="plano-sw">
-    <img class="shot on" src="assets/plano-caminhos.webp" width="1200" height="622" loading="lazy" alt="Tela de planos do Fretta com três caminhos: Menor melódica, Tocar por cima de cadências e Ler a pauta">
-    <img class="shot" src="assets/plano-etapas.webp" width="1200" height="641" loading="lazy" alt="Etapas do plano Menor melódica, com a primeira etapa concluída">
+  <div class="swap">
+    <img class="shot s1" src="assets/plano-caminhos.webp" width="1200" height="622" loading="lazy" alt="Tela de planos do Fretta com três caminhos: Menor melódica, Tocar por cima de cadências e Ler a pauta">
+    <img class="shot s2" src="assets/plano-etapas.webp" width="1200" height="641" loading="lazy" alt="Etapas do plano Menor melódica, com a primeira etapa concluída">
   </div>
 </section>
 <section class="wrap nota" id="clique-na-nota">
@@ -614,19 +622,21 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
   </div>
 </div>
 </section>
-<section class="wrap feat rev" id="aparencia" style="--h:262">
+<section class="wrap feat rev aparencia" style="--h:262">
+  <input class="sr" type="radio" name="tema" id="te-a" checked>
+  <input class="sr" type="radio" name="tema" id="te-b">
   <div class="txt">
     <div class="tag"><i></i>Aparência</div>
     <h2>Claro ou escuro, na fonte que você preferir.</h2>
     <p>O Fretta troca de tema com um clique e deixa você escolher a fonte, para estudar de dia ou à noite sem cansar a vista.</p>
-    <div class="tg" role="group" aria-label="Tema" data-swap="tema">
-      <button type="button" aria-pressed="true" data-i="0"><span class="i"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.8v1.6M10 15.6v1.6M2.8 10h1.6M15.6 10h1.6M4.9 4.9l1.1 1.1M14 14l1.1 1.1M4.9 15.1 6 14M14 6l1.1-1.1"/></svg></span>Claro</button>
-      <button type="button" aria-pressed="false" data-i="1"><span class="i"><svg viewBox="0 0 20 20"><path d="M16.2 11.6A6.6 6.6 0 0 1 8.4 3.8a6.6 6.6 0 1 0 7.8 7.8Z"/></svg></span>Escuro</button>
+    <div class="tg" role="group" aria-label="Tema">
+      <label for="te-a"><span class="i"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.8v1.6M10 15.6v1.6M2.8 10h1.6M15.6 10h1.6M4.9 4.9l1.1 1.1M14 14l1.1 1.1M4.9 15.1 6 14M14 6l1.1-1.1"/></svg></span>Claro</label>
+      <label for="te-b"><span class="i"><svg viewBox="0 0 20 20"><path d="M16.2 11.6A6.6 6.6 0 0 1 8.4 3.8a6.6 6.6 0 1 0 7.8 7.8Z"/></svg></span>Escuro</label>
     </div>
   </div>
-  <div class="swap" id="tema-sw">
-    <img class="shot on" src="assets/dicionario.webp" width="1500" height="635" loading="lazy" alt="Dicionário do Fretta no tema claro, mostrando o acorde de Dó maior">
-    <img class="shot" src="assets/escuro.webp" width="1500" height="635" loading="lazy" alt="Dicionário do Fretta no tema escuro, mostrando o acorde de Dó maior em formas CAGED">
+  <div class="swap">
+    <img class="shot s1" src="assets/dicionario.webp" width="1500" height="635" loading="lazy" alt="Dicionário do Fretta no tema claro, mostrando o acorde de Dó maior">
+    <img class="shot s2" src="assets/escuro.webp" width="1500" height="635" loading="lazy" alt="Dicionário do Fretta no tema escuro, mostrando o acorde de Dó maior em formas CAGED">
   </div>
 </section>
 
@@ -947,10 +957,6 @@ addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(o
   document.addEventListener("click",function(e){if(!t.hidden&&!t.contains(e.target)&&e.target!==b&&!b.contains(e.target))close()});
   addEventListener("resize",function(){if(!t.hidden)place()});
 })();
-</script>
-<script>
-(function(){document.querySelectorAll(".tg[data-swap]").forEach(function(g){var sw=document.getElementById(g.dataset.swap+"-sw"),im=sw.querySelectorAll("img"),bs=g.querySelectorAll("button");
-bs.forEach(function(b){b.addEventListener("click",function(){var i=+b.dataset.i;bs.forEach(function(x){x.setAttribute("aria-pressed",x===b)});im.forEach(function(m,k){m.classList.toggle("on",k===i)})})})})})();
 </script>
 </body>
 </html>
