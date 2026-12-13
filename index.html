@@ -402,7 +402,13 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 </script>
 
 <style>
-.micro{padding:72px 0}
+.micro{padding:96px 0;margin:48px 0;background:linear-gradient(180deg,#F4EEE7 0,#F1EAE1 100%);position:relative}
+.micro li{background:#fff!important}
+.micro ol{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.micro li{grid-column:span 2}
+.micro li:nth-child(n+4){grid-column:span 3}
+.micro li b{font-size:17.5px}
+.micro .head p{max-width:52ch}
 .micro .head{max-width:620px}
 .micro h2{font-size:clamp(28px,3.4vw,40px)}
 .micro .head p{color:var(--mut);font-size:17px;margin:16px 0 0}
@@ -411,9 +417,10 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 .micro li{background:var(--surf);border-radius:16px;padding:16px 20px;box-shadow:0 1px 2px #15171B14,0 2px 6px #15171B0A}
 .micro li b{display:block;font-weight:600;letter-spacing:-.015em;font-size:16.5px}
 .micro li span{color:var(--mut);font-size:14.5px}
-@media (max-width:860px){.micro ol{grid-template-columns:1fr}}
+@media (max-width:860px){.micro ol{grid-template-columns:1fr!important}.micro li,.micro li:nth-child(n+4){grid-column:auto}}
 </style>
-<section class="wrap micro" id="interacoes">
+<section class="micro" id="interacoes">
+<div class="wrap">
   <div class="head">
     <div class="tag" style="--h:45"><i style="width:10px;height:10px;border-radius:50%;background:oklch(.58 .15 45);display:inline-block"></i>Pequenos gestos</div>
     <h2>Feito para as mãos de quem toca.</h2>
@@ -428,6 +435,7 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
       <li><b>Humanizar e suingue</b><span>Tempo e dinâmica menos quadrados, para soar como gente tocando.</span></li>
     </ol>
   </div>
+</div>
 </section>
 
 <style>
