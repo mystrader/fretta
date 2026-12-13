@@ -34,9 +34,9 @@ h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.12}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 /* índice lateral + voltar ao topo */
-.rail{position:fixed;left:28px;top:50%;transform:translateY(-50%);z-index:40;display:none;padding:14px 16px 14px 14px;border-radius:22px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 2px #15171B14,0 18px 40px -18px #15171B66;animation:rin .9s .7s cubic-bezier(.2,.7,.2,1) both}
+.rail{position:fixed;left:28px;top:50%;z-index:40;display:none;padding:14px 16px 14px 14px;border-radius:22px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 2px #15171B14,0 18px 40px -18px #15171B66;opacity:0;visibility:hidden;transform:translate(calc(-100% - 60px),-50%);transition:transform .7s cubic-bezier(.22,.8,.24,1),opacity .5s ease,visibility 0s linear .7s}
+.rail.on{opacity:1;visibility:visible;transform:translate(0,-50%);transition:transform .7s cubic-bezier(.22,.8,.24,1),opacity .5s ease,visibility 0s}
 @media (min-width:1440px){.rail{display:block}}
-@keyframes rin{from{opacity:0;transform:translate(-10px,-50%)}to{opacity:1;transform:translate(0,-50%)}}
 @keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.7);opacity:0}}
 .rail ol{list-style:none;margin:0;padding:0;position:relative}
 .rail ol::before,.rail ol::after{content:"";position:absolute;left:5px;top:15px;bottom:15px;width:1px}
@@ -61,7 +61,7 @@ h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.12}
 .totop .ring .bg{stroke:#15171B1a}
 .totop .ring .fg{stroke:#1E3A8A;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p,0) * 100);transition:stroke-dashoffset .3s linear}
 .totop .ar{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media (prefers-reduced-motion:reduce){.rail,.rail ol::after,.rail a,.rail a::before,.rail a.now::after,.totop,.totop .ring .fg{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.rail,.rail ol::after,.rail a,.rail a::before,.rail a.now::after,.totop,.totop .ring .fg{animation:none!important;transition:none!important}.rail.on{transform:translate(0,-50%)}}
 </style>
 <style>
 .demo .view{position:relative;background:var(--bg);border-radius:14px;overflow:hidden}
@@ -1030,6 +1030,8 @@ addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(o
       if(i===cur) a.setAttribute('aria-current','location'); else a.removeAttribute('aria-current');
     });
     if(top) top.classList.toggle('on', y>600);
+    var pl=document.getElementById('plano');
+    if(pl){ var r=pl.getBoundingClientRect(); rail.classList.toggle('on', r.top<innerHeight*0.5 && r.bottom>innerHeight*0.5); }
   }
   function req(){ if(!ticking){ ticking=true; requestAnimationFrame(upd); } }
   addEventListener('scroll',req,{passive:true});
