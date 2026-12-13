@@ -38,8 +38,11 @@ h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.12}
 
 <style>
 .top{position:relative;isolation:isolate;overflow:hidden;background:#fff}
-.top .bg{position:absolute;left:0;top:0;width:100%;height:min(100%,56.25vw);z-index:-2;background:var(--bgimg) center top/cover no-repeat}
-@media (max-width:900px){.top .bg{height:78%;background-position:60% top}}
+.top .bg{position:absolute;left:0;top:0;width:100%;height:min(100%,56.25vw);z-index:-2}
+.top .bg i{position:absolute;inset:0;background:center top/cover no-repeat;opacity:0;transition:opacity 2.2s ease-in-out}
+.top .bg i.on{opacity:1}
+@media (max-width:900px){.top .bg{height:78%}.top .bg i{background-position:60% top}}
+@media (prefers-reduced-motion:reduce){.top .bg i{transition:none}}
 /* radial: véu branco suave atrás do texto; o instrumento no centro-baixo segue com as cores cheias */
 .top::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(ellipse 46% 34% at 50% 27%,#fffe 0,#fffc 45%,#fff0 100%)}
@@ -51,7 +54,7 @@ h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.12}
 .hero .frame{margin-top:56px;padding-bottom:8px}
 .hero .shot{filter:brightness(1.06) saturate(1.02);box-shadow:0 1px 2px #15171B14,0 24px 60px -18px #15171B40}
 </style>
-<div class="top" id="top"><div class="bg" aria-hidden="true"></div>
+<div class="top" id="top"><div class="bg" id="bg" aria-hidden="true"></div>
 <header class="hero wrap">
   <div class="mark">Fretta</div>
   <h1>Estude o braço da guitarra tocando de verdade.</h1>
@@ -64,10 +67,17 @@ h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.12}
 </header>
 </div>
 <script>
-(function(){var n=["guitarra","violao","piano","ukulele"],k;
-try{k=n.indexOf(new URLSearchParams(location.search).get("fundo"))}catch(e){k=-1}
-if(k<0)k=Math.floor(Math.random()*n.length);
-document.getElementById("top").style.setProperty("--bgimg","url(assets/background/bkg_"+n[k]+".webp)")})();
+(function(){
+var n=["guitarra","violao","piano","ukulele"],bg=document.getElementById("bg"),k=-1;
+try{k=n.indexOf(new URLSearchParams(location.search).get("fundo"))}catch(e){}
+var fixo=k>=0; if(!fixo)k=Math.floor(Math.random()*n.length);
+var L=n.map(function(s){var i=document.createElement("i");i.style.backgroundImage="url(assets/background/bkg_"+s+".webp)";bg.appendChild(i);return i});
+L[k].classList.add("on");
+var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(fixo||calm)return;
+n.forEach(function(s){var im=new Image();im.src="assets/background/bkg_"+s+".webp"});
+setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(k+1)%n.length;L[k].classList.add("on")},9000);
+})();
 </script>
 
 <style>
