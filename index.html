@@ -399,9 +399,11 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 .sound{padding:72px 0}
 .sound h2{font-size:clamp(28px,3.4vw,40px);max-width:20ch}
 .sound .row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
-.sound .c{background:var(--surf);border-radius:20px;padding:24px;box-shadow:0 1px 2px #15171B14,0 2px 6px #15171B0A;display:flex;flex-direction:column;gap:8px}
-.sound .c i{width:34px;height:34px;border-radius:11px;background:oklch(.95 .035 var(--h));display:block}
-.sound .c b{font-size:18px;font-weight:600;letter-spacing:-.02em;margin-top:10px}
+.sound .c{background:var(--surf);border-radius:22px;overflow:hidden;box-shadow:0 1px 2px #15171B14,0 2px 6px #15171B0A;display:flex;flex-direction:column}
+.sound .c img{width:100%;height:auto;aspect-ratio:10/9;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.sound .c:hover img{transform:scale(1.04)}
+.sound .c .t{display:flex;flex-direction:column;gap:6px;padding:0 24px 26px;margin-top:-40px;position:relative}
+.sound .c b{font-size:18px;font-weight:600;letter-spacing:-.02em}
 .sound .c span{color:var(--mut);font-size:14.5px}
 @media (max-width:860px){.sound .row{grid-template-columns:1fr 1fr}}
 </style>
@@ -409,10 +411,10 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
   <div class="tag"><i style="width:10px;height:10px;border-radius:50%;background:oklch(.58 .15 190);display:inline-block"></i>Som</div>
   <h2>Ouvir faz parte do estudo.</h2>
   <div class="row">
-    <div class="c" style="--h:262"><i></i><b>Piano</b><span>Amostras de um piano de cauda, o mesmo som em todos os módulos.</span></div>
-    <div class="c" style="--h:150"><i></i><b>Violão de nylon</b><span>Para ouvir o acorde como ele soa no braço.</span></div>
-    <div class="c" style="--h:300"><i></i><b>Rhodes</b><span>O piano elétrico para as cadências de jazz.</span></div>
-    <div class="c" style="--h:45"><i></i><b>Sintetizador externo</b><span>Mande acordes e bateria para um aparelho MIDI por USB-C.</span></div>
+    <div class="c"><img src="assets/card-piano.webp" width="720" height="648" alt="Foto de um piano de cauda" loading="lazy"><div class="t"><b>Piano</b><span>Amostras de um piano de cauda, o mesmo som em todos os módulos.</span></div></div>
+    <div class="c"><img src="assets/card-violao.webp" width="720" height="648" alt="Foto do tampo de um violão de nylon" loading="lazy"><div class="t"><b>Violão de nylon</b><span>Para ouvir o acorde como ele soa no braço.</span></div></div>
+    <div class="c"><img src="assets/card-rhodes.webp" width="720" height="648" alt="Foto de um piano elétrico Rhodes" loading="lazy"><div class="t"><b>Rhodes</b><span>O piano elétrico para as cadências de jazz.</span></div></div>
+    <div class="c"><img src="assets/card-synth.webp" width="720" height="648" alt="Foto de um sintetizador compacto" loading="lazy"><div class="t"><b>Sintetizador externo</b><span>Mande acordes e bateria para um aparelho MIDI por USB-C.</span></div></div>
   </div>
 </section>
 
@@ -425,11 +427,15 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 .synth ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
 .synth li{padding-left:22px;position:relative;font-size:15.5px}
 .synth li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:8px;border-radius:50%;background:oklch(.72 .1 45)}
-.flow{display:grid;gap:10px}
-.flow div{background:var(--bg);border-radius:16px;padding:16px 20px}
-.flow b{display:block;font-weight:600;letter-spacing:-.015em}
-.flow span{color:var(--mut);font-size:14.5px}
-.flow i{display:block;text-align:center;color:var(--mut);font-style:normal;font-size:13.5px;line-height:1}
+.flow{position:relative;display:grid;gap:0;padding-left:34px}
+.flow::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:2px;background:linear-gradient(#D9DEE7,#D9DEE7);border-radius:2px}
+.flow div{position:relative;padding:4px 0 6px}
+.flow div::before{content:"";position:absolute;left:-30px;top:8px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--acc)}
+.flow div:nth-of-type(2)::before{border-color:oklch(.68 .15 45)}
+.flow div:nth-of-type(3)::before{border-color:oklch(.62 .13 160)}
+.flow b{display:block;font-weight:600;font-size:19px;letter-spacing:-.02em}
+.flow span{color:var(--mut);font-size:15px}
+.flow i{display:inline-block;justify-self:start;margin:14px 0 14px;padding:4px 12px;border-radius:999px;background:#F2F3F5;color:var(--mut);font-style:normal;font-size:13px;line-height:1.3}
 @media (max-width:860px){.synth .box{grid-template-columns:1fr;padding:28px;gap:28px}}
 </style>
 <section class="wrap synth" id="sintetizador">
