@@ -34,21 +34,24 @@ h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.12}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 /* índice lateral + voltar ao topo */
-.rail{position:fixed;left:40px;top:50%;transform:translateY(-50%);z-index:40;display:none;animation:rin .9s .7s cubic-bezier(.2,.7,.2,1) both}
+.rail{position:fixed;left:28px;top:50%;transform:translateY(-50%);z-index:40;display:none;padding:14px 16px 14px 14px;border-radius:22px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 2px #15171B14,0 18px 40px -18px #15171B66;animation:rin .9s .7s cubic-bezier(.2,.7,.2,1) both}
 @media (min-width:1440px){.rail{display:block}}
 @keyframes rin{from{opacity:0;transform:translate(-10px,-50%)}to{opacity:1;transform:translate(0,-50%)}}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.7);opacity:0}}
 .rail ol{list-style:none;margin:0;padding:0;position:relative}
-.rail ol::before,.rail ol::after{content:"";position:absolute;left:4px;top:14px;bottom:14px;width:1px}
+.rail ol::before,.rail ol::after{content:"";position:absolute;left:5px;top:15px;bottom:15px;width:1px}
 .rail ol::before{background:#15171B1f}
 .rail ol::after{background:#1E3A8A;transform-origin:0 0;transform:scaleY(var(--p,0));transition:transform .35s linear}
-.rail a{position:relative;display:flex;align-items:center;gap:12px;height:28px;text-decoration:none;color:#15171B73;font-size:13px;font-weight:500;letter-spacing:-.005em;transition:color .3s,transform .3s;white-space:nowrap}
-.rail a::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px #15171B38;transition:background .3s,box-shadow .3s,transform .3s}
+.rail a{position:relative;display:flex;align-items:center;gap:12px;height:30px;padding:0 12px 0 0;border-radius:999px;text-decoration:none;color:#15171B80;font-size:13.5px;font-weight:500;letter-spacing:-.005em;white-space:nowrap;transition:color .3s,background .3s}
+.rail a::before{content:"";position:relative;flex:none;box-sizing:border-box;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px #15171B3d;transition:background .3s,box-shadow .3s,transform .3s}
 .rail a.done{color:#15171B99}
 .rail a.done::before{background:#1E3A8A;box-shadow:none}
-.rail a.now{color:#15171B;font-weight:600;transform:translateX(3px)}
-.rail a.now::before{background:#fff;box-shadow:inset 0 0 0 2px #1E3A8A,0 0 0 4px #1E3A8A24;transform:scale(1.15)}
-.rail a:hover{color:#15171B}
-.rail a:focus-visible{outline:2px solid #3B6BD6;outline-offset:3px;border-radius:6px}
+.rail a.now{color:#15171B;font-weight:600;background:#E6EEFA;margin-left:-6px;padding-left:6px}
+.rail a.now::before{background:#1E3A8A;box-shadow:0 0 0 3px #fff}
+.rail a.now::after{content:"";position:absolute;left:6px;top:50%;box-sizing:border-box;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;border:1.5px solid #1E3A8A;opacity:0;animation:pulse 2.4s ease-out infinite;pointer-events:none}
+.rail a:hover{color:#15171B;background:#F1F5FB}
+.rail a:hover::before{transform:scale(1.25)}
+.rail a:focus-visible{outline:2px solid #3B6BD6;outline-offset:4px;border-radius:6px}
 .totop{position:fixed;right:22px;bottom:22px;z-index:45;width:46px;height:46px;border-radius:50%;background:#fff;color:#15171B;display:grid;place-items:center;text-decoration:none;box-shadow:0 1px 2px #15171B14,0 12px 28px -10px #15171B4d;opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .35s,transform .35s cubic-bezier(.2,.7,.2,1)}
 .totop.on{opacity:1;transform:none;pointer-events:auto}
 .totop:hover{transform:translateY(-2px)}
@@ -58,7 +61,7 @@ h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.12}
 .totop .ring .bg{stroke:#15171B1a}
 .totop .ring .fg{stroke:#1E3A8A;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p,0) * 100);transition:stroke-dashoffset .3s linear}
 .totop .ar{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media (prefers-reduced-motion:reduce){.rail,.rail ol::after,.rail a,.rail a::before,.totop,.totop .ring .fg{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.rail,.rail ol::after,.rail a,.rail a::before,.rail a.now::after,.totop,.totop .ring .fg{animation:none!important;transition:none!important}}
 </style>
 <style>
 .demo .view{position:relative;background:var(--bg);border-radius:14px;overflow:hidden}
