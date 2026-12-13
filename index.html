@@ -161,10 +161,10 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 
 .i{flex:none;margin-right:8px;vertical-align:-3px}
 .tour button{display:inline-flex;align-items:center}
-.tour button .i{margin-right:8px;opacity:.75}
-.tour button[aria-selected="true"] .i{opacity:1}
+.tour button .i{box-sizing:content-box;width:18px;height:18px;padding:6px;border-radius:11px;margin-right:10px;vertical-align:middle;background:#E8EEFB;color:#3B6BD6;transition:background .3s,color .3s}
+.tour button[aria-selected="true"] .i{background:#3B6BD6;color:#fff}
 .pills li{display:inline-flex;align-items:center}
-.pills li .i{margin-right:9px;color:#3B6BD6}
+.pills li .i{box-sizing:content-box;width:18px;height:18px;padding:5px;border-radius:10px;margin-right:10px;background:#E8EEFB;color:#3B6BD6}
 .micro .mi{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:oklch(.95 .035 45);color:oklch(.52 .13 45);margin-bottom:6px}
 .micro li .mi+b{margin-top:0}
 .fi{display:block;color:var(--mut);margin-bottom:12px}
@@ -267,7 +267,7 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 <style>
 .tourbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0 18px}
 .tour{display:flex;gap:6px;flex-wrap:wrap;margin:0}
-.tour button{position:relative;overflow:hidden;font:inherit;font-size:14.5px;font-weight:500;color:var(--mut);background:transparent;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;transition:background .25s,color .25s}
+.tour button{position:relative;overflow:hidden;font:inherit;font-size:14.5px;font-weight:500;color:var(--mut);background:transparent;border:0;border-radius:999px;padding:5px 18px 5px 6px;cursor:pointer;transition:background .25s,color .25s}
 .tour button:hover{background:var(--bg);color:var(--ink)}
 .tour button[aria-selected="true"]{background:var(--bg);color:var(--ink)}
 .tour button:focus-visible,.tnav button:focus-visible{outline:2px solid #3B6BD6;outline-offset:2px}
@@ -445,7 +445,7 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 </script>
 
 <style>
-.micro{padding:96px 0;margin:48px 0;background:linear-gradient(180deg,#F4EEE7 0,#F1EAE1 100%);position:relative}
+.micro{padding:136px 0;margin:0;background:linear-gradient(180deg,#fff 0,#F4EEE7 112px,#F1EAE1 calc(100% - 112px),#fff 100%);position:relative}
 .micro li{background:#fff!important}
 .micro ol{grid-template-columns:repeat(6,minmax(0,1fr))!important}
 .micro li{grid-column:span 2}
@@ -544,7 +544,7 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 
 
 <style>
-.synth{padding:88px 0;margin:24px 0;background:linear-gradient(180deg,#E6ECF5 0,#EDEBF6 100%)}
+.synth{padding:128px 0;margin:0;background:linear-gradient(180deg,#fff 0,#E6ECF5 104px,#EDEBF6 calc(100% - 104px),#fff 100%)}
 .synth .box{background:var(--surf);border-radius:28px;box-shadow:var(--shd);padding:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 .synth h2{font-size:clamp(28px,3.4vw,40px)}
 .synth p{color:var(--mut);font-size:17px;margin:16px 0 0}
@@ -645,7 +645,7 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 .close{position:relative;isolation:isolate;margin-top:24px;padding-top:34px;min-height:calc(56.25vw - 120px);display:flex;flex-direction:column;background:#1B120B url(assets/background/footer.webp) center -120px/100% auto no-repeat}
 .close::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#fff 0,#fff0 14%,#fff0 62%,#1B120B 100%)}
 .pills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.pills li{background:#ffffffd9;backdrop-filter:blur(6px);border-radius:999px;padding:11px 20px;font-weight:500;box-shadow:0 1px 2px #15171B26,0 6px 18px #15171B1F}
+.pills li{background:#ffffffd9;backdrop-filter:blur(6px);border-radius:999px;padding:7px 20px 7px 8px;font-weight:500;box-shadow:0 1px 2px #15171B26,0 6px 18px #15171B1F}
 .close .end{margin-top:auto;padding:0 0 28px;color:#fff;text-shadow:0 2px 18px #000a}
 .close .end h2{color:#fff;font-size:clamp(30px,4vw,48px);max-width:26ch}
 .close .end p{color:#F3E9DC;opacity:.92}
