@@ -783,7 +783,7 @@ button.b.rnd { width: 44px; min-width: 0; height: 44px; padding: 0; border-radiu
 .fbh.bad { color: #B42318; }
 .fbl { font-size: 15px; line-height: 1.45; }
 .fbl.mu { color: var(--muted); font-size: 14px; }
-.efb .seg { margin-top: 4px; }
+.efb .seg { margin-top: 4px; flex-wrap: wrap; }
 @media (max-width: 860px) {
   .mhead { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 12px; padding-top: 18px; }
   .mslide, .mbtns { width: 100%; }
@@ -1668,6 +1668,27 @@ html[data-theme="dark"] .pl-ic { color: oklch(.82 .12 var(--h)); }
 .pl-cont .tx { font-size: 16px; font-weight: 500; letter-spacing: -.01em; }
 .pl-cont .tx small { display: block; color: var(--muted); font-size: 13.5px; font-weight: 400; margin-top: 2px; }
 .pl-cont .b { margin-left: auto; }
+#panel-fun, .pl-cards { --fT: oklch(0.58 0.11 190); --fS: oklch(0.66 0.14 75); --fD: oklch(0.58 0.17 22); }
+.fi { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.fi.fT { color: var(--fT); } .fi.fS { color: var(--fS); } .fi.fD { color: var(--fD); }
+.eans button.b.fT, .eans button.b.fS, .eans button.b.fD { padding-top: 12px; }
+.eans button.b.ok .fi, .eans button.b.bad .fi { color: #fff; }
+.fdots { display: flex; gap: 4px; margin-top: 5px; justify-content: center; }
+.fdots i { width: 9px; height: 9px; border-radius: 50%; background: var(--fT); }
+.fdots i.fS { background: var(--fS); } .fdots i.fD { background: var(--fD); }
+.eans button.b.ok .fdots i, .eans button.b.bad .fdots i { box-shadow: 0 0 0 1.5px #fff; }
+.flegend { display: none; gap: 6px 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.flegend .fk { display: inline-flex; align-items: center; gap: 6px; }
+#panel-fun[data-lv="3"] .flegend, #panel-fun[data-lv="4"] .flegend { display: flex; }
+.fchips { display: flex; flex-wrap: wrap; gap: 8px; }
+.fch { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px 7px 10px; border-radius: 12px; font-size: 15px; }
+.fch em { font-style: normal; font-size: 12px; color: var(--muted); }
+.fch.fT { background: color-mix(in oklab, var(--fT) 18%, transparent); box-shadow: inset 0 -3px 0 var(--fT); }
+.fch.fS { background: color-mix(in oklab, var(--fS) 22%, transparent); box-shadow: inset 0 -3px 0 var(--fS); }
+.fch.fD { background: color-mix(in oklab, var(--fD) 16%, transparent); box-shadow: inset 0 -3px 0 var(--fD); }
+.pl-lv { display: flex; align-items: center; gap: 8px; }
+.pl-lv svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.pl-card .mt .cat::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: oklch(.62 .13 var(--h)); }
 .pl-lv { grid-column: 1 / -1; margin: 18px 0 -2px; font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
 .pl-lv:first-child { margin-top: 0; }
 .pl-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 16px; }
@@ -2002,6 +2023,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
     <div class="row"><span class="lbl">Treino</span>
       <div class="ear">
         <p class="fguide" id="f-guide"></p>
+        <div class="flegend" id="f-leg" aria-label="Cores das funções"></div>
         <div class="ebar">
           <button type="button" class="b prim playbtn" id="f-play">Começar</button>
           <button type="button" class="b" id="f-again" disabled>Ouvir de novo</button>
@@ -2235,7 +2257,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-13">13/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #229</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-13">13/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #230</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -3756,32 +3778,32 @@ if (typeof module !== 'undefined') {
   window.Plan = (function () {
     var K = 'fretta.plan', st = { id: null, done: {}, cur: {} }, view = 'home', note = '';
     var PL = [
-      { id: 'mel', lv: 3, h: 150, ic: '<path d="M3 15.5h3.5v-3H10v-3h3.5v-3H17"/>', t: 'Menor melódica', d: 'Ver, tocar e ouvir a escala sobre os acordes, até acertar.', steps: [
+      { id: 'mel', lv: 3, cat: 'Escalas', h: 150, ic: '<path d="M3 15.5h3.5v-3H10v-3h3.5v-3H17"/>', t: 'Menor melódica', d: 'Ver, tocar e ouvir a escala sobre os acordes, até acertar.', steps: [
         { t: 'Ver a escala em um desenho', d: 'Abra Escalas na menor melódica de A e olhe o desenho no braço. Repare nas notas que mudam em relação à menor natural: a 6ª e a 7ª maiores.', tab: 'scales', min: 5, set: function () { S.s.root = 9; S.s.id = 'mel'; S.s.deg = 0; S.s.pos = 0; S.s.anchor = null; S.s.div = true; S.s.auto = true; } },
         { t: 'Tocar a escala de A', d: 'Toque a escala subindo e descendo, uma posição de cada vez, com o metrônomo lento.', tab: 'scales', min: 8, set: function () { S.s.root = 9; S.s.id = 'mel'; } },
         { t: 'Ouvir a cor sobre um acorde', d: 'Em Acorde × escala, escolha um acorde com sétima maior e ouça a escala por cima dele.', tab: 'cs', min: 7, set: function () { S.k.root = 9; } },
         { t: 'Os acordes que nascem dela', d: 'Em Escalas, clique em cada nota da escala, a partir da sexta corda, e veja o acorde de cada grau.', tab: 'scales', min: 6, set: function () { S.s.root = 9; S.s.id = 'mel'; } },
         { t: 'Desafio final: 5 acertos seguidos', d: 'Em Intervalos, acerte cinco seguidos. A etapa fecha sozinha quando a sequência chegar a 5.', tab: 'ear', min: 10, auto: 'ear' }
       ] },
-      { id: 'cad', lv: 2, h: 45, ic: '<path d="M8 14.5V5l8-1.8v9.3"/><circle cx="6" cy="14.5" r="2"/><circle cx="14" cy="12.5" r="2"/>', t: 'Tocar por cima de cadências', d: 'Monte uma progressão, entenda cada acorde e improvise em cima.', steps: [
+      { id: 'cad', lv: 2, cat: 'Harmonia', h: 45, ic: '<path d="M8 14.5V5l8-1.8v9.3"/><circle cx="6" cy="14.5" r="2"/><circle cx="14" cy="12.5" r="2"/>', t: 'Tocar por cima de cadências', d: 'Monte uma progressão, entenda cada acorde e improvise em cima.', steps: [
         { t: 'Escolha uma cadência', d: 'Comece pela ii–V–I. Aperte Tocar e ouça sem pressa, olhando os acordes passarem.', tab: 'cad', min: 5 },
         { t: 'Veja a função de cada acorde', d: 'Ligue "Cor por função" e identifique tônica, subdominante e dominante na sequência.', tab: 'cad', min: 5 },
         { t: 'Descubra a escala de cada acorde', d: 'Para cada acorde da cadência, veja em Acorde × escala qual escala combina com ele.', tab: 'cs', min: 8 },
         { t: 'Toque por cima', d: 'Volte à cadência, deixe em loop e improvise com a escala de cada acorde. Com um sintetizador, escolha a saída em Saída do som e toque com a bateria dele.', tab: 'cad', min: 12 }
       ] },
-      { id: 'ouv', lv: 1, h: 20, ic: '<path d="M6.5 8a3.5 3.5 0 1 1 6.7 1.4c-.7 1.5-2 2-2.3 3.4-.2 1-.9 1.7-1.9 1.7"/><path d="M9 8.2a1.2 1.2 0 1 1 2.1.8"/>', t: 'Ouvir intervalos', d: 'Reconhecer a distância entre duas notas, dos intervalos mais fáceis aos mais difíceis.', steps: [
+      { id: 'ouv', lv: 1, cat: 'Ouvido', h: 20, ic: '<path d="M6.5 8a3.5 3.5 0 1 1 6.7 1.4c-.7 1.5-2 2-2.3 3.4-.2 1-.9 1.7-1.9 1.7"/><path d="M9 8.2a1.2 1.2 0 1 1 2.1.8"/>', t: 'Ouvir intervalos', d: 'Reconhecer a distância entre duas notas, dos intervalos mais fáceis aos mais difíceis.', steps: [
         { t: 'Os intervalos mais fáceis', d: 'Em Intervalos, fique no nível Iniciante, subindo. Ouça, escolha e leia as músicas de referência que o site mostra.', tab: 'ear', min: 8 },
         { t: 'Subindo e descendo', d: 'Troque a direção para "Subindo ou descendo" e suba para o nível Intermediário.', tab: 'ear', min: 8 },
         { t: 'Desafio: 5 acertos seguidos', d: 'Acerte cinco seguidos em Intervalos. A etapa fecha sozinha.', tab: 'ear', min: 10, auto: 'ear' }
       ] },
-      { id: 'har', lv: 1, h: 300, ic: '<path d="M3 14.5h3v-4h3.5v-4H13"/><circle cx="15.5" cy="6.5" r="1.6"/>', t: 'Ouvir cadências e função', d: 'Sentir quando um acorde repousa, sai de casa ou pede para voltar, e reconhecer as cadências.', steps: [
+      { id: 'har', lv: 1, cat: 'Ouvido', h: 300, ic: '<path d="M3 14.5h3v-4h3.5v-4H13"/><circle cx="15.5" cy="6.5" r="1.6"/>', t: 'Ouvir cadências e função', d: 'Sentir quando um acorde repousa, sai de casa ou pede para voltar, e reconhecer as cadências.', steps: [
         { t: 'Conhecer as três funções', d: 'Em Cadências, monte I – IV – V – I e ligue "Cor por função". Ouça e repare: a tônica repousa, a subdominante sai de casa, a dominante pede para voltar.', tab: 'cad', min: 6 },
         { t: 'A função de um acorde', d: 'Em Harmonia, nível 1: ouça o acorde de referência e o acorde escondido. Ele repousa, sai de casa ou pede para voltar?', tab: 'fun', min: 8 },
         { t: 'Seis acordes, três funções', d: 'No nível 2 entram ii, iii e vi. Perceba que iii e vi também repousam, ii prepara o V.', tab: 'fun', min: 8 },
         { t: 'Como a frase termina', d: 'No nível 3, diferencie a cadência perfeita, a plagal, a de engano e a meia cadência.', tab: 'fun', min: 10 },
         { t: 'Desafio: 5 acertos seguidos', d: 'Em Harmonia, acerte cinco seguidos. Use o nível 4 para um desafio maior. A etapa fecha sozinha.', tab: 'fun', min: 10, auto: 'fun' }
       ] },
-      { id: 'nt', lv: 1, h: 190, ic: '<path d="M3 5.5h14M3 8.5h14M3 11.5h14M3 14.5h14"/><circle cx="9" cy="8.5" r="1.8" fill="currentColor"/>', t: 'Ler a pauta', d: 'Da nota escrita ao lugar dela no braço da guitarra.', steps: [
+      { id: 'nt', lv: 1, cat: 'Leitura', h: 190, ic: '<path d="M3 5.5h14M3 8.5h14M3 11.5h14M3 14.5h14"/><circle cx="9" cy="8.5" r="1.8" fill="currentColor"/>', t: 'Ler a pauta', d: 'Da nota escrita ao lugar dela no braço da guitarra.', steps: [
         { t: 'Notas dentro da pauta', d: 'Em Partitura, leia as notas dentro das cinco linhas e confira onde cada uma fica no braço.', tab: 'nt', min: 8 },
         { t: 'Com linhas suplementares', d: 'Ative as linhas suplementares e continue. Use a cola só quando travar.', tab: 'nt', min: 8 },
         { t: 'Desafio: 5 acertos seguidos', d: 'Acerte cinco seguidos em Partitura. A etapa fecha sozinha.', tab: 'nt', min: 8, auto: 'nt' }
@@ -3829,11 +3851,11 @@ if (typeof module !== 'undefined') {
       [1, 2, 3].forEach(function (lv) {
       var list = PL.filter(function (q) { return (q.lv || 2) === lv; });
       if (!list.length) return;
-      cards.appendChild(h('h3', 'pl-lv', LVN[lv]));
+      var lh = h('h3', 'pl-lv'); lh.appendChild(svgI('<path d="M5 15v-3" /><path d="M10 15V9" stroke-opacity="' + (lv > 1 ? 1 : .25) + '"/><path d="M15 15V5" stroke-opacity="' + (lv > 2 ? 1 : .25) + '"/>', 16)); lh.appendChild(document.createTextNode(LVN[lv])); cards.appendChild(lh);
       list.forEach(function (q) {
         var c = h('button', 'pl-card'); c.type = 'button'; c.style.setProperty('--h', q.h);
         c.appendChild(ico(q.ic, 22)); c.appendChild(h('b', '', q.t)); c.appendChild(h('span', 'd', q.d));
-        var n = done(q).length, mt = h('div', 'mt'); mt.appendChild(mspan(CLK, minutes(q) + ' min')); mt.appendChild(mspan(STP, plural(q.steps.length, 'etapa', 'etapas')));
+        var n = done(q).length, mt = h('div', 'mt'); if (q.cat) mt.appendChild(h('span', 'cat', q.cat)); mt.appendChild(mspan(CLK, minutes(q) + ' min')); mt.appendChild(mspan(STP, plural(q.steps.length, 'etapa', 'etapas')));
         if (n) mt.appendChild(mspan(CHK, plural(n, 'feita', 'feitas'))); c.appendChild(mt);
         if (n) c.appendChild(meter(n, q.steps.length));
         var gb = h('span', 'go'); gb.appendChild(svgI(PIC.go, 16)); c.appendChild(gb);
@@ -8217,6 +8239,13 @@ if (typeof module !== 'undefined') {
     S: { n: 'Subdominante', a: 'sai de casa', t: 'sai de casa. Soa aberta e leve, com vontade de seguir adiante, sem a tensão do dominante.' },
     D: { n: 'Dominante', a: 'tensão', t: 'é a tensão. Soa instável e pede para resolver na tônica.' }
   };
+  var F_ICON = {
+    T: '<path d="M3.5 9.5 10 4l6.5 5.5M5.5 8.5V16h9V8.5"/>',
+    S: '<path d="M4 10h10M10.5 6.5 14 10l-3.5 3.5"/>',
+    D: '<path d="M11 3 5.5 11H10l-1 6 5.5-8H10z"/>'
+  };
+  function fSvg(k, sz) { var sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('viewBox', '0 0 20 20'); sv.setAttribute('width', sz); sv.setAttribute('height', sz); sv.setAttribute('aria-hidden', 'true'); sv.setAttribute('class', 'fi f' + k); sv.innerHTML = F_ICON[k]; return sv; }
+  function fDots(seq) { var d = hx('span', 'fdots'); seq.forEach(function (c) { d.appendChild(hx('i', 'f' + F_DEG[c])); }); return d; }
   var F_DEG = { I: 'T', iii: 'T', vi: 'T', ii: 'S', IV: 'S', V: 'D', V7: 'D' };
   var F_DEGNOTE = {
     I: 'O I é a tônica principal, o centro do tom.',
@@ -8322,11 +8351,15 @@ if (typeof module !== 'undefined') {
     host.className = 'eans' + (S.f.level >= 3 ? ' wide' : '');
     fOpts().forEach(function (o) {
       var b = hx('button', 'b'); b.type = 'button'; b.dataset.id = o.id;
+      if (S.f.level <= 2) { b.classList.add('f' + o.id); b.appendChild(fSvg(o.id, 22)); }
       b.appendChild(hx('span', 'ab', o.ab)); b.appendChild(hx('span', 'an', o.an));
+      if (S.f.level >= 3) b.appendChild(fDots(S.f.level === 3 ? F_CADS[o.id].seq : F_PROGS[o.id].seq));
       b.addEventListener('click', function () { fAnswer(o.id); });
       host.appendChild(b);
     });
     $('f-guide').textContent = F_GUIDE[S.f.level];
+    var lg = $('f-leg'); lg.textContent = '';
+    ['T', 'S', 'D'].forEach(function (k) { var e = hx('span', 'fk f' + k); e.appendChild(fSvg(k, 14)); e.appendChild(document.createTextNode(F_FUN[k].n)); lg.appendChild(e); });
   }
   function fSeqOf(id) {
     var L = S.f.level;
@@ -8352,9 +8385,15 @@ if (typeof module !== 'undefined') {
     fb.appendChild(hx('p', 'fbh ' + (ok ? 'ok' : 'bad'), ok ? 'Certo!' : 'Quase. Era ' + (L === 4 ? fLabel(q.id) : fLabel(q.id).toLowerCase()) + '.'));
     var line = hx('p', 'fbl');
     line.appendChild(hx('b', '', fLabel(q.id)));
-    var names = q.seq.map(function (c) { return fChordName(c, q.tonic); }).join(' → ');
-    line.appendChild(document.createTextNode(' · ' + q.seq.join(' → ') + ' · em ' + fName(q.tonic, q.tonic) + ' maior: ' + names));
+    line.appendChild(document.createTextNode(' · em ' + fName(q.tonic, q.tonic) + ' maior'));
     fb.appendChild(line);
+    var chs = hx('div', 'fchips');
+    q.seq.forEach(function (c) {
+      var ch = hx('span', 'fch f' + F_DEG[c]); ch.appendChild(fSvg(F_DEG[c], 14));
+      var nm = hx('b', '', fChordName(c, q.tonic)); ch.appendChild(nm); ch.appendChild(hx('em', '', c));
+      chs.appendChild(ch);
+    });
+    fb.appendChild(chs);
     if (L <= 2) {
       var f = F_FUN[q.id]; fb.appendChild(hx('p', 'fbl', f.n + ': ' + f.t));
       fb.appendChild(hx('p', 'fbl mu', F_DEGNOTE[q.seq[0]]));
@@ -8370,12 +8409,12 @@ if (typeof module !== 'undefined') {
     var bN = hx('button', 'b prim', 'Próximo'); bN.type = 'button'; bN.addEventListener('click', fNew); row.appendChild(bN);
     fb.appendChild(row);
   }
-  buildSeg('g-flevel', [{ id: 1, text: '1 · Função' }, { id: 2, text: '2 · Seis acordes' }, { id: 3, text: '3 · Cadências' }, { id: 4, text: '4 · Progressões' }], function (id) { S.f.level = +id; S.f.q = null; S.f.answered = false; mark('g-flevel', id); fBuildAns(); fUI(); });
+  buildSeg('g-flevel', [{ id: 1, text: '1 · Função' }, { id: 2, text: '2 · Seis acordes' }, { id: 3, text: '3 · Cadências' }, { id: 4, text: '4 · Progressões' }], function (id) { S.f.level = +id; S.f.q = null; S.f.answered = false; mark('g-flevel', id); $('panel-fun').dataset.lv = id; fBuildAns(); fUI(); });
   buildSeg('g-fkey', [{ id: 'fixed', text: 'Sempre Dó' }, { id: 'rand', text: 'Varia' }], function (id) { S.f.key = id; mark('g-fkey', id); });
   buildSeg('g-fref', [{ id: 'tonic', text: 'Acorde de repouso' }, { id: 'cad', text: 'Cadência I–IV–V–I' }], function (id) { S.f.ref = id; mark('g-fref', id); });
   $('f-play').addEventListener('click', fNew);
   $('f-again').addEventListener('click', fPlayQ);
-  fBuildAns(); mark('g-flevel', S.f.level); mark('g-fkey', S.f.key); mark('g-fref', S.f.ref); fUI();
+  $('panel-fun').dataset.lv = S.f.level; fBuildAns(); mark('g-flevel', S.f.level); mark('g-fkey', S.f.key); mark('g-fref', S.f.ref); fUI();
 
   /* =====================================================================
      PARTITURA: leitura de notas nas claves de Sol e de Fá
