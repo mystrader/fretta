@@ -1777,6 +1777,21 @@ html[data-theme="dark"] button.b.ok .bi { color: oklch(0.78 0.15 155); }
 .pl-sub2 { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 6px; }
 .pl-link { border: 0; background: none; padding: 12px 0; font: inherit; font-size: 14px; color: var(--muted); cursor: pointer; }
 .pl-link:hover { color: var(--ink); }
+.pl-danger { height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid oklch(.62 .19 25); background: transparent; color: oklch(.52 .19 25); font: inherit; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: background .2s, color .2s; }
+.pl-danger svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pl-danger:hover { background: oklch(.62 .19 25 / .1); }
+.pl-danger:focus-visible, .pl-danger-y:focus-visible, .pl-link:focus-visible { outline: 2px solid oklch(.62 .19 25); outline-offset: 2px; }
+.pl-danger-y { height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: oklch(.55 .2 25); color: #fff; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.pl-danger-y:hover { background: oklch(.49 .2 25); }
+.pl-delw { display: inline-flex; flex-wrap: wrap; align-items: center; }
+.pl-conf { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 6px 6px 6px 14px; border-radius: 999px; background: oklch(.62 .19 25 / .09); }
+.pl-conf[hidden] { display: none; }
+.pl-conf .q { font-size: 14px; font-weight: 600; color: oklch(.45 .18 25); }
+html[data-theme="dark"] .pl-danger { color: oklch(.8 .14 25); border-color: oklch(.66 .17 25); }
+html[data-theme="dark"] .pl-conf .q { color: oklch(.85 .12 25); }
+html[data-theme="dark"] .pl-danger-y { background: oklch(.6 .19 25); }
+@media (prefers-reduced-motion: no-preference) { .pl-conf:not([hidden]) { animation: plIn .18s ease-out; } }
+@keyframes plIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 .pl-edit { margin-top: 14px; }
 .pl-day { list-style: none; display: flex; align-items: center; gap: 10px; margin: 12px 0 -2px; font-size: 13px; font-weight: 500; color: var(--muted); }
 .pl-day::after { content: ''; flex: 1; height: 1px; background: color-mix(in oklab, var(--ink) 9%, transparent); }
@@ -2383,7 +2398,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-13">13/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #235</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-13">13/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #236</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -4118,6 +4133,8 @@ if (typeof module !== 'undefined') {
     function h(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
     var PIC = {
       go: '<path d="M4 10h11M11 5.5 15.5 10 11 14.5"/>',
+      pencil: '<path d="M12.5 4.5l3 3L8 15l-3.5.5.5-3.5z"/><path d="M11 6l3 3"/>',
+      trash: '<path d="M4.5 6h11M8 6V4.5h4V6M6 6l.7 9.5h6.6L14 6"/><path d="M8.5 9v4M11.5 9v4"/>',
       check: '<path d="m4.5 10.5 3.5 3.5 7.5-8"/>',
       back: '<path d="M12.5 4.5 7 10l5.5 5.5"/>',
       redo: '<path d="M15.5 9A5.5 5.5 0 1 0 14 13.5M15.5 4.5V9H11"/>',
@@ -4200,7 +4217,7 @@ if (typeof module !== 'undefined') {
       box.style.setProperty('--h', p.h);
       var hd = h('div', 'pl-head'); hd.appendChild(ico(p.ic, 26)); var htx = h('div'); htx.appendChild(h('h2', 'pl-h', p.t)); htx.appendChild(h('p', 'pl-sub', p.d)); hd.appendChild(htx); box.appendChild(hd);
       var pr = h('div', 'pl-prog'); pr.appendChild(h('small', '', nd + ' de ' + p.steps.length + ' etapas · ' + minutes(p) + ' min no total')); pr.appendChild(meter(nd, p.steps.length)); box.appendChild(pr);
-      if (p.mine) pr.appendChild(btn('Editar meu plano', 'b pl-edit', openBuild, 'list'));
+      if (p.mine) pr.appendChild(btn('Editar meu plano', 'b pl-edit', openBuild, 'pencil'));
       var ol = h('ol', 'pl-steps'), dl = p.mine ? dayList(p.steps, st.mine.min) : null;
       p.steps.forEach(function (s, i) {
         if (dl && (i === 0 || dl[i] !== dl[i - 1])) { var dm = 0; p.steps.forEach(function (z, k) { if (dl[k] === dl[i]) dm += z.min; }); ol.appendChild(h('li', 'pl-day', 'Dia ' + dl[i] + ' · ' + dm + ' min')); }
@@ -4297,7 +4314,17 @@ if (typeof module !== 'undefined') {
       }, 'go'); mine.appendChild(start);
       var sub = h('div', 'pl-sub2'); mine.appendChild(sub);
       var clr = h('button', 'pl-link', 'Limpar escolha'); clr.type = 'button'; clr.addEventListener('click', function () { draft.ids = []; sync(); }); sub.appendChild(clr);
-      if (st.mine.ids.length) { var del = h('button', 'pl-link', 'Apagar meu plano salvo'); del.type = 'button'; del.addEventListener('click', function () { st.mine = { ids: [], min: 20 }; st.done[MID] = []; st.cur[MID] = 0; if (st.id === MID) st.id = null; save(); view = 'home'; show(); }); sub.appendChild(del); }
+      if (st.mine.ids.length) {
+        var dwrap = h('span', 'pl-delw'), del = btn('Apagar meu plano salvo', 'pl-danger', null, 'trash'); del.type = 'button';
+        var conf = h('span', 'pl-conf'); conf.hidden = true; conf.appendChild(h('span', 'q', 'Tem certeza que deseja apagar?'));
+        var yes = h('button', 'pl-danger-y', 'Sim, apagar'); yes.type = 'button';
+        var no = h('button', 'pl-link', 'Cancelar'); no.type = 'button';
+        conf.appendChild(yes); conf.appendChild(no);
+        del.addEventListener('click', function () { conf.hidden = false; del.hidden = true; yes.focus(); });
+        no.addEventListener('click', function () { conf.hidden = true; del.hidden = false; del.focus(); });
+        yes.addEventListener('click', function () { st.mine = { ids: [], min: 20 }; st.done[MID] = []; st.cur[MID] = 0; if (st.id === MID) st.id = null; save(); view = 'home'; show(); });
+        dwrap.appendChild(del); dwrap.appendChild(conf); sub.appendChild(dwrap);
+      }
       cols.appendChild(pick); cols.appendChild(mine); box.appendChild(cols);
 
       function renum() { [].forEach.call(ul.children, function (li, k) { li.querySelector('.qn').textContent = String(k + 1); }); }
