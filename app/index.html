@@ -1628,6 +1628,53 @@ button.b.tgl.ib svg { width: 17px; height: 17px; flex: none; opacity: .8; }
 .cbo-l li:hover, .cbo-l li.hi { background: rgba(var(--ov), .06); }
 .cbo-l li[aria-selected="true"] { background: color-mix(in oklab, var(--q) 13%, transparent); }
 .cbo-l li[aria-selected="true"] span { color: var(--q); }
+
+/* ---------- Plano de estudo ---------- */
+body[data-tab="plan"] .stage, body[data-tab="plan"] .legend, body[data-tab="plan"] #g-label, body[data-tab="plan"] #btn-stick { display: none; }
+.top .mark { cursor: pointer; }
+.top .mark:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 10px; }
+.plan { gap: 0; }
+.pl-h { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
+.pl-sub { margin: 8px 0 0; color: var(--muted); max-width: 62ch; font-size: 15px; line-height: 1.5; }
+.pl-cont { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; background: var(--surf); box-shadow: 0 1px 2px rgba(var(--shd), .06); }
+.pl-cont span { font-size: 15px; }
+.pl-cont span small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+.pl-cont .b { margin-left: auto; }
+.pl-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 20px; }
+.pl-card { text-align: left; border: 0; border-radius: 16px; background: var(--surf); padding: 18px 18px 16px; cursor: pointer; font: inherit; color: var(--ink); display: flex; flex-direction: column; gap: 6px; box-shadow: 0 1px 2px rgba(var(--shd), .06); transition: transform .15s, box-shadow .15s; }
+.pl-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px -6px rgba(var(--shd), .22); }
+.pl-card .dot { width: 10px; height: 10px; border-radius: 50%; background: oklch(.62 .15 var(--h)); }
+.pl-card b { font-size: 17px; font-weight: 600; letter-spacing: -.02em; margin-top: 6px; }
+.pl-card .d { color: var(--muted); font-size: 14px; line-height: 1.45; }
+.pl-card small { margin-top: auto; padding-top: 10px; color: var(--muted); font-size: 13px; }
+.pl-meter { height: 4px; border-radius: 2px; background: rgba(var(--ov), .1); overflow: hidden; margin-top: 8px; }
+.pl-meter i { display: block; height: 100%; background: var(--ink); border-radius: 2px; }
+.pl-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 24px; }
+.pl-about { color: var(--muted); font-size: 14px; }
+.pl-about:hover { color: var(--ink); }
+.pl-back { align-self: flex-start; margin-bottom: 14px; }
+.pl-prog { margin-top: 14px; max-width: 420px; }
+.pl-prog small { color: var(--muted); font-size: 13px; }
+.pl-steps { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 8px; }
+.pl-step { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 14px; align-items: start; padding: 14px 16px; border-radius: 14px; background: rgba(var(--ov), .04); }
+.pl-step.cur { background: var(--surf); box-shadow: 0 1px 2px rgba(var(--shd), .06), 0 8px 22px -12px rgba(var(--shd), .25); }
+.pl-step .n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 600; background: rgba(var(--ov), .08); color: var(--muted); }
+.pl-step.cur .n { background: var(--ink); color: var(--onink); }
+.pl-step.done .n { background: color-mix(in oklab, var(--ink) 14%, transparent); color: var(--ink); }
+.pl-step h3 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -.01em; padding-top: 3px; }
+.pl-step.done h3 { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(var(--ov), .3); }
+.pl-step p { margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; max-width: 62ch; }
+.pl-step .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.pl-step .meta { font-size: 13px; color: var(--muted); white-space: nowrap; padding-top: 5px; }
+.pl-step .jump { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.pl-end { margin-top: 18px; padding: 16px 18px; border-radius: 14px; background: var(--surf); box-shadow: 0 1px 2px rgba(var(--shd), .06); font-size: 15px; }
+.pl-end b { font-weight: 600; }
+.plbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; padding: 8px 10px 8px 18px; border-radius: 999px; background: var(--surf); box-shadow: 0 1px 2px rgba(var(--shd), .06), 0 8px 22px -12px rgba(var(--shd), .25); margin: 0 auto 14px; width: fit-content; max-width: 100%; font-size: 14px; }
+.plbar[hidden] { display: none; }
+.plbar .t { color: var(--muted); }
+.plbar .t b { color: var(--ink); font-weight: 600; }
+.plbar .b { padding: 6px 14px; }
+@media (max-width: 640px) { .pl-step { grid-template-columns: 30px minmax(0, 1fr); } .pl-step .meta { grid-column: 2; padding-top: 0; } .plbar { border-radius: 18px; padding: 10px 14px; } .pl-h { font-size: 24px; } }
 </style>
 </head>
 <body>
@@ -1638,6 +1685,7 @@ button.b.tgl.ib svg { width: 17px; height: 17px; flex: none; opacity: .8; }
     <p class="tagline">Seu atlas interativo do braço da guitarra: acordes, escalas, progressões, arpejos, dicionário e treino de ritmo, tudo no mesmo lugar.</p>
     <p class="wip"><i aria-hidden="true"></i>Em desenvolvimento: novidades chegam sempre e algo pode falhar por aqui.</p>
     <div class="tabs" role="tablist" aria-label="Modo">
+      <button type="button" role="tab" id="tab-plan" aria-selected="false" aria-controls="panel-plan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3.5h10M3 8h10M3 12.5h6"/><path d="M11 11.2l1.1 1.1 2-2.2"/></svg>Plano</button>
       <button type="button" role="tab" id="tab-chords" aria-selected="true" aria-controls="panel-chords"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2v12M8 2v12M11 2v12M3 5h10M3 9h10"/><circle cx="8" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="11" cy="11" r="1.1" fill="currentColor" stroke="none"/></svg>Acordes</button>
       <button type="button" role="tab" id="tab-scales" aria-selected="false" aria-controls="panel-scales"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13h3v-3h3V7h3V4h3"/></svg>Escalas</button>
       <button type="button" role="tab" id="tab-prog" aria-selected="false" aria-controls="panel-prog"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 0 1 8.5-3.5L13 6M13 8a5 5 0 0 1-8.5 3.5L3 10"/><path d="M13 3v3h-3M3 13v-3h3"/></svg>Progressões</button>
@@ -1871,6 +1919,18 @@ button.b.tgl.ib svg { width: 17px; height: 17px; flex: none; opacity: .8; }
     <div id="dict-main"></div>
   </section>
 
+  <div class="plbar" id="pl-bar" role="status" hidden></div>
+  <section class="controls plan" id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" hidden>
+    <div id="pl-home">
+      <h2 class="pl-h">O que você quer estudar hoje?</h2>
+      <p class="pl-sub">Escolha um caminho. Cada etapa leva você a uma ferramenta do Fretta e dura poucos minutos. Seu progresso fica salvo neste navegador.</p>
+      <div id="pl-cont" class="pl-cont" hidden></div>
+      <div class="pl-cards" id="pl-cards"></div>
+      <div class="pl-foot"><button type="button" class="b" id="pl-free">Explorar sem plano</button><a class="pl-about" href="../">Conheça o Fretta: ver a apresentação</a></div>
+    </div>
+    <div id="pl-road" hidden></div>
+  </section>
+
   <section class="controls" id="panel-chords" role="tabpanel" aria-labelledby="tab-chords">
     <div class="row"><span class="lbl" id="l-root">Tônica</span><div class="seg ink" role="group" aria-labelledby="l-root" id="g-root"></div></div>
     <div class="row"><span class="lbl" id="l-q">Tipo</span><div class="grps" role="group" aria-labelledby="l-q" id="g-q"></div></div>
@@ -2017,7 +2077,7 @@ button.b.tgl.ib svg { width: 17px; height: 17px; flex: none; opacity: .8; }
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-01">01/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #226</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-01">01/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #227</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -2972,6 +3032,7 @@ if (typeof module !== 'undefined') {
   var BT = null;
   function setTab(t) {
     S.tab = t; if (window.trainTabUI) window.trainTabUI(t);
+    $('tab-plan').setAttribute('aria-selected', String(t === 'plan')); $('panel-plan').hidden = t !== 'plan'; if (window.Plan) Plan.onTab(t);
     $('tab-chords').setAttribute('aria-selected', String(t === 'chords'));
     $('tab-scales').setAttribute('aria-selected', String(t === 'scales'));
     $('tab-inv').setAttribute('aria-selected', String(t === 'inv'));
@@ -2991,12 +3052,12 @@ if (typeof module !== 'undefined') {
     if (t !== 'cad' && typeof Cad !== 'undefined' && Cad) Cad.stop();
     hearStop(); if (t !== 'met') Met.stop(); if (t !== 'rit') Rit.stop(); if (BT && t !== 'scales') BT.stop();
     placeNeck();
-    var pt = { chords: 'Acordes', scales: 'Escalas', prog: 'Progressões', inv: 'Inversões', arp: 'Arpejos', cs: 'Acorde × escala', dic: 'Dicionário', met: 'Metrônomo', rit: 'Ritmos', ear: 'Intervalos', nt: 'Partitura', tun: 'Afinador', cap: 'Capotraste', idf: 'Montador', cad: 'Cadências' };
+    var pt = { plan: 'Plano', chords: 'Acordes', scales: 'Escalas', prog: 'Progressões', inv: 'Inversões', arp: 'Arpejos', cs: 'Acorde × escala', dic: 'Dicionário', met: 'Metrônomo', rit: 'Ritmos', ear: 'Intervalos', nt: 'Partitura', tun: 'Afinador', cap: 'Capotraste', idf: 'Montador', cad: 'Cadências' };
     var pn = $('ptitle').querySelector('.ptxt'); pn.textContent = pt[t] || '';
-    var SEC_H = window.SEC_H = { chords: 262, scales: 300, prog: 215, inv: 190, arp: 150, cs: 75, dic: 232, met: 25, rit: 35, ear: 330, nt: 170, tun: 120, cap: 20, idf: 285, cad: 60 };
+    var SEC_H = window.SEC_H = { plan: 215, chords: 262, scales: 300, prog: 215, inv: 190, arp: 150, cs: 75, dic: 232, met: 25, rit: 35, ear: 330, nt: 170, tun: 120, cap: 20, idf: 285, cad: 60 };
     $('ptitle').style.setProperty('--ph', SEC_H[t] !== undefined ? SEC_H[t] : 262);
     var pico = $('pico'); pico.textContent = ''; var srcI = $('tab-' + t), svI = srcI && srcI.querySelector('svg'); if (svI) pico.appendChild(svI.cloneNode(true)); if (t === 'chords') { var sm = document.createElement('small'); sm.textContent = 'base CAGED'; pn.appendChild(document.createTextNode(' ')); pn.appendChild(sm); }
-    var SUBT = { chords: 'Formas do acorde no braço, em posições CAGED', scales: 'Notas de uma escala e os acordes que ela forma', prog: 'Sequências de acordes para tocar em loop', inv: 'O mesmo acorde com outra nota no baixo', arp: 'Notas do acorde tocadas uma a uma', cs: 'Quais notas da escala combinam com o acorde', dic: 'Consulte acordes por tônica e tipo', met: 'Andamento, compasso e divisão do pulso', rit: 'Células e estilos rítmicos para estudar a batida', ear: 'Identifique intervalos pelo ouvido', nt: 'Leitura de notas na pauta', tun: 'Afine o instrumento pelo microfone', cap: 'Transponha a cifra e escolha a casa do capo', idf: 'Monte o acorde no braço e descubra o nome', cad: 'Monte a sequência de acordes e a duração de cada um' };
+    var SUBT = { plan: 'Siga um caminho de estudo, etapa por etapa', chords: 'Formas do acorde no braço, em posições CAGED', scales: 'Notas de uma escala e os acordes que ela forma', prog: 'Sequências de acordes para tocar em loop', inv: 'O mesmo acorde com outra nota no baixo', arp: 'Notas do acorde tocadas uma a uma', cs: 'Quais notas da escala combinam com o acorde', dic: 'Consulte acordes por tônica e tipo', met: 'Andamento, compasso e divisão do pulso', rit: 'Células e estilos rítmicos para estudar a batida', ear: 'Identifique intervalos pelo ouvido', nt: 'Leitura de notas na pauta', tun: 'Afine o instrumento pelo microfone', cap: 'Transponha a cifra e escolha a casa do capo', idf: 'Monte o acorde no braço e descubra o nome', cad: 'Monte a sequência de acordes e a duração de cada um' };
     var ps = pn.querySelector('.psub'); if (!ps) { ps = document.createElement('span'); ps.className = 'psub'; pn.appendChild(ps); }
     ps.textContent = SUBT[t] || '';
     render(true);
@@ -3531,6 +3592,137 @@ if (typeof module !== 'undefined') {
   $('tab-prog').addEventListener('click', function () { setTab('prog'); });
   $('tab-dic').addEventListener('click', function () { setTab('dic'); });
   ['met', 'rit', 'ear', 'nt', 'tun', 'cap', 'idf', 'cad'].forEach(function (id) { $('tab-' + id).addEventListener('click', function () { setTab(id); }); });
+
+  /* ---------- Plano de estudo: caminhos guiados que levam às abas do Fretta ---------- */
+  window.Plan = (function () {
+    var K = 'fretta.plan', st = { id: null, done: {}, cur: {} }, view = 'home', note = '';
+    var PL = [
+      { id: 'mel', h: 150, t: 'Menor melódica', d: 'Ver, tocar e ouvir a escala sobre os acordes, até acertar.', steps: [
+        { t: 'Ver a escala em um desenho', d: 'Abra Escalas na menor melódica de A e olhe o desenho no braço. Repare nas notas que mudam em relação à menor natural: a 6ª e a 7ª maiores.', tab: 'scales', min: 5, set: function () { S.s.root = 9; S.s.id = 'mel'; S.s.deg = 0; S.s.pos = 0; S.s.anchor = null; S.s.div = true; S.s.auto = true; } },
+        { t: 'Tocar a escala de A', d: 'Toque a escala subindo e descendo, uma posição de cada vez, com o metrônomo lento.', tab: 'scales', min: 8, set: function () { S.s.root = 9; S.s.id = 'mel'; } },
+        { t: 'Ouvir a cor sobre um acorde', d: 'Em Acorde × escala, escolha um acorde com sétima maior e ouça a escala por cima dele.', tab: 'cs', min: 7, set: function () { S.k.root = 9; } },
+        { t: 'Os acordes que nascem dela', d: 'Em Escalas, clique em cada nota da escala, a partir da sexta corda, e veja o acorde de cada grau.', tab: 'scales', min: 6, set: function () { S.s.root = 9; S.s.id = 'mel'; } },
+        { t: 'Desafio final: 5 acertos seguidos', d: 'Em Intervalos, acerte cinco seguidos. A etapa fecha sozinha quando a sequência chegar a 5.', tab: 'ear', min: 10, auto: 'ear' }
+      ] },
+      { id: 'cad', h: 45, t: 'Tocar por cima de cadências', d: 'Monte uma progressão, entenda cada acorde e improvise em cima.', steps: [
+        { t: 'Escolha uma cadência', d: 'Comece pela ii–V–I. Aperte Tocar e ouça sem pressa, olhando os acordes passarem.', tab: 'cad', min: 5 },
+        { t: 'Veja a função de cada acorde', d: 'Ligue "Cor por função" e identifique tônica, subdominante e dominante na sequência.', tab: 'cad', min: 5 },
+        { t: 'Descubra a escala de cada acorde', d: 'Para cada acorde da cadência, veja em Acorde × escala qual escala combina com ele.', tab: 'cs', min: 8 },
+        { t: 'Toque por cima', d: 'Volte à cadência, deixe em loop e improvise com a escala de cada acorde. Com um sintetizador, escolha a saída em Saída do som e toque com a bateria dele.', tab: 'cad', min: 12 }
+      ] },
+      { id: 'nt', h: 190, t: 'Ler a pauta', d: 'Da nota escrita ao lugar dela no braço da guitarra.', steps: [
+        { t: 'Notas dentro da pauta', d: 'Em Partitura, leia as notas dentro das cinco linhas e confira onde cada uma fica no braço.', tab: 'nt', min: 8 },
+        { t: 'Com linhas suplementares', d: 'Ative as linhas suplementares e continue. Use a cola só quando travar.', tab: 'nt', min: 8 },
+        { t: 'Desafio: 5 acertos seguidos', d: 'Acerte cinco seguidos em Partitura. A etapa fecha sozinha.', tab: 'nt', min: 8, auto: 'nt' }
+      ] }
+    ];
+    var TABN = { scales: 'Escalas', cs: 'Acorde × escala', cad: 'Cadências', ear: 'Intervalos', nt: 'Partitura', chords: 'Acordes', inv: 'Inversões' };
+    try { var sv = JSON.parse(localStorage.getItem(K) || 'null'); if (sv && typeof sv === 'object') { st.id = sv.id || null; st.done = sv.done || {}; st.cur = sv.cur || {}; } } catch (e) { /* ok */ }
+    function save() { try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) { /* ok */ } }
+    function byId(id) { for (var i = 0; i < PL.length; i++) if (PL[i].id === id) return PL[i]; return null; }
+    function done(p) { return st.done[p.id] || []; }
+    function isDone(p, i) { return done(p).indexOf(i) >= 0; }
+    function next(p, from) { for (var k = 0; k < p.steps.length; k++) { var i = (from + k) % p.steps.length; if (!isDone(p, i)) return i; } return -1; }
+    function minutes(p) { return p.steps.reduce(function (a, s) { return a + s.min; }, 0); }
+    function h(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+    function btn(txt, cls, fn) { var b = h('button', cls || 'b', txt); b.type = 'button'; b.addEventListener('click', fn); return b; }
+    function meter(n, tot) { var m = h('div', 'pl-meter'); var i = h('i'); i.style.width = (tot ? n / tot * 100 : 0) + '%'; m.appendChild(i); return m; }
+    function plural(n, a, b) { return n + ' ' + (n === 1 ? a : b); }
+
+    function renderHome() {
+      var cont = $('pl-cont'), cards = $('pl-cards'); cards.textContent = ''; cont.textContent = '';
+      var p = byId(st.id), i = p ? next(p, st.cur[p.id] || 0) : -1;
+      cont.hidden = !(p && i >= 0);
+      if (p && i >= 0) {
+        var sp = h('span', '', 'Continuar: ' + p.t); sp.appendChild(h('small', '', 'Etapa ' + (i + 1) + ' de ' + p.steps.length + ': ' + p.steps[i].t));
+        cont.appendChild(sp); cont.appendChild(btn('Continuar', 'b prim', function () { view = 'road'; go(i); }));
+      }
+      PL.forEach(function (q) {
+        var c = h('button', 'pl-card'); c.type = 'button'; c.style.setProperty('--h', q.h);
+        c.appendChild(h('i', 'dot')); c.appendChild(h('b', '', q.t)); c.appendChild(h('span', 'd', q.d));
+        var n = done(q).length; c.appendChild(h('small', '', plural(q.steps.length, 'etapa', 'etapas') + ' · ' + minutes(q) + ' min' + (n ? ' · ' + n + ' feitas' : '')));
+        if (n) c.appendChild(meter(n, q.steps.length));
+        c.addEventListener('click', function () { st.id = q.id; if (st.cur[q.id] == null) st.cur[q.id] = 0; save(); view = 'road'; show(); });
+        cards.appendChild(c);
+      });
+    }
+    function renderRoad() {
+      var box = $('pl-road'), p = byId(st.id); box.textContent = '';
+      if (!p) { view = 'home'; show(); return; }
+      var ci = next(p, st.cur[p.id] || 0), nd = done(p).length;
+      box.appendChild(btn('‹ Todos os planos', 'b pl-back', function () { view = 'home'; show(); }));
+      box.appendChild(h('h2', 'pl-h', p.t)); box.appendChild(h('p', 'pl-sub', p.d));
+      var pr = h('div', 'pl-prog'); pr.appendChild(h('small', '', nd + ' de ' + p.steps.length + ' etapas · ' + minutes(p) + ' min no total')); pr.appendChild(meter(nd, p.steps.length)); box.appendChild(pr);
+      var ol = h('ol', 'pl-steps');
+      p.steps.forEach(function (s, i) {
+        var dn = isDone(p, i), cur = i === ci, li = h('li', 'pl-step' + (dn ? ' done' : '') + (cur ? ' cur' : ''));
+        li.appendChild(h('span', 'n', dn ? '✓' : String(i + 1)));
+        var body = h('div'); var tt = h('h3', '', s.t); body.appendChild(tt);
+        if (cur || dn === false && i === ci) { body.appendChild(h('p', '', s.d)); }
+        if (cur) {
+          var ac = h('div', 'acts');
+          ac.appendChild(btn('Ir para ' + TABN[s.tab], 'b prim', function () { go(i); }));
+          if (!s.auto) ac.appendChild(btn('Marcar como feita', 'b', function () { finish(i); }));
+          else ac.appendChild(btn('Marcar como feita', 'b', function () { finish(i); }));
+          body.appendChild(ac);
+        } else if (!dn) {
+          var jb = h('button', 'jump'); jb.type = 'button'; jb.setAttribute('aria-label', 'Fazer esta etapa agora: ' + s.t);
+          tt.textContent = ''; jb.textContent = s.t; tt.appendChild(jb); jb.addEventListener('click', function () { st.cur[p.id] = i; save(); show(); });
+        } else {
+          var rb = h('button', 'jump'); rb.type = 'button'; rb.textContent = s.t; tt.textContent = ''; tt.appendChild(rb); rb.setAttribute('aria-label', 'Refazer: ' + s.t);
+          rb.addEventListener('click', function () { st.cur[p.id] = i; var a = st.done[p.id] || []; st.done[p.id] = a.filter(function (x) { return x !== i; }); save(); show(); });
+        }
+        li.appendChild(body); li.appendChild(h('span', 'meta', TABN[s.tab] + ' · ' + s.min + ' min')); ol.appendChild(li);
+      });
+      box.appendChild(ol);
+      if (ci < 0) {
+        var en = h('div', 'pl-end'); en.appendChild(h('b', '', 'Plano concluído. ')); en.appendChild(document.createTextNode('Escolha outro caminho ou volte a explorar o Fretta.'));
+        en.appendChild(document.createElement('br')); var row = h('div', 'acts'); row.style.marginTop = '12px';
+        row.appendChild(btn('Escolher outro plano', 'b prim', function () { view = 'home'; show(); }));
+        row.appendChild(btn('Refazer este plano', 'b', function () { st.done[p.id] = []; st.cur[p.id] = 0; save(); show(); }));
+        en.appendChild(row); box.appendChild(en);
+      }
+    }
+    function renderBar() {
+      var bar = $('pl-bar'), p = byId(st.id), i = p ? next(p, st.cur[p.id] || 0) : -1;
+      if (!p || S.tab === 'plan' || (i < 0 && !note)) { bar.hidden = true; return; }
+      bar.textContent = ''; bar.hidden = false;
+      var tx = h('span', 't'); tx.appendChild(h('b', '', 'Plano: ' + p.t)); 
+      tx.appendChild(document.createTextNode(i >= 0 ? ' · etapa ' + (i + 1) + ' de ' + p.steps.length + ': ' + p.steps[i].t : ''));
+      if (note) tx.appendChild(document.createTextNode(' ' + note));
+      bar.appendChild(tx);
+      if (i >= 0) bar.appendChild(btn('Marcar como feita', 'b prim', function () { finish(i); }));
+      bar.appendChild(btn('Roteiro', 'b', function () { view = 'road'; setTab('plan'); }));
+    }
+    function show() { if (view === 'road') { $('pl-home').hidden = true; $('pl-road').hidden = false; renderRoad(); } else { $('pl-road').hidden = true; $('pl-home').hidden = false; renderHome(); } renderBar(); }
+    function go(i) {
+      var p = byId(st.id); if (!p) return; var s = p.steps[i]; st.cur[p.id] = i; save(); note = '';
+      try { if (s.set) s.set(); } catch (e) { /* ok */ }
+      setTab(s.tab); window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+    function finish(i, auto) {
+      var p = byId(st.id); if (!p) return; var a = st.done[p.id] || []; if (a.indexOf(i) < 0) a.push(i); st.done[p.id] = a;
+      var n = next(p, i + 1); st.cur[p.id] = n < 0 ? i : n; save();
+      note = n < 0 ? 'Plano concluído.' : (auto ? 'Etapa concluída.' : '');
+      if (S.tab === 'plan') { view = 'road'; show(); } else { renderBar(); if (n >= 0 && !auto) go(n); }
+    }
+    function watch(id, key) {
+      var el = $(id); if (!el) return;
+      new MutationObserver(function () {
+        var m = /Sequência (\d+)/.exec(el.textContent || ''), p = byId(st.id); if (!m || +m[1] < 5 || !p) return;
+        var i = st.cur[p.id] || 0, s = p.steps[i]; if (s && s.auto === key && !isDone(p, i)) finish(i, true);
+      }).observe(el, { childList: true, characterData: true, subtree: true });
+    }
+    function home() { view = 'home'; note = ''; setTab('plan'); window.scrollTo({ top: 0, behavior: 'auto' }); }
+    $('pl-free').addEventListener('click', function () { setTab('chords'); });
+    $('tab-plan').addEventListener('click', function () { view = 'home'; note = ''; setTab('plan'); });
+    var mk = document.querySelector('.top .mark');
+    if (mk) { mk.setAttribute('tabindex', '0'); mk.setAttribute('role', 'link'); mk.addEventListener('click', home); mk.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); home(); } }); }
+    watch('e-score', 'ear'); watch('n-score', 'nt');
+    function boot() { if (!location.hash || location.hash !== '#explorar') setTab('plan'); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+    return { onTab: function (t) { if (t === 'plan') show(); else renderBar(); } };
+  })();
   $('btn-open').addEventListener('click', function () {
     var ch = currentScaleChord();
     if (!ch) return;
@@ -5689,7 +5881,7 @@ if (typeof module !== 'undefined') {
     if (S.tab !== 'scales') { $('tpanel').hidden = true; var vb = document.querySelector('.vi-badge'); if (vb) vb.remove(); }
     if (S.tab !== 'scales') $('ivbar').hidden = true;
     if (S.tab !== 'prog') $('pbar').hidden = true;
-    if (S.tab === 'chords') renderChords(animate === true); else if (S.tab === 'inv') renderInv(animate === true); else if (S.tab === 'arp') renderArp(animate === true); else if (S.tab === 'cs') renderCs(animate === true); else if (S.tab === 'prog') renderProg(animate === true); else if (S.tab === 'met') { /* sem braço */ } else if (S.tab === 'rit') ritSync(); else if (S.tab === 'ear') renderEar(); else if (S.tab === 'nt') renderNt(); else if (S.tab === 'dic') dictRefresh(); else renderScales(animate === true);
+    if (S.tab === 'chords') renderChords(animate === true); else if (S.tab === 'inv') renderInv(animate === true); else if (S.tab === 'arp') renderArp(animate === true); else if (S.tab === 'cs') renderCs(animate === true); else if (S.tab === 'prog') renderProg(animate === true); else if (S.tab === 'met' || S.tab === 'plan') { /* sem braço */ } else if (S.tab === 'rit') ritSync(); else if (S.tab === 'ear') renderEar(); else if (S.tab === 'nt') renderNt(); else if (S.tab === 'dic') dictRefresh(); else renderScales(animate === true);
     mark('g-label', S.label);
     if (BT && S.tab === 'scales') BT.sync();
     handMark();
