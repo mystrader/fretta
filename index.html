@@ -38,8 +38,8 @@ h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.12}
 
 <style>
 .top{position:relative;isolation:isolate;overflow:hidden;background:#fff}
-.top .bg{position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;max-height:100%;z-index:-2;background:var(--bgimg) center top/100% 100% no-repeat}
-@media (max-width:900px){.top .bg{aspect-ratio:auto;height:78%;background-size:cover;background-position:60% top}}
+.top .bg{position:absolute;left:0;top:0;width:100%;height:min(100%,56.25vw);z-index:-2;background:var(--bgimg) center top/cover no-repeat}
+@media (max-width:900px){.top .bg{height:78%;background-position:60% top}}
 /* radial: véu branco suave atrás do texto; o instrumento no centro-baixo segue com as cores cheias */
 .top::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(ellipse 46% 34% at 50% 27%,#fffe 0,#fffc 45%,#fff0 100%)}
