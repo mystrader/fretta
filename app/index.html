@@ -1697,11 +1697,23 @@ button.b.ok .bi { color: oklch(0.52 0.15 155); }
 html[data-theme="dark"] button.b.ok .bi { color: oklch(0.78 0.15 155); }
 .pl-end { margin-top: 18px; padding: 16px 18px; border-radius: 14px; background: var(--surf); box-shadow: 0 1px 2px rgba(var(--shd), .06); font-size: 15px; }
 .pl-end b { font-weight: 600; }
-.plbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; padding: 8px 10px 8px 18px; border-radius: 999px; background: var(--surf); box-shadow: 0 1px 2px rgba(var(--shd), .06), 0 8px 22px -12px rgba(var(--shd), .25); margin: 0 auto 14px; width: fit-content; max-width: 100%; font-size: 14px; }
+.plbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 10px 10px 18px; border-radius: 18px; background: var(--surf); box-shadow: 0 1px 2px rgba(var(--shd), .05), 0 8px 22px -14px rgba(var(--shd), .22); margin: 0 auto 14px; width: fit-content; min-width: min(560px, 100%); max-width: 100%; font-size: 14px; }
 .plbar[hidden] { display: none; }
-.plbar .t { color: var(--muted); }
-.plbar .t b { color: var(--ink); font-weight: 600; }
-.plbar .b { padding: 6px 14px; }
+.plbar .plt { min-width: 0; flex: 1; display: grid; gap: 2px; }
+.plbar .plt small { font-size: 12px; font-weight: 400; color: var(--muted); letter-spacing: .005em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.plbar .plt span { font-size: 15px; font-weight: 500; color: var(--ink); line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.plbar .pla { display: flex; align-items: center; gap: 6px; flex: none; }
+.plbar .b { padding: 0 16px; min-height: 40px; border-radius: 12px; font-weight: 500; }
+.plbar .b.ghost { background: transparent; border-color: transparent; box-shadow: none; color: var(--muted); }
+.plbar .b.ghost:hover:not(:disabled) { background: rgba(var(--ov), .06); color: var(--ink); }
+.plbar .short { display: none; }
+@media (max-width: 720px) {
+  .plbar { width: 100%; min-width: 0; padding: 10px 8px 10px 16px; gap: 10px; margin-bottom: 4px; }
+  .plbar .full, .plbar .rt { display: none; }
+  .plbar .short { display: inline; }
+  .plbar .b { min-height: 44px; padding: 0 16px; }
+  .plbar .b.ghost { min-width: 44px; padding: 0; justify-content: center; }
+}
 /* ===== Primário: azul-escuro do produto ===== */
 button.b.prim { background: #143065; border-color: #143065; color: #fff; }
 button.b.prim:hover:not(:disabled) { background: #1E3A8A; border-color: #1E3A8A; }
@@ -1734,7 +1746,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   .msheet button svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
   .msheet button.on { background: #E6EEFA; color: #143065; font-weight: 600; }
   /* Cadências no celular: a sequência manda; o resto vive numa gaveta (ver #cad-redesign) */
-  #panel-cad { display: flex; flex-direction: column; gap: 4px; padding-bottom: 196px; }
+  #panel-cad { display: flex; flex-direction: column; gap: 4px; padding-bottom: 212px; }
   #panel-cad .cad-stage { padding-top: 4px; }
   #panel-cad .cad-stage { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; }
   #panel-cad .cad-head { display: contents; }
@@ -3806,12 +3818,20 @@ if (typeof module !== 'undefined') {
       var bar = $('pl-bar'), p = byId(st.id), i = p ? next(p, st.cur[p.id] || 0) : -1;
       if (!p || S.tab === 'plan' || (i < 0 && !note)) { bar.hidden = true; return; }
       bar.textContent = ''; bar.hidden = false;
-      var tx = h('span', 't'); tx.appendChild(h('b', '', 'Plano: ' + p.t)); 
-      tx.appendChild(document.createTextNode(i >= 0 ? ' · etapa ' + (i + 1) + ' de ' + p.steps.length + ': ' + p.steps[i].t : ''));
-      if (note) tx.appendChild(document.createTextNode(' ' + note));
+      var tx = h('div', 'plt');
+      tx.appendChild(h('small', '', 'Plano · ' + p.t + (i >= 0 ? ' · ' + (i + 1) + ' de ' + p.steps.length : '')));
+      tx.appendChild(h('span', '', i >= 0 ? p.steps[i].t : note));
       bar.appendChild(tx);
-      if (i >= 0) bar.appendChild(btn('Marcar como feita', 'b prim', function () { finish(i); }, 'check'));
-      bar.appendChild(btn('Roteiro', 'b', function () { view = 'road'; setTab('plan'); }, 'list'));
+      var ac = h('div', 'pla');
+      if (i >= 0) {
+        var ok = btn('', 'b prim', function () { finish(i); }, 'check');
+        ok.setAttribute('aria-label', 'Marcar etapa como feita');
+        ok.appendChild(h('span', 'full', 'Marcar como feita')); ok.appendChild(h('span', 'short', 'Feita'));
+        ac.appendChild(ok);
+      }
+      var rd = btn('', 'b ghost', function () { view = 'road'; setTab('plan'); }, 'list');
+      rd.setAttribute('aria-label', 'Abrir o roteiro'); rd.appendChild(h('span', 'rt', 'Roteiro'));
+      ac.appendChild(rd); bar.appendChild(ac);
     }
     function show() { if (view === 'road') { $('pl-home').hidden = true; $('pl-road').hidden = false; renderRoad(); } else { $('pl-road').hidden = true; $('pl-home').hidden = false; renderHome(); } renderBar(); }
     function go(i) {
@@ -8476,7 +8496,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
 /* celular: menu embaixo + braço centralizado nas notas do acorde */
 (function () {
   var mq = matchMedia('(max-width: 720px)');
-  var MAIN = [['tab-chords', 'Acordes'], ['tab-scales', 'Escalas'], ['tab-cad', 'Cadências'], ['tab-prog', 'Progressões']];
+  var MAIN = [['tab-chords', 'Acordes'], ['tab-scales', 'Escalas'], ['tab-cad', 'Cadências']];
   var dock = document.createElement('nav'); dock.className = 'mdock'; dock.setAttribute('aria-label', 'Módulos');
   var scrim = document.createElement('div'); scrim.className = 'mscrim'; scrim.hidden = true;
   var sheet = document.createElement('div'); sheet.className = 'msheet'; sheet.hidden = true; sheet.setAttribute('role', 'menu');
@@ -8574,7 +8594,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   .cad-hint { margin-top: 2px; }
 }
 @media (max-width: 720px) {
-  .cad-sheet { position: fixed; z-index: 30; left: 8px; right: 8px; bottom: calc(92px + env(safe-area-inset-bottom)); height: var(--sh, 188px); max-height: calc(100dvh - 190px); display: flex; flex-direction: column; border-radius: 26px; background: var(--surf); box-shadow: 0 -10px 36px -14px rgba(var(--shd), .45), 0 0 0 1px rgba(var(--ov), .06); transition: height .24s cubic-bezier(.16, 1, .3, 1); will-change: height; touch-action: none; }
+  .cad-sheet { position: fixed; z-index: 30; left: 8px; right: 8px; bottom: calc(108px + env(safe-area-inset-bottom)); height: var(--sh, 188px); max-height: calc(100dvh - 190px); display: flex; flex-direction: column; border-radius: 26px; background: var(--surf); box-shadow: 0 -10px 36px -14px rgba(var(--shd), .45), 0 0 0 1px rgba(var(--ov), .06); transition: height .24s cubic-bezier(.16, 1, .3, 1); will-change: height; touch-action: none; }
   .cad-sheet.drag { transition: none; }
   .cad-grip { display: flex; align-items: center; justify-content: center; flex: none; height: 30px; width: 100%; border: 0; background: none; cursor: grab; touch-action: none; }
   .cad-grip::before { content: ''; width: 40px; height: 4px; border-radius: 4px; background: rgba(var(--ov), .22); }
@@ -8700,25 +8720,28 @@ html[data-theme="dark"] .cad-ed .sg-l button.b em { color: oklch(0.8 0.12 calc(v
   .stage.stuck #neck { height: 100%; width: auto; min-width: 0; max-width: none; margin: 0; }
   .stage.stuck .pbar, .stage.stuck .tpanel { display: none; }
 
-  /* reprodução: pílula acima do menu, só nas telas que têm o que tocar */
-  .mtx { position: fixed; z-index: 40; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom) + var(--mtx-off, 0px)); display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 999px; background: var(--surf); box-shadow: 0 10px 30px -12px rgba(var(--shd), .5), 0 0 0 1px rgba(var(--ov), .06); visibility: hidden; opacity: 0; transform: translate(-50%, 12px); transition: opacity var(--m3) var(--ei), transform var(--m3) var(--ei), visibility 0s var(--m3), bottom var(--m3) var(--eo); }
-  .mtx.show { visibility: visible; opacity: 1; transform: translate(-50%, 0); transition: opacity var(--m3) var(--eo), transform var(--m3) var(--eo), visibility 0s, bottom var(--m3) var(--eo); }
-  .mtx button { position: relative; display: grid; place-items: center; border: 0; padding: 0; border-radius: 50%; cursor: pointer; font: inherit; transition: transform var(--m1) var(--eo), opacity var(--m2) var(--eo), background-color var(--m2) var(--eo), box-shadow var(--m3) var(--eo); }
-  .mtx button:active { transform: scale(.92); }
-  .mtx-stop { width: 44px; height: 44px; background: rgba(var(--ov), .06); color: var(--ink); }
-  .mtx-stop:disabled { opacity: .32; pointer-events: none; }
-  .mtx-main { width: 56px; height: 56px; background: #143065; color: #fff; }
-  .mtx-main:hover { background: #1E3A8A; }
-  .mtx.on .mtx-main { box-shadow: 0 0 0 5px color-mix(in oklab, #143065 18%, transparent); }
-  .mtx svg { grid-area: 1 / 1; width: 22px; height: 22px; fill: currentColor; transition: opacity var(--m2) var(--eo), transform var(--m3) var(--eo); }
-  .mtx-main .i-pause, .mtx-main .i-stop { opacity: 0; transform: scale(.6) rotate(-30deg); }
-  .mtx-main.is-playing .i-play { opacity: 0; transform: scale(.6) rotate(30deg); }
-  .mtx-main.is-playing.pausable .i-pause, .mtx-main.is-playing:not(.pausable) .i-stop { opacity: 1; transform: none; }
+  /* reprodução: botão central do menu (tocar, pausar, parar) */
+  .mdock .mfw { flex: 0 0 76px; position: relative; display: block; padding: 0; }
+  .mdock .mfw button { flex: none; min-width: 0; }
+  .mdock .mfw .mfab { position: absolute; left: 50%; top: -22px; width: 60px; height: 60px; margin-left: -30px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: #143065; color: #fff; cursor: pointer; box-shadow: 0 12px 22px -10px rgba(20, 48, 101, .6), 0 0 0 5px var(--surf); transition: transform var(--m1) var(--eo), box-shadow var(--m3) var(--eo), opacity var(--m3) var(--eo), background-color var(--m3) var(--eo); }
+  .mdock .mfw .mfab:active { transform: scale(.93); }
+  .mfw.idle .mfab { opacity: .32; background: #5b6b8a; pointer-events: none; }
+  .mfw.on .mfab { box-shadow: 0 12px 22px -10px rgba(20, 48, 101, .6), 0 0 0 5px var(--surf), 0 0 0 9px color-mix(in oklab, #143065 16%, transparent); }
+  .mfab svg { grid-area: 1 / 1; width: 24px; height: 24px; fill: currentColor; stroke: none; transition: opacity var(--m2) var(--eo), transform var(--m3) var(--eo); }
+  .mfab .i-pause, .mfab .i-stop { opacity: 0; transform: scale(.6) rotate(-30deg); }
+  .mfab.is-playing .i-play { opacity: 0; transform: scale(.6) rotate(30deg); }
+  .mfab.is-playing.pausable .i-pause, .mfab.is-playing:not(.pausable) .i-stop { opacity: 1; transform: none; }
+  .mfw .mfl { position: absolute; left: 0; right: 0; bottom: 13px; text-align: center; font-size: 11px; font-weight: 500; color: var(--muted); pointer-events: none; }
+  .mfw.on .mfl { color: #143065; font-weight: 600; }
+  .mdock .mfw .mfab-x { position: absolute; left: 50%; top: -30px; margin-left: 17px; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--surf); color: var(--ink); cursor: pointer; box-shadow: 0 6px 14px -6px rgba(var(--shd), .55), 0 0 0 1px rgba(var(--ov), .1); opacity: 0; visibility: hidden; transform: scale(.6); pointer-events: none; transition: opacity var(--m2) var(--eo), transform var(--m3) var(--eo), visibility 0s linear var(--m3); }
+  .mfw.xon .mfab-x { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition-delay: 0s; }
+  .mfab-x::after { content: ''; position: absolute; inset: -6px; }
+  .mfab-x svg { width: 14px; height: 14px; fill: currentColor; stroke: none; }
   body[data-tab="chords"] .fab, body[data-tab="prog"] .fab, body[data-tab="met"] .fab, body[data-tab="rit"] .fab { transition: opacity var(--m3) var(--eo); }
 }
 @media (prefers-reduced-motion: reduce) {
   section.controls:not([hidden]), .stage.stuck { animation: none !important; }
-  .mtx, .mtx button, .mtx svg, .mdock button, .mdock button svg, button.b, .seg button, .chord .name[data-tap] { transition: none !important; }
+  .mfab, .mfab-x, .mfab svg, .mdock button, .mdock button svg, button.b, .seg button, .chord .name[data-tap] { transition: none !important; }
 }
 </style>
 <script>
@@ -8740,29 +8763,37 @@ html[data-theme="dark"] .cad-ed .sg-l button.b em { color: oklch(0.8 0.12 calc(v
     var h = document.createElement('p'); h.className = 'tap-hint'; h.textContent = 'Toque no acorde para ouvir.';
     var go = document.querySelector('.chord .cbtns'); if (go) go.parentNode.insertBefore(h, go);
   }
-  /* 2) menu de reprodução: tocar, pausar e parar, ligado ao botão real de cada tela */
+  /* 2) botão central do menu: tocar, pausar e parar, ligado ao botão real de cada tela */
   var TX = { cad: { b: 'cad-play', pause: true }, prog: { b: 'p-play', pause: true }, met: { b: 'm-play' }, rit: { b: 'r-play' } };
   var S = '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>'
     + '<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>'
     + '<svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.4"/></svg>';
-  var box = document.createElement('div'); box.className = 'mtx'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Reprodução');
-  var stop = document.createElement('button'); stop.type = 'button'; stop.className = 'mtx-stop'; stop.setAttribute('aria-label', 'Parar'); stop.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.4"/></svg>';
-  var main = document.createElement('button'); main.type = 'button'; main.className = 'mtx-main'; main.innerHTML = S;
-  box.appendChild(stop); box.appendChild(main); document.body.appendChild(box);
-  var paused = false, watch = null, mo = null;
+  var dock = document.querySelector('.mdock');
+  var box = document.createElement('div'); box.className = 'mfw idle';
+  var main = document.createElement('button'); main.type = 'button'; main.className = 'mfab'; main.innerHTML = S; main.setAttribute('aria-label', 'Tocar');
+  var lab = document.createElement('span'); lab.className = 'mfl'; lab.textContent = 'Tocar';
+  var stop = document.createElement('button'); stop.type = 'button'; stop.className = 'mfab-x'; stop.setAttribute('aria-label', 'Parar'); stop.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.4"/></svg>';
+  box.appendChild(main); box.appendChild(lab); box.appendChild(stop);
+  if (dock) dock.insertBefore(box, dock.children[2] || null);
+  var paused = false, mo = null, held = false;
   function tab() { return document.body.getAttribute('data-tab'); }
   function cfg() { return TX[tab()]; }
   function btn() { var c = cfg(); return c ? $(c.b) : null; }
   function isPlaying(b) { return !!b && (b.classList.contains('on') || /^(parar|pausar)/i.test(b.textContent.trim())); }
   function sync() {
-    var c = cfg(), b = btn(); box.classList.toggle('show', !!c);
-    if (!c || !b) return;
-    var pl = isPlaying(b); if (pl) paused = false;
-    box.classList.toggle('on', pl); main.classList.toggle('is-playing', pl); main.classList.toggle('pausable', !!c.pause);
-    main.setAttribute('aria-label', pl ? (c.pause ? 'Pausar' : 'Parar') : 'Tocar');
-    stop.hidden = !c.pause; stop.disabled = !(pl || paused);
+    var c = cfg(), b = btn(), chords = tab() === 'chords', ok = chords || (!!c && !!b), pl = false;
+    if (c && b) { pl = isPlaying(b); if (pl) paused = false; }
+    box.classList.toggle('idle', !ok); box.classList.toggle('on', pl);
+    box.classList.toggle('xon', !!(c && c.pause && (pl || paused)));
+    main.classList.toggle('is-playing', pl); main.classList.toggle('pausable', !!(c && c.pause));
+    var t = pl ? (c.pause ? 'Pausar' : 'Parar') : 'Tocar';
+    main.setAttribute('aria-label', chords ? 'Ouvir o acorde' : t); main.setAttribute('aria-disabled', String(!ok)); lab.textContent = t;
   }
-  main.addEventListener('click', function () {
+  function chordOff() { if (!held) return; held = false; FrettaTx.chordUp(); }
+  main.addEventListener('pointerdown', function (e) { if (e.button > 0 || tab() !== 'chords' || !window.FrettaTx) return; held = !!FrettaTx.chordDown(); });
+  main.addEventListener('pointerup', chordOff); main.addEventListener('pointercancel', chordOff); main.addEventListener('pointerleave', chordOff);
+  main.addEventListener('click', function (e) {
+    if (tab() === 'chords') { if (e.detail === 0 && window.FrettaTx && FrettaTx.chordDown()) setTimeout(FrettaTx.chordUp, 350); return; }
     var c = cfg(), b = btn(); if (!c || !b) return;
     if (isPlaying(b)) {
       if (!c.pause) { b.click(); return; }
@@ -8783,10 +8814,6 @@ html[data-theme="dark"] .cad-ed .sg-l button.b em { color: oklch(0.8 0.12 calc(v
   }
   var lastTab = tab(); new MutationObserver(function () { if (tab() === lastTab) return; lastTab = tab(); paused = false; bind(); }).observe(document.body, { attributes: true, attributeFilter: ['data-tab'] });
   bind();
-  /* na Cadência o menu sobe junto com a gaveta */
-  var sheet = document.querySelector('.cad-sheet');
-  if (sheet && window.ResizeObserver) new ResizeObserver(function () { document.body.style.setProperty('--mtx-off', (tab() === 'cad' ? Math.round(sheet.getBoundingClientRect().height) + 10 : 0) + 'px'); }).observe(sheet);
-  new MutationObserver(function () { if (tab() !== 'cad') document.body.style.setProperty('--mtx-off', '0px'); else if (sheet) document.body.style.setProperty('--mtx-off', Math.round(sheet.getBoundingClientRect().height) + 10 + 'px'); }).observe(document.body, { attributes: true, attributeFilter: ['data-tab'] });
 })();
 </script>
 </body>
