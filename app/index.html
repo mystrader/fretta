@@ -1689,9 +1689,6 @@ html[data-theme="dark"] .pl-ic { color: oklch(.82 .12 var(--h)); }
 .pl-lv { display: flex; align-items: center; gap: 8px; }
 .pl-lv svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .pl-card .mt .cat::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: oklch(.62 .13 var(--h)); }
-.pl-lv { grid-column: 1 / -1; margin: 18px 0 -2px; font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
-.pl-lv:first-child { margin-top: 0; }
-.pl-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 16px; }
 .pl-card { position: relative; text-align: left; border: 0; border-radius: 22px; padding: 20px 20px 18px; cursor: pointer; font: inherit; color: var(--ink); display: flex; flex-direction: column; gap: 6px; background: var(--surf); box-shadow: 0 1px 2px rgba(var(--ov),.05), 0 12px 28px -22px rgba(var(--ov),.35); transition: transform .2s, box-shadow .2s; }
 .pl-card:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(var(--ov),.05), 0 22px 40px -24px rgba(var(--ov),.45); }
 .pl-card .pl-ic { margin-bottom: 12px; }
@@ -1739,7 +1736,6 @@ html[data-theme="dark"] button.b.ok .bi { color: oklch(0.78 0.15 155); }
 .pl-end b { font-weight: 600; }
 
 /* montar meu plano */
-.pl-foot #pl-mine { height: 44px; }
 .pl-bd { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px 36px; margin-top: 26px; align-items: start; }
 .pl-col { margin: 0 0 12px; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
 .pl-pick .pl-lv { grid-column: auto; margin: 22px 0 10px; }
@@ -1830,6 +1826,20 @@ html[data-theme="dark"] .pl-toast .mi { color: oklch(.82 .12 var(--h)); }
 .pl-toast .tx small { color: var(--muted); font-size: 12.5px; }
 @media (max-width: 860px) { .pl-g { grid-template-columns: minmax(0, 1fr); } .pl-toast { bottom: 104px; max-width: calc(100vw - 32px); } }
 @media (prefers-reduced-motion: reduce) { .pl-fl.on svg, .pl-wk .dd.on i, .pl-m.new .mi, .pl-m.new .mi::after, .pl-toast.on .mi { animation: none; } .pl-toast { transition: opacity .15s; } }
+/* faixas por nível: tom sobre tom */
+.pl-act { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 20px; }
+.pl-act .b { height: 46px; }
+.pl-cards { display: flex; flex-direction: column; gap: 14px; margin-top: 18px; }
+.pl-band { --t: 8%; padding: 16px 16px 18px; border-radius: 26px; background: color-mix(in oklab, oklch(.66 .12 var(--lh)) var(--t), transparent); }
+.pl-band[data-lv="2"] { --t: 11%; } .pl-band[data-lv="3"] { --t: 14%; }
+.pl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 12px; }
+.pl-band .pl-lv { margin: 2px 4px 0; }
+.pl-lv { color: oklch(.42 .12 var(--lh, 250)); font-weight: 600; font-size: 14px; letter-spacing: -.005em; }
+html[data-theme="dark"] .pl-lv { color: oklch(.84 .09 var(--lh, 250)); }
+.pl-lv .lvi { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: color-mix(in oklab, oklch(.62 .14 var(--lh, 250)) 20%, var(--surf)); }
+.pl-lv .lvi svg { stroke-width: 2.2; }
+.pl-band .pl-card { box-shadow: 0 1px 2px rgba(var(--ov),.04), 0 10px 24px -20px rgba(var(--ov),.4); }
+@media (max-width: 640px) { .pl-band { padding: 14px 12px 14px; border-radius: 22px; } .pl-act .b { flex: 1 1 100%; justify-content: center; } }
 .pl-from { display: block; margin-bottom: 2px; font-size: 12.5px; color: oklch(.5 .13 var(--h)); }
 html[data-theme="dark"] .pl-from { color: oklch(.82 .12 var(--h)); }
 @media (max-width: 860px) {
@@ -2206,9 +2216,10 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
       <h2 class="pl-h">O que você quer estudar hoje?</h2>
       <p class="pl-sub">Escolha um caminho. Cada etapa leva você a uma ferramenta do Fretta e dura poucos minutos. Seu progresso fica salvo neste navegador.</p>
       <div id="pl-cont" class="pl-cont" hidden></div>
+      <div class="pl-act"><button type="button" class="b prim" id="pl-mine"><svg class="bi" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 6h8M4 10h6M4 14h4"/><path d="M15 5v6M12 8h6" /></svg><span id="pl-mine-t">Montar meu plano</span></button><button type="button" class="b" id="pl-free"><svg class="bi" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m12.8 7.2-1.6 4-4 1.6 1.6-4z"/></svg>Explorar sem plano</button></div>
       <div class="pl-g" id="pl-g"></div>
       <div class="pl-cards" id="pl-cards"></div>
-      <div class="pl-foot"><button type="button" class="b prim" id="pl-mine"><svg class="bi" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 6h8M4 10h6M4 14h4"/><path d="M15 5v6M12 8h6" /></svg><span id="pl-mine-t">Montar meu plano</span></button><button type="button" class="b" id="pl-free"><svg class="bi" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m12.8 7.2-1.6 4-4 1.6 1.6-4z"/></svg>Explorar sem plano</button><a class="pl-about" href="../">Conheça o Fretta: ver a apresentação</a></div>
+      <div class="pl-foot"><a class="pl-about" href="../">Conheça o Fretta: ver a apresentação</a></div>
     </div>
     <div id="pl-road" hidden></div>
     <div id="pl-build" hidden></div>
@@ -2360,7 +2371,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-13">13/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #232</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-13">13/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #233</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -4013,6 +4024,16 @@ if (typeof module !== 'undefined') {
     function meter(n, tot) { var m = h('div', 'pl-meter'); for (var k = 0; k < tot; k++) m.appendChild(h('i', k < n ? 'on' : '')); return m; }
     function plural(n, a, b) { return n + ' ' + (n === 1 ? a : b); }
 
+    var LVH = { 0: 85, 1: 160, 2: 235, 3: 295 };
+    function lvHead(lv, label) {
+      var lh = h('h3', 'pl-lv'), ch = h('span', 'lvi');
+      ch.appendChild(svgI(lv ? '<path d="M5 15v-3" /><path d="M10 15V9" stroke-opacity="' + (lv > 1 ? 1 : .3) + '"/><path d="M15 15V5" stroke-opacity="' + (lv > 2 ? 1 : .3) + '"/>' : '<path d="M4 6h8M4 10h6M4 14h4"/>', 14));
+      lh.style.setProperty('--lh', LVH[lv]); lh.appendChild(ch); lh.appendChild(document.createTextNode(label)); return lh;
+    }
+    function band(lv, label) {
+      var b = h('section', 'pl-band'); b.setAttribute('data-lv', lv); b.style.setProperty('--lh', LVH[lv]);
+      b.appendChild(lvHead(lv, label)); b.appendChild(h('div', 'pl-grid')); return b;
+    }
     function renderHome() {
       var cont = $('pl-cont'), cards = $('pl-cards'); cards.textContent = ''; cont.textContent = ''; renderG();
       var p = byId(st.id), i = p ? next(p, st.cur[p.id] || 0) : -1;
@@ -4024,7 +4045,7 @@ if (typeof module !== 'undefined') {
       }
       var mt0 = $('pl-mine-t'); if (mt0) mt0.textContent = st.mine.ids.length ? 'Editar meu plano' : 'Montar meu plano';
       if (st.mine.ids.length) {
-        var mp = buildMine(), mh = h('h3', 'pl-lv'); mh.appendChild(svgI('<path d="M4 6h8M4 10h6M4 14h4"/>', 16)); mh.appendChild(document.createTextNode('Criado por você')); cards.appendChild(mh);
+        var mp = buildMine(), mb = band(0, 'Criado por você'), mgrid = mb.lastChild;
         var mc = h('button', 'pl-card'); mc.type = 'button'; mc.style.setProperty('--h', mp.h); mc.appendChild(ico(mp.ic, 22)); mc.appendChild(h('b', '', mp.t));
         mc.appendChild(h('span', 'd', st.mine.ids.map(function (id) { var q = byPL(id); return q ? q.t : ''; }).join(' · ')));
         var dl0 = dayList(mp.steps, st.mine.min), nd0 = dl0.length ? dl0[dl0.length - 1] : 0, n0 = done(mp).length, mt1 = h('div', 'mt');
@@ -4032,13 +4053,13 @@ if (typeof module !== 'undefined') {
         if (n0) mt1.appendChild(mspan(CHK, plural(n0, 'feita', 'feitas'))); mc.appendChild(mt1); if (n0) mc.appendChild(meter(n0, mp.steps.length));
         var gb0 = h('span', 'go'); gb0.appendChild(svgI(PIC.go, 16)); mc.appendChild(gb0);
         mc.addEventListener('click', function () { st.id = MID; save(); view = 'road'; show(); });
-        cards.appendChild(mc);
+        mgrid.appendChild(mc); cards.appendChild(mb);
       }
       var LVN = { 1: 'Iniciante', 2: 'Intermediário', 3: 'Avançado' };
       [1, 2, 3].forEach(function (lv) {
       var list = PL.filter(function (q) { return (q.lv || 2) === lv; });
       if (!list.length) return;
-      var lh = h('h3', 'pl-lv'); lh.appendChild(svgI('<path d="M5 15v-3" /><path d="M10 15V9" stroke-opacity="' + (lv > 1 ? 1 : .25) + '"/><path d="M15 15V5" stroke-opacity="' + (lv > 2 ? 1 : .25) + '"/>', 16)); lh.appendChild(document.createTextNode(LVN[lv])); cards.appendChild(lh);
+      var bd = band(lv, LVN[lv]), grid = bd.lastChild; cards.appendChild(bd);
       list.forEach(function (q) {
         var c = h('button', 'pl-card'); c.type = 'button'; c.style.setProperty('--h', q.h);
         c.appendChild(ico(q.ic, 22)); c.appendChild(h('b', '', q.t)); c.appendChild(h('span', 'd', q.d));
@@ -4047,7 +4068,7 @@ if (typeof module !== 'undefined') {
         if (n) c.appendChild(meter(n, q.steps.length));
         var gb = h('span', 'go'); gb.appendChild(svgI(PIC.go, 16)); c.appendChild(gb);
         c.addEventListener('click', function () { st.id = q.id; if (st.cur[q.id] == null) st.cur[q.id] = 0; save(); view = 'road'; show(); });
-        cards.appendChild(c);
+        grid.appendChild(c);
       });
       });
     }
@@ -4121,10 +4142,6 @@ if (typeof module !== 'undefined') {
     var draft = null;
     function stepsOf(ids) { var a = []; ids.forEach(function (id) { var q = byPL(id); if (q) a = a.concat(q.steps); }); return a; }
     function openBuild() { draft = { ids: st.mine.ids.slice(), min: st.mine.min || 20 }; view = 'build'; show(); window.scrollTo({ top: 0, behavior: 'auto' }); }
-    function lvHead(lv) {
-      var LV = { 1: 'Iniciante', 2: 'Intermediário', 3: 'Avançado' }, lh = h('h3', 'pl-lv');
-      lh.appendChild(svgI('<path d="M5 15v-3" /><path d="M10 15V9" stroke-opacity="' + (lv > 1 ? 1 : .25) + '"/><path d="M15 15V5" stroke-opacity="' + (lv > 2 ? 1 : .25) + '"/>', 16)); lh.appendChild(document.createTextNode(LV[lv])); return lh;
-    }
     function renderBuild() {
       var box = $('pl-build'); box.textContent = '';
       box.appendChild(btn('Todos os planos', 'b pl-back', function () { view = 'home'; show(); }, 'back'));
@@ -4135,7 +4152,7 @@ if (typeof module !== 'undefined') {
       pick.appendChild(h('h3', 'pl-col', 'Escolha o que estudar'));
       [1, 2, 3].forEach(function (lv) {
         var list = PL.filter(function (q) { return (q.lv || 2) === lv; }); if (!list.length) return;
-        pick.appendChild(lvHead(lv)); var g = h('div', 'pl-rows');
+        pick.appendChild(lvHead(lv, { 1: 'Iniciante', 2: 'Intermediário', 3: 'Avançado' }[lv])); var g = h('div', 'pl-rows');
         list.forEach(function (q) {
           var r = h('button', 'pl-row'); r.type = 'button'; r.setAttribute('role', 'checkbox'); r.style.setProperty('--h', q.h);
           var ck = h('span', 'ck'); ck.appendChild(svgI(CHK, 16)); r.appendChild(ck); r.appendChild(ico(q.ic, 20));
