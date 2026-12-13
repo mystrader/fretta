@@ -2243,7 +2243,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
       <h2 class="pl-h">O que você quer estudar hoje?</h2>
       <p class="pl-sub">Escolha um caminho. Cada etapa leva você a uma ferramenta do Fretta e dura poucos minutos. Seu progresso fica salvo neste navegador.</p>
       <div id="pl-cont" class="pl-cont" hidden></div>
-      <div class="pl-act"><button type="button" class="b prim" id="pl-mine"><svg class="bi" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 6h8M4 10h6M4 14h4"/><path d="M15 5v6M12 8h6" /></svg><span id="pl-mine-t">Montar meu plano</span></button><button type="button" class="b" id="pl-free"><svg class="bi" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m12.8 7.2-1.6 4-4 1.6 1.6-4z"/></svg>Explorar sem plano</button></div>
+      <div class="pl-act"><button type="button" class="b prim" id="pl-mine"><svg id="pl-mine-i" class="bi" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 6h8M4 10h6M4 14h4"/><path d="M15 5v6M12 8h6" /></svg><span id="pl-mine-t">Montar meu plano</span></button><button type="button" class="b" id="pl-free"><svg class="bi" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m12.8 7.2-1.6 4-4 1.6 1.6-4z"/></svg>Explorar sem plano</button></div>
       <div class="pl-g" id="pl-g"></div>
       <div class="pl-cards" id="pl-cards"></div>
       <div class="pl-foot"><a class="pl-about" href="../">Conheça o Fretta: ver a apresentação</a></div>
@@ -2398,7 +2398,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-13">13/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #236</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-13">13/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #237</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -4180,7 +4180,7 @@ if (typeof module !== 'undefined') {
         var sp = h('span', 'tx', 'Continuar: ' + p.t); sp.appendChild(h('small', '', 'Etapa ' + (i + 1) + ' de ' + p.steps.length + ': ' + p.steps[i].t));
         cont.appendChild(sp); cont.appendChild(btn('Continuar', 'b prim', function () { view = 'road'; go(i); }, 'go'));
       }
-      var mt0 = $('pl-mine-t'); if (mt0) mt0.textContent = st.mine.ids.length ? 'Editar meu plano' : 'Montar meu plano';
+      var mt0 = $('pl-mine-t'), mi0 = $('pl-mine-i'); if (mt0) mt0.textContent = st.mine.ids.length ? 'Editar meu plano' : 'Montar meu plano'; if (mi0) mi0.innerHTML = st.mine.ids.length ? PIC.pencil : '<path d="M4 6h8M4 10h6M4 14h4"/><path d="M15 5v6M12 8h6" />';
       if (st.mine.ids.length) {
         var mp = buildMine(), mb = band(0, 'Criado por você'), mgrid = mb.lastChild;
         var mc = h('button', 'pl-card'); mc.type = 'button'; mc.style.setProperty('--h', mp.h); mc.appendChild(ico(mp.ic, 22)); mc.appendChild(h('b', '', mp.t));
