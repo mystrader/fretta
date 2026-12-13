@@ -24,7 +24,7 @@ h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.12}
 .btn.ink::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:halo 2.8s ease-out infinite}
 .btn.ink svg{animation:nudge 2.8s ease-in-out infinite}
 @keyframes halo{0%{box-shadow:0 0 0 0 #3B6BD699}65%,100%{box-shadow:0 0 0 16px #3B6BD600}}
-@keyframes nudge{0%,55%,100%{transform:none}25%{transform:translateX(4px)}}
+@keyframes nudge{0%,55%,100%{transform:none}25%{transform:translate(2px,-2px)}}
 @media (prefers-reduced-motion:reduce){.btn.ink::after,.btn.ink svg{animation:none}}
 .btn.ghost{color:var(--ink);gap:10px;background:#ffffffb8;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1.5px #15171BCC;transition:background .25s,box-shadow .25s}
 .btn.ghost:hover{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
@@ -107,7 +107,7 @@ h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.12}
   <h1>Estude o braço da guitarra tocando de verdade.</h1>
   <p>Acordes, escalas, progressões e cadências no mesmo lugar, com piano de verdade e sem instalar nada. Abra no navegador e comece a tocar.</p>
   <div class="cta">
-    <a class="btn ink" href="app/">Abrir o Fretta<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+    <a class="btn ink" href="app/">Abrir o Fretta<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.500H5.500A1.500 1.500 0 0 0 4 6v8.500A1.500 1.500 0 0 0 5.500 16H14a1.500 1.500 0 0 0 1.500-1.500V12"/><path d="M11 4h5v5M16 4l-7 7"/></svg></a>
     <a class="btn ghost" href="#modulos">Ver o que ele faz<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5"/></svg></a>
   </div>
   <p class="aviso">Piano e ukulele, por enquanto, só no Dicionário de acordes.</p>
@@ -696,7 +696,7 @@ footer b{font-weight:500;color:var(--ink)}
   <section class="wrap end">
     <h2>Pegue o violão e comece por aqui.</h2>
     <p>O Fretta roda no navegador, sem cadastro nem instalação.</p>
-    <a class="btn ink" href="app/">Abrir o Fretta<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+    <a class="btn ink" href="app/">Abrir o Fretta<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.500H5.500A1.500 1.500 0 0 0 4 6v8.500A1.500 1.500 0 0 0 5.500 16H14a1.500 1.500 0 0 0 1.500-1.500V12"/><path d="M11 4h5v5M16 4l-7 7"/></svg></a>
   </section>
   <footer class="wrap">
   <div><b>Fretta</b> · Em desenvolvimento: novidades chegam sempre e algo pode falhar por aqui.</div>
