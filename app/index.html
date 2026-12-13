@@ -772,6 +772,10 @@ button.b.rnd { width: 44px; min-width: 0; height: 44px; padding: 0; border-radiu
 .eans button.b.ok .an { color: rgba(255,255,255,.85); }
 .eans button.b.bad { background: #B42318; border-color: #B42318; color: #fff; opacity: 1; }
 .eans button.b.bad .an { color: rgba(255,255,255,.85); }
+.fguide { margin: 0; max-width: 62ch; font-size: 14px; line-height: 1.5; color: var(--muted); }
+#g-flevel { flex-wrap: wrap; }
+.eans.wide { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.eans.wide .ab { font-size: 18px; }
 .efb { display: grid; gap: 8px; padding: 16px 18px; border-radius: 14px; background: var(--surf); box-shadow: none; max-width: 70ch; }
 .efb p { margin: 0; }
 .fbh { font-size: 20px; font-weight: 500; }
@@ -1363,7 +1367,7 @@ html[data-theme="dark"] .ptitle .pico { color: var(--tb, var(--q)); }
 #panel-cad { --fn: oklch(0.6 0.15 65); --h: 262; --q: oklch(0.55 0.17 var(--h)); --qd: oklch(0.42 0.15 var(--h)); }
 html[data-theme="dark"] #panel-cad, html[data-theme="dark"] .cad-ctx { --fn: oklch(0.8 0.13 72); }
 html[data-theme="dark"] #panel-cad { --q: oklch(0.72 0.14 var(--h)); --qd: oklch(0.82 0.1 var(--h)); }
-body[data-tab="cad"] .stage, body[data-tab="cad"] .legend, body[data-tab="cad"] #g-label, body[data-tab="cad"] #btn-stick { display: none; }
+body[data-tab="cad"] .stage, body[data-tab="cad"] .legend, body[data-tab="cad"] #g-label, body[data-tab="cad"] #btn-stick, body[data-tab="fun"] .stage, body[data-tab="fun"] .legend, body[data-tab="fun"] #g-label, body[data-tab="fun"] #btn-stick { display: none; }
 .cad-pre { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
 .cad-pre .b { height: auto; min-height: 56px; padding: 10px 14px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; text-align: left; border-radius: 14px; }
 .cad-pre .b b { font-weight: 600; font-size: 15px; letter-spacing: -.01em; }
@@ -1836,6 +1840,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
           <button type="button" role="menuitem" id="tab-tun" aria-selected="false" aria-controls="panel-tun"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v7"/><path d="M5.2 6.2a4 4 0 1 0 5.600 0"/><path d="M8 12.500V14"/></svg><span>Afinador<small>Afine pelo microfone</small></span></button>
           <button type="button" role="menuitem" id="tab-cap" aria-selected="false" aria-controls="panel-cap"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="6" width="12" height="4" rx="2"/><path d="M5 3v10M8 3v10M11 3v10" opacity=".45"/></svg><span>Capotraste<small>Transpor e facilitar a cifra</small></span></button>
           <button type="button" role="menuitem" id="tab-cad" aria-selected="false" aria-controls="panel-cad"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="5" width="3.6" height="6" rx="1.2"/><rect x="6.2" y="5" width="3.6" height="6" rx="1.2"/><rect x="10.6" y="5" width="3.6" height="6" rx="1.2"/></svg><span>Cadências<small>Monte a sequência e a duração de cada acorde</small></span></button>
+          <button type="button" role="menuitem" id="tab-fun" aria-selected="false" aria-controls="panel-fun"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 11.5h3V8h3V4.5h3.5"/><circle cx="13" cy="4.5" r="1.2"/><circle cx="13" cy="11.5" r="1.2"/></svg><span>Harmonia<small>Ouça cadências e funções</small></span></button>
           <button type="button" role="menuitem" id="tab-idf" aria-selected="false" aria-controls="panel-idf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12M8 2v12M12 2v12M2 5.500h12"/><circle cx="8" cy="8.500" r="1.800" fill="currentColor" stroke="none"/><circle cx="12" cy="11.500" r="1.800" fill="currentColor" stroke="none"/></svg><span>Montador<small>Monte o acorde e descubra o nome</small></span></button>
           <button type="button" role="menuitem" id="tab-nt" aria-selected="false" aria-controls="panel-nt"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 7h12M2 10h12M2 13h12"/><ellipse cx="8" cy="8.5" rx="2.2" ry="1.6" fill="currentColor" stroke="none"/></svg><span>Partitura<small>Ler notas na pauta</small></span></button>
         </div>
@@ -1986,6 +1991,24 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
       </div>
     </div>
     <aside class="side" id="e-side"><h2 class="fh">No braço</h2><div class="slot" id="e-slot"></div></aside>
+  </section>
+
+  <section class="controls" id="panel-fun" role="tabpanel" aria-labelledby="tab-fun" hidden>
+    <div class="row"><span class="lbl">Nível</span><div class="seg ink" role="group" aria-label="Nível" id="g-flevel"></div></div>
+    <div class="row"><span class="lbl">Tom</span><div class="seg ink" role="group" aria-label="Tom" id="g-fkey"></div></div>
+    <div class="row"><span class="lbl">Referência</span><div class="seg ink" role="group" aria-label="Referência" id="g-fref"></div></div>
+    <div class="row"><span class="lbl">Treino</span>
+      <div class="ear">
+        <p class="fguide" id="f-guide"></p>
+        <div class="ebar">
+          <button type="button" class="b prim playbtn" id="f-play">Começar</button>
+          <button type="button" class="b" id="f-again" disabled>Ouvir de novo</button>
+          <p class="score" id="f-score"></p>
+        </div>
+        <div class="eans" id="f-ans" role="group" aria-label="Qual é a resposta?"></div>
+        <div class="efb" id="f-fb" aria-live="polite" hidden></div>
+      </div>
+    </div>
   </section>
 
   <section class="controls" id="panel-tun" role="tabpanel" aria-labelledby="tab-tun" hidden>
@@ -2210,7 +2233,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-01">01/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #227</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-13">13/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #228</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -3180,17 +3203,17 @@ if (typeof module !== 'undefined') {
     $('panel-chords').hidden = t !== 'chords';
     $('tab-dic').setAttribute('aria-selected', String(t === 'dic')); $('panel-dic').hidden = t !== 'dic';
     $('panel-scales').hidden = t !== 'scales';
-    ['met', 'rit', 'ear', 'nt', 'tun', 'cap', 'idf', 'cad'].forEach(function (id) { $('tab-' + id).setAttribute('aria-selected', String(t === id)); $('panel-' + id).hidden = t !== id; });
+    ['met', 'rit', 'ear', 'nt', 'tun', 'cap', 'idf', 'cad', 'fun'].forEach(function (id) { $('tab-' + id).setAttribute('aria-selected', String(t === id)); $('panel-' + id).hidden = t !== id; });
     if (t !== 'tun' && window.Tun) Tun.stop();
     if (t !== 'cad' && typeof Cad !== 'undefined' && Cad) Cad.stop();
     hearStop(); if (t !== 'met') Met.stop(); if (t !== 'rit') Rit.stop(); if (BT && t !== 'scales') BT.stop();
     placeNeck();
-    var pt = { plan: 'Plano', chords: 'Acordes', scales: 'Escalas', prog: 'Progressões', inv: 'Inversões', arp: 'Arpejos', cs: 'Acorde × escala', dic: 'Dicionário', met: 'Metrônomo', rit: 'Ritmos', ear: 'Intervalos', nt: 'Partitura', tun: 'Afinador', cap: 'Capotraste', idf: 'Montador', cad: 'Cadências' };
+    var pt = { plan: 'Plano', chords: 'Acordes', scales: 'Escalas', prog: 'Progressões', inv: 'Inversões', arp: 'Arpejos', cs: 'Acorde × escala', dic: 'Dicionário', met: 'Metrônomo', rit: 'Ritmos', ear: 'Intervalos', nt: 'Partitura', tun: 'Afinador', cap: 'Capotraste', idf: 'Montador', cad: 'Cadências', fun: 'Harmonia' };
     var pn = $('ptitle').querySelector('.ptxt'); pn.textContent = pt[t] || '';
-    var SEC_H = window.SEC_H = { plan: 215, chords: 262, scales: 300, prog: 215, inv: 190, arp: 150, cs: 75, dic: 232, met: 25, rit: 35, ear: 330, nt: 170, tun: 120, cap: 20, idf: 285, cad: 60 };
+    var SEC_H = window.SEC_H = { plan: 215, chords: 262, scales: 300, prog: 215, inv: 190, arp: 150, cs: 75, dic: 232, met: 25, rit: 35, ear: 330, nt: 170, tun: 120, cap: 20, idf: 285, cad: 60, fun: 330 };
     $('ptitle').style.setProperty('--ph', SEC_H[t] !== undefined ? SEC_H[t] : 262);
     var pico = $('pico'); pico.textContent = ''; var srcI = $('tab-' + t), svI = srcI && srcI.querySelector('svg'); if (svI) pico.appendChild(svI.cloneNode(true)); if (t === 'chords') { var sm = document.createElement('small'); sm.textContent = 'base CAGED'; pn.appendChild(document.createTextNode(' ')); pn.appendChild(sm); }
-    var SUBT = { plan: 'Siga um caminho de estudo, etapa por etapa', chords: 'Formas do acorde no braço, em posições CAGED', scales: 'Notas de uma escala e os acordes que ela forma', prog: 'Sequências de acordes para tocar em loop', inv: 'O mesmo acorde com outra nota no baixo', arp: 'Notas do acorde tocadas uma a uma', cs: 'Quais notas da escala combinam com o acorde', dic: 'Consulte acordes por tônica e tipo', met: 'Andamento, compasso e divisão do pulso', rit: 'Células e estilos rítmicos para estudar a batida', ear: 'Identifique intervalos pelo ouvido', nt: 'Leitura de notas na pauta', tun: 'Afine o instrumento pelo microfone', cap: 'Transponha a cifra e escolha a casa do capo', idf: 'Monte o acorde no braço e descubra o nome', cad: 'Monte a sequência de acordes e a duração de cada um' };
+    var SUBT = { plan: 'Siga um caminho de estudo, etapa por etapa', chords: 'Formas do acorde no braço, em posições CAGED', scales: 'Notas de uma escala e os acordes que ela forma', prog: 'Sequências de acordes para tocar em loop', inv: 'O mesmo acorde com outra nota no baixo', arp: 'Notas do acorde tocadas uma a uma', cs: 'Quais notas da escala combinam com o acorde', dic: 'Consulte acordes por tônica e tipo', met: 'Andamento, compasso e divisão do pulso', rit: 'Células e estilos rítmicos para estudar a batida', ear: 'Identifique intervalos pelo ouvido', nt: 'Leitura de notas na pauta', tun: 'Afine o instrumento pelo microfone', cap: 'Transponha a cifra e escolha a casa do capo', idf: 'Monte o acorde no braço e descubra o nome', cad: 'Monte a sequência de acordes e a duração de cada um', fun: 'Reconheça a função do acorde e a cadência' };
     var ps = pn.querySelector('.psub'); if (!ps) { ps = document.createElement('span'); ps.className = 'psub'; pn.appendChild(ps); }
     ps.textContent = SUBT[t] || '';
     render(true);
@@ -3677,7 +3700,8 @@ if (typeof module !== 'undefined') {
       nt: ['Partitura', 'Treine leitura de notas na pauta. Responda e acompanhe o acerto.'],
       tun: ['Afinador', 'Toque uma corda perto do microfone. A agulha fica verde quando estiver afinada.'],
       cap: ['Capotraste', 'Digite a cifra e escolha a casa do capo para ver as formas que você toca e o som resultante.'],
-      idf: ['Montador', 'Toque nas casas como se estivesse tocando o acorde. O site diz o nome.']
+      idf: ['Montador', 'Toque nas casas como se estivesse tocando o acorde. O site diz o nome.'],
+      fun: ['Harmonia', 'Ouça um acorde ou uma cadência no tom escolhido e diga a função ou o nome. Comece pelo nível 1.']
     };
     function fill() {
       var k = HLP[S.tab] || ['Ajuda', 'Explicação desta seção.'];
@@ -3691,7 +3715,7 @@ if (typeof module !== 'undefined') {
   /* menu Treino (hover no desktop, toque no celular) */
   (function () {
     var grp = $('tgrp'), tgt = $('tab-train'), menu = $('tmenu'), timer = 0;
-    var NAMES = { met: 'Metrônomo', rit: 'Ritmos', ear: 'Intervalos', nt: 'Partitura', tun: 'Afinador', cap: 'Capotraste', idf: 'Montador', cad: 'Cadências' };
+    var NAMES = { met: 'Metrônomo', rit: 'Ritmos', ear: 'Intervalos', nt: 'Partitura', tun: 'Afinador', cap: 'Capotraste', idf: 'Montador', cad: 'Cadências', fun: 'Harmonia' };
     function place() { var r = tgt.getBoundingClientRect(); menu.style.top = (r.bottom + 6) + 'px'; menu.style.left = Math.max(8, Math.min(r.left, window.innerWidth - menu.offsetWidth - 8)) + 'px'; }
     var openedAt = 0, pinned = false;
     function openM() { clearTimeout(timer); if (!menu.hidden) return; openedAt = Date.now(); menu.hidden = false; tgt.setAttribute('aria-expanded', 'true'); place(); }
@@ -3724,7 +3748,7 @@ if (typeof module !== 'undefined') {
   $('tab-cs').addEventListener('click', function () { setTab('cs'); });
   $('tab-prog').addEventListener('click', function () { setTab('prog'); });
   $('tab-dic').addEventListener('click', function () { setTab('dic'); });
-  ['met', 'rit', 'ear', 'nt', 'tun', 'cap', 'idf', 'cad'].forEach(function (id) { $('tab-' + id).addEventListener('click', function () { setTab(id); }); });
+  ['met', 'rit', 'ear', 'nt', 'tun', 'cap', 'idf', 'cad', 'fun'].forEach(function (id) { $('tab-' + id).addEventListener('click', function () { setTab(id); }); });
 
   /* ---------- Plano de estudo: caminhos guiados que levam às abas do Fretta ---------- */
   window.Plan = (function () {
@@ -3749,7 +3773,7 @@ if (typeof module !== 'undefined') {
         { t: 'Desafio: 5 acertos seguidos', d: 'Acerte cinco seguidos em Partitura. A etapa fecha sozinha.', tab: 'nt', min: 8, auto: 'nt' }
       ] }
     ];
-    var TABN = { scales: 'Escalas', cs: 'Acorde × escala', cad: 'Cadências', ear: 'Intervalos', nt: 'Partitura', chords: 'Acordes', inv: 'Inversões' };
+    var TABN = { scales: 'Escalas', cs: 'Acorde × escala', cad: 'Cadências', fun: 'Harmonia', ear: 'Intervalos', nt: 'Partitura', chords: 'Acordes', inv: 'Inversões' };
     try { var sv = JSON.parse(localStorage.getItem(K) || 'null'); if (sv && typeof sv === 'object') { st.id = sv.id || null; st.done = sv.done || {}; st.cur = sv.cur || {}; } } catch (e) { /* ok */ }
     function save() { try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) { /* ok */ } }
     function byId(id) { for (var i = 0; i < PL.length; i++) if (PL[i].id === id) return PL[i]; return null; }
@@ -3881,7 +3905,7 @@ if (typeof module !== 'undefined') {
     $('tab-plan').addEventListener('click', function () { view = 'home'; note = ''; setTab('plan'); });
     var mk = document.querySelector('.top .mark');
     if (mk) { mk.setAttribute('tabindex', '0'); mk.setAttribute('role', 'link'); mk.addEventListener('click', home); mk.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); home(); } }); }
-    watch('e-score', 'ear'); watch('n-score', 'nt');
+    watch('e-score', 'ear'); watch('n-score', 'nt'); watch('f-score', 'fun');
     function boot() { if (!location.hash || location.hash !== '#explorar') setTab('plan'); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
     return { onTab: function (t) { if (t === 'plan') show(); else renderBar(); } };
@@ -8159,6 +8183,181 @@ if (typeof module !== 'undefined') {
   earBuildAns(); mark('g-elevel', S.e.level); mark('g-edir', S.e.dir); mark('g-ebase', S.e.base); earUI();
 
   /* =====================================================================
+     HARMONIA: treino de ouvido de função harmônica e cadências
+     Nível 1: função de I, IV e V. Nível 2: seis acordes do campo harmônico.
+     Nível 3: tipo de cadência. Nível 4: progressões curtas.
+     ===================================================================== */
+  var F_SH = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+  var F_FL = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+  var F_FLAT = { 1: 1, 3: 1, 5: 1, 6: 1, 8: 1, 10: 1 };
+  var F_IV = { maj: [0, 4, 7], min: [0, 3, 7], '7': [0, 4, 7, 10] };
+  var F_CH = { I: { d: 0, q: 'maj' }, ii: { d: 2, q: 'min' }, iii: { d: 4, q: 'min' }, IV: { d: 5, q: 'maj' }, V: { d: 7, q: 'maj' }, V7: { d: 7, q: '7' }, vi: { d: 9, q: 'min' } };
+  var F_FUN = {
+    T: { n: 'Tônica', a: 'repouso', t: 'é a casa. Soa estável e resolvida, como o fim de uma frase.' },
+    S: { n: 'Subdominante', a: 'sai de casa', t: 'sai de casa. Soa aberta e leve, com vontade de seguir adiante, sem a tensão do dominante.' },
+    D: { n: 'Dominante', a: 'tensão', t: 'é a tensão. Soa instável e pede para resolver na tônica.' }
+  };
+  var F_DEG = { I: 'T', iii: 'T', vi: 'T', ii: 'S', IV: 'S', V: 'D', V7: 'D' };
+  var F_DEGNOTE = {
+    I: 'O I é a tônica principal, o centro do tom.',
+    iii: 'O iii é uma tônica vizinha: repousa, mas com cor mais suave que o I.',
+    vi: 'O vi é a tônica relativa: repousa, com um tom mais triste que o I.',
+    ii: 'O ii é subdominante: prepara o V e costuma vir antes dele.',
+    IV: 'O IV é o subdominante principal, o “amém” quando resolve no I.',
+    V: 'O V é o dominante: o acorde que mais pede o I.'
+  };
+  var F_CADS = {
+    perf: { n: 'Perfeita', a: 'V7 → I', seq: ['V7', 'I'], t: 'A mais conclusiva: a tensão do dominante resolve na tônica. É o ponto final.' },
+    plag: { n: 'Plagal', a: 'IV → I', seq: ['IV', 'I'], t: 'O “amém”: resolve com suavidade, sem a tensão do V. Um ponto final mais calmo.' },
+    eng: { n: 'De engano', a: 'V7 → vi', seq: ['V7', 'vi'], t: 'Você espera a tônica e cai no vi. A frase parece terminar, mas continua.' },
+    meia: { n: 'Meia cadência', a: 'termina no V', seq: ['I', 'V'], alt: ['IV', 'V'], t: 'Termina no V e fica no ar, como uma vírgula ou uma pergunta.' }
+  };
+  var F_PROGS = {
+    p1: { n: 'I–IV–V–I', a: 'Clássica', seq: ['I', 'IV', 'V', 'I'], t: 'Sai de casa (IV), cria tensão (V) e volta (I). A base do rock e do blues.' },
+    p2: { n: 'I–V–vi–IV', a: 'Pop', seq: ['I', 'V', 'vi', 'IV'], t: 'Quatro acordes que aparecem em centenas de músicas pop. Termina aberta, pronta para repetir.' },
+    p3: { n: 'ii–V–I', a: 'Jazz', seq: ['ii', 'V7', 'I'], t: 'Subdominante, dominante, tônica. A cadência mais importante do jazz.' },
+    p4: { n: 'I–vi–IV–V', a: 'Anos 50', seq: ['I', 'vi', 'IV', 'V'], t: 'Descida suave do I ao vi, depois IV e V. Termina no V e pede para voltar ao começo.' },
+    p5: { n: 'vi–IV–I–V', a: 'Começa no vi', seq: ['vi', 'IV', 'I', 'V'], t: 'A mesma ideia do pop, mas começando pelo vi. Soa mais melancólica até chegar no I.' }
+  };
+  var F_GUIDE = {
+    1: 'Primeiro você ouve o acorde de referência, a casa. Depois, o acorde escondido. Ele repousa, sai de casa ou pede para voltar?',
+    2: 'Agora são seis acordes, mas só três funções: I, iii e vi repousam; ii e IV saem de casa; V pede para voltar.',
+    3: 'Ouça como a frase termina: ponto final, “amém”, surpresa ou vírgula.',
+    4: 'Ouça o caminho inteiro. Acompanhe o baixo, que desenha a progressão.'
+  };
+  S.f = { level: 1, key: 'fixed', ref: 'tonic', q: null, answered: false, pick: null, ok: 0, n: 0, streak: 0, best: 0 };
+  function fName(pc, tonic) { return (F_FLAT[tonic] ? F_FL : F_SH)[((pc % 12) + 12) % 12]; }
+  function fChordName(ch, tonic) {
+    var c = F_CH[ch]; return fName(tonic + c.d, tonic) + (c.q === 'min' ? 'm' : c.q === '7' ? '7' : '');
+  }
+  function fVoice(pcs, prev) {
+    var best = null, bc = 1e9, n = pcs.length, pa = 0, r, st, i;
+    if (prev) { for (i = 0; i < prev.length; i++) pa += prev[i]; pa /= prev.length; }
+    for (r = 0; r < n; r++) {
+      var rot = pcs.slice(r).concat(pcs.slice(0, r));
+      for (st = 54; st <= 64; st++) {
+        var m = [], last = st - 1, avg = 0;
+        for (i = 0; i < n; i++) { var x = last + 1; x += (((rot[i] - x) % 12) + 12) % 12; m.push(x); last = x; avg += x; }
+        avg /= n;
+        var cost = prev ? Math.abs(avg - pa) + 0.15 * Math.abs(m[0] - prev[0]) : Math.abs(avg - 64);
+        if (m[n - 1] > 79) cost += 20;
+        if (cost < bc) { bc = cost; best = m; }
+      }
+    }
+    return best;
+  }
+  function fChord(ch, tonic, t, dur, prev) {
+    var c = F_CH[ch], root = (tonic + c.d) % 12;
+    var up = fVoice(F_IV[c.q].map(function (i) { return (root + i) % 12; }), prev);
+    pluck(40 + (((root - 40) % 12) + 12) % 12, t, 0.9, dur);
+    up.forEach(function (m, i) { pluck(m, t + 0.012 * (i + 1), 0.75, dur); });
+    return up;
+  }
+  function fSeqPlay(seq, tonic, ref) {
+    auKill(); ctxOk();
+    var t = actx.currentTime + 0.05, prev = null;
+    if (ref === 'cad') {
+      ['I', 'IV', 'V', 'I'].forEach(function (c) { prev = fChord(c, tonic, t, 0.9, prev); t += 0.8; });
+      t += 0.7;
+    } else { prev = fChord('I', tonic, t, 1.3, null); t += 1.5; }
+    var step = seq.length > 1 ? 0.95 : 0;
+    seq.forEach(function (c, i) {
+      var last = i === seq.length - 1;
+      prev = fChord(c, tonic, t, last ? 2.2 : 1.1, prev); t += last ? 0 : step;
+    });
+  }
+  function fQSeq(q) { return q.seq; }
+  function fPlayQ() { var q = S.f.q; if (q) fSeqPlay(fQSeq(q), q.tonic, S.f.ref); }
+  function fPick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function fNew() {
+    var E = S.f, q, tries = 0, tonic = E.key === 'fixed' ? 0 : Math.floor(Math.random() * 12);
+    do {
+      if (E.level === 1) { var c1 = fPick(['I', 'IV', 'V']); q = { id: F_DEG[c1], seq: [c1] }; }
+      else if (E.level === 2) { var c2 = fPick(['I', 'ii', 'iii', 'IV', 'V', 'vi']); q = { id: F_DEG[c2], seq: [c2] }; }
+      else if (E.level === 3) { var k = fPick(Object.keys(F_CADS)), cd = F_CADS[k]; q = { id: k, seq: (cd.alt && Math.random() < 0.5) ? cd.alt : cd.seq }; }
+      else { var p = fPick(Object.keys(F_PROGS)); q = { id: p, seq: F_PROGS[p].seq }; }
+      tries++;
+    } while (E.q && q.id === E.q.id && q.seq.join() === E.q.seq.join() && tries < 8);
+    q.tonic = tonic; E.q = q; E.answered = false; E.pick = null;
+    fUI(); fPlayQ();
+  }
+  function fAnswer(id) {
+    var E = S.f; if (!E.q || E.answered) return;
+    E.answered = true; E.pick = id; E.n++;
+    if (id === E.q.id) { E.ok++; E.streak++; E.best = Math.max(E.best, E.streak); } else E.streak = 0;
+    fUI();
+  }
+  function fOpts() {
+    var L = S.f.level, out = [];
+    if (L <= 2) ['T', 'S', 'D'].forEach(function (k) { out.push({ id: k, ab: F_FUN[k].n, an: F_FUN[k].a }); });
+    else if (L === 3) Object.keys(F_CADS).forEach(function (k) { out.push({ id: k, ab: F_CADS[k].n, an: F_CADS[k].a }); });
+    else Object.keys(F_PROGS).forEach(function (k) { out.push({ id: k, ab: F_PROGS[k].n, an: F_PROGS[k].a }); });
+    return out;
+  }
+  function fLabel(id) {
+    var L = S.f.level; return L <= 2 ? F_FUN[id].n : L === 3 ? F_CADS[id].n : F_PROGS[id].n;
+  }
+  function fBuildAns() {
+    var host = $('f-ans'); host.textContent = '';
+    host.className = 'eans' + (S.f.level >= 3 ? ' wide' : '');
+    fOpts().forEach(function (o) {
+      var b = hx('button', 'b'); b.type = 'button'; b.dataset.id = o.id;
+      b.appendChild(hx('span', 'ab', o.ab)); b.appendChild(hx('span', 'an', o.an));
+      b.addEventListener('click', function () { fAnswer(o.id); });
+      host.appendChild(b);
+    });
+    $('f-guide').textContent = F_GUIDE[S.f.level];
+  }
+  function fSeqOf(id) {
+    var L = S.f.level;
+    if (L <= 2) return [id === 'T' ? 'I' : id === 'S' ? 'IV' : 'V'];
+    if (L === 3) return F_CADS[id].seq;
+    return F_PROGS[id].seq;
+  }
+  function fUI() {
+    var E = S.f, q = E.q;
+    $('f-play').textContent = q ? 'Próximo' : 'Começar';
+    $('f-again').disabled = !q;
+    $('f-score').textContent = E.n ? 'Acertos ' + E.ok + ' de ' + E.n + '  ·  Sequência ' + E.streak + '  ·  Melhor ' + E.best : 'Ouça e escolha a resposta.';
+    var bs = $('f-ans').querySelectorAll('button');
+    for (var i = 0; i < bs.length; i++) {
+      var id = bs[i].dataset.id, st = '';
+      if (E.answered) st = id === q.id ? 'ok' : id === E.pick ? 'bad' : '';
+      bs[i].className = 'b' + (st ? ' ' + st : ''); bs[i].disabled = !q || E.answered;
+    }
+    var fb = $('f-fb'); fb.textContent = '';
+    if (!q || !E.answered) { fb.hidden = true; return; }
+    fb.hidden = false;
+    var ok = E.pick === q.id, L = E.level;
+    fb.appendChild(hx('p', 'fbh ' + (ok ? 'ok' : 'bad'), ok ? 'Certo!' : 'Quase. Era ' + (L === 4 ? fLabel(q.id) : fLabel(q.id).toLowerCase()) + '.'));
+    var line = hx('p', 'fbl');
+    line.appendChild(hx('b', '', fLabel(q.id)));
+    var names = q.seq.map(function (c) { return fChordName(c, q.tonic); }).join(' → ');
+    line.appendChild(document.createTextNode(' · ' + q.seq.join(' → ') + ' · em ' + fName(q.tonic, q.tonic) + ' maior: ' + names));
+    fb.appendChild(line);
+    if (L <= 2) {
+      var f = F_FUN[q.id]; fb.appendChild(hx('p', 'fbl', f.n + ': ' + f.t));
+      fb.appendChild(hx('p', 'fbl mu', F_DEGNOTE[q.seq[0]]));
+    } else fb.appendChild(hx('p', 'fbl', (L === 3 ? F_CADS : F_PROGS)[q.id].t));
+    if (!ok) fb.appendChild(hx('p', 'fbl mu', 'Você marcou ' + (L === 4 ? fLabel(E.pick) : fLabel(E.pick).toLowerCase()) + '. Ouça as duas para comparar.'));
+    var row = hx('div', 'seg');
+    var bA = hx('button', 'b', 'Ouvir a resposta'); bA.type = 'button'; bA.addEventListener('click', fPlayQ); row.appendChild(bA);
+    if (!ok) {
+      var bP = hx('button', 'b', 'Ouvir o que você marcou'); bP.type = 'button';
+      bP.addEventListener('click', function () { fSeqPlay(fSeqOf(E.pick), q.tonic, E.ref); });
+      row.appendChild(bP);
+    }
+    var bN = hx('button', 'b prim', 'Próximo'); bN.type = 'button'; bN.addEventListener('click', fNew); row.appendChild(bN);
+    fb.appendChild(row);
+  }
+  buildSeg('g-flevel', [{ id: 1, text: '1 · Função' }, { id: 2, text: '2 · Seis acordes' }, { id: 3, text: '3 · Cadências' }, { id: 4, text: '4 · Progressões' }], function (id) { S.f.level = +id; S.f.q = null; S.f.answered = false; mark('g-flevel', id); fBuildAns(); fUI(); });
+  buildSeg('g-fkey', [{ id: 'fixed', text: 'Sempre Dó' }, { id: 'rand', text: 'Varia' }], function (id) { S.f.key = id; mark('g-fkey', id); });
+  buildSeg('g-fref', [{ id: 'tonic', text: 'Acorde de repouso' }, { id: 'cad', text: 'Cadência I–IV–V–I' }], function (id) { S.f.ref = id; mark('g-fref', id); });
+  $('f-play').addEventListener('click', fNew);
+  $('f-again').addEventListener('click', fPlayQ);
+  fBuildAns(); mark('g-flevel', S.f.level); mark('g-fkey', S.f.key); mark('g-fref', S.f.ref); fUI();
+
+  /* =====================================================================
      PARTITURA: leitura de notas nas claves de Sol e de Fá
      Posição diatônica d = oitava * 7 + letra (Dó = 0). Mi4 = 30.
      ===================================================================== */
@@ -8448,7 +8647,7 @@ if (typeof module !== 'undefined') {
     try { document.cookie = KEY + '=' + v + '; max-age=31536000; path=/; SameSite=Lax'; } catch (e) { /* ok */ }
     try { localStorage.setItem(KEY, v); } catch (e) { /* ok */ }
   }
-  var IDS = ['chords', 'scales', 'prog', 'inv', 'arp', 'cs', 'dic', 'met', 'rit', 'ear', 'nt', 'tun', 'cap', 'idf', 'cad'];
+  var IDS = ['chords', 'scales', 'prog', 'inv', 'arp', 'cs', 'dic', 'met', 'rit', 'ear', 'nt', 'tun', 'cap', 'idf', 'cad', 'fun'];
   var tabs = IDS.map(function (i) { return document.getElementById('tab-' + i); }).filter(Boolean);
   if (!tabs.length) return;
   var saved = get(), first = true;
