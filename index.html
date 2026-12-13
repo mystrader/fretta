@@ -47,6 +47,9 @@ h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.12}
 .top::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(ellipse 46% 34% at 50% 27%,#fffe 0,#fffc 45%,#fff0 100%)}
 .hero{padding:64px 0 0;text-align:center;position:relative}
+.aviso{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:9px 16px;border-radius:16px;background:#F2F3F5;color:var(--mut);font-size:14px;line-height:1.4}
+.aviso::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none}
+.hero .aviso{margin-top:22px;background:#ffffffb8;backdrop-filter:blur(6px)}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
 .mark{font:600 30px 'Sora',sans-serif;letter-spacing:-.045em;color:#181A1F}
 .hero h1{font-size:clamp(34px,5.4vw,60px);max-width:16ch;margin:28px auto 0;letter-spacing:-.045em}
@@ -72,6 +75,7 @@ h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.12}
     <a class="btn ink" href="app/">Abrir o Fretta</a>
     <a class="btn ghost" href="#modulos">Ver o que ele faz</a>
   </div>
+  <p class="aviso">Piano e ukulele, por enquanto, só no Dicionário de acordes.</p>
   <div class="frame"><img class="shot" src="assets/hero.webp" width="1500" height="505" alt="Tela de Progressões do Fretta: a sequência ii, V, I em Dó com o braço da guitarra mostrando as notas do acorde Dm7"></div>
 </header>
 </div>
@@ -171,6 +175,7 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
     <div class="tag" style="--h:262"><i style="width:10px;height:10px;border-radius:50%;background:oklch(.58 .15 262);display:inline-block"></i>Dicionário</div>
     <h2>Todo acorde, em três instrumentos.</h2>
     <p>Escolha o instrumento e o tipo do acorde e veja as formas no braço, no teclado ou no ukulele. Tente aqui: é a tela real do Fretta.</p>
+    <p class="aviso">Por enquanto, piano e ukulele existem só no Dicionário. Os outros módulos são para guitarra e violão.</p>
   </div>
   <div class="stage">
     <div class="view" style="aspect-ratio:1200/422"><img class="shot" src="assets/dic-vi-maior.webp" width="1200" height="422" alt="Dicionário do Fretta com o acorde de Dó no violão" loading="lazy"></div>
