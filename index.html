@@ -8,10 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Sora:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#E6E7E9;--surf:#fff;--ink:#15171B;--mut:#5C616A;--acc:#366BD3;--accd:#1A469D;--shd:0 1px 2px #15171B14,0 10px 30px -8px #15171B2E}
+:root{--page:#fff;--bg:#E6E7E9;--surf:#fff;--ink:#15171B;--mut:#5C616A;--acc:#366BD3;--accd:#1A469D;--shd:0 1px 2px #15171B14,0 10px 30px -8px #15171B2E}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.6 'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 img{display:block;max-width:100%}
 .wrap{width:min(1120px,100% - 48px);margin:0 auto}
@@ -37,13 +37,21 @@ h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.12}
 <body>
 
 <style>
-.hero{padding:64px 0 0;text-align:center}
+.top{position:relative;isolation:isolate;overflow:hidden;background:#fff}
+.top .bg{position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;max-height:100%;z-index:-2;background:var(--bgimg) center top/100% 100% no-repeat}
+@media (max-width:900px){.top .bg{aspect-ratio:auto;height:78%;background-size:cover;background-position:60% top}}
+/* radial: véu branco suave atrás do texto; o instrumento no centro-baixo segue com as cores cheias */
+.top::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 46% 34% at 50% 27%,#fffe 0,#fffc 45%,#fff0 100%)}
+.hero{padding:64px 0 0;text-align:center;position:relative}
 .mark{font:600 22px 'Sora',sans-serif;letter-spacing:-.045em}
 .hero h1{font-size:clamp(34px,5.4vw,60px);max-width:16ch;margin:28px auto 0;letter-spacing:-.045em}
-.hero p{max-width:56ch;margin:20px auto 0;color:var(--mut);font-size:18px}
+.hero p{max-width:56ch;margin:20px auto 0;color:#3E434B;font-size:18px}
 .hero .cta{display:flex;gap:10px;justify-content:center;margin-top:30px;flex-wrap:wrap}
-.hero .frame{margin-top:56px}
+.hero .frame{margin-top:56px;padding-bottom:8px}
+.hero .shot{filter:brightness(1.06) saturate(1.02);box-shadow:0 1px 2px #15171B14,0 24px 60px -18px #15171B40}
 </style>
+<div class="top" id="top"><div class="bg" aria-hidden="true"></div>
 <header class="hero wrap">
   <div class="mark">Fretta</div>
   <h1>Estude o braço da guitarra tocando de verdade.</h1>
@@ -54,6 +62,13 @@ h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.12}
   </div>
   <div class="frame"><img class="shot" src="assets/hero.webp" width="1500" height="505" alt="Tela de Progressões do Fretta: a sequência ii, V, I em Dó com o braço da guitarra mostrando as notas do acorde Dm7"></div>
 </header>
+</div>
+<script>
+(function(){var n=["guitarra","violao","piano","ukulele"],k;
+try{k=n.indexOf(new URLSearchParams(location.search).get("fundo"))}catch(e){k=-1}
+if(k<0)k=Math.floor(Math.random()*n.length);
+document.getElementById("top").style.setProperty("--bgimg","url(assets/background/bkg_"+n[k]+".webp)")})();
+</script>
 
 <style>
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:72px 0 24px;text-align:left}
