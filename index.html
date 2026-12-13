@@ -81,7 +81,7 @@ h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.12}
 /* radial: véu branco suave atrás do texto; o instrumento no centro-baixo segue com as cores cheias */
 .top::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(ellipse 46% 34% at 50% 27%,#fffe 0,#fffc 45%,#fff0 100%)}
-.hero{padding:64px 0 96px;text-align:center;position:relative}
+.hero{padding:64px 0 60px;text-align:center;position:relative}
 .aviso{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:9px 16px;border-radius:16px;background:#F2F3F5;color:var(--mut);font-size:14px;line-height:1.4}
 .aviso::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none}
 .hero .aviso{margin-top:22px;background:#ffffffb8;backdrop-filter:blur(6px)}
@@ -129,7 +129,7 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 </script>
 
 <style>
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:64px 0 24px;text-align:left}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 0 24px;text-align:left}
 .facts>div{display:flex;flex-direction:column;background:#F5F6F8;border-radius:22px;padding:22px 24px 24px;transition:background .3s}
 .facts>div:hover{background:#F0F2F5}
 .facts .fi{display:grid;place-items:center;box-sizing:content-box;width:22px;height:22px;padding:9px;border-radius:14px;margin-bottom:22px;background:oklch(.93 .045 var(--h));color:oklch(.48 .15 var(--h))}
