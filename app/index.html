@@ -1668,6 +1668,8 @@ html[data-theme="dark"] .pl-ic { color: oklch(.82 .12 var(--h)); }
 .pl-cont .tx { font-size: 16px; font-weight: 500; letter-spacing: -.01em; }
 .pl-cont .tx small { display: block; color: var(--muted); font-size: 13.5px; font-weight: 400; margin-top: 2px; }
 .pl-cont .b { margin-left: auto; }
+.pl-lv { grid-column: 1 / -1; margin: 18px 0 -2px; font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.pl-lv:first-child { margin-top: 0; }
 .pl-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 16px; }
 .pl-card { position: relative; text-align: left; border: 0; border-radius: 22px; padding: 20px 20px 18px; cursor: pointer; font: inherit; color: var(--ink); display: flex; flex-direction: column; gap: 6px; background: var(--surf); box-shadow: 0 1px 2px rgba(var(--ov),.05), 0 12px 28px -22px rgba(var(--ov),.35); transition: transform .2s, box-shadow .2s; }
 .pl-card:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(var(--ov),.05), 0 22px 40px -24px rgba(var(--ov),.45); }
@@ -2233,7 +2235,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-13">13/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #228</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-13">13/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #229</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -3754,20 +3756,32 @@ if (typeof module !== 'undefined') {
   window.Plan = (function () {
     var K = 'fretta.plan', st = { id: null, done: {}, cur: {} }, view = 'home', note = '';
     var PL = [
-      { id: 'mel', h: 150, ic: '<path d="M3 15.5h3.5v-3H10v-3h3.5v-3H17"/>', t: 'Menor melódica', d: 'Ver, tocar e ouvir a escala sobre os acordes, até acertar.', steps: [
+      { id: 'mel', lv: 3, h: 150, ic: '<path d="M3 15.5h3.5v-3H10v-3h3.5v-3H17"/>', t: 'Menor melódica', d: 'Ver, tocar e ouvir a escala sobre os acordes, até acertar.', steps: [
         { t: 'Ver a escala em um desenho', d: 'Abra Escalas na menor melódica de A e olhe o desenho no braço. Repare nas notas que mudam em relação à menor natural: a 6ª e a 7ª maiores.', tab: 'scales', min: 5, set: function () { S.s.root = 9; S.s.id = 'mel'; S.s.deg = 0; S.s.pos = 0; S.s.anchor = null; S.s.div = true; S.s.auto = true; } },
         { t: 'Tocar a escala de A', d: 'Toque a escala subindo e descendo, uma posição de cada vez, com o metrônomo lento.', tab: 'scales', min: 8, set: function () { S.s.root = 9; S.s.id = 'mel'; } },
         { t: 'Ouvir a cor sobre um acorde', d: 'Em Acorde × escala, escolha um acorde com sétima maior e ouça a escala por cima dele.', tab: 'cs', min: 7, set: function () { S.k.root = 9; } },
         { t: 'Os acordes que nascem dela', d: 'Em Escalas, clique em cada nota da escala, a partir da sexta corda, e veja o acorde de cada grau.', tab: 'scales', min: 6, set: function () { S.s.root = 9; S.s.id = 'mel'; } },
         { t: 'Desafio final: 5 acertos seguidos', d: 'Em Intervalos, acerte cinco seguidos. A etapa fecha sozinha quando a sequência chegar a 5.', tab: 'ear', min: 10, auto: 'ear' }
       ] },
-      { id: 'cad', h: 45, ic: '<path d="M8 14.5V5l8-1.8v9.3"/><circle cx="6" cy="14.5" r="2"/><circle cx="14" cy="12.5" r="2"/>', t: 'Tocar por cima de cadências', d: 'Monte uma progressão, entenda cada acorde e improvise em cima.', steps: [
+      { id: 'cad', lv: 2, h: 45, ic: '<path d="M8 14.5V5l8-1.8v9.3"/><circle cx="6" cy="14.5" r="2"/><circle cx="14" cy="12.5" r="2"/>', t: 'Tocar por cima de cadências', d: 'Monte uma progressão, entenda cada acorde e improvise em cima.', steps: [
         { t: 'Escolha uma cadência', d: 'Comece pela ii–V–I. Aperte Tocar e ouça sem pressa, olhando os acordes passarem.', tab: 'cad', min: 5 },
         { t: 'Veja a função de cada acorde', d: 'Ligue "Cor por função" e identifique tônica, subdominante e dominante na sequência.', tab: 'cad', min: 5 },
         { t: 'Descubra a escala de cada acorde', d: 'Para cada acorde da cadência, veja em Acorde × escala qual escala combina com ele.', tab: 'cs', min: 8 },
         { t: 'Toque por cima', d: 'Volte à cadência, deixe em loop e improvise com a escala de cada acorde. Com um sintetizador, escolha a saída em Saída do som e toque com a bateria dele.', tab: 'cad', min: 12 }
       ] },
-      { id: 'nt', h: 190, ic: '<path d="M3 5.5h14M3 8.5h14M3 11.5h14M3 14.5h14"/><circle cx="9" cy="8.5" r="1.8" fill="currentColor"/>', t: 'Ler a pauta', d: 'Da nota escrita ao lugar dela no braço da guitarra.', steps: [
+      { id: 'ouv', lv: 1, h: 20, ic: '<path d="M6.5 8a3.5 3.5 0 1 1 6.7 1.4c-.7 1.5-2 2-2.3 3.4-.2 1-.9 1.7-1.9 1.7"/><path d="M9 8.2a1.2 1.2 0 1 1 2.1.8"/>', t: 'Ouvir intervalos', d: 'Reconhecer a distância entre duas notas, dos intervalos mais fáceis aos mais difíceis.', steps: [
+        { t: 'Os intervalos mais fáceis', d: 'Em Intervalos, fique no nível Iniciante, subindo. Ouça, escolha e leia as músicas de referência que o site mostra.', tab: 'ear', min: 8 },
+        { t: 'Subindo e descendo', d: 'Troque a direção para "Subindo ou descendo" e suba para o nível Intermediário.', tab: 'ear', min: 8 },
+        { t: 'Desafio: 5 acertos seguidos', d: 'Acerte cinco seguidos em Intervalos. A etapa fecha sozinha.', tab: 'ear', min: 10, auto: 'ear' }
+      ] },
+      { id: 'har', lv: 1, h: 300, ic: '<path d="M3 14.5h3v-4h3.5v-4H13"/><circle cx="15.5" cy="6.5" r="1.6"/>', t: 'Ouvir cadências e função', d: 'Sentir quando um acorde repousa, sai de casa ou pede para voltar, e reconhecer as cadências.', steps: [
+        { t: 'Conhecer as três funções', d: 'Em Cadências, monte I – IV – V – I e ligue "Cor por função". Ouça e repare: a tônica repousa, a subdominante sai de casa, a dominante pede para voltar.', tab: 'cad', min: 6 },
+        { t: 'A função de um acorde', d: 'Em Harmonia, nível 1: ouça o acorde de referência e o acorde escondido. Ele repousa, sai de casa ou pede para voltar?', tab: 'fun', min: 8 },
+        { t: 'Seis acordes, três funções', d: 'No nível 2 entram ii, iii e vi. Perceba que iii e vi também repousam, ii prepara o V.', tab: 'fun', min: 8 },
+        { t: 'Como a frase termina', d: 'No nível 3, diferencie a cadência perfeita, a plagal, a de engano e a meia cadência.', tab: 'fun', min: 10 },
+        { t: 'Desafio: 5 acertos seguidos', d: 'Em Harmonia, acerte cinco seguidos. Use o nível 4 para um desafio maior. A etapa fecha sozinha.', tab: 'fun', min: 10, auto: 'fun' }
+      ] },
+      { id: 'nt', lv: 1, h: 190, ic: '<path d="M3 5.5h14M3 8.5h14M3 11.5h14M3 14.5h14"/><circle cx="9" cy="8.5" r="1.8" fill="currentColor"/>', t: 'Ler a pauta', d: 'Da nota escrita ao lugar dela no braço da guitarra.', steps: [
         { t: 'Notas dentro da pauta', d: 'Em Partitura, leia as notas dentro das cinco linhas e confira onde cada uma fica no braço.', tab: 'nt', min: 8 },
         { t: 'Com linhas suplementares', d: 'Ative as linhas suplementares e continue. Use a cola só quando travar.', tab: 'nt', min: 8 },
         { t: 'Desafio: 5 acertos seguidos', d: 'Acerte cinco seguidos em Partitura. A etapa fecha sozinha.', tab: 'nt', min: 8, auto: 'nt' }
@@ -3811,7 +3825,12 @@ if (typeof module !== 'undefined') {
         var sp = h('span', 'tx', 'Continuar: ' + p.t); sp.appendChild(h('small', '', 'Etapa ' + (i + 1) + ' de ' + p.steps.length + ': ' + p.steps[i].t));
         cont.appendChild(sp); cont.appendChild(btn('Continuar', 'b prim', function () { view = 'road'; go(i); }, 'go'));
       }
-      PL.forEach(function (q) {
+      var LVN = { 1: 'Iniciante', 2: 'Intermediário', 3: 'Avançado' };
+      [1, 2, 3].forEach(function (lv) {
+      var list = PL.filter(function (q) { return (q.lv || 2) === lv; });
+      if (!list.length) return;
+      cards.appendChild(h('h3', 'pl-lv', LVN[lv]));
+      list.forEach(function (q) {
         var c = h('button', 'pl-card'); c.type = 'button'; c.style.setProperty('--h', q.h);
         c.appendChild(ico(q.ic, 22)); c.appendChild(h('b', '', q.t)); c.appendChild(h('span', 'd', q.d));
         var n = done(q).length, mt = h('div', 'mt'); mt.appendChild(mspan(CLK, minutes(q) + ' min')); mt.appendChild(mspan(STP, plural(q.steps.length, 'etapa', 'etapas')));
@@ -3820,6 +3839,7 @@ if (typeof module !== 'undefined') {
         var gb = h('span', 'go'); gb.appendChild(svgI(PIC.go, 16)); c.appendChild(gb);
         c.addEventListener('click', function () { st.id = q.id; if (st.cur[q.id] == null) st.cur[q.id] = 0; save(); view = 'road'; show(); });
         cards.appendChild(c);
+      });
       });
     }
     function renderRoad() {
