@@ -469,7 +469,7 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 
 
 <style>
-.synth{padding:24px 0 72px}
+.synth{padding:88px 0;margin:24px 0;background:linear-gradient(180deg,#E6ECF5 0,#EDEBF6 100%)}
 .synth .box{background:var(--surf);border-radius:28px;box-shadow:var(--shd);padding:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 .synth h2{font-size:clamp(28px,3.4vw,40px)}
 .synth p{color:var(--mut);font-size:17px;margin:16px 0 0}
@@ -487,7 +487,8 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 .flow i{display:inline-block;justify-self:start;margin:14px 0 14px;padding:4px 12px;border-radius:999px;background:#F2F3F5;color:var(--mut);font-style:normal;font-size:13px;line-height:1.3}
 @media (max-width:860px){.synth .box{grid-template-columns:1fr;padding:28px;gap:28px}}
 </style>
-<section class="wrap synth" id="sintetizador">
+<section class="synth" id="sintetizador">
+<div class="wrap">
   <div class="box">
     <div>
       <div class="tag" style="--h:45"><i style="width:10px;height:10px;border-radius:50%;background:oklch(.58 .15 45);display:inline-block"></i>Sintetizador</div>
@@ -509,6 +510,7 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
       <div><b>Você</b><span>Toca a guitarra por cima, no andamento que escolheu.</span></div>
     </div>
   </div>
+</div>
 </section>
 <section class="wrap feat rev" style="--h:262">
   <div class="txt">
