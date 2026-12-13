@@ -1754,6 +1754,17 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   #panel-cad .cad-head .playbtn { grid-area: 1 / 2; min-width: 120px; height: 48px; margin: 0; }
   #panel-cad .cad-board { grid-area: 2 / 1 / 3 / 3; }
   #panel-cad .cad-head .cad-tools { grid-area: 3 / 1 / 4 / 3; margin: 0; }
+  /* ferramentas: uma linha só, mesmo tamanho e tom; "Minhas progressões" vira ícone */
+  #panel-cad .cad-tools { flex-wrap: nowrap; gap: 6px; width: 100%; }
+  #panel-cad .cad-tools .sep { display: none; }
+  #panel-cad .cad-tools .cad-hist { display: inline-flex; gap: 2px; }
+  #panel-cad .cad-tools .b { height: 40px; min-height: 40px; padding: 0 12px; box-shadow: none; background: rgba(var(--ov), .06); border-radius: 12px; font-size: 13.5px; }
+  #panel-cad .cad-tools .b:hover:not(:disabled) { background: rgba(var(--ov), .1); transform: none; }
+  #panel-cad .cad-tools .b.ico { width: 40px; padding: 0; justify-content: center; }
+  #panel-cad .cad-tools .b[aria-pressed="true"] { background: var(--q); color: #fff; box-shadow: 0 3px 10px color-mix(in oklab, var(--q) 38%, transparent); }
+  #panel-cad #cad-fn { margin-left: auto; padding: 0 10px; }
+  #panel-cad #cad-lib { width: 40px; padding: 0; justify-content: center; }
+  #panel-cad #cad-lib > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   #panel-cad .cad-cif { grid-area: 4 / 1 / 5 / 3; }
   #panel-cad .cad-head .cad-now { display: none; }
   #panel-cad .cad-hint { display: none; }
@@ -2164,7 +2175,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
         <span class="fn-key" id="fn-key" hidden><i style="--fh:150"></i>Tônica<i style="--fh:250"></i>Subdominante<i style="--fh:50"></i>Dominante</span>
         <button type="button" class="b tgl ib" id="cad-lp" title="Voltar a tocar tudo" hidden><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9V8a3 3 0 0 1 3-3h5.5M11 3l2.5 2L11 7M15.5 11v1a3 3 0 0 1-3 3H7M9 17l-2.5-2L9 13"/></svg><span>Trecho</span></button>
         <span class="cad-hist"><button type="button" class="b tgl ib" id="cad-undo" title="Desfazer (Ctrl+Z)" aria-label="Desfazer" disabled><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5 4 8.5 7.5 12"/><path d="M4 8.5h7a4.5 4.5 0 0 1 0 9H8"/></svg><span>Desfazer</span></button><button type="button" class="b tgl ib" id="cad-redo" title="Refazer (Ctrl+Shift+Z)" aria-label="Refazer" disabled><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 5 16 8.5 12.5 12"/><path d="M16 8.5H9a4.5 4.5 0 0 0 0 9h3"/></svg><span>Refazer</span></button></span>
-        <span class="libw"><button type="button" class="b tgl ib" id="cad-lib" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.200l2.200 4.600 5 .7-3.600 3.500.9 5-4.500-2.400-4.500 2.400.9-5L2.800 8.500l5-.7L10 3.200Z"/></svg><span>Minhas progressões</span></button>
+        <span class="libw"><button type="button" class="b tgl ib" id="cad-lib" aria-label="Minhas progressões" title="Minhas progressões" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.200l2.200 4.600 5 .7-3.600 3.500.9 5-4.500-2.400-4.500 2.400.9-5L2.800 8.500l5-.7L10 3.200Z"/></svg><span>Minhas progressões</span></button>
           <div class="libpop" id="lib-pop" role="dialog" aria-label="Minhas progressões" hidden>
             <div class="lib-save"><input type="text" id="lib-name" maxlength="40" placeholder="Nome da progressão" aria-label="Nome da progressão"><button type="button" class="b prim" id="lib-save">Salvar</button></div>
             <ul class="lib-list" id="lib-list"></ul>
