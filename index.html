@@ -86,6 +86,16 @@ h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.12}
 /* ponta do índice: acompanha o item atual, mesma superfície do cartão */
 .rail .ptr{position:absolute;right:-11px;top:0;width:12px;height:22px;margin-top:-11px;pointer-events:none;transform:translate3d(0,0,0);transition:transform .3s cubic-bezier(.16,1,.3,1);filter:drop-shadow(0 4px 8px #15171B1f)}
 .rail .ptr svg{display:block;width:12px;height:22px}
+/* índice compacto: só a bola; o rótulo aparece no tooltip */
+.rail{padding:22px 18px}
+.rail a{gap:0;font-size:0;padding:0}
+.rail a.now{background:none;margin-left:0;padding-left:0;gap:0;color:transparent}
+.rail a.now::before{margin-left:-9.5px}
+.rail a.now::after{left:-16.5px}
+.rail .party{display:none}
+.rail li{position:relative}
+.rail li::after{content:attr(data-l);position:absolute;left:calc(100% + 16px);top:50%;transform:translate(-4px,-50%);padding:7px 12px;border-radius:999px;background:#15171B;color:#fff;font-size:13px;font-weight:500;letter-spacing:-.005em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s cubic-bezier(.16,1,.3,1),transform .15s cubic-bezier(.16,1,.3,1)}
+.rail li:hover::after,.rail li:focus-within::after{opacity:1;transform:translate(0,-50%)}
 </style>
 <style>
 .demo .view{position:relative;background:var(--bg);border-radius:14px;overflow:hidden}
@@ -812,21 +822,21 @@ footer b{font-weight:500;color:var(--ink)}
 
 <div class="pbar" id="pbar" aria-hidden="true"></div>
 <nav class="rail" aria-label="Seções da página"><ol>
-<li><a class="home" href="#top">Início</a></li>
-<li><a href="#plano">Plano</a></li>
-<li><a href="#clique-na-nota">Notas</a></li>
-<li><a href="#dicionario">Dicionário</a></li>
-<li><a href="#escalas">Escalas</a></li>
-<li><a href="#cadencias">Cadências</a></li>
-<li><a href="#ritmos">Ritmos</a></li>
-<li><a href="#pauta">Pauta</a></li>
-<li><a href="#intervalos">Intervalos</a></li>
-<li><a href="#interacoes">Interações</a></li>
-<li><a href="#som">Som</a></li>
-<li><a href="#sintetizador">Sintetizador</a></li>
-<li><a href="#aparencia">Aparência</a></li>
-<li><a href="#ferramentas">Ferramentas</a></li>
-<li><a href="#fim"><span>Começar<span class="party" aria-hidden="true"> 🎉</span></span></a></li>
+<li data-l="Início"><a class="home" href="#top">Início</a></li>
+<li data-l="Plano"><a href="#plano">Plano</a></li>
+<li data-l="Notas"><a href="#clique-na-nota">Notas</a></li>
+<li data-l="Dicionário"><a href="#dicionario">Dicionário</a></li>
+<li data-l="Escalas"><a href="#escalas">Escalas</a></li>
+<li data-l="Cadências"><a href="#cadencias">Cadências</a></li>
+<li data-l="Ritmos"><a href="#ritmos">Ritmos</a></li>
+<li data-l="Pauta"><a href="#pauta">Pauta</a></li>
+<li data-l="Intervalos"><a href="#intervalos">Intervalos</a></li>
+<li data-l="Interações"><a href="#interacoes">Interações</a></li>
+<li data-l="Som"><a href="#som">Som</a></li>
+<li data-l="Sintetizador"><a href="#sintetizador">Sintetizador</a></li>
+<li data-l="Aparência"><a href="#aparencia">Aparência</a></li>
+<li data-l="Ferramentas"><a href="#ferramentas">Ferramentas</a></li>
+<li data-l="Começar 🎉"><a href="#fim"><span>Começar<span class="party" aria-hidden="true"> 🎉</span></span></a></li>
 </ol>
 <span class="ptr" aria-hidden="true"><svg viewBox="0 0 12 22"><path d="M0 0C3 0 6.4 8.1 8.5 9.9Q11.6 11 8.5 12.1C6.4 13.9 3 22 0 22Z" fill="rgba(255,255,255,.9)"/></svg></span></nav>
 <a class="totop" href="#top" aria-label="Voltar ao topo"><svg class="ring" viewBox="0 0 46 46" aria-hidden="true"><circle class="bg" cx="23" cy="23" r="21" pathLength="100"/><circle class="fg" cx="23" cy="23" r="21" pathLength="100"/></svg><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
