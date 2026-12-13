@@ -1665,6 +1665,9 @@ html[data-theme="dark"] .pl-step.done .n { background: oklch(0.38 0.09 155); col
 .pl-step h3 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -.01em; padding-top: 3px; }
 .pl-step.done h3 { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(var(--ov), .3); }
 .pl-step p { margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; max-width: 62ch; }
+button.b .bi { flex: none; margin-right: 8px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+button.b.ok .bi { color: oklch(0.52 0.15 155); }
+html[data-theme="dark"] button.b.ok .bi { color: oklch(0.78 0.15 155); }
 .pl-step .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .pl-step .meta { font-size: 13px; color: var(--muted); white-space: nowrap; padding-top: 5px; }
 .pl-step .jump { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
@@ -1927,7 +1930,7 @@ html[data-theme="dark"] .pl-step.done .n { background: oklch(0.38 0.09 155); col
       <p class="pl-sub">Escolha um caminho. Cada etapa leva você a uma ferramenta do Fretta e dura poucos minutos. Seu progresso fica salvo neste navegador.</p>
       <div id="pl-cont" class="pl-cont" hidden></div>
       <div class="pl-cards" id="pl-cards"></div>
-      <div class="pl-foot"><button type="button" class="b" id="pl-free">Explorar sem plano</button><a class="pl-about" href="../">Conheça o Fretta: ver a apresentação</a></div>
+      <div class="pl-foot"><button type="button" class="b" id="pl-free"><svg class="bi" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m12.8 7.2-1.6 4-4 1.6 1.6-4z"/></svg>Explorar sem plano</button><a class="pl-about" href="../">Conheça o Fretta: ver a apresentação</a></div>
     </div>
     <div id="pl-road" hidden></div>
   </section>
@@ -3626,7 +3629,19 @@ if (typeof module !== 'undefined') {
     function next(p, from) { for (var k = 0; k < p.steps.length; k++) { var i = (from + k) % p.steps.length; if (!isDone(p, i)) return i; } return -1; }
     function minutes(p) { return p.steps.reduce(function (a, s) { return a + s.min; }, 0); }
     function h(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-    function btn(txt, cls, fn) { var b = h('button', cls || 'b', txt); b.type = 'button'; b.addEventListener('click', fn); return b; }
+    var PIC = {
+      go: '<path d="M4 10h11M11 5.5 15.5 10 11 14.5"/>',
+      check: '<path d="m4.5 10.5 3.5 3.5 7.5-8"/>',
+      back: '<path d="M12.5 4.5 7 10l5.5 5.5"/>',
+      redo: '<path d="M15.5 9A5.5 5.5 0 1 0 14 13.5M15.5 4.5V9H11"/>',
+      list: '<path d="M7.5 5.5h8M7.5 10h8M7.5 14.5h8M4.5 5.5h.01M4.5 10h.01M4.5 14.5h.01"/>',
+      grid: '<rect x="4" y="4" width="5" height="5" rx="1.2"/><rect x="11" y="4" width="5" height="5" rx="1.2"/><rect x="4" y="11" width="5" height="5" rx="1.2"/><rect x="11" y="11" width="5" height="5" rx="1.2"/>'
+    };
+    function btn(txt, cls, fn, ic) {
+      var b = h('button', cls || 'b'); b.type = 'button';
+      if (ic && PIC[ic]) { var sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('viewBox', '0 0 20 20'); sv.setAttribute('width', '16'); sv.setAttribute('height', '16'); sv.setAttribute('aria-hidden', 'true'); sv.setAttribute('class', 'bi bi-' + ic); sv.innerHTML = PIC[ic]; b.appendChild(sv); }
+      b.appendChild(document.createTextNode(txt)); b.addEventListener('click', fn); return b;
+    }
     function meter(n, tot) { var m = h('div', 'pl-meter'); var i = h('i'); i.style.width = (tot ? n / tot * 100 : 0) + '%'; m.appendChild(i); return m; }
     function plural(n, a, b) { return n + ' ' + (n === 1 ? a : b); }
 
@@ -3636,7 +3651,7 @@ if (typeof module !== 'undefined') {
       cont.hidden = !(p && i >= 0);
       if (p && i >= 0) {
         var sp = h('span', '', 'Continuar: ' + p.t); sp.appendChild(h('small', '', 'Etapa ' + (i + 1) + ' de ' + p.steps.length + ': ' + p.steps[i].t));
-        cont.appendChild(sp); cont.appendChild(btn('Continuar', 'b prim', function () { view = 'road'; go(i); }));
+        cont.appendChild(sp); cont.appendChild(btn('Continuar', 'b prim', function () { view = 'road'; go(i); }, 'go'));
       }
       PL.forEach(function (q) {
         var c = h('button', 'pl-card'); c.type = 'button'; c.style.setProperty('--h', q.h);
@@ -3651,7 +3666,7 @@ if (typeof module !== 'undefined') {
       var box = $('pl-road'), p = byId(st.id); box.textContent = '';
       if (!p) { view = 'home'; show(); return; }
       var ci = next(p, st.cur[p.id] || 0), nd = done(p).length;
-      box.appendChild(btn('‹ Todos os planos', 'b pl-back', function () { view = 'home'; show(); }));
+      box.appendChild(btn('Todos os planos', 'b pl-back', function () { view = 'home'; show(); }, 'back'));
       box.appendChild(h('h2', 'pl-h', p.t)); box.appendChild(h('p', 'pl-sub', p.d));
       var pr = h('div', 'pl-prog'); pr.appendChild(h('small', '', nd + ' de ' + p.steps.length + ' etapas · ' + minutes(p) + ' min no total')); pr.appendChild(meter(nd, p.steps.length)); box.appendChild(pr);
       var ol = h('ol', 'pl-steps');
@@ -3662,9 +3677,9 @@ if (typeof module !== 'undefined') {
         if (cur || dn === false && i === ci) { body.appendChild(h('p', '', s.d)); }
         if (cur) {
           var ac = h('div', 'acts');
-          ac.appendChild(btn('Ir para ' + TABN[s.tab], 'b prim', function () { go(i); }));
-          if (!s.auto) ac.appendChild(btn('Marcar como feita', 'b', function () { finish(i); }));
-          else ac.appendChild(btn('Marcar como feita', 'b', function () { finish(i); }));
+          ac.appendChild(btn('Ir para ' + TABN[s.tab], 'b prim', function () { go(i); }, 'go'));
+          if (!s.auto) ac.appendChild(btn('Marcar como feita', 'b ok', function () { finish(i); }, 'check'));
+          else ac.appendChild(btn('Marcar como feita', 'b ok', function () { finish(i); }, 'check'));
           body.appendChild(ac);
         } else if (!dn) {
           var jb = h('button', 'jump'); jb.type = 'button'; jb.setAttribute('aria-label', 'Fazer esta etapa agora: ' + s.t);
@@ -3679,8 +3694,8 @@ if (typeof module !== 'undefined') {
       if (ci < 0) {
         var en = h('div', 'pl-end'); en.appendChild(h('b', '', 'Plano concluído. ')); en.appendChild(document.createTextNode('Escolha outro caminho ou volte a explorar o Fretta.'));
         en.appendChild(document.createElement('br')); var row = h('div', 'acts'); row.style.marginTop = '12px';
-        row.appendChild(btn('Escolher outro plano', 'b prim', function () { view = 'home'; show(); }));
-        row.appendChild(btn('Refazer este plano', 'b', function () { st.done[p.id] = []; st.cur[p.id] = 0; save(); show(); }));
+        row.appendChild(btn('Escolher outro plano', 'b prim', function () { view = 'home'; show(); }, 'grid'));
+        row.appendChild(btn('Refazer este plano', 'b', function () { st.done[p.id] = []; st.cur[p.id] = 0; save(); show(); }, 'redo'));
         en.appendChild(row); box.appendChild(en);
       }
     }
@@ -3692,8 +3707,8 @@ if (typeof module !== 'undefined') {
       tx.appendChild(document.createTextNode(i >= 0 ? ' · etapa ' + (i + 1) + ' de ' + p.steps.length + ': ' + p.steps[i].t : ''));
       if (note) tx.appendChild(document.createTextNode(' ' + note));
       bar.appendChild(tx);
-      if (i >= 0) bar.appendChild(btn('Marcar como feita', 'b prim', function () { finish(i); }));
-      bar.appendChild(btn('Roteiro', 'b', function () { view = 'road'; setTab('plan'); }));
+      if (i >= 0) bar.appendChild(btn('Marcar como feita', 'b prim', function () { finish(i); }, 'check'));
+      bar.appendChild(btn('Roteiro', 'b', function () { view = 'road'; setTab('plan'); }, 'list'));
     }
     function show() { if (view === 'road') { $('pl-home').hidden = true; $('pl-road').hidden = false; renderRoad(); } else { $('pl-road').hidden = true; $('pl-home').hidden = false; renderHome(); } renderBar(); }
     function go(i) {
