@@ -34,25 +34,25 @@ h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.12}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 /* índice lateral + voltar ao topo */
-.rail{position:fixed;left:28px;top:50%;z-index:40;display:none;padding:14px 16px 14px 14px;border-radius:22px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 2px #15171B14,0 18px 40px -18px #15171B66;opacity:0;visibility:hidden;transform:translate(calc(-100% - 60px),-50%);transition:transform .7s cubic-bezier(.22,.8,.24,1),opacity .5s ease,visibility 0s linear .7s}
-.rail.on{opacity:1;visibility:visible;transform:translate(0,-50%);transition:transform .7s cubic-bezier(.22,.8,.24,1),opacity .5s ease,visibility 0s}
+.rail{position:fixed;left:28px;top:50%;z-index:40;display:none;padding:14px 16px 14px 14px;border-radius:22px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 2px #15171B14,0 18px 40px -18px #15171B66;opacity:0;visibility:hidden;transform:translate(calc(-100% - 60px),-50%);transition:transform .2s cubic-bezier(.7,0,.84,0),opacity .2s cubic-bezier(.7,0,.84,0),visibility 0s linear .2s}
+.rail.on{opacity:1;visibility:visible;transform:translate(0,-50%);transition:transform .3s cubic-bezier(.16,1,.3,1),opacity .2s cubic-bezier(.16,1,.3,1),visibility 0s}
 @media (min-width:1440px){.rail{display:block}}
-@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.7);opacity:0}}
 .rail ol{list-style:none;margin:0;padding:0;position:relative}
 .rail ol::before,.rail ol::after{content:"";position:absolute;left:5px;top:15px;bottom:15px;width:1px}
 .rail ol::before{background:#15171B1f}
-.rail ol::after{background:#1E3A8A;transform-origin:0 0;transform:scaleY(var(--p,0));transition:transform .35s linear}
+.rail ol::after{background:#1E3A8A;transform-origin:0 0;transform:scaleY(var(--p,0));transition:transform .3s linear}
 .rail a{position:relative;display:flex;align-items:center;gap:12px;height:30px;padding:0 12px 0 0;border-radius:999px;text-decoration:none;color:#15171B80;font-size:13.5px;font-weight:500;letter-spacing:-.005em;white-space:nowrap;transition:color .3s,background .3s}
 .rail a::before{content:"";position:relative;flex:none;box-sizing:border-box;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px #15171B3d;transition:background .3s,box-shadow .3s,transform .3s}
 .rail a.done{color:#15171B99}
 .rail a.done::before{background:#1E3A8A;box-shadow:none}
+.rail a.home::before,.rail a.home.done::before{background:oklch(.6 .15 45);box-shadow:none}
+.rail a.home.now::before{background:oklch(.6 .15 45);box-shadow:0 0 0 3px #fff}
 .rail a.now{color:#15171B;font-weight:600;background:#E6EEFA;margin-left:-6px;padding-left:6px}
 .rail a.now::before{background:#1E3A8A;box-shadow:0 0 0 3px #fff}
-.rail a.now::after{content:"";position:absolute;left:6px;top:50%;box-sizing:border-box;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;border:1.5px solid #1E3A8A;opacity:0;animation:pulse 2.4s ease-out infinite;pointer-events:none}
 .rail a:hover{color:#15171B;background:#F1F5FB}
 .rail a:hover::before{transform:scale(1.25)}
 .rail a:focus-visible{outline:2px solid #3B6BD6;outline-offset:4px;border-radius:6px}
-.totop{position:fixed;right:22px;bottom:22px;z-index:45;width:46px;height:46px;border-radius:50%;background:#fff;color:#15171B;display:grid;place-items:center;text-decoration:none;box-shadow:0 1px 2px #15171B14,0 12px 28px -10px #15171B4d;opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .35s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.totop{position:fixed;right:22px;bottom:22px;z-index:45;width:46px;height:46px;border-radius:50%;background:#fff;color:#15171B;display:grid;place-items:center;text-decoration:none;box-shadow:0 1px 2px #15171B14,0 12px 28px -10px #15171B4d;opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .3s cubic-bezier(.16,1,.3,1),transform .3s cubic-bezier(.16,1,.3,1)}
 .totop.on{opacity:1;transform:none;pointer-events:auto}
 .totop:hover{transform:translateY(-2px)}
 .totop:focus-visible{outline:2px solid #3B6BD6;outline-offset:3px}
@@ -61,7 +61,17 @@ h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.12}
 .totop .ring .bg{stroke:#15171B1a}
 .totop .ring .fg{stroke:#1E3A8A;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p,0) * 100);transition:stroke-dashoffset .3s linear}
 .totop .ar{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media (prefers-reduced-motion:reduce){.rail,.rail ol::after,.rail a,.rail a::before,.rail a.now::after,.totop,.totop .ring .fg{animation:none!important;transition:none!important}.rail.on{transform:translate(0,-50%)}}
+@media (prefers-reduced-motion:reduce){.rail,.rail ol::after,.rail a,.rail a::before,.totop,.totop .ring .fg{animation:none!important;transition:none!important}.rail.on{transform:translate(0,-50%)}}
+
+/* balão de conversa: entra pela direita na seção Interações e desce com a leitura */
+.bub{position:fixed;right:28px;top:22vh;z-index:39;display:none;transform:translate3d(0,calc(var(--t,0) * 55vh),0)}
+@media (min-width:1280px){.bub{display:block}}
+.bub .b{position:relative;width:max-content;max-width:230px;padding:14px 18px 15px;border-radius:20px;background:#15171B;color:#fff;box-shadow:0 18px 40px -18px #15171B80;transform:translate3d(calc(100% + 56px),0,0);opacity:0;visibility:hidden;transition:transform .2s cubic-bezier(.7,0,.84,0),opacity .2s cubic-bezier(.7,0,.84,0),visibility 0s linear .2s}
+.b.on{transform:none;opacity:1;visibility:visible;transition:transform .3s cubic-bezier(.16,1,.3,1),opacity .2s cubic-bezier(.16,1,.3,1),visibility 0s}
+.bub .b::before{content:"";position:absolute;left:-6px;top:24px;width:12px;height:12px;background:#15171B;border-radius:3px;transform:rotate(45deg)}
+.bub strong{display:block;font-size:14px;font-weight:600;letter-spacing:-.01em}
+.bub small{display:block;margin-top:4px;font-size:12.5px;line-height:1.4;color:#ffffffb3}
+@media (prefers-reduced-motion:reduce){.bub .b,.b.on{transition:none!important}}
 </style>
 <style>
 .demo .view{position:relative;background:var(--bg);border-radius:14px;overflow:hidden}
@@ -788,7 +798,7 @@ footer b{font-weight:500;color:var(--ink)}
 
 <div class="pbar" id="pbar" aria-hidden="true"></div>
 <nav class="rail" aria-label="Seções da página"><ol>
-<li><a href="#top">Início</a></li>
+<li><a class="home" href="#top">Início</a></li>
 <li><a href="#plano">Plano</a></li>
 <li><a href="#clique-na-nota">Notas</a></li>
 <li><a href="#dicionario">Dicionário</a></li>
@@ -804,6 +814,7 @@ footer b{font-weight:500;color:var(--ink)}
 <li><a href="#ferramentas">Ferramentas</a></li>
 <li><a href="#fim">Começar</a></li>
 </ol></nav>
+<div class="bub" aria-hidden="true"><div class="b"><strong>Interações</strong><small>Experimente direto aqui.</small></div></div>
 <a class="totop" href="#top" aria-label="Voltar ao topo"><svg class="ring" viewBox="0 0 46 46" aria-hidden="true"><circle class="bg" cx="23" cy="23" r="21" pathLength="100"/><circle class="fg" cx="23" cy="23" r="21" pathLength="100"/></svg><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
 
 <script>
@@ -1032,6 +1043,8 @@ addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(o
     if(top) top.classList.toggle('on', y>600);
     var pl=document.getElementById('plano');
     if(pl){ var r=pl.getBoundingClientRect(); rail.classList.toggle('on', r.top<innerHeight*0.5); }
+    var ia=document.getElementById('interacoes'), bub=document.querySelector('.bub');
+    if(ia&&bub){ var q=ia.getBoundingClientRect(); var inI=q.top<innerHeight*0.5 && q.bottom>innerHeight*0.5; var t=Math.max(0,Math.min(1,(innerHeight*0.5-q.top)/Math.max(q.height,1))); bub.style.setProperty('--t',t.toFixed(4)); bub.querySelector('.b').classList.toggle('on',inI); }
   }
   function req(){ if(!ticking){ ticking=true; requestAnimationFrame(upd); } }
   addEventListener('scroll',req,{passive:true});
