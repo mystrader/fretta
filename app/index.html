@@ -1640,13 +1640,13 @@ body[data-tab="plan"] .stage, body[data-tab="plan"] .legend, body[data-tab="plan
 .pl-ic { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 14px; background: color-mix(in oklab, oklch(.62 .15 var(--h)) 16%, var(--surf)); color: oklch(.5 .15 var(--h)); }
 html[data-theme="dark"] .pl-ic { color: oklch(.82 .12 var(--h)); }
 .pl-ic svg, .pl-card .mt svg, .pl-step .meta svg, .pl-card .go svg, .pl-step .n svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.pl-cont { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; padding: 14px 18px 14px 14px; border-radius: 20px; background: color-mix(in oklab, oklch(.62 .15 var(--h)) 9%, var(--surf)); }
+.pl-cont { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; padding: 14px 18px 14px 14px; border-radius: 20px; background: var(--surf); box-shadow: 0 1px 2px rgba(var(--ov),.05), 0 12px 28px -22px rgba(var(--ov),.35); }
 .pl-cont .tx { font-size: 16px; font-weight: 500; letter-spacing: -.01em; }
 .pl-cont .tx small { display: block; color: var(--muted); font-size: 13.5px; font-weight: 400; margin-top: 2px; }
 .pl-cont .b { margin-left: auto; }
 .pl-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 16px; }
-.pl-card { position: relative; text-align: left; border: 0; border-radius: 22px; padding: 20px 20px 18px; cursor: pointer; font: inherit; color: var(--ink); display: flex; flex-direction: column; gap: 6px; background: color-mix(in oklab, oklch(.62 .15 var(--h)) 7%, var(--surf)); transition: transform .2s, background .2s, box-shadow .2s; }
-.pl-card:hover { transform: translateY(-3px); background: color-mix(in oklab, oklch(.62 .15 var(--h)) 11%, var(--surf)); box-shadow: 0 16px 30px -20px oklch(.45 .12 var(--h) / .55); }
+.pl-card { position: relative; text-align: left; border: 0; border-radius: 22px; padding: 20px 20px 18px; cursor: pointer; font: inherit; color: var(--ink); display: flex; flex-direction: column; gap: 6px; background: var(--surf); box-shadow: 0 1px 2px rgba(var(--ov),.05), 0 12px 28px -22px rgba(var(--ov),.35); transition: transform .2s, box-shadow .2s; }
+.pl-card:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(var(--ov),.05), 0 22px 40px -24px rgba(var(--ov),.45); }
 .pl-card .pl-ic { margin-bottom: 12px; }
 .pl-card b { font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
 .pl-card .d { color: var(--muted); font-size: 14.5px; line-height: 1.5; }
