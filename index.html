@@ -509,8 +509,6 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 .train{padding:72px 0}
 .train h2{font-size:clamp(28px,3.4vw,40px)}
 .train p{color:var(--mut);font-size:17px;max-width:56ch;margin:16px 0 0}
-.train ul{list-style:none;margin:32px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.train li{background:var(--surf);border-radius:999px;padding:11px 20px;font-weight:500;box-shadow:0 1px 2px #15171B14,0 2px 6px #15171B0A}
 </style>
 <style>
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:36px 0 8px}
@@ -551,6 +549,21 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 .tun .cords button[aria-pressed="true"] small{color:#ffffffb0}
 @media (max-width:860px){.tools{grid-template-columns:1fr}.met .arm{display:none}}
 </style>
+<style>
+.train{padding:72px 0 24px}
+.close{position:relative;isolation:isolate;margin-top:24px;padding-top:34px;min-height:calc(56.25vw - 120px);display:flex;flex-direction:column;background:#1B120B url(assets/background/footer.webp) center -120px/100% auto no-repeat}
+.close::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#fff 0,#fff0 14%,#fff0 62%,#1B120B 100%)}
+.pills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.pills li{background:#ffffffd9;backdrop-filter:blur(6px);border-radius:999px;padding:11px 20px;font-weight:500;box-shadow:0 1px 2px #15171B26,0 6px 18px #15171B1F}
+.close .end{margin-top:auto;padding:0 0 28px;color:#fff;text-shadow:0 2px 18px #000a}
+.close .end h2{color:#fff;font-size:clamp(30px,4vw,48px);max-width:26ch}
+.close .end p{color:#F3E9DC;opacity:.92}
+.close .end .btn{background:#15110D;color:#fff;box-shadow:0 0 0 1px #E1B46A99,0 8px 30px #000a;text-shadow:none}
+.close .end .btn:hover{box-shadow:0 0 0 1px #E1B46A,0 8px 36px #E1B46A55}
+.close footer{color:#E9DCC9;padding:12px 0 48px;text-shadow:0 1px 10px #000b}
+.close footer b{color:#fff}
+@media (max-width:860px){.close{background-size:auto 100%;background-position:60% 0;min-height:640px}}
+</style>
 <section class="wrap train">
   <div class="tag"><i style="width:10px;height:10px;border-radius:50%;background:oklch(.58 .15 25);display:inline-block"></i>Treino</div>
   <h2>Além do estudo, ferramentas para o dia a dia.</h2>
@@ -574,9 +587,6 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
       <div class="cords" id="t-c" role="group" aria-label="Cordas"></div>
     </div>
   </div>
-  <ul>
-    <li>Ritmos</li><li>Intervalos</li><li>Capotraste</li><li>Cadências</li><li>Montador</li><li>Partitura</li>
-  </ul>
 </section>
 
 </main>
@@ -589,15 +599,22 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 footer{padding:40px 0 56px;text-align:center;color:var(--mut);font-size:13.5px}
 footer b{font-weight:500;color:var(--ink)}
 </style>
-<section class="wrap end">
-  <h2>Abra o braço e comece a tocar.</h2>
-  <p>O Fretta roda no navegador, sem cadastro nem instalação.</p>
-  <a class="btn ink" href="app/">Abrir o Fretta</a>
-</section>
-<footer class="wrap">
+<div class="close" id="fim">
+  <div class="wrap">
+    <ul class="pills">
+      <li>Ritmos</li><li>Intervalos</li><li>Capotraste</li><li>Cadências</li><li>Montador</li><li>Partitura</li>
+    </ul>
+  </div>
+  <section class="wrap end">
+    <h2>Pegue o violão e comece por aqui.</h2>
+    <p>O Fretta roda no navegador, sem cadastro nem instalação.</p>
+    <a class="btn ink" href="app/">Abrir o Fretta</a>
+  </section>
+  <footer class="wrap">
   <div><b>Fretta</b> · Em desenvolvimento: novidades chegam sempre e algo pode falhar por aqui.</div>
   <div style="margin-top:6px">Criado por Marcus Cunha</div>
 </footer>
+</div>
 
 <div class="pbar" id="pbar" aria-hidden="true"></div>
 <script>
