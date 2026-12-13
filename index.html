@@ -408,6 +408,12 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 .micro li{grid-column:span 2}
 .micro li:nth-child(n+4){grid-column:span 3}
 .micro li b{font-size:17.5px}
+.micro li{display:flex;flex-direction:column}
+.micro .where{margin-top:auto;padding-top:12px;font-size:13px;font-weight:500;color:oklch(.5 .13 45);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.micro .where::before{content:"";width:7px;height:7px;border-radius:50%;background:oklch(.62 .15 45)}
+.micro .where small{font-size:13px;color:var(--mut);font-weight:400}
+.micro .where:hover{text-decoration:underline}
+.micro .lnk{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .micro .head p{max-width:52ch}
 .micro .head{max-width:620px}
 .micro h2{font-size:clamp(28px,3.4vw,40px)}
@@ -424,15 +430,15 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
   <div class="head">
     <div class="tag" style="--h:45"><i style="width:10px;height:10px;border-radius:50%;background:oklch(.58 .15 45);display:inline-block"></i>Pequenos gestos</div>
     <h2>Feito para as mãos de quem toca.</h2>
-    <p>As pequenas interações poupam o caminho entre a ideia e o som. Em vez de abrir menus, você age direto sobre o acorde.</p>
+    <p>As pequenas interações poupam o caminho entre a ideia e o som. Em vez de abrir menus, você age direto sobre o acorde. Todos estes gestos estão na tela de <a href="#cadencias" class="lnk">Cadências</a>, no menu Treino.</p>
   </div>
   <div class="grid">
     <ol>
-      <li><b>Botão direito num acorde</b><span>Veja o que combina: resolve na tônica, cadência de engano, substituto de trítono, com tensão.</span></li>
-      <li><b>Arraste e estique</b><span>Mude um acorde de posição ou alongue a duração pela borda.</span></li>
-      <li><b>Clique no número do compasso</b><span>Repita só aquele trecho, em loop, até ficar bom.</span></li>
-      <li><b>Barra de espaço</b><span>Toca a partir do acorde selecionado.</span></li>
-      <li><b>Humanizar e suingue</b><span>Tempo e dinâmica menos quadrados, para soar como gente tocando.</span></li>
+      <li><b>Botão direito num acorde</b><span>Veja o que combina: resolve na tônica, cadência de engano, substituto de trítono, com tensão.</span><a class="where" href="#cadencias">Em Cadências<small> · menu Treino</small></a></li>
+      <li><b>Arraste e estique</b><span>Mude um acorde de posição ou alongue a duração pela borda.</span><a class="where" href="#cadencias">Em Cadências<small> · menu Treino</small></a></li>
+      <li><b>Clique no número do compasso</b><span>Repita só aquele trecho, em loop, até ficar bom.</span><a class="where" href="#cadencias">Em Cadências<small> · menu Treino</small></a></li>
+      <li><b>Barra de espaço</b><span>Toca a partir do acorde selecionado.</span><a class="where" href="#cadencias">Em Cadências<small> · menu Treino</small></a></li>
+      <li><b>Humanizar e suingue</b><span>Tempo e dinâmica menos quadrados, para soar como gente tocando.</span><a class="where" href="#cadencias">Em Cadências<small> · menu Treino</small></a></li>
     </ol>
   </div>
 </div>
