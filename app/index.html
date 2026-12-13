@@ -1833,11 +1833,11 @@ html[data-theme="dark"] .pl-toast .mi { color: oklch(.82 .12 var(--h)); }
 .pl-band { --t: 8%; padding: 16px 16px 18px; border-radius: 26px; background: color-mix(in oklab, oklch(.66 .12 var(--lh)) var(--t), transparent); }
 .pl-band[data-lv="2"] { --t: 11%; } .pl-band[data-lv="3"] { --t: 14%; }
 .pl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 12px; }
-.pl-band .pl-lv { margin: 2px 4px 0; }
-.pl-lv { color: oklch(.42 .12 var(--lh, 250)); font-weight: 600; font-size: 14px; letter-spacing: -.005em; }
+.pl-band .pl-lv { margin: 0 4px; }
+.pl-lv { color: oklch(.38 .13 var(--lh, 250)); font-weight: 600; font-size: 18px; line-height: 1.2; letter-spacing: -.015em; gap: 10px; }
 html[data-theme="dark"] .pl-lv { color: oklch(.84 .09 var(--lh, 250)); }
-.pl-lv .lvi { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: color-mix(in oklab, oklch(.62 .14 var(--lh, 250)) 20%, var(--surf)); }
-.pl-lv .lvi svg { stroke-width: 2.2; }
+.pl-lv .lvi { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: color-mix(in oklab, oklch(.62 .14 var(--lh, 250)) 20%, var(--surf)); }
+.pl-lv .lvi svg { stroke-width: 2.2; width: 18px; height: 18px; }
 .pl-band .pl-card { box-shadow: 0 1px 2px rgba(var(--ov),.04), 0 10px 24px -20px rgba(var(--ov),.4); }
 @media (max-width: 640px) { .pl-band { padding: 14px 12px 14px; border-radius: 22px; } .pl-act .b { flex: 1 1 100%; justify-content: center; } }
 .pl-from { display: block; margin-bottom: 2px; font-size: 12.5px; color: oklch(.5 .13 var(--h)); }
@@ -2371,7 +2371,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-13">13/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #233</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-13">13/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #234</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -3923,7 +3923,107 @@ if (typeof module !== 'undefined') {
         { t: 'Desafio: 5 acertos seguidos', d: 'Acerte cinco seguidos em Partitura. A etapa fecha sozinha.', tab: 'nt', min: 8, auto: 'nt' }
       ] }
     ];
-    var TABN = { scales: 'Escalas', cs: 'Acorde × escala', cad: 'Cadências', fun: 'Harmonia', ear: 'Intervalos', nt: 'Partitura', chords: 'Acordes', inv: 'Inversões' };
+    /* mais planos: acordes, escalas, modos, inversões, harmonia e ritmo */
+    function fS(r, id, pos) { return function () { S.s.root = r; S.s.id = id; S.s.deg = 0; S.s.pos = pos || 0; S.s.anchor = null; S.s.div = true; S.s.auto = true; }; }
+    function fC(q, r) { return function () { S.c.root = r || 0; S.c.q = q; S.c.shape = 'auto'; }; }
+    function fI(q, inv, set) { return function () { S.i.root = 0; S.i.q = q; S.i.inv = inv; S.i.set = set || 0; S.i.focus = null; }; }
+    function fD(q, vf) { return function () { S.d.root = 0; S.d.q = q; S.d.vf = vf; }; }
+    function fP(id, rhythm) { return function () { S.p.id = id; var pb = typeof PROG_BY_ID !== 'undefined' && PROG_BY_ID[id]; if (pb) S.p.grp = pb.grp; S.p.step = 0; if (rhythm) S.p.rhythm = rhythm; }; }
+    var MORE = [
+      { id: 'caged', lv: 1, cat: 'Acordes', h: 262, ic: '<path d="M6 3v14M10 3v14M14 3v14M4 7h12M4 12h12"/>', t: 'Acordes abertos e formas CAGED', d: 'Dos acordes de primeira posição às cinco formas que cobrem o braço todo.', steps: [
+        { t: 'Os acordes abertos', d: 'Em Acordes, veja C maior e toque devagar, corda por corda. Depois repita com A, G, E e D.', tab: 'chords', min: 8, set: fC('maj', 0) },
+        { t: 'As cinco formas', d: 'Escolha "Todas" e veja o mesmo acorde nas formas C, A, G, E e D, espalhadas pelo braço.', tab: 'chords', min: 7, set: function () { S.c.root = 0; S.c.q = 'maj'; S.c.shape = 'all'; } },
+        { t: 'Do maior para o menor', d: 'Troque para menor e repare em qual nota muda. Toque a forma de E e a de A nas duas versões.', tab: 'chords', min: 7, set: fC('min', 9) },
+        { t: 'Trocar de forma sem parar', d: 'Escolha dois acordes e alterne entre eles com o metrônomo lento, sem deixar o tempo cair.', tab: 'chords', min: 8 }
+      ] },
+      { id: 'acm', lv: 1, cat: 'Acordes', h: 340, ic: '<path d="M4 15h3V9h3v6h3V5h3"/>', t: 'Montar um acorde', d: 'Fundamental, terça, quinta e sétima: de onde cada acorde vem e como montar um sozinho.', steps: [
+        { t: 'Fundamental, terça e quinta', d: 'Em Acordes, veja um C maior e identifique as três notas: fundamental, terça e quinta.', tab: 'chords', min: 6, set: fC('maj', 0) },
+        { t: 'Maior ou menor', d: 'Só a terça muda. Compare C e Cm e ouça a diferença de cor.', tab: 'chords', min: 6, set: fC('min', 0) },
+        { t: 'Diminuto e aumentado', d: 'Mexa na quinta: diminuta fecha o acorde, aumentada deixa ele aberto. Ouça os dois.', tab: 'chords', min: 6, set: fC('dim', 0) },
+        { t: 'Entra a sétima', d: 'Veja C7M, C7 e Cm7. Repare qual sétima cada um usa.', tab: 'chords', min: 8, set: fC('maj7', 0) },
+        { t: 'Monte no braço', d: 'Em Montador, toque nas casas como se estivesse tocando e veja o nome do acorde que você formou.', tab: 'idf', min: 8 }
+      ] },
+      { id: 'pent', lv: 1, cat: 'Escalas', h: 40, ic: '<path d="M3 15h3v-3h3V9h3V6h3"/><circle cx="16" cy="4.5" r="1.2"/>', t: 'Pentatônica menor, os 5 desenhos', d: 'A escala mais usada na guitarra, um desenho de cada vez, até cobrir o braço.', steps: [
+        { t: 'O primeiro desenho', d: 'Em Escalas, escolha a pentatônica menor de A e olhe o desenho 1 no braço.', tab: 'scales', min: 6, set: fS(9, 'pmin', 0) },
+        { t: 'Tocar o desenho 1', d: 'Suba e desça devagar, com o metrônomo. Sinta onde cada nota fica.', tab: 'scales', min: 8, set: fS(9, 'pmin', 0) },
+        { t: 'Os outros quatro desenhos', d: 'Passe pelos desenhos 2 a 5 e repare que cada um começa onde o anterior termina.', tab: 'scales', min: 10, set: fS(9, 'pmin', 1) },
+        { t: 'Ligar tudo', d: 'Mostre todos os desenhos de uma vez e toque uma frase que passe de um para o outro.', tab: 'scales', min: 8, set: fS(9, 'pmin', 0) },
+        { t: 'Ouvir sobre o acorde', d: 'Em Acorde × escala, escolha Am7 e ouça a pentatônica por cima.', tab: 'cs', min: 6, set: function () { S.k.root = 9; S.k.q = 'm7'; } }
+      ] },
+      { id: 'bat', lv: 1, cat: 'Ritmos', h: 75, ic: '<path d="M10 3 6 17h8z"/><path d="M10 12l4-6"/>', t: 'Batida e tempo', d: 'Sentir o pulso, ler células de ritmo e tocar firme no tempo.', steps: [
+        { t: 'Bater o tempo', d: 'No Metrônomo, deixe o clique em 70 e acompanhe batendo o pé. Só depois toque.', tab: 'met', min: 5 },
+        { t: 'Células de ritmo', d: 'Em Ritmos, leia as células simples e bata cada uma antes de ouvir.', tab: 'rit', min: 8 },
+        { t: 'Misturar células', d: 'Ligue "Misturar" e siga o sorteio sem parar o pulso.', tab: 'rit', min: 8 },
+        { t: 'Subir a velocidade', d: 'No Metrônomo, suba de 5 em 5 batidas por minuto e pare quando o ritmo ficar frouxo.', tab: 'met', min: 8 }
+      ] },
+      { id: 'inv', lv: 2, cat: 'Inversões', h: 175, ic: '<path d="M4 7h9l-2.5-2.5M16 13H7l2.5 2.5"/>', t: 'Inversões e vozes', d: 'O mesmo acorde com outra nota no baixo, para o som caminhar sem pular pelo braço.', steps: [
+        { t: 'Posição fundamental', d: 'Em Inversões, veja a tríade de C com a fundamental no baixo e toque.', tab: 'inv', min: 5, set: fI('maj', 0, 0) },
+        { t: 'Primeira inversão', d: 'Agora a terça no baixo. Toque e compare com a anterior.', tab: 'inv', min: 6, set: fI('maj', 1, 0) },
+        { t: 'Segunda inversão', d: 'A quinta no baixo. Ouça como o acorde fica mais suspenso.', tab: 'inv', min: 6, set: fI('maj', 2, 0) },
+        { t: 'Em outro grupo de cordas', d: 'Repita as três inversões em outro conjunto de cordas, subindo pelo braço.', tab: 'inv', min: 8, set: fI('maj', 0, 1) },
+        { t: 'Tétrades', d: 'Com sétima, ganhamos uma quarta inversão. Comece pelas formas em drop 2.', tab: 'inv', min: 8, set: fI('maj7', 0, 0) }
+      ] },
+      { id: 'mod', lv: 2, cat: 'Escalas', h: 262, ic: '<path d="M3 15h2.5v-2.5H8V10h2.5V7.5H13V5h4"/>', t: 'Modos gregos', d: 'Começa por maior e menor natural. Depois cada modo, a nota que o define e o acorde onde ele fica.', steps: [
+        { t: 'Maior (Jônio)', d: 'O ponto de partida. Em Escalas, veja C maior e toque subindo e descendo.', tab: 'scales', min: 6, set: fS(0, 'maj', 0) },
+        { t: 'Menor natural (Eólio)', d: 'O mesmo conjunto de notas, começando na sexta nota. Toque A menor e compare o clima.', tab: 'scales', min: 6, set: fS(9, 'nat', 0) },
+        { t: 'Dórico: sobre m7', d: 'Menor com 6ª maior, o som do funk e do rock modal. Toque D dórico sobre Dm7.', tab: 'scales', min: 7, set: fS(2, 'dor', 0) },
+        { t: 'Mixolídio: sobre 7', d: 'Maior com 7ª menor. É o modo do acorde dominante, no blues e no rock. Toque G mixolídio.', tab: 'scales', min: 7, set: fS(7, 'mix', 0) },
+        { t: 'Lídio: sobre 7M', d: 'Maior com 4ª aumentada, som aberto e sonhador. Toque F lídio sobre F7M.', tab: 'scales', min: 7, set: fS(5, 'lyd', 0) },
+        { t: 'Frígio: sobre o menor', d: 'Menor com 2ª bemol, som espanhol e tenso. Toque E frígio.', tab: 'scales', min: 7, set: fS(4, 'phr', 0) },
+        { t: 'Lócrio: sobre m7(b5)', d: 'O mais instável, com 2ª e 5ª bemol. Toque B lócrio sobre Bm7(b5).', tab: 'scales', min: 7, set: fS(11, 'loc', 0) },
+        { t: 'Ouvir cada modo no seu acorde', d: 'Em Acorde × escala, passe pelos acordes da tonalidade e ouça o modo certo sobre cada um.', tab: 'cs', min: 10, set: function () { S.k.root = 0; S.k.q = 'maj7'; } }
+      ] },
+      { id: 'arp', lv: 2, cat: 'Arpejos', h: 190, ic: '<path d="M3 14l3-7 3 7 3-7 3 7"/>', t: 'Arpejos', d: 'As notas do acorde tocadas uma a uma, para solar mostrando a harmonia.', steps: [
+        { t: 'Arpejo de 7M', d: 'Em Arpejos, veja o arpejo de C7M e toque subindo e descendo.', tab: 'arp', min: 7, set: function () { S.a.root = 0; S.a.q = 'maj7'; S.a.pos = 0; } },
+        { t: 'Arpejo de m7', d: 'Agora Dm7. Repare que só a terça e a sétima mudam.', tab: 'arp', min: 7, set: function () { S.a.root = 2; S.a.q = 'm7'; S.a.pos = 0; } },
+        { t: 'Arpejo de dominante', d: 'G7 tem a terça maior e a sétima menor. Toque e ouça a tensão.', tab: 'arp', min: 7, set: function () { S.a.root = 7; S.a.q = '7'; S.a.pos = 0; } },
+        { t: 'Ligar os três', d: 'Toque Dm7, G7 e C7M em sequência, um arpejo por compasso, sem parar.', tab: 'arp', min: 10 }
+      ] },
+      { id: 'prg', lv: 2, cat: 'Progressões', h: 215, ic: '<path d="M4 10a6 6 0 0 1 10-4l1.5 1.500M16 10a6 6 0 0 1-10 4l-1.500-1.500"/>', t: 'Progressões', d: 'Sequências de acordes para tocar em loop, de uma volta simples ao turnaround.', steps: [
+        { t: 'ii–V–I maior', d: 'Em Progressões, escolha ii–V–I e ouça com calma, olhando os acordes passarem.', tab: 'prog', min: 6, set: fP('maj251', 'block') },
+        { t: 'Mudar o ritmo', d: 'Troque entre Bloco, Dedilhado e Batida pop. Toque junto com cada um.', tab: 'prog', min: 8, set: fP('maj251', 'arp') },
+        { t: 'Turnaround I–VI–ii–V', d: 'A volta clássica do jazz. Ouça e toque os acordes em loop.', tab: 'prog', min: 8, set: fP('turn', 'block') },
+        { t: 'Outro tom', d: 'Troque a tônica e refaça a progressão. As funções são as mesmas, só o lugar muda.', tab: 'prog', min: 8 }
+      ] },
+      { id: 'hrm', lv: 2, cat: 'Harmonia', h: 330, ic: '<path d="M4 15V8M8 15V5M12 15V9M16 15V3"/>', t: 'Harmonizar a escala', d: 'Os acordes que nascem de cada grau e o treino de ouvido da função de cada um.', steps: [
+        { t: 'Tríades dos sete graus', d: 'Em Escalas, na maior de C, veja a tríade de cada grau: I, ii, iii, IV, V, vi e vii°.', tab: 'scales', min: 7, set: function () { fS(0, 'maj', 0)(); S.s.stack = 3; } },
+        { t: 'Com sétima', d: 'Agora em tétrades: 7M, m7, m7, 7M, 7, m7 e m7(b5).', tab: 'scales', min: 7, set: function () { fS(0, 'maj', 0)(); S.s.stack = 4; } },
+        { t: 'A função de cada grau', d: 'Em Cadências, ligue "Cor por função" e veja quem é tônica, subdominante e dominante.', tab: 'cad', min: 6 },
+        { t: 'Ouvir a função', d: 'Em Harmonia, treine os níveis 1 e 2 até reconhecer sem olhar.', tab: 'fun', min: 10 },
+        { t: 'Desafio: 5 acertos seguidos', d: 'Em Harmonia, acerte cinco seguidos. A etapa fecha sozinha.', tab: 'fun', min: 10, auto: 'fun' }
+      ] },
+      { id: 'mha', lv: 3, cat: 'Escalas', h: 340, ic: '<path d="M3 14h3v-3h3V8h3v3h3"/><path d="M14 4l2 2"/>', t: 'Menor harmônica', d: 'A escala do acorde dominante em tom menor, com o salto característico.', steps: [
+        { t: 'Ver a escala', d: 'Em Escalas, veja A menor harmônica. Só a 7ª muda em relação à menor natural: sobe meio tom.', tab: 'scales', min: 6, set: fS(9, 'harm', 0) },
+        { t: 'O salto de segunda aumentada', d: 'Entre a 6ª e a 7ª há três semitons. Toque só esse trecho até soar natural.', tab: 'scales', min: 8, set: fS(9, 'harm', 0) },
+        { t: 'Sobre o V7 menor', d: 'Em Acorde × escala, escolha E7 e ouça a escala por cima.', tab: 'cs', min: 7, set: function () { S.k.root = 4; S.k.q = '7'; } },
+        { t: 'Frígio dominante', d: 'O 5º modo da menor harmônica. Toque E frígio dominante sobre E7(b9).', tab: 'scales', min: 8, set: fS(4, 'phrdom', 0) },
+        { t: 'Acordes que nascem dela', d: 'Clique em cada grau e veja o acorde, repare em m(7M) e 7M(#5).', tab: 'scales', min: 6, set: fS(9, 'harm', 0) }
+      ] },
+      { id: 'iivi', lv: 3, cat: 'Harmonia', h: 25, ic: '<path d="M3 15c3-8 5-8 7-4s4 4 7-6"/>', t: 'Improvisar sobre ii–V–I', d: 'Escolher a escala de cada acorde e conduzir as notas-guia de um para o outro.', steps: [
+        { t: 'Ouvir o ii–V–I', d: 'Em Progressões, escolha ii–V–I maior e deixe em loop.', tab: 'prog', min: 5, set: fP('maj251', 'block') },
+        { t: 'A escala de cada acorde', d: 'Dm7 pede dórico, G7 pede mixolídio e C7M pede jônio ou lídio. Confira em Acorde × escala.', tab: 'cs', min: 8 },
+        { t: 'Notas-guia', d: 'Toque só a 3ª e a 7ª de cada acorde. A 7ª de um vira a 3ª do seguinte.', tab: 'prog', min: 10, set: fP('maj251', 'block') },
+        { t: 'Improvisar em loop', d: 'Com o loop ligado, solte uma frase por acorde. Comece com poucas notas.', tab: 'prog', min: 12 },
+        { t: 'ii–V–i menor', d: 'Repita no menor: m7(b5), 7 e m. Aqui a menor harmônica entra no V.', tab: 'prog', min: 10, set: fP('min251', 'block') }
+      ] },
+      { id: 'drop', lv: 3, cat: 'Acordes', h: 130, ic: '<path d="M6 3v14M10 3v14M14 3v14M4 8h12M4 13h12"/><circle cx="10" cy="8" r="1.300" fill="currentColor"/>', t: 'Drop 2 e Drop 3', d: 'Acordes de quatro notas em quatro cordas, as vozes que o jazz usa para caminhar.', steps: [
+        { t: 'Drop 2', d: 'No Dicionário, veja C7M em drop 2: a segunda nota de cima desce uma oitava.', tab: 'dic', min: 8, set: fD('maj7', 'a') },
+        { t: 'Drop 3', d: 'Agora em drop 3, com a terceira nota de cima descendo. Note que o baixo fica mais separado.', tab: 'dic', min: 8, set: fD('maj7', 'b') },
+        { t: 'Comparar com CAGED', d: 'Volte às formas CAGED e perceba o que cada tipo de forma ganha ou perde.', tab: 'dic', min: 6, set: fD('maj7', 'caged') },
+        { t: 'As inversões', d: 'Em Inversões, passe pelas inversões de m7 em drop 2 e escolha as que ficam perto.', tab: 'inv', min: 10, set: fI('m7', 0, 0) },
+        { t: 'Uma cadência inteira', d: 'Toque ii–V–I só com formas de drop 2, trocando o mínimo de dedos.', tab: 'prog', min: 12, set: fP('maj251', 'block') }
+      ] },
+      { id: 'swing', lv: 3, cat: 'Ritmos', h: 75, ic: '<path d="M4 14c2-8 4-8 6 0s4 8 6 0"/>', t: 'Ritmo e swing', d: 'Tocar com o balanço do shuffle e do jazz: tempo ternário e contratempos.', steps: [
+        { t: 'Sentir o shuffle', d: 'Em Progressões, troque o ritmo para Shuffle blues e ouça o balanço do tempo ternário.', tab: 'prog', min: 6, set: fP('maj251', 'shuffle') },
+        { t: 'Tocar a batida', d: 'Bata o pé nos tempos e toque a batida shuffle devagar, sem apressar o contratempo.', tab: 'prog', min: 8, set: fP('maj251', 'shuffle') },
+        { t: 'Metrônomo no 2 e no 4', d: 'No Metrônomo, deixe o clique só nos tempos 2 e 4, como num bateria de jazz.', tab: 'met', min: 8 },
+        { t: 'Misturar células', d: 'Em Ritmos, ligue "Misturar" e mantenha o balanço em cada célula.', tab: 'rit', min: 8 }
+      ] }
+    ];
+    MORE.forEach(function (q) { PL.push(q); });
+    var ORD = ['caged', 'acm', 'pent', 'bat', 'ouv', 'har', 'nt', 'inv', 'mod', 'arp', 'prg', 'hrm', 'cad', 'mel', 'mha', 'iivi', 'drop', 'swing'];
+    PL.sort(function (a, b) { return ORD.indexOf(a.id) - ORD.indexOf(b.id); });
+    var TABN = { scales: 'Escalas', cs: 'Acorde × escala', cad: 'Cadências', fun: 'Harmonia', ear: 'Intervalos', nt: 'Partitura', chords: 'Acordes', inv: 'Inversões', prog: 'Progressões', arp: 'Arpejos', dic: 'Dicionário', rit: 'Ritmos', met: 'Metrônomo', idf: 'Montador' };
     try { var sv = JSON.parse(localStorage.getItem(K) || 'null'); if (sv && typeof sv === 'object') { st.id = sv.id || null; st.done = sv.done || {}; st.cur = sv.cur || {}; if (sv.g && Array.isArray(sv.g.days)) st.g = { days: sv.g.days.slice(-90), ach: sv.g.ach || {}, steps: sv.g.steps | 0, plans: sv.g.plans | 0 }; if (sv.mine && Array.isArray(sv.mine.ids)) st.mine = { ids: sv.mine.ids, min: [10, 20, 30].indexOf(sv.mine.min) >= 0 ? sv.mine.min : 20 }; } } catch (e) { /* ok */ }
     function save() { try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) { /* ok */ } }
     function byPL(id) { for (var i = 0; i < PL.length; i++) if (PL[i].id === id) return PL[i]; return null; }
