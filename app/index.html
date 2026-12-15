@@ -2483,7 +2483,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #248</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #249</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -10235,10 +10235,10 @@ html[data-theme="dark"] .cad-ed .sg-l button.b em { color: oklch(0.8 0.12 calc(v
   #tips-sheet .tg { position: sticky; top: 0; z-index: 1; display: block; width: 100%; height: 40px; border: 0; background: var(--surf); cursor: grab; touch-action: none; }
   #tips-sheet .tg::before { content: ''; position: absolute; left: 50%; top: 16px; width: 44px; height: 5px; margin-left: -22px; border-radius: 5px; background: rgba(var(--ov), .26); }
   #tips-sheet h3 { margin: 0 0 8px; font-size: 17px; font-weight: 600; }
-  #panel-rit > .rtop { position: sticky; top: 0; z-index: 30; gap: 2px; padding: 8px 0 10px; background: var(--bg); box-shadow: 0 12px 16px -14px rgba(var(--shd), .4); }
-  #panel-rit > .rtop .rcard { padding: 6px 8px; overflow: visible; }
-  #panel-rit > .rtop .rinfo { text-align: center; }
-  #panel-rit > .rtop .fh { font-size: 18px; margin: 0; }
+  #panel-rit > .rtop { position: sticky; top: 8px; z-index: 30; gap: 6px; margin: 0 0 14px; padding: 12px 12px 12px; border-radius: 20px; background: var(--surf); box-shadow: 0 -12px 0 0 var(--ctl), 0 16px 24px -16px rgba(var(--shd), .42); }
+  #panel-rit > .rtop .rcard { padding: 0; border-radius: 0; background: transparent; overflow: visible; }
+  #panel-rit > .rtop .rinfo { padding-top: 8px; border-top: 1px solid rgba(var(--ov), .08); text-align: center; }
+  #panel-rit > .rtop .fh { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
   #r-svg { min-width: 0; }
   #r-svg .tn, #r-svg .lb { font-size: 25px; }
   #panel-dru .dr-card { position: sticky; top: 58px; z-index: 30; max-height: 46dvh; overflow-y: auto; box-shadow: 0 12px 16px -14px rgba(var(--shd), .4); }
@@ -10295,6 +10295,79 @@ html[data-theme="dark"] .cad-ed .sg-l button.b em { color: oklch(0.8 0.12 calc(v
   }
   fab.addEventListener('click', open); scrim.addEventListener('click', close);
   addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  var g = sh.querySelector('.tg'), y0 = 0, dy = 0, dr = false;
+  g.addEventListener('pointerdown', function (e) { dr = true; y0 = e.clientY; dy = 0; sh.classList.add('drag'); try { g.setPointerCapture(e.pointerId); } catch (x) { /* ok */ } });
+  g.addEventListener('pointermove', function (e) { if (!dr) return; dy = Math.max(0, e.clientY - y0); sh.style.transform = 'translateY(' + dy + 'px)'; });
+  function end() { if (!dr) return; dr = false; sh.classList.remove('drag'); if (dy > 60 || dy < 4) close(); else sh.style.transform = ''; }
+  g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+})();
+</script>
+<style id="m-mob2">
+@media (max-width: 720px) {
+  #panel-fun .eans { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  #panel-fun .eans button.b:has(> svg.fi) { display: grid; grid-template-columns: 30px minmax(0, 1fr); grid-template-areas: "i ab" "i an"; align-items: center; justify-items: start; column-gap: 14px; row-gap: 1px; min-height: 68px; padding: 10px 18px; text-align: left; }
+  #panel-fun .eans button.b:has(> svg.fT) { box-shadow: inset 4px 0 0 var(--fT); }
+  #panel-fun .eans button.b:has(> svg.fS) { box-shadow: inset 4px 0 0 var(--fS); }
+  #panel-fun .eans button.b:has(> svg.fD) { box-shadow: inset 4px 0 0 var(--fD); }
+  #panel-fun .eans button.b > svg.fi { grid-area: i; width: 28px; height: 28px; justify-self: center; }
+  #panel-fun .eans button.b:has(> svg.fi) .ab { grid-area: ab; font-size: 19px; }
+  #panel-fun .eans button.b:has(> svg.fi) .an { grid-area: an; font-size: 13.5px; }
+  .mlist { gap: 10px; }
+  .mlist li { position: relative; display: block; }
+  .mlist li .mrow { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px 12px; width: 100%; padding: 12px 12px 14px; }
+  .mrow .mname { padding-right: 56px; font-size: 17px; }
+  .mrow .mnotes, .mrow .minfo { grid-column: 1 / -1; }
+  .mrow .mnotes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+  .mrow .mnotes .n { min-width: 0; padding: 4px 0 5px; }
+  .mrow .minfo { font-size: 14.5px; line-height: 1.5; }
+  .mlist li button.b.mplay { position: absolute; top: 10px; right: 10px; width: 46px; height: 46px; border-radius: 50%; background: #143065; border-color: #143065; color: #fff; }
+  .mlist li button.b.mplay:active { background: #1E3A8A; }
+}
+#mod-bar, #mod-sheet { display: none; }
+@media (max-width: 720px) {
+  body[data-tab="scales"].has-modes #panel-scales { padding-bottom: calc(var(--dk, 108px) + 56px); }
+  body[data-tab="scales"].has-modes:not(.neck-full) #mod-bar { display: flex; position: fixed; z-index: 58; left: 76px; right: 76px; bottom: calc(var(--dk, 108px) - 16px + env(safe-area-inset-bottom)); height: 48px; padding: 0 16px; border: 0; border-radius: 16px; align-items: center; justify-content: space-between; gap: 10px; background: #143065; color: #fff; font: 600 15px/1 inherit, system-ui; box-shadow: 0 8px 22px -8px rgba(var(--shd), .5); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .15s ease-out; }
+  #mod-bar:active { transform: scale(.97); }
+  #mod-bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #mod-bar svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #mod-sheet { position: fixed; z-index: 63; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); max-height: 74dvh; overflow-y: auto; overscroll-behavior: contain; padding: 0 14px 20px; border-radius: 26px; background: var(--surf); box-shadow: 0 -10px 40px -12px rgba(var(--shd), .45); transform: translateY(calc(100% + 24px)); transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+  #mod-sheet.go { display: block; }
+  #mod-sheet.in { transform: none; }
+  #mod-sheet.drag { transition: none; }
+  #mod-sheet .tg { position: sticky; top: 0; z-index: 2; display: block; width: 100%; height: 40px; border: 0; background: var(--surf); cursor: grab; touch-action: none; }
+  #mod-sheet .tg::before { content: ''; position: absolute; left: 50%; top: 16px; width: 44px; height: 5px; margin-left: -22px; border-radius: 5px; background: rgba(var(--ov), .26); }
+  #mod-sheet .modes { padding-top: 0; }
+  #mod-sheet .modes .fh { margin: 0 0 6px; font-size: 19px; line-height: 1.25; }
+  body.neck-full #mod-sheet { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) { #mod-sheet, #mod-bar { transition: none; } }
+</style>
+<script>
+(function () {
+  var mq = matchMedia('(max-width: 720px)'), modes = document.getElementById('modes'); if (!modes) return;
+  var bar = document.createElement('button'); bar.type = 'button'; bar.id = 'mod-bar'; bar.setAttribute('aria-expanded', 'false');
+  bar.innerHTML = '<span></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 12l5-5 5 5"/></svg>';
+  var sh = document.createElement('div'); sh.id = 'mod-sheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-label', 'Modos da escala');
+  sh.innerHTML = '<button type="button" class="tg" aria-label="Fechar"></button><div class="mh"></div>';
+  document.body.append(bar, sh);
+  var inner = sh.querySelector('.mh'), lab = bar.firstChild, ph = null;
+  function toSheet() { if (ph) return; ph = document.createComment('modes'); modes.parentNode.insertBefore(ph, modes); inner.appendChild(modes); }
+  function toPage() { if (!ph) return; if (ph.parentNode) ph.parentNode.replaceChild(modes, ph); ph = null; }
+  function txt() {
+    document.body.classList.toggle('has-modes', !modes.hidden);
+    var r = modes.querySelector('.mrow[aria-pressed="true"]'); if (!r) { lab.textContent = 'Modos'; return; }
+    var n = r.querySelector('.mn'), m = r.querySelector('.mname');
+    lab.textContent = 'Modos · ' + (n ? n.textContent + ' ' : '') + (m && m.firstChild ? m.firstChild.textContent : '');
+  }
+  function sync() { if (mq.matches) toSheet(); else { close(true); toPage(); } txt(); }
+  var tm = 0; new MutationObserver(function () { if (!tm) tm = setTimeout(function () { tm = 0; txt(); }, 60); }).observe(modes, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'aria-pressed'] });
+  mq.addEventListener('change', sync); sync();
+  function open() { sh.classList.add('go'); sh.style.transform = ''; sh.scrollTop = 0; bar.setAttribute('aria-expanded', 'true'); requestAnimationFrame(function () { requestAnimationFrame(function () { sh.classList.add('in'); }); }); }
+  function close(now) { sh.classList.remove('in'); sh.style.transform = ''; bar.setAttribute('aria-expanded', 'false'); setTimeout(function () { if (!sh.classList.contains('in')) sh.classList.remove('go'); }, now ? 0 : 320); }
+  bar.addEventListener('click', function () { sh.classList.contains('in') ? close() : open(); });
+  inner.addEventListener('click', function (e) { if (e.target.closest('.mrow')) setTimeout(function () { close(); }, 120); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  new MutationObserver(function () { if (document.body.dataset.tab !== 'scales') close(true); }).observe(document.body, { attributes: true, attributeFilter: ['data-tab'] });
   var g = sh.querySelector('.tg'), y0 = 0, dy = 0, dr = false;
   g.addEventListener('pointerdown', function (e) { dr = true; y0 = e.clientY; dy = 0; sh.classList.add('drag'); try { g.setPointerCapture(e.pointerId); } catch (x) { /* ok */ } });
   g.addEventListener('pointermove', function (e) { if (!dr) return; dy = Math.max(0, e.clientY - y0); sh.style.transform = 'translateY(' + dy + 'px)'; });
