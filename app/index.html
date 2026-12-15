@@ -779,6 +779,13 @@ button.b.rnd { width: 44px; min-width: 0; height: 44px; padding: 0; border-radiu
 .dr-k.now { box-shadow: 0 0 0 2px rgba(var(--ov), .16); filter: brightness(1.12) saturate(1.1); }
 .dr-k.bar0, .dr-h.bar0 { margin-left: 8px; }
 .dr-k:focus-visible, .dr-lb:focus-visible { outline-offset: 1px; }
+.dr-bar { position: sticky; top: 0; z-index: 31; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin: 0 0 8px; padding: 10px 14px; border-radius: 14px; background: var(--surf); box-shadow: 0 1px 2px rgba(var(--shd), .06), 0 14px 18px -16px rgba(var(--shd), .45); }
+.dr-bar .rng { flex: 1 1 160px; max-width: 360px; }
+.dr-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; }
+.dr-opts .row { padding: 12px 0; border-top: 1px solid rgba(var(--ov), .07); }
+#d-mix { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); column-gap: 36px; }
+#d-mix .dr-mr { max-width: none; }
+@media (max-width: 900px) { .dr-opts { grid-template-columns: minmax(0, 1fr); } }
 .dr-mix { margin: 6px 0 4px; }
 .dr-mix summary { list-style: none; display: flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--muted); cursor: pointer; }
 .dr-mix summary::-webkit-details-marker { display: none; }
@@ -793,6 +800,11 @@ button.b.rnd { width: 44px; min-width: 0; height: 44px; padding: 0; border-radiu
   .dr-grid { --lw: 84px; gap: 6px 3px; min-width: calc(var(--lw) + var(--n, 16) * 40px); }
   .dr-lb { font-size: 12px; }
   .dr-card { margin-inline: -4px; }
+  .dr-bar { height: 58px; flex-wrap: nowrap; gap: 6px; margin: 0 -4px; padding: 7px 8px 7px; border-radius: 0 0 14px 14px; background: var(--bg); box-shadow: none; justify-content: space-between; }
+  .dr-bar .rng { display: none; }
+  .dr-bar .playbtn { min-width: 0; padding-inline: 14px; }
+  .dr-opts { display: block; }
+  .dr-opts .row { padding: 14px 0; }
 }
 @media (prefers-reduced-motion: reduce) { .dr-k { transition: none; } }
 /* intervalos */
@@ -2186,22 +2198,21 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
 
   <section class="controls" id="panel-dru" role="tabpanel" aria-labelledby="tab-dru" hidden>
     <div class="dr-top rinfo"><h2 class="fh" id="d-name"></h2><p class="fsub" id="d-tip"></p></div>
+    <div class="dr-bar" id="d-bar">
+      <button type="button" class="b prim playbtn" id="d-play">Tocar</button>
+      <div class="tempo sm"><button type="button" class="b rnd" id="d-minus" aria-label="Diminuir 1 BPM">−</button><div class="bpmv"><output id="d-bpm">115</output><span class="u">BPM</span></div><button type="button" class="b rnd" id="d-plus" aria-label="Aumentar 1 BPM">+</button></div>
+      <input type="range" class="rng" id="d-range" min="30" max="240" step="1" value="115" aria-label="Andamento em BPM">
+    </div>
     <div class="dr-card"><div class="dr-scroll" id="d-scroll"><div class="dr-grid" id="d-grid" role="group" aria-label="Grade da bateria. Toque numa casa para ligar, acentuar ou deixar a nota fantasma."></div></div></div>
     <div class="row"><span class="lbl">Estilo</span><div class="grps" id="g-dsty"></div></div>
-    <div class="row"><span class="lbl">Tempo</span>
-      <div class="rtempo">
-        <button type="button" class="b prim playbtn" id="d-play">Tocar</button>
-        <div class="tempo sm"><button type="button" class="b rnd" id="d-minus" aria-label="Diminuir 1 BPM">−</button><div class="bpmv"><output id="d-bpm">115</output><span class="u">BPM</span></div><button type="button" class="b rnd" id="d-plus" aria-label="Aumentar 1 BPM">+</button></div>
-        <input type="range" class="rng" id="d-range" min="30" max="240" step="1" value="115" aria-label="Andamento em BPM">
-      </div>
+    <div class="dr-opts">
+      <div class="row"><span class="lbl">Kit</span><div class="seg ink" role="group" aria-label="Kit" id="g-dkit"></div></div>
+      <div class="row"><span class="lbl">Suingue</span><div class="seg ink" role="group" aria-label="Suingue das colcheias" id="g-dsw"></div></div>
+      <div class="row"><span class="lbl">Compasso</span><div class="seg ink" role="group" aria-label="Compasso" id="g-dmeter"></div></div>
+      <div class="row"><span class="lbl">Tamanho</span><div class="seg ink" role="group" aria-label="Tamanho do padrão" id="g-dbars"></div></div>
+      <div class="row"><span class="lbl">Opções</span><div class="seg" role="group" aria-label="Opções" id="g-dopt"></div></div>
+      <div class="row"><span class="lbl">Padrão</span><div class="seg"><button type="button" class="b" id="d-reset">Restaurar estilo</button><button type="button" class="b" id="d-clear">Limpar</button><button type="button" class="b" id="d-midi" title="Exportar o padrão como arquivo MIDI">Exportar .mid</button></div></div>
     </div>
-    <div class="row"><span class="lbl">Kit</span><div class="seg ink" role="group" aria-label="Kit" id="g-dkit"></div></div>
-    <div class="row"><span class="lbl">Suingue</span><div class="seg ink" role="group" aria-label="Suingue das colcheias" id="g-dsw"></div></div>
-    <div class="row"><span class="lbl">Compasso</span><div class="seg ink" role="group" aria-label="Compasso" id="g-dmeter"></div></div>
-    <div class="row"><span class="lbl">Tamanho</span><div class="seg ink" role="group" aria-label="Tamanho do padrão" id="g-dbars"></div></div>
-    <div class="row"><span class="lbl">Opções</span><div class="seg" role="group" aria-label="Opções" id="g-dopt"></div></div>
-    <div class="row"><span class="lbl">Padrão</span><div class="seg"><button type="button" class="b" id="d-reset">Restaurar estilo</button><button type="button" class="b" id="d-clear">Limpar</button></div></div>
-    <div class="row"><span class="lbl">Exportar</span><div class="seg"><button type="button" class="b" id="d-midi">Arquivo MIDI (.mid)</button></div></div>
     <details class="dr-mix"><summary>Mixer</summary><div id="d-mix"></div></details>
     <p class="dr-cred" id="d-src"></p>
   </section>
@@ -2468,7 +2479,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #246</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #247</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -10226,7 +10237,7 @@ html[data-theme="dark"] .cad-ed .sg-l button.b em { color: oklch(0.8 0.12 calc(v
   #panel-rit > .rtop .fh { font-size: 18px; margin: 0; }
   #r-svg { min-width: 0; }
   #r-svg .tn, #r-svg .lb { font-size: 25px; }
-  #panel-dru .dr-card { position: sticky; top: 0; z-index: 30; max-height: 52dvh; overflow-y: auto; box-shadow: 0 12px 16px -14px rgba(var(--shd), .4); }
+  #panel-dru .dr-card { position: sticky; top: 58px; z-index: 30; max-height: 46dvh; overflow-y: auto; box-shadow: 0 12px 16px -14px rgba(var(--shd), .4); }
   .controls #acc-istudy, .controls #acc-iprog { display: none !important; }
   #tips-sheet > ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
   #tips-sheet .acc { margin-top: 14px; }
