@@ -535,7 +535,7 @@ body[data-tab="cs"] .pos.sel, body[data-tab="cs"] .pos.tone { pointer-events: al
 .pos.tone.col .t { opacity: 1; font-weight: 700; }
 .pos.tone.passage .dot { fill-opacity: .08; stroke-opacity: .32; }
 .pos.tone.passage .t { opacity: .55; }
-.kland { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 14px 0 4px; padding: 12px 14px; border-radius: 14px; background: color-mix(in oklab, var(--q) 7%, transparent); }
+.kland { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 14px 0 4px; padding: 12px 14px; border-radius: 14px; background: color-mix(in oklab, var(--q) 7%, transparent); }
 .kland .kg { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; }
 .kland .kg b { font-weight: 600; margin-right: 2px; }
 .kland .kg i { width: 13px; height: 13px; border-radius: 50%; flex: none; }
@@ -2569,13 +2569,13 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
     <div class="row"><span class="lbl" id="l-ks">Escala</span><div class="seg ink" role="group" aria-labelledby="l-ks" id="g-ks"></div></div>
     <div class="row"><span class="lbl" id="l-kv">Vista</span><div class="kview"><div class="seg" role="group" aria-labelledby="l-kv" id="g-kv"></div><div class="seg" role="group" aria-label="Posição do acorde" id="g-kp"></div></div></div>
     <div class="row" id="row-kav"><span class="lbl" id="l-kav">Destacar</span><div class="seg" role="group" aria-labelledby="l-kav" id="g-kav"></div></div>
+    <div class="row" id="row-kland" hidden><span class="lbl"></span><div class="kland" id="k-land"></div></div>
     <div class="row" id="row-kfing"><span class="lbl" id="l-kfing">Digitação</span><div class="seg" role="group" aria-labelledby="l-kfing" id="g-kfing"></div></div>
     <div class="row"><span class="lbl">Ouvir</span><div><div class="seg" role="group" aria-label="Ouvir" id="g-hear2"></div><p class="hintline nogrid" id="hear-note2"></p></div></div>
     <div class="field">
       <h2 class="fh" id="k-title"></h2>
       <div class="fsub kmeta" id="k-sub"></div>
       <ul class="scalenotes" id="k-notes" aria-label="Notas da escala em relação ao acorde"></ul>
-      <div class="kland" id="k-land" hidden></div>
       <div class="seg" role="group" aria-label="Detalhes" id="g-kinfo"></div>
       <div id="k-why" class="kblock">
         <ul class="reason" id="k-reason"></ul>
@@ -2638,7 +2638,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #265</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #266</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -6479,11 +6479,11 @@ if (typeof module !== 'undefined') {
       ul.appendChild(li);
     });
 
-    var kl = $('k-land'); kl.hidden = !K.land; kl.textContent = '';
+    var kl = $('k-land'); $('row-kland').hidden = !K.land; kl.textContent = '';
     if (K.land) {
       var lp = an.rows.filter(function (r) { return r.kind === 'chord'; }), cp = an.rows.filter(function (r) { return r.col; });
       function grp(cls, lab, arr) { return arr.length ? '<span class="kg ' + cls + '"><i></i><b>' + lab + '</b>' + arr.map(function (r) { return '<span class="np">' + nm[r.pc] + '<em>' + r.label + '</em></span>'; }).join('') + '</span>' : ''; }
-      kl.innerHTML = grp('p', 'Pousar em', lp) + grp('c', 'Cor do modo', cp) + '<span class="kh">Termine a frase nas notas cheias, principalmente na 3ª e na 7ª. A nota com anel dá o sabor do modo.</span>';
+      kl.innerHTML = grp('p', 'Pousar em', lp) + grp('c', 'Cor do modo', cp) + '<span class="kh">No braço, as notas maiores são os pousos' + (cp.length ? ' e o anel dourado é a cor do modo' : '') + '. Prefira terminar a frase na 3ª ou na 7ª.</span>';
     }
     var chordNotes = an.rows.filter(function (r) { return r.kind === 'chord'; }).map(function (r) { return nm[r.pc] + ' (' + r.label + ')'; });
     var tens = an.rows.filter(function (r) { return r.kind === 'tension'; }).map(function (r) { return nm[r.pc] + ' (' + r.label + ')'; });
@@ -6509,6 +6509,7 @@ if (typeof module !== 'undefined') {
     $('legend').innerHTML =
       '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--q)"/></svg>Nota do acorde</span>' +
       '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--q)" fill-opacity=".15" stroke="var(--q)" stroke-opacity=".5"/></svg>Tensão</span>' +
+      (K.land ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--q)" stroke="var(--q)" stroke-opacity=".35" stroke-width="3"/></svg>Pousar</span>' + (an.rows.some(function (r) { return r.col; }) ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="7.5" fill="oklch(0.7 0.15 75 / .3)" stroke="oklch(0.52 0.14 75)" stroke-width="2.6"/></svg>Cor do modo</span>' : '') : '') +
       (avoids.length ? (K.avoid ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="oklch(0.58 0.22 25)"/></svg>Nota a evitar</span>' : '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--q)" fill-opacity=".05" stroke="var(--q)" stroke-opacity=".2"/></svg>Nota a evitar</span>') : '');
   }
 
