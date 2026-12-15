@@ -902,9 +902,10 @@ body.dr-fs .dr-grid { --lw: 104px; }
 .dr-mix summary::-webkit-details-marker { display: none; }
 .dr-mix summary::after { content: ''; width: 7px; height: 7px; margin-left: 10px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg) translateY(-2px); }
 .dr-mix[open] summary::after { transform: rotate(-135deg) translateY(-1px); }
-.dr-mr { display: grid; grid-template-columns: minmax(96px, .8fr) minmax(90px, 1.6fr) 44px 44px; gap: 8px; align-items: center; min-height: 44px; max-width: 560px; }
+.dr-mr { display: grid; grid-template-columns: minmax(96px, .8fr) minmax(90px, 1.6fr) 44px 44px 44px; gap: 8px; align-items: center; min-height: 44px; max-width: 560px; }
 .dr-mn { font-size: 13px; }
 .dr-mb { min-width: 44px; padding-inline: 0; }
+.dr-nv { display: none; }
 /* mixer: cor por função (silenciar = coral, solo = âmbar) e botão no topo */
 .dr-mb { border: 0; }
 .dr-mb[aria-label^="Silenciar"] { color: oklch(0.5 0.18 25); background: color-mix(in oklab, oklch(0.66 0.17 25) 16%, var(--surf)); }
@@ -913,7 +914,9 @@ body.dr-fs .dr-grid { --lw: 104px; }
 .dr-mb[aria-label^="Tocar só"][aria-pressed="true"] { color: #2a1d00; background: oklch(0.84 0.15 85); }
 #d-mix .rng { accent-color: oklch(0.52 0.2 292); }
 .dr-box #d-mix { grid-template-columns: 1fr; column-gap: 0; }
-.dr-box #d-mix .dr-mr { grid-template-columns: minmax(78px, .9fr) minmax(70px, 1.4fr) 38px 38px; gap: 6px; }
+.dr-box #d-mix .dr-mr { grid-template-columns: minmax(78px, .9fr) minmax(70px, 1.4fr) 36px 36px 36px; gap: 6px; }
+.dr-mr .dr-ou { font-size: 12px; }
+.dr-mr.nov .dr-nv { display: block; }
 .dr-box #d-mix .dr-mr .b { min-width: 0; }
 #d-mix .dr-mn { color: var(--ink); }
 
@@ -2769,7 +2772,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #279</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #280</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -9734,16 +9737,27 @@ if (typeof module !== 'undefined') {
   /* mixer: volume, mudo e solo de cada peça */
   function drMixBuild() {
     var host = $('d-mix'); host.textContent = '';
-    DRL.forEach(function (L) {
-      var r = hx('div', 'dr-mr'), nm = hx('span', 'dr-mn', L.n), rg = document.createElement('input'), m = hx('button', 'b dr-mb', 'M'), so = hx('button', 'b dr-mb', 'S');
-      rg.type = 'range'; rg.className = 'rng'; rg.min = '0'; rg.max = '100'; rg.step = '1'; rg.value = String(Math.round(drVol(L.id) * 100)); rg.setAttribute('aria-label', 'Volume: ' + L.n);
-      m.type = 'button'; m.title = 'Silenciar'; m.setAttribute('aria-label', 'Silenciar ' + L.n); m.setAttribute('aria-pressed', String(!!S.dr.mute[L.id]));
-      so.type = 'button'; so.title = 'Tocar só esta'; so.setAttribute('aria-label', 'Tocar só ' + L.n); so.setAttribute('aria-pressed', String(!!S.dr.solo[L.id]));
-      rg.addEventListener('input', function () { S.dr.vol[L.id] = +rg.value / 100; });
-      rg.addEventListener('change', function () { drSave(); drAudition(L); });
-      m.addEventListener('click', function () { S.dr.mute[L.id] = !S.dr.mute[L.id]; m.setAttribute('aria-pressed', String(!!S.dr.mute[L.id])); drMixLbl(); drSave(); });
-      so.addEventListener('click', function () { S.dr.solo[L.id] = !S.dr.solo[L.id]; so.setAttribute('aria-pressed', String(!!S.dr.solo[L.id])); drMixLbl(); });
-      r.appendChild(nm); r.appendChild(rg); r.appendChild(m); r.appendChild(so); host.appendChild(r);
+    var rows = [
+      { id: 'ch', n: 'Acordes', vol: false, play: function () { try { ctxOk(); sampWarm(S.dr.ci); drChordPlay('0:maj7', actx.currentTime + 0.02, 1.2, 0.55); } catch (e) { /* ok */ } } },
+      { id: 'bs', n: 'Baixo', vol: false, play: function () { try { ctxOk(); drBassHit(drBassNotes(0, 'R35'), actx.currentTime + 0.02, 1, 0.8); } catch (e) { /* ok */ } } }
+    ].concat(DRL.map(function (L) { return { id: L.id, n: L.n, vol: true, play: function () { drAudition(L); } }; }));
+    rows.forEach(function (it) {
+      var r = hx('div', 'dr-mr' + (it.vol ? '' : ' nov')), nm = hx('span', 'dr-mn', it.n), m = hx('button', 'b dr-mb', 'M'), so = hx('button', 'b dr-mb', 'S'), ou = hx('button', 'b dr-mb dr-ou', '▶');
+      m.type = 'button'; m.title = 'Silenciar'; m.setAttribute('aria-label', 'Silenciar ' + it.n); m.setAttribute('aria-pressed', String(!!S.dr.mute[it.id]));
+      so.type = 'button'; so.title = 'Tocar só esta'; so.setAttribute('aria-label', 'Tocar só ' + it.n); so.setAttribute('aria-pressed', String(!!S.dr.solo[it.id]));
+      ou.type = 'button'; ou.title = 'Ouvir'; ou.setAttribute('aria-label', 'Ouvir ' + it.n);
+      r.appendChild(nm);
+      if (it.vol) {
+        var rg = document.createElement('input');
+        rg.type = 'range'; rg.className = 'rng'; rg.min = '0'; rg.max = '100'; rg.step = '1'; rg.value = String(Math.round(drVol(it.id) * 100)); rg.setAttribute('aria-label', 'Volume: ' + it.n);
+        rg.addEventListener('input', function () { S.dr.vol[it.id] = +rg.value / 100; });
+        rg.addEventListener('change', function () { drSave(); drAudition({ id: it.id, n: it.n, smp: null }); });
+        r.appendChild(rg);
+      } else r.appendChild(hx('span', 'dr-nv', ''));
+      m.addEventListener('click', function () { S.dr.mute[it.id] = !S.dr.mute[it.id]; m.setAttribute('aria-pressed', String(!!S.dr.mute[it.id])); drMixLbl(); drSave(); });
+      so.addEventListener('click', function () { S.dr.solo[it.id] = !S.dr.solo[it.id]; so.setAttribute('aria-pressed', String(!!S.dr.solo[it.id])); drMixLbl(); drMixBuild(); });
+      ou.addEventListener('click', it.play);
+      r.appendChild(m); r.appendChild(so); r.appendChild(ou); host.appendChild(r);
     });
   }
   /* tela cheia da grade: o topo (barra e grade) ocupa a tela; o mesmo botão volta ao normal */
