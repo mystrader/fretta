@@ -2,7 +2,7 @@
    - página: tenta a rede primeiro (3 s) e cai no cache; assim o app abre offline e se atualiza sozinho quando há internet
    - arquivos do próprio app: cache primeiro
    - sons (outras origens, só GET com resposta válida): guardados na primeira vez, para tocar offline depois */
-const VERSION = 'fretta-v22';
+const VERSION = 'fretta-v23';
 const SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 const AUDIO = 'fretta-audio-v1';
 
