@@ -121,7 +121,7 @@ button, select { font: inherit; color: inherit; }
 .page { max-width: 1440px; margin: 0 auto; padding: 32px 28px 32px; display: flex; flex-direction: column; gap: 32px; }
 
 /* Topo */
-.top { position: relative; z-index: 20; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.top { position: relative; z-index: 40; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .top .mark { text-align: center; display: inline-flex; align-items: center; gap: 12px; }
 .mark .lg { width: 48px; height: 48px; overflow: visible; flex: none; margin-top: 0; }
 .wip { margin: -2px 0 8px; display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 12.5px; color: color-mix(in srgb, var(--muted) 78%, transparent); text-align: center; }
@@ -520,6 +520,30 @@ html[data-theme="dark"] .pos.tone.avoid .dot { fill: oklch(0.64 0.22 25); stroke
 .scalenotes li.avoid { background: color-mix(in oklab, oklch(0.58 0.2 25) 13%, transparent); box-shadow: inset 0 -3px 0 oklch(0.58 0.2 25); }
 .scalenotes li.avoid .nt { color: oklch(0.58 0.2 25); }
 .scalenotes { gap: 8px; }
+body[data-tab="cs"] .pos.sel, body[data-tab="cs"] .pos.tone { pointer-events: all; cursor: pointer; }
+.nbal { position: fixed; z-index: 70; width: min(264px, calc(100vw - 16px)); padding: 11px 14px 12px; border-radius: 14px; background: var(--surf); color: var(--ink); box-shadow: 0 12px 32px rgba(var(--shd), .22), 0 0 0 1px rgba(var(--shd), .08); display: flex; flex-direction: column; gap: 2px; opacity: 0; transform: translateY(6px); transition: opacity .15s ease-out, transform .18s ease-out; pointer-events: none; }
+.nbal.on { opacity: 1; transform: none; }
+.nbal b { font-size: 17px; font-weight: 650; }
+.nbal span { font-size: 12.5px; font-weight: 600; color: var(--q); }
+.nbal.a span { color: oklch(0.58 0.2 25); } .nbal.c span, .nbal.t span { color: oklch(0.5 0.14 75); }
+.nbal em { font-style: normal; font-size: 13.5px; line-height: 1.4; color: var(--muted); margin-top: 3px; }
+.nbal::after { content: ''; position: absolute; left: var(--ax, 50%); bottom: -6px; width: 12px; height: 12px; margin-left: -6px; background: var(--surf); transform: rotate(45deg); border-radius: 2px; }
+.nbal.dn::after { bottom: auto; top: -6px; }
+@media (prefers-reduced-motion: reduce) { .nbal { transition: none; } }
+.pos.sel.land .dot { transform-box: fill-box; transform-origin: center; transform: scale(1.28); stroke-width: 2.6; stroke-opacity: 1; }
+.pos.tone.col .dot { fill: oklch(0.7 0.15 75); fill-opacity: .28; stroke: oklch(0.52 0.14 75); stroke-opacity: 1; stroke-width: 2.6; }
+.pos.tone.col .t { opacity: 1; font-weight: 700; }
+.pos.tone.passage .dot { fill-opacity: .08; stroke-opacity: .32; }
+.pos.tone.passage .t { opacity: .55; }
+.kland { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 14px 0 4px; padding: 12px 14px; border-radius: 14px; background: color-mix(in oklab, var(--q) 7%, transparent); }
+.kland .kg { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; }
+.kland .kg b { font-weight: 600; margin-right: 2px; }
+.kland .kg i { width: 13px; height: 13px; border-radius: 50%; flex: none; }
+.kland .kg.p i { background: var(--q); box-shadow: 0 0 0 2px color-mix(in oklab, var(--q) 30%, transparent); }
+.kland .kg.c i { box-sizing: border-box; border: 2.4px solid oklch(0.52 0.14 75); background: oklch(0.7 0.15 75 / .3); }
+.kland .np { display: inline-flex; align-items: baseline; gap: 4px; padding: 2px 9px; border-radius: 999px; font-size: 15px; font-weight: 650; background: rgba(var(--ov), .07); }
+.kland .np em { font-style: normal; font-size: 11.5px; font-weight: 500; color: var(--muted); }
+.kland .kh { flex-basis: 100%; font-size: 13px; line-height: 1.4; color: var(--muted); }
 #panel-cs .reason { gap: 10px; max-width: 80ch; }
 #panel-cs .reason li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px 12px 12px; border-left: 0; border-radius: 14px; background: color-mix(in oklab, var(--cK) 8%, transparent); --cK: var(--q); }
 #panel-cs .reason li.tn { --cK: var(--cN); } #panel-cs .reason li.av { --cK: var(--cA); } #panel-cs .reason li.wn { --cK: var(--muted); }
@@ -799,6 +823,15 @@ body.dr-fs .dr-fsbtn .fs-out { display: inline; }
   body.dr-fs #panel-dru .dr-bar, body.dr-fs .dr-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 90; margin: 0; border-radius: 0 0 14px 14px; background: var(--bg); }
   body.dr-fs #panel-dru .dr-card, body.dr-fs .dr-card { position: fixed; top: 58px; left: 0; right: 0; bottom: 0; z-index: 85; max-height: none; margin: 0; border-radius: 0; padding: 14px 10px calc(env(safe-area-inset-bottom) + 16px); overflow-y: auto; background: var(--bg); box-shadow: none; }
   body.dr-fs .mdock, body.dr-fs .totop, body.dr-fs #mod-bar, body.dr-fs #dic-bar, body.dr-fs #tips-fab, body.dr-fs header.top { display: none !important; }
+}
+body.dr-fs { overflow: hidden; }
+body.dr-fs #panel-dru .dr-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 90; margin: 0; border-radius: 0; background: var(--bg); }
+body.dr-fs #panel-dru .dr-card { position: fixed; top: 58px; left: 0; right: 0; bottom: 0; z-index: 85; max-height: none; margin: 0; border-radius: 0; padding: 14px 12px calc(env(safe-area-inset-bottom) + 16px); overflow-y: auto; background: var(--bg); box-shadow: none; }
+body.dr-fs .mdock, body.dr-fs .totop, body.dr-fs #mod-bar, body.dr-fs #dic-bar, body.dr-fs #tips-fab, body.dr-fs header.top { display: none !important; }
+body.dr-fs .dr-grid { --lw: 96px; }
+@media (orientation: portrait) {
+  body.dr-fs #panel-dru .dr-bar { right: auto; width: 100vh; width: 100dvh; transform-origin: 0 0; transform: translateX(100vw) rotate(90deg); }
+  body.dr-fs #panel-dru .dr-card { top: 0; right: auto; bottom: auto; width: 100vh; width: 100dvh; height: calc(100vw - 58px); transform-origin: 0 0; transform: translateX(100vw) rotate(90deg) translateY(58px); }
 }
 .dr-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; }
 .dr-opts .row { padding: 12px 0; border-top: 1px solid rgba(var(--ov), .07); }
@@ -2118,13 +2151,13 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
 #boot.out { opacity: 0; pointer-events: none; }
 #boot .bt-bg { position: absolute; inset: 0; background: linear-gradient(rgba(14,16,28,.38), rgba(14,16,28,.62)), #1b1d21 url(splash.jpg) center/cover no-repeat; transform: translateY(-100%); animation: btDown .6s cubic-bezier(.16,1,.3,1) forwards; }
 #boot .bt-logo { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #fff; opacity: 0; transform: translateY(18px); animation: btUp .6s .35s cubic-bezier(.16,1,.3,1) forwards; }
-#boot .bt-logo svg { width: 72px; height: 72px; overflow: visible; animation: btFloat 2.4s 1s ease-in-out infinite alternate; }
-#boot .bt-logo svg * { --ink: #fff; --q: #fff; --tb: #fff; }
-#boot b { font: 300 44px/1 system-ui, sans-serif; letter-spacing: -.02em; }
+#boot .bt-logo .mk { width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.93); box-shadow: 0 10px 30px rgba(0,0,0,.28); animation: btFloat 2.4s 1s ease-in-out infinite alternate; }
+#boot .bt-logo .mk svg { width: 70px; height: 70px; overflow: visible; }
+#boot b { font: 300 44px/1 system-ui, sans-serif; letter-spacing: -.02em; text-shadow: 0 2px 12px rgba(0,0,0,.4); }
 @keyframes btDown { to { transform: none; } }
 @keyframes btUp { to { opacity: 1; transform: none; } }
 @keyframes btFloat { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-5px) rotate(2deg); } }
-@media (prefers-reduced-motion: reduce) { #boot .bt-bg, #boot .bt-logo, #boot .bt-logo svg { animation: none; transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #boot .bt-bg, #boot .bt-logo, #boot .bt-logo .mk { animation: none; transform: none; opacity: 1; } }
 </style>
 </head>
 <body>
@@ -2513,6 +2546,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
       <h2 class="fh" id="k-title"></h2>
       <div class="fsub kmeta" id="k-sub"></div>
       <ul class="scalenotes" id="k-notes" aria-label="Notas da escala em relação ao acorde"></ul>
+      <div class="kland" id="k-land" hidden></div>
       <div class="seg" role="group" aria-label="Detalhes" id="g-kinfo"></div>
       <div id="k-why" class="kblock">
         <ul class="reason" id="k-reason"></ul>
@@ -2575,7 +2609,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #261</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #264</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -6146,7 +6180,7 @@ if (typeof module !== 'undefined') {
       S.k.qtab = n.cap; kTabsSync(); bar.querySelector('[data-tab="' + n.cap + '"]').focus(); e.preventDefault();
     });
   })();
-  buildSeg('g-kav', [{ id: 'avoid', text: 'Notas a evitar', aria: 'Destacar em vermelho as notas a evitar' }], function () { S.k.avoid = !S.k.avoid; render(true); }, 'tgl');
+  buildSeg('g-kav', [{ id: 'land', text: 'Onde pousar', aria: 'Destacar no braço onde a frase pode terminar e a nota que dá a cor do modo' }, { id: 'avoid', text: 'Notas a evitar', aria: 'Destacar em vermelho as notas a evitar' }], function (id) { if (id === 'land') S.k.land = !S.k.land; else S.k.avoid = !S.k.avoid; render(true); }, 'tgl');
   buildSeg('g-kv', [{ id: 'bloco', text: 'Em bloco', aria: 'Uma posição do acorde com a escala ao redor' }, { id: 'todo', text: 'Braço todo' }], function (id) { S.k.view = id; render(true); });
   $('k-open').addEventListener('click', function () {
     var it = CHORD_SCALES[S.k.q].list[S.k.si];
@@ -6249,6 +6283,38 @@ if (typeof module !== 'undefined') {
     g.appendChild(ul2);
   }
 
+  var csLast = null, nbal = null;
+  function nbalClose() { if (nbal) { nbal.remove(); nbal = null; } }
+  function nbalText(r) {
+    var ord = { 'R': 'Fundamental', '5': 'Quinta' };
+    if (r.kind === 'chord') {
+      if (/^(3|b3|7|b7|7M)$/.test(r.label)) return ['Nota do acorde', 'É a ' + (r.label.indexOf('3') >= 0 ? '3ª' : '7ª') + ': define o som do acorde. A melhor nota para terminar a frase.'];
+      return ['Nota do acorde', (ord[r.label] || r.label) + ': nota estável. Boa para pousar nos tempos fortes.'];
+    }
+    if (r.kind === 'avoid') return ['Nota a evitar', 'Fica meio tom acima de uma nota do acorde. Passe por ela, mas não pare nela.'];
+    if (r.col) return ['Cor do modo', 'É a nota que dá o sabor de ' + csLast.scale + '. Use com intenção e resolva numa nota do acorde.'];
+    return ['Tensão disponível', 'Pode ser sustentada sem brigar com o acorde. Depois, resolva numa nota do acorde.'];
+  }
+  function nbalOpen(g, r) {
+    nbalClose();
+    var t = nbalText(r), b = document.createElement('div'); b.className = 'nbal ' + (r.kind === 'chord' ? 'k' : r.kind === 'avoid' ? 'a' : r.col ? 'c' : 't'); b.setAttribute('role', 'status');
+    b.innerHTML = '<b></b><span></span><em></em>'; b.children[0].textContent = csLast.nm[r.pc] + ' · ' + r.label; b.children[1].textContent = t[0]; b.children[2].textContent = t[1];
+    document.body.appendChild(b); nbal = b;
+    var a = g.getBoundingClientRect(), w = b.offsetWidth, h = b.offsetHeight, vw = document.documentElement.clientWidth;
+    var x = Math.max(8, Math.min(vw - w - 8, a.left + a.width / 2 - w / 2)), up = a.top - h - 12 > 8, y = up ? a.top - h - 12 : a.bottom + 12;
+    b.style.left = x + 'px'; b.style.top = y + 'px'; b.classList.toggle('dn', !up); b.style.setProperty('--ax', Math.max(14, Math.min(w - 14, a.left + a.width / 2 - x)) + 'px');
+    requestAnimationFrame(function () { b.classList.add('on'); });
+  }
+  gDots.addEventListener('click', function (e) {
+    if (S.tab !== 'cs' || !csLast) return;
+    var g = e.target.closest && e.target.closest('g.pos'); if (!g) return;
+    var key = Object.keys(pos).filter(function (k) { return pos[k].g === g; })[0]; if (!key) return;
+    var r = csLast.byPc[pcAt(pos[key].s, pos[key].f)]; if (!r) return;
+    e.stopPropagation(); nbalOpen(g, r);
+  });
+  document.addEventListener('pointerdown', function (e) { if (nbal && !(e.target.closest && e.target.closest('g.pos'))) nbalClose(); }, true);
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') nbalClose(); });
+  addEventListener('scroll', nbalClose, true);
   function renderCs(animate) {
     var K = S.k, q = QUALITY_BY_ID[K.q], root = ROOT_BY_PC[K.root], cs = CHORD_SCALES[K.q];
     if (K.si >= cs.list.length) K.si = 0;
@@ -6291,7 +6357,10 @@ if (typeof module !== 'undefined') {
       else { bLo = blk.lo; bHi = Math.max(blk.hi, blk.lo + 4); }
       }
     }
-    $('g-kav').firstChild.setAttribute('aria-pressed', String(!!K.avoid)); $('row-kav').hidden = !an.rows.some(function (r) { return r.kind === 'avoid'; });
+    var hasAv = an.rows.some(function (r) { return r.kind === 'avoid'; });
+    var kb = $('g-kav').children; kb[0].setAttribute('aria-pressed', String(!!K.land)); kb[1].setAttribute('aria-pressed', String(!!K.avoid)); kb[1].hidden = !hasAv;
+    var CHAR = { maj: [], dor: [9], phr: [1], lyd: [6], mix: [10], nat: [8], loc: [6], mel: [9, 11], harm: [8, 11], alt: [1, 3, 6, 8], lyddom: [6, 10], phrdom: [1, 4], mixb6: [8], locn2: [2], locn6: [9], lydaug: [6, 8], blues: [6], bluesmaj: [3] };
+    an.rows.forEach(function (r) { r.col = r.kind === 'tension' && (CHAR[it.s] || []).indexOf(r.semis) >= 0; });
     mark('g-kfing', S.fing); $('row-kfing').hidden = !blk;
     var pb = $('g-kp'); pb.textContent = ''; pb.hidden = !blk;
     insts.forEach(function (x, i) { pb.appendChild(mkBtn({ id: i, text: 'Forma ' + x.shape + ' · ' + (x.lo || 'solta') + (x.lo ? '–' + x.hi : ''), aria: 'Forma de ' + x.shape + ', casas ' + x.lo + ' a ' + x.hi }, '', function (v) { K.pos = +v; render(true); })); });
@@ -6306,10 +6375,12 @@ if (typeof module !== 'undefined') {
     Object.keys(pos).forEach(function (key) {
       var p = pos[key], pc = pcAt(p.s, p.f), r = byPc[pc];
       if (!r || (blk && (sset ? !sset[key] : (p.f < bLo || p.f > bHi)))) { setPos(key, 'pos', ''); return; }
-      var cls = r.kind === 'chord' ? 'pos sel' : r.kind === 'avoid' ? (K.avoid ? 'pos tone avoid' : 'pos tone dim') : 'pos tone';
+      var cls = r.kind === 'chord' ? 'pos sel' : r.kind === 'avoid' ? ((K.avoid || K.land) ? 'pos tone avoid' : 'pos tone dim') : 'pos tone';
+      if (K.land) { if (r.kind === 'chord') cls += ' land'; else if (r.kind === 'tension') cls += r.col ? ' col' : ' passage'; }
       if (r.semis === 0) cls += ' isroot';
       setPos(key, cls, S.label === 'iv' ? r.label : nm[pc]);
     });
+    csLast = { byPc: byPc, nm: nm, chord: chordName, scale: sc.name, root: root.sym }; nbalClose();
     gTint.textContent = ''; gBars.textContent = '';
     if (blk) {
       var bx1 = bLo === 0 ? X0 - 46 : fx(bLo - 1), bx2 = fx(bHi);
@@ -6344,6 +6415,12 @@ if (typeof module !== 'undefined') {
       ul.appendChild(li);
     });
 
+    var kl = $('k-land'); kl.hidden = !K.land; kl.textContent = '';
+    if (K.land) {
+      var lp = an.rows.filter(function (r) { return r.kind === 'chord'; }), cp = an.rows.filter(function (r) { return r.col; });
+      function grp(cls, lab, arr) { return arr.length ? '<span class="kg ' + cls + '"><i></i><b>' + lab + '</b>' + arr.map(function (r) { return '<span class="np">' + nm[r.pc] + '<em>' + r.label + '</em></span>'; }).join('') + '</span>' : ''; }
+      kl.innerHTML = grp('p', 'Pousar em', lp) + grp('c', 'Cor do modo', cp) + '<span class="kh">Termine a frase nas notas cheias, principalmente na 3ª e na 7ª. A nota com anel dá o sabor do modo.</span>';
+    }
     var chordNotes = an.rows.filter(function (r) { return r.kind === 'chord'; }).map(function (r) { return nm[r.pc] + ' (' + r.label + ')'; });
     var tens = an.rows.filter(function (r) { return r.kind === 'tension'; }).map(function (r) { return nm[r.pc] + ' (' + r.label + ')'; });
     var avoids = an.rows.filter(function (r) { return r.kind === 'avoid'; });
@@ -10693,6 +10770,10 @@ html[data-theme="dark"] .cad-ed .sg-l button.b em { color: oklch(0.8 0.12 calc(v
   g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(!b)return;var lg=document.querySelector("h1.mark .lg"),L=b.querySelector(".bt-logo");if(lg&&L)L.insertBefore(lg.cloneNode(true),L.firstChild);var rm=matchMedia("(prefers-reduced-motion: reduce)").matches,w=rm?0:Math.max(0,1700-performance.now());setTimeout(function(){b.classList.add("out");setTimeout(function(){b.remove()},340)},w)})();</script>
+<script>(function(){var b=document.getElementById("boot");if(!b)return;var lg=document.querySelector("h1.mark .lg"),L=b.querySelector(".bt-logo");if(lg&&L){var m=document.createElement("span");m.className="mk";m.appendChild(lg.cloneNode(true));L.insertBefore(m,L.firstChild)}
+var rm=matchMedia("(prefers-reduced-motion: reduce)").matches,done=0;function go(){if(done)return;done=1;b.classList.add("out");setTimeout(function(){b.remove()},340)}
+if(rm){go();return}
+var an=b.getAnimations?b.getAnimations({subtree:true}).filter(function(a){var t=a.effect&&a.effect.getComputedTiming();return t&&isFinite(t.iterations)}).map(function(a){return a.finished.catch(function(){})}):[];
+Promise.all(an).then(function(){setTimeout(go,1100)});setTimeout(go,5000)})();</script>
 </body>
 </html>
