@@ -1111,11 +1111,11 @@ body .dict[data-inst="gt"] .dcard { background: color-mix(in oklab, var(--surf) 
 .kshape-w { display: none; }
 body[data-tab="cs"] .kshape-w:not([hidden]) { display: block; }
 body[data-tab="cs"] .chord .name, body[data-tab="cs"] #c-tones { display: none !important; }
-body[data-tab="cs"] .chord .pt { margin: 0; padding-top: 18px; font-size: clamp(24px, 2.1vw, 30px); font-weight: 300; line-height: 1.22; letter-spacing: -.01em; color: var(--muted); }
+body[data-tab="cs"] .chord .pt { margin: 0; padding-top: 14px; font-size: clamp(19px, 1.6vw, 22px); font-weight: 300; line-height: 1.28; letter-spacing: -.01em; color: var(--muted); }
 body[data-tab="cs"] .chord .pt b { font-weight: 600; color: var(--ink); }
 body[data-tab="cs"] .chord .pt b.hc { color: var(--q); }
 .csum { display: none; }
-body[data-tab="cs"] .csum:not([hidden]) { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; font-size: 15px; color: var(--muted); }
+body[data-tab="cs"] .csum:not([hidden]) { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
 .csum span { display: inline-flex; align-items: baseline; gap: 6px; }
 .csum i { width: 8px; height: 8px; border-radius: 50%; align-self: center; flex: none; background: var(--q); opacity: .45; }
 .csum .a i { background: oklch(0.58 0.22 25); opacity: 1; }
@@ -1134,20 +1134,22 @@ body[data-tab="cs"] .kshape-w:not([hidden]) { margin-top: auto; }
   .kshape-w:not(.open) .kshape.dcard { display: none; }
   .kshape-t { min-height: 40px; padding: 0 14px; font-size: 14.5px; }
   .kshape-w.open .kshape-t { margin-bottom: 10px; }
-  .kshape.dcard { grid-template-columns: 150px minmax(0, 1fr); padding: 8px 12px 8px 4px; max-width: none; gap: 4px 10px; }
+  .kshape.dcard { grid-template-columns: 128px minmax(0, 1fr); padding: 8px 12px 8px 2px; max-width: none; gap: 4px 10px; }
   .kshape-h { display: none; }
   .kshape-s { gap: 8px; }
 }
-.kshape.dcard { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 6px 12px; align-items: center; text-align: left; padding: 12px 14px 12px 8px; cursor: default; max-width: 340px; }
+.kshape.dcard { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 4px 8px; align-items: center; text-align: left; padding: 8px 12px 8px 2px; cursor: default; max-width: 340px; }
 .kshape.dcard:hover { transform: none; box-shadow: none; }
 .kshape-d { border: 0; background: none; padding: 0; margin: 0; cursor: pointer; border-radius: 12px; -webkit-tap-highlight-color: transparent; }
 .kshape-d:hover svg { opacity: .88; }
 .kshape-d:focus-visible, .kshape-b:focus-visible { outline: 2px solid var(--q); outline-offset: 2px; }
-.kshape-s { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.kshape-s { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+body[data-tab="cs"] .chord { gap: 14px; }
+.kshape .dcap b { font-size: 14px; }
 .kshape .dcap { margin: 0; gap: 3px; }
-.kshape-h { font-size: 11.5px; color: var(--muted); opacity: .85; }
+.kshape-h { display: none; }
 .kshape-n { display: flex; align-items: center; gap: 8px; }
-.kshape-b { width: 34px; height: 34px; border: 0; border-radius: 10px; background: color-mix(in oklab, var(--q) 12%, var(--surf)); color: var(--ink); font: 600 20px/1 inherit; cursor: pointer; display: grid; place-items: center; padding-bottom: 2px; }
+.kshape-b { width: 30px; height: 30px; border: 0; border-radius: 10px; background: color-mix(in oklab, var(--q) 12%, var(--surf)); color: var(--ink); font: 600 20px/1 inherit; cursor: pointer; display: grid; place-items: center; padding-bottom: 2px; }
 .kshape-b:hover { background: color-mix(in oklab, var(--q) 22%, var(--surf)); }
 .kshape-c { font-size: 12.5px; color: var(--muted); min-width: 48px; text-align: center; }
 .dcard .nn { fill: var(--ink); font-size: 11.5px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
@@ -2655,7 +2657,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #268</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #269</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
