@@ -912,6 +912,15 @@ body.dr-fs .dr-grid { --lw: 96px; }
 .dr-ch[data-s="on"] { background: color-mix(in oklab, oklch(0.6 0.16 292) 26%, var(--surf)); }
 .dr-ch:hover { box-shadow: inset 0 0 0 1px oklch(0.52 0.18 292 / .35); }
 .dr-ch.now { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ph) 55%, transparent); }
+.sg { margin: 4px 0 14px; padding-bottom: 12px; border-bottom: 1px solid color-mix(in oklab, var(--ink) 9%, transparent); }
+.sg h4 { margin: 0 0 2px; font-size: 14px; font-weight: 600; }
+.sg-i { margin: 0 0 8px; font-size: 12.5px; color: var(--mut, #6b7280); }
+.dr-box .sg .sg-s { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.dr-box .sg .sg-s .b { flex: 0 0 auto; width: auto; min-width: 0; min-height: 34px; padding: 0 12px; font-size: 13px; }
+.sg-c { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.dr-box .b.sg { display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 64px; padding-top: 7px; padding-bottom: 6px; }
+.dr-box .b.sg .sy { font-size: 15px; font-weight: 600; }
+.dr-box .b.sg .rm { font-size: 10.5px; opacity: .7; }
 .dr-bl { position: sticky; left: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; min-height: 44px; padding-right: 8px; background: var(--surf); }
 .dr-bl .n { font-size: 13px; color: var(--ink); line-height: 1.2; }
 .dr-bl .v { font-size: 11px; color: oklch(0.45 0.1 195); line-height: 1.2; }
@@ -2712,7 +2721,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #277</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #278</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -9124,7 +9133,8 @@ if (typeof module !== 'undefined') {
   function drChordPlay(v, t, dur, vel) {
     var old = Au.inst, ns = drChordNotes(v), gap = S.dr.ci === 'guitar' || S.dr.ci === 'nylon' ? 0.016 : 0.006;
     Au.inst = S.dr.ci;
-    try { ns.forEach(function (m, i) { pluckSite(m, t + i * gap, vel || 0.55, dur); }); } catch (e) { /* ok */ } finally { Au.inst = old; }
+    try { if (cadSiteOn()) ns.forEach(function (m, i) { pluckSite(m, t + i * gap, vel || 0.55, dur); }); } catch (e) { /* ok */ } finally { Au.inst = old; }
+    if (cadMidiOn()) ns.forEach(function (m, i) { midiNote(m, t + i * gap, vel || 0.55, Math.min(dur, 8), MIDI.ch); });
   }
   /* linha do baixo: cada casa guarda as notas do acorde vigente (R, 3, 5, 7, 8) */
   var DBS = ['R', '3', '5', '7', '8'];
@@ -9459,6 +9469,89 @@ if (typeof module !== 'undefined') {
       bx.appendChild(g);
     }, function (row) { var d = hx('button', 'b prim', 'Pronto'); d.type = 'button'; d.addEventListener('click', drBoxClose); row.appendChild(d); });
   }
+  /* sugestões: acha o tom pelo que já foi marcado e propõe o acorde da casa */
+  var dSg = { t: 'dia', k: 'auto' };
+  var SG_FAM = { maj: 'M', maj7: 'M', '6': 'M', add9: 'M', min: 'm', m7: 'm', m6: 'm', '7': 'D', '9': 'D', m7b5: 'H', dim: 'H' };
+  var SG_DEG = {
+    maj: { 0: 'M', 2: 'm', 4: 'm', 5: 'M', 7: 'MD', 9: 'm', 11: 'H' },
+    min: { 0: 'm', 2: 'H', 3: 'M', 5: 'm', 7: 'mD', 8: 'M', 10: 'MD' }
+  };
+  function sgFits(T, mode, c) {
+    var off = ((c.pc - T) % 12 + 12) % 12, want = SG_DEG[mode][off], f = SG_FAM[c.q];
+    if (want === undefined) return 0;
+    if (!f) return 0.4;
+    return want.indexOf(f) >= 0 ? 1 : 0;
+  }
+  function sgKey(chs, only) {
+    var best = null, T, md, sc;
+    ['maj', 'min'].forEach(function (mode) {
+      if (only !== 'auto' && only !== mode) return;
+      for (T = 0; T < 12; T++) {
+        sc = 0; chs.forEach(function (c) { sc += sgFits(T, mode, c); });
+        if (chs.length) {
+          var f0 = chs[0], fl = chs[chs.length - 1];
+          if (f0.pc === T && sgFits(T, mode, f0) === 1 && (SG_FAM[f0.q] === (mode === 'maj' ? 'M' : 'm'))) sc += 0.5;
+          if (fl.pc === T && (SG_FAM[fl.q] === (mode === 'maj' ? 'M' : 'm'))) sc += 0.3;
+        }
+        if (!best || sc > best.sc) best = { T: T, mode: mode, sc: sc };
+      }
+    });
+    return best;
+  }
+  var SG_MOT = { 5: 3, 2: 2, 7: 2, 9: 2, 4: 1.5, 10: 1, 3: 1, 8: 1, 0: 0.2, 1: 0, 6: 0, 11: 0 };
+  function sgList(T, mode, type, tri) {
+    var mk = function (off, q, rom, extra) { return { pc: (T + off) % 12, q: q, rom: rom, extra: extra || '' }; };
+    var tr = function (q) { return tri ? ({ maj7: 'maj', m7: 'min', m7b5: 'dim' }[q] || q) : q; };
+    var out = [];
+    if (type === 'dia') {
+      var d = mode === 'maj'
+        ? [[0, 'maj7', 'I'], [2, 'm7', 'ii'], [4, 'm7', 'iii'], [5, 'maj7', 'IV'], [7, '7', 'V'], [9, 'm7', 'vi'], [11, 'm7b5', 'vii°']]
+        : [[0, 'm7', 'i'], [2, 'm7b5', 'ii°'], [3, 'maj7', 'bIII'], [5, 'm7', 'iv'], [7, '7', 'V'], [8, 'maj7', 'bVI'], [10, '7', 'bVII']];
+      d.forEach(function (x) { out.push(mk(x[0], tr(x[1]), x[2])); });
+    } else if (type === 'sec') {
+      var t = mode === 'maj'
+        ? [[2, 'ii'], [4, 'iii'], [5, 'IV'], [7, 'V'], [9, 'vi']]
+        : [[3, 'bIII'], [5, 'iv'], [7, 'V'], [8, 'bVI'], [10, 'bVII']];
+      t.forEach(function (x) { out.push(mk(x[0] + 7, '7', 'V7/' + x[1])); });
+    } else {
+      var e = mode === 'maj'
+        ? [[5, 'm7', 'iv'], [10, '7', 'bVII'], [8, 'maj7', 'bVI'], [3, 'maj7', 'bIII'], [2, 'm7b5', 'iiø']]
+        : [[0, 'maj7', 'I'], [5, '7', 'IV'], [7, '7', 'V'], [2, 'm7', 'ii'], [9, 'm7b5', 'viø']];
+      e.forEach(function (x) { out.push(mk(x[0], tr(x[1]), x[2], 'emp.')); });
+    }
+    return out;
+  }
+  function drSuggest(k) {
+    var D = S.dr, ks = Object.keys(D.chords || {}).map(Number).sort(function (a, b) { return a - b; }).filter(function (x) { return x !== k; });
+    var prevK = null, nextK = null;
+    ks.forEach(function (x) { if (x < k) prevK = x; });
+    ks.some(function (x) { if (x > k) { nextK = x; return true; } return false; });
+    if (prevK === null && ks.length) prevK = ks[ks.length - 1];
+    if (nextK === null && ks.length) nextK = ks[0];
+    var chs = ks.map(function (x) { var a = D.chords[x].split(':'); return { pc: +a[0], q: a[1] }; });
+    var key = chs.length ? sgKey(chs, dSg.k) : { T: 0, mode: dSg.k === 'min' ? 'min' : 'maj', sc: 0 };
+    var tri = chs.length > 0 && chs.filter(function (c) { return SG_FAM[c.q] && ['maj', 'min', 'dim'].indexOf(c.q) >= 0; }).length * 2 > chs.length;
+    var prev = prevK === null ? null : D.chords[prevK].split(':'), next = nextK === null ? null : D.chords[nextK].split(':');
+    prev = prev && { pc: +prev[0], q: prev[1] }; next = next && { pc: +next[0], q: next[1] };
+    var items = sgList(key.T, key.mode, dSg.t, tri);
+    items.forEach(function (c) {
+      var sc = 0;
+      if (prev) {
+        sc += SG_MOT[((c.pc - prev.pc) % 12 + 12) % 12] || 0;
+        if (prev.q === '7' && ((prev.pc + 5) % 12) === c.pc) sc += 3;
+        if (prev.pc === c.pc && prev.q === c.q) sc -= 3;
+      } else if (c.rom === 'I' || c.rom === 'i') sc += 2;
+      if (next) {
+        var dn = ((next.pc - c.pc) % 12 + 12) % 12;
+        if (dn === 5) sc += (c.q === '7' ? 4 : 1.5);
+        else if (dn === 1 && c.q === '7') sc += 1;
+        if (next.pc === c.pc && next.q === c.q) sc -= 2;
+      }
+      c.sc = sc;
+    });
+    var ord = items.map(function (c, i) { return { c: c, i: i }; }).sort(function (a, b) { return b.c.sc - a.c.sc || a.i - b.i; }).map(function (x) { return x.c; });
+    return { key: key, none: !chs.length, prev: prev, next: next, items: ord.slice(0, 6) };
+  }
   var DQ_MAIN = ['maj', 'min', '7', 'maj7', 'm7', 'm7b5', 'dim', '6', 'm6', 'sus4', '9', 'add9'];
   function drChordBox(k) {
     var D = S.dr, M = DM[D.m], j = k % M.n, cur = D.chords[k] ? D.chords[k].split(':') : ['0', 'maj'], rt = +cur[0], ql = cur[1];
@@ -9468,8 +9561,33 @@ if (typeof module !== 'undefined') {
       gr.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.v === rt)); });
       gq.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === ql)); });
     }
+    function sgPaint() {
+      var box = sgBox, R = drSuggest(k), nm = ROOTS[R.key.T].sym + (R.key.mode === 'maj' ? ' maior' : ' menor');
+      box.chips.textContent = '';
+      box.info.textContent = R.none ? 'Marque outros acordes e eu sugiro o que combina. Por enquanto, em ' + nm + '.' :
+        'Tom provável: ' + nm + (R.prev ? ' · depois de ' + ROOTS[R.prev.pc].sym + QUALITY_BY_ID[R.prev.q].sfx : '') + (R.next ? ' · antes de ' + ROOTS[R.next.pc].sym + QUALITY_BY_ID[R.next.q].sfx : '');
+      R.items.forEach(function (c) {
+        var b = hx('button', 'b sg', ''); b.type = 'button';
+        b.appendChild(hx('span', 'sy', ROOTS[c.pc].sym + QUALITY_BY_ID[c.q].sfx)); b.appendChild(hx('span', 'rm', c.rom + (c.extra ? ' · ' + c.extra : '')));
+        b.setAttribute('aria-pressed', String(c.pc === rt && c.q === ql));
+        b.addEventListener('click', function () { rt = c.pc; ql = c.q; mark(); pv(); sgPaint(); });
+        box.chips.appendChild(b);
+      });
+      box.tg.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.t === dSg.t)); });
+      box.kg.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.k === dSg.k)); });
+    }
+    var sgBox = null;
     drBox('Acorde', 'Tempo ' + drCount(j, M) + (D.bars > 1 ? ' · compasso ' + (Math.floor(k / M.n) + 1) : ''), function (bx) {
       bx.classList.add('wide');
+      sgBox = { info: hx('p', 'sg-i', ''), chips: hx('div', 'sg-c'), tg: hx('div', 'dr-pick sg-s'), kg: hx('div', 'dr-pick sg-s') };
+      [['dia', 'Diatônicos'], ['sec', 'Dominante secundário'], ['emp', 'Empréstimo modal']].forEach(function (x) {
+        var b = hx('button', 'b', x[1]); b.type = 'button'; b.dataset.t = x[0]; b.addEventListener('click', function () { dSg.t = x[0]; sgPaint(); }); sgBox.tg.appendChild(b);
+      });
+      [['auto', 'Tom: auto'], ['maj', 'Maior'], ['min', 'Menor']].forEach(function (x) {
+        var b = hx('button', 'b', x[1]); b.type = 'button'; b.dataset.k = x[0]; b.addEventListener('click', function () { dSg.k = x[0]; sgPaint(); }); sgBox.kg.appendChild(b);
+      });
+      var sw = hx('div', 'sg'); sw.appendChild(hx('h4', '', 'Sugestões')); sw.appendChild(sgBox.info); sw.appendChild(sgBox.tg); sw.appendChild(sgBox.kg); sw.appendChild(sgBox.chips);
+      bx.appendChild(sw);
       gr = hx('div', 'dr-pick pr');
       ROOTS.forEach(function (R, i) {
         var b = hx('button', 'b', R.sym); b.type = 'button'; b.dataset.v = i;
@@ -9480,7 +9598,7 @@ if (typeof module !== 'undefined') {
         var Q = QUALITY_BY_ID[id], b = hx('button', 'b', Q.label); b.type = 'button'; b.dataset.v = id;
         b.addEventListener('click', function () { ql = id; mark(); pv(); }); gq.appendChild(b);
       });
-      bx.appendChild(gr); bx.appendChild(gq); mark();
+      bx.appendChild(gr); bx.appendChild(gq); mark(); sgPaint();
     }, function (row) {
       var clr = hx('button', 'b', 'Limpar'), ok = hx('button', 'b prim', 'Aplicar');
       clr.type = 'button'; ok.type = 'button';
