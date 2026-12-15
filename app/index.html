@@ -869,10 +869,14 @@ body.dr-fs .dr-fsbtn .fs-out { display: inline; }
   .dr-bar .bpmv .u { display: none; }
   .dr-bar .tempo { gap: 2px; }
   .dr-bar .tempo .bpmv { min-width: 0; width: 48px; }
-  .dr-bar .tempo .b.rnd { width: 36px; height: 36px; min-width: 36px; }
-  .dr-bar .playbtn { min-width: 74px; }
-  .dr-bar .dr-mixbtn, .dr-bar .dr-fsbtn { width: 40px; height: 40px; padding: 0; margin-left: 0; background: var(--surf); border: 1.5px solid oklch(0.52 0.2 292 / .42); color: oklch(0.42 0.2 292); box-shadow: none; }
-  .dr-bar .dr-mixbtn { margin-left: auto; }
+  .dr-bar .tempo .bpmv output { font-size: 26px; font-weight: 500; letter-spacing: -.02em; }
+  .dr-bar .tempo .bpmv { width: 42px; }
+  .dr-bar #d-minus, .dr-bar #d-plus { width: 34px; min-width: 0; height: 34px; border-radius: 10px; font-size: 18px; background: color-mix(in oklab, oklch(0.52 0.2 292) 10%, var(--surf)); color: oklch(0.42 0.2 292); box-shadow: none; border: 0; }
+  .dr-bar .dr-fsbtn svg { width: 18px; height: 18px; }
+  .dr-bar .playbtn { min-width: 0; height: 40px; padding-inline: 14px; }
+  .dr-bar .dr-mixbtn, .dr-bar .dr-fsbtn { width: 38px; min-width: 0; height: 38px; padding: 0; margin-left: 0; border-radius: 10px; background: color-mix(in oklab, oklch(0.52 0.2 292) 8%, var(--surf)); border: 1.5px solid oklch(0.52 0.2 292 / .38); color: oklch(0.42 0.2 292); box-shadow: none; }
+  .dr-bar .dr-fsbtn { margin-left: auto; }
+  .dr-bar .dr-mixbtn, .dr-bar .dr-fsbtn, .dr-bar #d-minus, .dr-bar #d-plus { align-self: center; }
   .dr-bar .dr-mixbtn[aria-expanded="true"] { background: color-mix(in oklab, oklch(0.52 0.2 292) 12%, var(--surf)); }
 }
 .dr-mixbtn svg { width: 20px; height: 20px; }
@@ -2110,15 +2114,21 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-400.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-600.woff2">
 <style id="boot-css">
-#boot { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: var(--bg, #e9ebee); transition: opacity .2s ease-out; }
+#boot { position: fixed; inset: 0; z-index: 9999; overflow: hidden; background: var(--bg, #e9ebee); transition: opacity .3s ease-out; }
 #boot.out { opacity: 0; pointer-events: none; }
-#boot b { font: 300 44px/1 system-ui, sans-serif; letter-spacing: -.02em; color: var(--ink, #1b1d21); animation: bootp 1.2s ease-in-out infinite alternate; }
-@keyframes bootp { from { opacity: .35; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { #boot b { animation: none; } }
+#boot .bt-bg { position: absolute; inset: 0; background: linear-gradient(rgba(14,16,28,.38), rgba(14,16,28,.62)), #1b1d21 url(splash.jpg) center/cover no-repeat; transform: translateY(-100%); animation: btDown .6s cubic-bezier(.16,1,.3,1) forwards; }
+#boot .bt-logo { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #fff; opacity: 0; transform: translateY(18px); animation: btUp .6s .35s cubic-bezier(.16,1,.3,1) forwards; }
+#boot .bt-logo svg { width: 72px; height: 72px; overflow: visible; animation: btFloat 2.4s 1s ease-in-out infinite alternate; }
+#boot .bt-logo svg * { --ink: #fff; --q: #fff; --tb: #fff; }
+#boot b { font: 300 44px/1 system-ui, sans-serif; letter-spacing: -.02em; }
+@keyframes btDown { to { transform: none; } }
+@keyframes btUp { to { opacity: 1; transform: none; } }
+@keyframes btFloat { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-5px) rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { #boot .bt-bg, #boot .bt-logo, #boot .bt-logo svg { animation: none; transform: none; opacity: 1; } }
 </style>
 </head>
 <body>
-<div id="boot" aria-hidden="true"><b>Fretta</b></div>
+<div id="boot" aria-hidden="true"><div class="bt-bg"></div><div class="bt-logo"><b>Fretta</b></div></div>
 <div class="page">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="ico-gear" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></g></defs></svg>
   <header class="top">
@@ -2565,7 +2575,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #259</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #261</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -9928,11 +9938,13 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   more.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span>Mais</span>';
   dock.appendChild(more);
   function close() { sheet.hidden = true; scrim.hidden = true; more.setAttribute('aria-expanded', 'false'); }
-  function lab(t) { var sp = t.querySelector('span'); return ((sp && sp.firstChild ? sp.firstChild.textContent : t.textContent) || '').trim(); }
+  function lab(t) { var s = ''; (function walk(n) { [].forEach.call(n.childNodes, function (c) { if (c.nodeType === 3) s += c.textContent; else if (c.nodeType === 1 && c.tagName !== 'SVG' && c.tagName !== 'SMALL' && !c.classList.contains('nw')) walk(c); }); })(t.querySelector('span') || t); return s.trim(); }
   function item(t) {
     var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitem');
     if (t.getAttribute('aria-selected') === 'true') b.className = 'on';
-    b.innerHTML = (t.querySelector('svg') ? t.querySelector('svg').outerHTML : '') + '<span></span>'; b.lastChild.textContent = lab(t);
+    b.innerHTML = (t.querySelector('svg') ? t.querySelector('svg').outerHTML : '') + '<span class="nh"></span>';
+    var sp = b.lastChild; sp.textContent = lab(t);
+    var nw = t.querySelector('em.nw'); if (nw) sp.appendChild(nw.cloneNode(true));
     b.addEventListener('click', function () { close(); t.click(); });
     return b;
   }
@@ -10681,6 +10693,6 @@ html[data-theme="dark"] .cad-ed .sg-l button.b em { color: oklch(0.8 0.12 calc(v
   g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
 })();
 </script>
-<script>(function(){var b=document.getElementById("boot");if(!b)return;b.classList.add("out");setTimeout(function(){b.remove()},260)})();</script>
+<script>(function(){var b=document.getElementById("boot");if(!b)return;var lg=document.querySelector("h1.mark .lg"),L=b.querySelector(".bt-logo");if(lg&&L)L.insertBefore(lg.cloneNode(true),L.firstChild);var rm=matchMedia("(prefers-reduced-motion: reduce)").matches,w=rm?0:Math.max(0,1700-performance.now());setTimeout(function(){b.classList.add("out");setTimeout(function(){b.remove()},340)},w)})();</script>
 </body>
 </html>
