@@ -1110,14 +1110,30 @@ body .dict[data-inst="gt"] .dcard { background: color-mix(in oklab, var(--surf) 
 .dcard .iv.r { fill: #fff; }
 .kshape-w { display: none; }
 body[data-tab="cs"] .kshape-w:not([hidden]) { display: block; }
-body[data-tab="cs"] .stage:not(.stuck) #c-tones li.cv { display: none; }
+body[data-tab="cs"] .chord .name, body[data-tab="cs"] #c-tones { display: none !important; }
+body[data-tab="cs"] .chord .pt { margin: 0; padding-top: 18px; font-size: clamp(24px, 2.1vw, 30px); font-weight: 300; line-height: 1.22; letter-spacing: -.01em; color: var(--muted); }
+body[data-tab="cs"] .chord .pt b { font-weight: 600; color: var(--ink); }
+body[data-tab="cs"] .chord .pt b.hc { color: var(--q); }
+.csum { display: none; }
+body[data-tab="cs"] .csum:not([hidden]) { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; font-size: 15px; color: var(--muted); }
+.csum span { display: inline-flex; align-items: baseline; gap: 6px; }
+.csum i { width: 8px; height: 8px; border-radius: 50%; align-self: center; flex: none; background: var(--q); opacity: .45; }
+.csum .a i { background: oklch(0.58 0.22 25); opacity: 1; }
+.csum b { font-weight: 600; color: var(--ink); margin-left: 2px; }
+.csum em { font-style: normal; font-size: 12.5px; margin-left: 2px; }
+body[data-tab="cs"] .kshape-w:not([hidden]) { margin-top: auto; }
+@media (max-width: 1080px) { body[data-tab="cs"] .chord > div:first-child { flex: 1 0 100%; } body[data-tab="cs"] .kshape-w:not([hidden]) { margin-top: 0; } }
 .stage.stuck .kshape-w { display: none !important; }
 @media (min-width: 1081px) {
   /* palco fixo no desktop: o desenho do acorde fica ao lado do braço no lugar do nome grande */
   body[data-tab="cs"] .stage.stuck .chord > div:not(.kshape-w) { display: none !important; }
   body[data-tab="cs"] .stage.stuck .kshape-w:not([hidden]) { display: block !important; align-self: center; }
 }
+@media (min-width: 721px) { .kshape-w .kshape-t { display: none; } }
 @media (max-width: 720px) {
+  .kshape-w:not(.open) .kshape.dcard { display: none; }
+  .kshape-t { min-height: 40px; padding: 0 14px; font-size: 14.5px; }
+  .kshape-w.open .kshape-t { margin-bottom: 10px; }
   .kshape.dcard { grid-template-columns: 150px minmax(0, 1fr); padding: 8px 12px 8px 4px; max-width: none; gap: 4px 10px; }
   .kshape-h { display: none; }
   .kshape-s { gap: 8px; }
@@ -2298,6 +2314,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
       <div class="name" id="c-name"><span class="root" id="c-root">E</span><span class="stack"><span id="c-acc"></span><span id="c-sfx">m</span></span></div>
       <div>
         <p class="pt" id="c-pt">Mi menor</p>
+        <p class="csum" id="c-cs" hidden></p>
       <p class="ton" id="c-ton" hidden></p>
         <ul class="tones" id="c-tones"></ul>
       </div>
@@ -2638,7 +2655,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #266</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #267</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -4671,7 +4688,7 @@ if (typeof module !== 'undefined') {
     $('c-sfx').textContent = d.sfx;
     var L = d.sfx.length;
     document.querySelector('.chord').style.setProperty('--sfs', L <= 2 ? 0.27 : L === 3 ? 0.22 : L === 4 ? 0.19 : L === 5 ? 0.16 : 0.14);
-    $('c-pt').textContent = d.pt; $('c-ton').hidden = true;
+    if (d.ptHtml) $('c-pt').innerHTML = d.ptHtml; else $('c-pt').textContent = d.pt; $('c-ton').hidden = true;
     var ul = $('c-tones');
     ul.textContent = '';
     d.tones.forEach(function (t) {
@@ -6422,6 +6439,7 @@ if (typeof module !== 'undefined') {
     showChord({
       sym: root.sym, sfx: q.sfx, h: q.h, animate: animate,
       pt: chordName + ' tocado com a escala ' + sc.name + ' de ' + ptName(root.sym),
+      ptHtml: '<b class="hc">' + chordName + '</b> tocado com a escala <b>' + sc.name + '</b> de ' + ptName(root.sym),
       tones: (function () {
         var rank = { chord: 0, tension: 1, avoid: 2 }, k = function (r) { return r.kind === 'chord' ? 0 : r.kind === 'avoid' ? 2 : 1; };
         var rows = an.rows.slice().sort(function (a, b) { return k(a) - k(b) || (a.semis % 12) - (b.semis % 12); });
@@ -6431,6 +6449,14 @@ if (typeof module !== 'undefined') {
         });
       })()
     });
+
+    /* tensões e notas a evitar, em palavras (no lugar dos quadradinhos de intervalo) */
+    (function () {
+      var cs2 = $('c-cs'), tn = an.rows.filter(function (r) { return r.kind === 'tension'; }), av = an.rows.filter(function (r) { return r.kind === 'avoid'; });
+      function it(arr) { return arr.map(function (r) { return '<b>' + nm[r.pc] + '</b><em>' + r.label + '</em>'; }).join(''); }
+      cs2.innerHTML = (tn.length ? '<span class="t"><i></i>Tensões ' + it(tn) + '</span>' : '') + (av.length ? '<span class="a"><i></i>Evitar ' + it(av) + '</span>' : '');
+      cs2.hidden = !cs2.innerHTML;
+    })();
 
     /* desenho do acorde (estilo cifra) com a forma escolhida em "Vista"; os tons que ele já mostra saem dos chips */
     (function () {
@@ -6462,7 +6488,12 @@ if (typeof module !== 'undefined') {
         });
         side.appendChild(nav);
       }
-      card.appendChild(play); card.appendChild(side); shp.appendChild(card); shp.hidden = false; fit();
+      card.appendChild(play); card.appendChild(side);
+      var tog = hx('button', 'b kshape-t'); tog.type = 'button';
+      function lab() { tog.textContent = K.shp ? 'Esconder o desenho do acorde' : 'Ver o desenho do acorde'; tog.setAttribute('aria-expanded', String(!!K.shp)); }
+      tog.addEventListener('click', function () { K.shp = !K.shp; shp.classList.toggle('open', !!K.shp); lab(); fit(); });
+      lab(); shp.classList.toggle('open', !!K.shp);
+      shp.appendChild(tog); shp.appendChild(card); shp.hidden = false; fit();
     })();
 
     $('k-title').textContent = sc.name + ' de ' + ptName(root.sym) + ' sobre ' + chordName;
@@ -10288,6 +10319,10 @@ html[data-theme="dark"] .cad-ed .sg-l button.b em { color: oklch(0.8 0.12 calc(v
   .stage.stuck .chord { order: -1; display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 12px; padding: 0 16px; margin: 0; min-height: 0; --fs: 40px !important; --ct: 0px !important; --cb: 0px !important; justify-content: flex-start; }
   .stage.stuck .chord .name { margin: 0; flex: none; }
   .stage.stuck .chord .pt, .stage.stuck .chord .tap-hint, .stage.stuck .chord .cbtns, .stage.stuck .chord .go, .stage.stuck .chord #c-ton { display: none !important; }
+  body[data-tab="cs"] .stage.stuck .chord > div:first-child { flex: 1; min-width: 0; }
+  body[data-tab="cs"] .stage.stuck .chord .pt { display: block !important; margin: 0; padding: 0; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body[data-tab="cs"] .stage.stuck .chord .pt::before { display: none; }
+  body[data-tab="cs"] .stage.stuck .csum { display: none !important; }
   .stage.stuck .chord #c-tones { flex: 1; min-width: 0; display: flex; gap: 6px; margin: 0; overflow: hidden; transform: scale(.82); transform-origin: left center; }
   .stage.stuck .neck-scroll { height: 176px; overflow-x: auto; overflow-y: hidden; margin: 0; padding: 0; scrollbar-width: none; }
   .stage.stuck .neck-scroll::-webkit-scrollbar { display: none; }
