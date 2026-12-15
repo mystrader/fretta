@@ -252,6 +252,19 @@ body[data-tab="met"] #btn-stick, body[data-tab="rit"] #btn-stick, body[data-tab=
 .ip-stop { display: flex; align-items: center; justify-content: center; gap: 7px; font: inherit; font-size: 13px; font-weight: 600; padding: 8px 10px; margin-top: 2px; border-radius: 10px; border: 1px solid oklch(0.6 0.19 27); background: transparent; color: oklch(0.6 0.19 27); cursor: pointer; }
 .ip-stop:hover { background: oklch(0.6 0.19 27 / .1); }
 .ip-stop svg { width: 11px; height: 11px; fill: oklch(0.6 0.19 27); }
+button.b.hlbtn { display: none; width: 38px; height: 38px; padding: 0; place-items: center; border-radius: 50%; color: oklch(0.6 0.19 calc(var(--h) + 180)); }
+.hlbtn svg { width: 18px; height: 18px; }
+body[data-tab="cs"] button.b.hlbtn { display: grid; }
+button.b.hlbtn[aria-pressed="true"], button.b.hlbtn[aria-pressed="true"]:hover { background: oklch(0.6 0.19 calc(var(--h) + 180) / .16); color: oklch(0.6 0.19 calc(var(--h) + 180)); border-color: transparent; }
+html[data-theme="dark"] button.b.hlbtn, html[data-theme="dark"] button.b.hlbtn[aria-pressed="true"] { color: oklch(0.72 0.17 calc(var(--h) + 180)); }
+.hlpop { left: auto; right: 0; width: min(250px, calc(100vw - 48px)); }
+.hlpop[hidden] { display: none; }
+.hl-opt { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; font: inherit; font-size: 14px; padding: 9px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); cursor: pointer; }
+.hl-opt:hover { background: color-mix(in oklab, var(--q) 8%, transparent); }
+.hl-opt .hl-dot { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 1.6px solid color-mix(in oklab, var(--ink) 35%, transparent); box-sizing: border-box; }
+.hl-opt[aria-pressed="true"] .hl-dot { background: var(--q); border-color: var(--q); }
+.hl-opt[hidden] { display: none; }
+body[data-tab="cs"] #row-kav { display: none; }
 .ipbtn { display: inline-flex; align-items: center; gap: 8px; }
 .ipbtn .ipl { font-weight: 600; }
 .ipbtn .ipv { color: var(--q); font-weight: 500; }
@@ -2324,7 +2337,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
         <ul class="tones" id="c-tones"></ul>
       </div>
       <div class="kshape-w" id="k-shape" hidden></div>
-      <div class="cbtns"><div class="ipick" id="c-ipick" hidden><button type="button" class="b ipbtn" id="c-inst" aria-haspopup="true" aria-expanded="false"><span class="ipl">Tocar acorde</span><span class="ipv" id="c-instv"></span></button><div class="ipop" id="c-ipop" hidden></div><button type="button" class="b ipstop" id="c-ipstop" aria-label="Parar som" hidden><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1.5" width="7" height="7" rx="1.2"/></svg><span>Parar</span></button></div><button type="button" class="b go" id="btn-open" hidden>Ver formas no braço</button></div>
+      <div class="cbtns"><div class="ipick" id="c-ipick" hidden><button type="button" class="b ipbtn" id="c-inst" aria-haspopup="true" aria-expanded="false"><span class="ipl">Tocar acorde</span><span class="ipv" id="c-instv"></span></button><div class="ipop" id="c-ipop" hidden></div><button type="button" class="b hlbtn" id="c-hl" aria-haspopup="true" aria-expanded="false" aria-label="Destacar no braço" title="Destacar no braço"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></button><div class="ipop hlpop" id="c-hlpop" hidden></div><button type="button" class="b ipstop" id="c-ipstop" aria-label="Parar som" hidden><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1.5" width="7" height="7" rx="1.2"/></svg><span>Parar</span></button></div><button type="button" class="b go" id="btn-open" hidden>Ver formas no braço</button></div>
     </section>
   </main>
 
@@ -2660,7 +2673,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #270</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #271</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -6234,6 +6247,24 @@ if (typeof module !== 'undefined') {
     });
   })();
   buildSeg('g-kav', [{ id: 'land', text: 'Onde pousar', aria: 'Destacar no braço onde a frase pode terminar e a nota que dá a cor do modo' }, { id: 'avoid', text: 'Notas a evitar', aria: 'Destacar em vermelho as notas a evitar' }], function (id) { if (id === 'land') S.k.land = !S.k.land; else S.k.avoid = !S.k.avoid; render(true); }, 'tgl');
+  (function () {
+    var btn = $('c-hl'), pop = $('c-hlpop'), src = $('g-kav').children;
+    ['Onde pousar', 'Notas a evitar'].forEach(function (t, i) {
+      var o = document.createElement('button'); o.type = 'button'; o.className = 'hl-opt';
+      o.innerHTML = '<span class="hl-dot"></span><span>' + t + '</span>';
+      o.addEventListener('click', function () { src[i].click(); });
+      pop.appendChild(o);
+    });
+    function shut() { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); pop.hidden = !pop.hidden; btn.setAttribute('aria-expanded', String(!pop.hidden)); });
+    document.addEventListener('click', function (e) { if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('#g-kav')) shut(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { shut(); btn.focus(); } });
+    window.syncHl = function () {
+      var o = pop.children, on = false;
+      for (var i = 0; i < o.length; i++) { var p = src[i].getAttribute('aria-pressed') === 'true'; o[i].setAttribute('aria-pressed', String(p)); o[i].hidden = !!src[i].hidden; on = on || p; }
+      btn.setAttribute('aria-pressed', String(on));
+    };
+  })();
   buildSeg('g-kv', [{ id: 'bloco', text: 'Em bloco', aria: 'Uma posição do acorde com a escala ao redor' }, { id: 'todo', text: 'Braço todo' }], function (id) { S.k.view = id; render(true); });
   $('k-open').addEventListener('click', function () {
     var it = CHORD_SCALES[S.k.q].list[S.k.si];
@@ -6411,7 +6442,7 @@ if (typeof module !== 'undefined') {
       }
     }
     var hasAv = an.rows.some(function (r) { return r.kind === 'avoid'; });
-    var kb = $('g-kav').children; kb[0].setAttribute('aria-pressed', String(!!K.land)); kb[1].setAttribute('aria-pressed', String(!!K.avoid)); kb[1].hidden = !hasAv;
+    var kb = $('g-kav').children; kb[0].setAttribute('aria-pressed', String(!!K.land)); kb[1].setAttribute('aria-pressed', String(!!K.avoid)); kb[1].hidden = !hasAv; if (window.syncHl) window.syncHl();
     var CHAR = { maj: [], dor: [9], phr: [1], lyd: [6], mix: [10], nat: [8], loc: [1, 6], ion5: [8], dor4: [6], dorb2: [1], lyd2: [3], mel: [9, 11], harm: [8, 11], alt: [1, 3, 6, 8], lyddom: [6, 10], phrdom: [1, 4], mixb6: [8], locn2: [2], locn6: [9], lydaug: [6, 8], blues: [6], bluesmaj: [3] };
     an.rows.forEach(function (r) { r.col = r.kind === 'tension' && (CHAR[it.s] || []).indexOf(r.semis) >= 0; });
     mark('g-kfing', S.fing); $('row-kfing').hidden = !blk;
