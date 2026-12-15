@@ -252,6 +252,11 @@ body[data-tab="met"] #btn-stick, body[data-tab="rit"] #btn-stick, body[data-tab=
 .ip-stop { display: flex; align-items: center; justify-content: center; gap: 7px; font: inherit; font-size: 13px; font-weight: 600; padding: 8px 10px; margin-top: 2px; border-radius: 10px; border: 1px solid oklch(0.6 0.19 27); background: transparent; color: oklch(0.6 0.19 27); cursor: pointer; }
 .ip-stop:hover { background: oklch(0.6 0.19 27 / .1); }
 .ip-stop svg { width: 11px; height: 11px; fill: oklch(0.6 0.19 27); }
+button.b.chplay { display: none; width: 38px; height: 38px; padding: 0; place-items: center; border-radius: 50%; border: 0; background: var(--q); color: #fff; }
+button.b.chplay svg { width: 13px; height: 13px; fill: currentColor; margin-left: 2px; }
+button.b.chplay.on svg { margin-left: 0; }
+body[data-tab="cs"] button.b.chplay { display: grid; }
+body[data-tab="cs"] #c-ipstop { display: none !important; }
 button.b.hlbtn { display: none; width: 38px; height: 38px; padding: 0; place-items: center; border-radius: 50%; color: oklch(0.6 0.19 calc(var(--h) + 180)); }
 .hlbtn svg { width: 18px; height: 18px; }
 body[data-tab="cs"] button.b.hlbtn { display: grid; }
@@ -261,8 +266,10 @@ html[data-theme="dark"] button.b.hlbtn, html[data-theme="dark"] button.b.hlbtn[a
 .hlpop[hidden] { display: none; }
 .hl-opt { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; font: inherit; font-size: 14px; padding: 9px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); cursor: pointer; }
 .hl-opt:hover { background: color-mix(in oklab, var(--q) 8%, transparent); }
-.hl-opt .hl-dot { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 1.6px solid color-mix(in oklab, var(--ink) 35%, transparent); box-sizing: border-box; }
-.hl-opt[aria-pressed="true"] .hl-dot { background: var(--q); border-color: var(--q); }
+.hl-opt:nth-child(1) { --dc: oklch(0.52 0.12 250); }
+.hl-opt:nth-child(2) { --dc: oklch(0.56 0.15 18); }
+.hl-opt .hl-dot { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 1.6px solid color-mix(in oklab, var(--dc) 55%, transparent); box-sizing: border-box; }
+.hl-opt[aria-pressed="true"] .hl-dot { background: var(--dc); border-color: var(--dc); }
 .hl-opt[hidden] { display: none; }
 body[data-tab="cs"] #row-kav { display: none; }
 .ipbtn { display: inline-flex; align-items: center; gap: 8px; }
@@ -546,6 +553,15 @@ body[data-tab="cs"] .pos.sel, body[data-tab="cs"] .pos.tone { pointer-events: al
 body[data-tab="cs"] .pos.vc .dot { fill: oklch(0.6 0.19 calc(var(--h) + 180)); stroke: oklch(0.4 0.16 calc(var(--h) + 180)); stroke-opacity: 1; stroke-width: 1.8; }
 body[data-tab="cs"] .pos.vc.isroot .dot { fill: oklch(0.48 0.21 calc(var(--h) + 180)); stroke: oklch(0.34 0.16 calc(var(--h) + 180)); }
 html[data-theme="dark"] body[data-tab="cs"] .pos.vc .dot { fill: oklch(0.72 0.17 calc(var(--h) + 180)); stroke: oklch(0.86 0.1 calc(var(--h) + 180)); }
+/* acorde x escala: "evitar" e "pousar" discretos e com cor própria (rosado suave e azul-acinzentado) */
+body[data-tab="cs"] .pos.tone.avoid .dot { fill: oklch(0.62 0.16 18 / .14); fill-opacity: 1; stroke: oklch(0.56 0.15 18); stroke-opacity: .8; stroke-width: 1.4; }
+body[data-tab="cs"] .pos.tone.avoid .t { fill: oklch(0.5 0.15 18); opacity: .95; font-weight: 600; }
+html[data-theme="dark"] body[data-tab="cs"] .pos.tone.avoid .dot { fill: oklch(0.7 0.15 18 / .2); stroke: oklch(0.76 0.12 18); }
+html[data-theme="dark"] body[data-tab="cs"] .pos.tone.avoid .t { fill: oklch(0.84 0.09 18); }
+body[data-tab="cs"] .pos.sel.land .dot { transform: scale(1.1); stroke: oklch(0.52 0.12 250); stroke-width: 2; stroke-opacity: .75; }
+html[data-theme="dark"] body[data-tab="cs"] .pos.sel.land .dot { stroke: oklch(0.8 0.1 250); }
+body[data-tab="cs"] .pos.vc.land .dot { stroke: oklch(0.4 0.16 calc(var(--h) + 180)); stroke-opacity: 1; stroke-width: 2; }
+body[data-tab="cs"] .pos.tone.col .dot { stroke-width: 1.8; fill-opacity: .22; }
 .pos.sel.land .dot { transform-box: fill-box; transform-origin: center; transform: scale(1.28); stroke-width: 2.6; stroke-opacity: 1; }
 .pos.tone.col .dot { fill: oklch(0.7 0.15 75); fill-opacity: .28; stroke: oklch(0.52 0.14 75); stroke-opacity: 1; stroke-width: 2.6; }
 .pos.tone.col .t { opacity: 1; font-weight: 700; }
@@ -1134,7 +1150,7 @@ body[data-tab="cs"] .chord .pt b.hc { color: var(--q); }
 body[data-tab="cs"] .csum:not([hidden]) { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
 .csum span { display: inline-flex; align-items: baseline; gap: 6px; }
 .csum i { width: 8px; height: 8px; border-radius: 50%; align-self: center; flex: none; background: var(--q); opacity: .45; }
-.csum .a i { background: oklch(0.58 0.22 25); opacity: 1; }
+.csum .a i { background: oklch(0.62 0.16 18 / .2); box-shadow: inset 0 0 0 1.4px oklch(0.56 0.15 18); opacity: 1; }
 .csum b { font-weight: 600; color: var(--ink); margin-left: 2px; }
 .csum em { font-style: normal; font-size: 12.5px; margin-left: 2px; }
 body[data-tab="cs"] .kshape-w:not([hidden]) { margin-top: auto; }
@@ -2337,7 +2353,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
         <ul class="tones" id="c-tones"></ul>
       </div>
       <div class="kshape-w" id="k-shape" hidden></div>
-      <div class="cbtns"><div class="ipick" id="c-ipick" hidden><button type="button" class="b ipbtn" id="c-inst" aria-haspopup="true" aria-expanded="false"><span class="ipl">Tocar acorde</span><span class="ipv" id="c-instv"></span></button><div class="ipop" id="c-ipop" hidden></div><button type="button" class="b hlbtn" id="c-hl" aria-haspopup="true" aria-expanded="false" aria-label="Destacar no braço" title="Destacar no braço"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></button><div class="ipop hlpop" id="c-hlpop" hidden></div><button type="button" class="b ipstop" id="c-ipstop" aria-label="Parar som" hidden><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1.5" width="7" height="7" rx="1.2"/></svg><span>Parar</span></button></div><button type="button" class="b go" id="btn-open" hidden>Ver formas no braço</button></div>
+      <div class="cbtns"><div class="ipick" id="c-ipick" hidden><button type="button" class="b ipbtn" id="c-inst" aria-haspopup="true" aria-expanded="false"><span class="ipl">Tocar acorde</span><span class="ipv" id="c-instv"></span></button><div class="ipop" id="c-ipop" hidden></div><button type="button" class="b chplay" id="c-play" aria-label="Tocar o acorde (sustentado)" title="Tocar o acorde"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5.8v8.4l7.3-4.2z"/></svg></button><button type="button" class="b hlbtn" id="c-hl" aria-haspopup="true" aria-expanded="false" aria-label="Destacar no braço" title="Destacar no braço"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></button><div class="ipop hlpop" id="c-hlpop" hidden></div><button type="button" class="b ipstop" id="c-ipstop" aria-label="Parar som" hidden><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1.5" width="7" height="7" rx="1.2"/></svg><span>Parar</span></button></div><button type="button" class="b go" id="btn-open" hidden>Ver formas no braço</button></div>
     </section>
   </main>
 
@@ -2673,7 +2689,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #271</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #273</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -4739,8 +4755,15 @@ if (typeof module !== 'undefined') {
   ];
   function chInst(id) { for (var i = 0; i < CH_INSTS.length; i++) if (CH_INSTS[i].id === id) return CH_INSTS[i]; return CH_INSTS[0]; }
   var ipPlay = null, ipTimer = 0;
-  function syncStop() { var b = $('c-ipstop'); if (b) b.hidden = !ipPlay; }
-  function playVoice(list, inst) {
+  function syncStop() {
+    var b = $('c-ipstop'); if (b) b.hidden = !ipPlay;
+    var pb = $('c-play'); if (pb) {
+      pb.classList.toggle('on', !!ipPlay);
+      pb.setAttribute('aria-label', ipPlay ? 'Parar o acorde' : 'Tocar o acorde (sustentado)');
+      pb.innerHTML = ipPlay ? '<svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1.6" y="1.6" width="6.8" height="6.8" rx="1.3"/></svg>' : '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5.8v8.4l7.3-4.2z"/></svg>';
+    }
+  }
+  function playVoice(list, inst, hold) {
     if (!list) return;
     var it = chInst(inst);
     try {
@@ -4748,17 +4771,17 @@ if (typeof module !== 'undefined') {
       var keep = Au.inst; Au.inst = it.id;
       try {
         var arr = list.map(function (n) { return [n.s, n.f]; }).sort(function (a, b) { return b[0] - a[0]; });
-        arr.forEach(function (n, i) { pluck(OPENM2[n[0]] + n[1], actx.currentTime + 0.03 + i * (it.sus ? 0.02 : 0.014), 0.9, it.sus ? 30 : 1.5); });
+        arr.forEach(function (n, i) { pluck(OPENM2[n[0]] + n[1], actx.currentTime + 0.03 + i * (it.sus || hold ? 0.02 : 0.014), 0.9, it.sus || hold ? 30 : 1.5); });
       } finally { Au.inst = keep; }
       ipPlay = it.id; syncStop(); clearTimeout(ipTimer);
-      if (!it.sus) ipTimer = setTimeout(function () { ipPlay = null; syncStop(); if (!$('c-ipop').hidden) buildIpop(); }, 1800);
+      if (!it.sus && !hold) ipTimer = setTimeout(function () { ipPlay = null; syncStop(); if (!$('c-ipop').hidden) buildIpop(); }, 1800);
     } catch (e) { /* ok */ }
   }
   function selectInst(id) {
     Au.inst = id; try { localStorage.setItem('caged.inst', id); } catch (e) { /* ok */ } if (typeof sampWarm === 'function') sampWarm();
     $('c-instv').textContent = chInst(id).text; buildIpop();
   }
-  document.addEventListener('DOMContentLoaded', function () { var b = $('c-ipstop'); if (b) b.addEventListener('click', function () { auKill(); }); });
+  document.addEventListener('DOMContentLoaded', function () { var pb = $('c-play'); if (pb) pb.addEventListener('click', function () { if (ipPlay) { auKill(); return; } playVoice(chordVoice, Au.inst || 'guitar', true); }); var b = $('c-ipstop'); if (b) b.addEventListener('click', function () { auKill(); }); });
   function closeIp() { $('c-ipop').hidden = true; $('c-inst').setAttribute('aria-expanded', 'false'); }
   function buildIpop() {
     var pop = $('c-ipop'); pop.textContent = '';
@@ -6498,7 +6521,7 @@ if (typeof module !== 'undefined') {
     (function () {
       var shp = $('k-shape'), chips = $('c-tones').children, inst = insts.length ? insts[K.pos] : null;
       shp.textContent = '';
-      if (!inst) { Object.keys(pos).forEach(function (k) { pos[k].g.classList.remove('vc'); }); shp.hidden = true; fit(); return; }
+      if (!inst) { chordVoice = null; window.__vkey = null; if (ipPlay) auKill(); $('c-ipick').hidden = true; Object.keys(pos).forEach(function (k) { pos[k].g.classList.remove('vc'); }); shp.hidden = true; fit(); return; }
       /* acordes de 4 notas: forma compacta de cifra (tônica na 6ª: R x 7 3 5 x; na 5ª e 4ª: R 5 7 3 em cordas vizinhas) */
       function rootOf(notes) { var r = { s: 0, f: 0 }; notes.forEach(function (n) { if (n.iv === 0 && n.s > r.s) { r.s = n.s; r.f = n.f; } }); return r; }
       function compact(it) {
@@ -6516,6 +6539,9 @@ if (typeof module !== 'undefined') {
       var ci = keys.indexOf(cur.key), rs = cur.rs;
       var names = {};
       cur.notes.forEach(function (n) { var pc = (K.root + n.iv) % 12; names[n.iv] = nm[pc] || spell(root.sym, n.iv, labelOf(q, n.iv)); });
+      var vkey = cur.notes.map(function (n) { return n.s + '-' + n.f; }).join(',');
+      if (window.__vkey !== vkey) { if (ipPlay) auKill(); window.__vkey = vkey; }
+      chordVoice = cur.notes; $('c-ipick').hidden = false;
       /* as notas do desenho aparecem no braço em outra cor (a complementar no círculo cromático) */
       Object.keys(pos).forEach(function (k) { pos[k].g.classList.remove('vc'); });
       cur.notes.forEach(function (n) {
@@ -6593,14 +6619,14 @@ if (typeof module !== 'undefined') {
      'Marque as notas meio tom acima de uma nota do acorde: são as notas a evitar.',
      'Use as tensões para dar cor e pouse nas notas do acorde nos tempos fortes.'].forEach(function (t) { var li = document.createElement('li'); li.textContent = t; st.appendChild(li); });
 
-    $('hint').textContent = 'Notas cheias são do acorde, vazadas e claras são tensões, apagadas são notas a evitar (ligue "Notas a evitar" para vê-las em vermelho).' + (blk ? ' A faixa mostra a posição do acorde; use "Braço todo" para ver a escala inteira.' : '');
+    $('hint').textContent = 'Notas cheias são do acorde, vazadas e claras são tensões, apagadas são notas a evitar (ligue "Notas a evitar" para vê-las em rosa).' + (blk ? ' A faixa mostra a posição do acorde; use "Braço todo" para ver a escala inteira.' : '');
     svg.setAttribute('aria-label', 'Braço da guitarra com ' + sc.name + ' sobre ' + chordName);
     $('legend').innerHTML =
       '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--q)"/></svg>Nota do acorde</span>' +
       ($('k-shape').hidden ? '' : '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" style="fill:oklch(0.6 0.19 calc(var(--h) + 180));stroke:oklch(0.4 0.16 calc(var(--h) + 180));stroke-width:2"/></svg>Acorde do desenho</span>') +
       '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--q)" fill-opacity=".15" stroke="var(--q)" stroke-opacity=".5"/></svg>Tensão</span>' +
-      (K.land ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--q)" stroke="var(--q)" stroke-opacity=".35" stroke-width="3"/></svg>Pousar</span>' + (an.rows.some(function (r) { return r.col; }) ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="7.5" fill="oklch(0.7 0.15 75 / .3)" stroke="oklch(0.52 0.14 75)" stroke-width="2.6"/></svg>Cor do modo</span>' : '') : '') +
-      (avoids.length ? (K.avoid ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="oklch(0.58 0.22 25)"/></svg>Nota a evitar</span>' : '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--q)" fill-opacity=".05" stroke="var(--q)" stroke-opacity=".2"/></svg>Nota a evitar</span>') : '');
+      (K.land ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="var(--q)" stroke="oklch(0.52 0.12 250)" stroke-opacity=".75" stroke-width="2"/></svg>Pousar</span>' + (an.rows.some(function (r) { return r.col; }) ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="7.5" fill="oklch(0.7 0.15 75 / .3)" stroke="oklch(0.52 0.14 75)" stroke-width="2.6"/></svg>Cor do modo</span>' : '') : '') +
+      (avoids.length ? (K.avoid ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="oklch(0.62 0.16 18 / .14)" stroke="oklch(0.56 0.15 18)" stroke-opacity=".8" stroke-width="1.6"/></svg>Nota a evitar</span>' : '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--q)" fill-opacity=".05" stroke="var(--q)" stroke-opacity=".2"/></svg>Nota a evitar</span>') : '');
   }
 
   /* ---------- progressões ---------- */
