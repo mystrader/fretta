@@ -802,7 +802,7 @@ body.dr-fs .dr-fsbtn .fs-out { display: inline; }
 #d-mix { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); column-gap: 36px; }
 #d-mix .dr-mr { max-width: none; }
 @media (max-width: 900px) { .dr-opts { grid-template-columns: minmax(0, 1fr); } }
-.dr-mix { margin: 6px 0 4px; }
+.dr-mix { display: none; }
 .dr-mix summary { list-style: none; display: flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--muted); cursor: pointer; }
 .dr-mix summary::-webkit-details-marker { display: none; }
 .dr-mix summary::after { content: ''; width: 7px; height: 7px; margin-left: 10px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg) translateY(-2px); }
@@ -817,6 +817,9 @@ body.dr-fs .dr-fsbtn .fs-out { display: inline; }
 .dr-mb[aria-label^="Tocar só"] { color: oklch(0.5 0.13 75); background: color-mix(in oklab, oklch(0.84 0.14 85) 26%, var(--surf)); }
 .dr-mb[aria-label^="Tocar só"][aria-pressed="true"] { color: #2a1d00; background: oklch(0.84 0.15 85); }
 #d-mix .rng { accent-color: oklch(0.52 0.2 292); }
+.dr-box #d-mix { grid-template-columns: 1fr; column-gap: 0; }
+.dr-box #d-mix .dr-mr { grid-template-columns: minmax(78px, .9fr) minmax(70px, 1.4fr) 38px 38px; gap: 6px; }
+.dr-box #d-mix .dr-mr .b { min-width: 0; }
 #d-mix .dr-mn { color: var(--ink); }
 
 /* linha de acordes: quadrados em um tom lilás, uma família abaixo da grade */
@@ -858,6 +861,17 @@ body.dr-fs .dr-fsbtn .fs-out { display: inline; }
 @keyframes drPop { from { opacity: 0; transform: translate(-50%, -46%); } to { opacity: 1; transform: translate(-50%, -50%); } }
 @media (prefers-reduced-motion: reduce) { .dr-bg, .dr-box { animation: none; } }
 .dr-mixbtn { flex: none; }
+@media (max-width: 720px) {
+  .dr-bar { overflow: visible; }
+  .dr-bar .bpmv .u { display: none; }
+  .dr-bar .tempo { gap: 2px; }
+  .dr-bar .tempo .bpmv { min-width: 0; width: 48px; }
+  .dr-bar .tempo .b.rnd { width: 36px; height: 36px; min-width: 36px; }
+  .dr-bar .playbtn { min-width: 74px; }
+  .dr-bar .dr-mixbtn, .dr-bar .dr-fsbtn { width: 40px; height: 40px; padding: 0; margin-left: 0; background: var(--surf); border: 1.5px solid oklch(0.52 0.2 292 / .42); color: oklch(0.42 0.2 292); box-shadow: none; }
+  .dr-bar .dr-mixbtn { margin-left: auto; }
+  .dr-bar .dr-mixbtn[aria-expanded="true"] { background: color-mix(in oklab, oklch(0.52 0.2 292) 12%, var(--surf)); }
+}
 .dr-mixbtn svg { width: 20px; height: 20px; }
 .dr-mixbtn[aria-expanded="true"] { background: color-mix(in oklab, oklch(0.52 0.2 292) 14%, var(--surf)); color: oklch(0.42 0.2 292); }
 
@@ -867,7 +881,7 @@ body.dr-fs .dr-fsbtn .fs-out { display: inline; }
   .dr-grid { --lw: 84px; gap: 6px 3px; min-width: calc(var(--lw) + var(--n, 16) * 40px); }
   .dr-lb { font-size: 12px; }
   .dr-card { margin-inline: -4px; }
-  .dr-bar { height: 58px; flex-wrap: nowrap; gap: 6px; margin: 0 -4px; padding: 7px 8px 7px; border-radius: 0 0 14px 14px; background: var(--bg); box-shadow: none; justify-content: space-between; }
+  .dr-bar { height: 58px; flex-wrap: nowrap; gap: 4px; margin: 0 -4px; padding: 7px 8px 7px; border-radius: 0 0 14px 14px; background: var(--bg); box-shadow: none; justify-content: space-between; }
   .dr-bar .rng { display: none; }
   .dr-bar .playbtn { min-width: 0; padding-inline: 14px; }
   .dr-opts { display: block; }
@@ -2548,7 +2562,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #255</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #257</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -8990,6 +9004,7 @@ if (typeof module !== 'undefined') {
   var dBx = null, dBxFrom = null;
   function drBoxClose() {
     if (!dBx) return;
+    if (dMixOn) drMixHome();
     dBx.bg.remove(); dBx.bx.remove(); dBx = null;
     if (dBxFrom && dBxFrom.focus) { try { dBxFrom.focus(); } catch (x) { /* ok */ } }
     dBxFrom = null;
@@ -9107,11 +9122,25 @@ if (typeof module !== 'undefined') {
     sy();
   })();
   /* mixer: o ícone do topo abre e fecha o mixer */
+  /* mixer: o ícone do topo abre uma janela com o mixer; o conteúdo volta ao lugar ao fechar */
+  var dMixOn = false;
+  function drMixHome() {
+    var m = $('d-mix'), det = document.querySelector('.dr-mix');
+    if (m && det && m.parentNode !== det) det.appendChild(m);
+    dMixOn = false;
+    var b = $('d-mixbtn'); if (b) b.setAttribute('aria-expanded', 'false');
+  }
   (function () {
-    var b = $('d-mixbtn'), det = document.querySelector('.dr-mix'); if (!b || !det) return;
-    function sy() { b.setAttribute('aria-expanded', String(det.open)); }
-    b.addEventListener('click', function () { det.open = !det.open; sy(); if (det.open) { try { det.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (x) { /* ok */ } } });
-    det.addEventListener('toggle', sy);
+    var b = $('d-mixbtn'); if (!b) return;
+    b.addEventListener('click', function () {
+      if (dMixOn) { drBoxClose(); return; }
+      drBox('Mixer', 'Volume, mudo e solo de cada instrumento', function (bx) {
+        var m = $('d-mix'); if (m) bx.appendChild(m);
+        dMixOn = true; b.setAttribute('aria-expanded', 'true');
+      }, function (row) {
+        var d = hx('button', 'b prim', 'Pronto'); d.type = 'button'; d.addEventListener('click', drBoxClose); row.appendChild(d);
+      });
+    });
   })();
   function drMixLbl() {
     var bs = document.querySelectorAll('#d-grid .dr-lb');
