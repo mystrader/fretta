@@ -2655,7 +2655,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #267</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #268</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -6462,28 +6462,42 @@ if (typeof module !== 'undefined') {
     (function () {
       var shp = $('k-shape'), chips = $('c-tones').children, inst = insts.length ? insts[K.pos] : null;
       shp.textContent = '';
-      [].forEach.call(chips, function (li) { li.classList.remove('cv'); });
       if (!inst) { shp.hidden = true; fit(); return; }
-      var names = {}, cov = {}, rs = 0;
-      inst.notes.forEach(function (n) {
-        var pc = (K.root + n.iv) % 12; cov[pc] = 1; names[n.iv] = nm[pc] || spell(root.sym, n.iv, labelOf(q, n.iv));
-        if (n.iv === 0 && n.s > rs) rs = n.s;
-      });
-      [].forEach.call(chips, function (li) { if (li.classList.contains('c') && cov[+li.getAttribute('data-pc')]) li.classList.add('cv'); });
-      var d = chordSvg(inst.notes, q, names), card = hx('div', 'dcard kshape');
-      var play = hx('button', 'kshape-d'); play.type = 'button'; play.setAttribute('aria-label', 'Ouvir ' + chordName + ' com forma de ' + inst.shape);
-      play.appendChild(d.svg); play.addEventListener('click', function () { dictStrum(inst.notes); });
+      /* acordes de 4 notas: forma compacta de cifra (tônica na 6ª: R x 7 3 5 x; na 5ª e 4ª: R 5 7 3 em cordas vizinhas) */
+      function rootOf(notes) { var r = { s: 0, f: 0 }; notes.forEach(function (n) { if (n.iv === 0 && n.s > r.s) { r.s = n.s; r.f = n.f; } }); return r; }
+      function compact(it) {
+        if (q.iv.length !== 4) return null;
+        var r = rootOf(it.notes), sets = { 6: [6, 4, 3, 2], 5: [5, 4, 3, 2], 4: [4, 3, 2, 1] }, set = sets[r.s];
+        if (!set) return null;
+        var l = inversionShapes(K.root, q.id, 0, set, r.s === 6 ? [0, 3, 1, 2] : [0, 2, 3, 1], 22).filter(function (sh) { return sh.notes[0].f === r.f; });
+        return l.length ? l[0].notes : null;
+      }
+      var cardOf = insts.map(function (it) { var c = compact(it), nt = c || it.notes, r = rootOf(nt); return { notes: nt, key: r.s + '-' + r.f, rs: r.s, rf: r.f, compact: !!c, shape: it.shape }; });
+      var anyC = cardOf.some(function (c) { return c.compact; }), pool = anyC ? cardOf.filter(function (c) { return c.compact; }) : cardOf;
+      var keys = []; pool.forEach(function (c) { if (keys.indexOf(c.key) < 0) keys.push(c.key); });
+      var cur = cardOf[K.pos];
+      if (anyC && !cur.compact) { var bd = 1e9; pool.forEach(function (c) { var dd = Math.abs(c.rf - cur.rf) + (c.rs === cur.rs ? 0 : 3); if (dd < bd) { bd = dd; cur = c; } }); }
+      var ci = keys.indexOf(cur.key), rs = cur.rs;
+      var names = {};
+      cur.notes.forEach(function (n) { var pc = (K.root + n.iv) % 12; names[n.iv] = nm[pc] || spell(root.sym, n.iv, labelOf(q, n.iv)); });
+      var d = chordSvg(cur.notes, q, names), card = hx('div', 'dcard kshape');
+      var play = hx('button', 'kshape-d'); play.type = 'button'; play.setAttribute('aria-label', 'Ouvir ' + chordName + ' com a tônica na ' + rs + 'ª corda');
+      play.appendChild(d.svg); play.addEventListener('click', function () { dictStrum(cur.notes); });
       var side = hx('div', 'kshape-s'), cap = hx('div', 'dcap');
-      cap.appendChild(hx('b', '', chordName + ' · forma de ' + inst.shape));
-      cap.appendChild(hx('span', '', (rs ? 'tônica na ' + rs + 'ª corda' : '') + (rs ? ' · ' : '') + (d.start > 1 ? 'casa ' + d.start : 'posição aberta')));
+      cap.appendChild(hx('b', '', chordName + ' · tônica na ' + rs + 'ª corda'));
+      cap.appendChild(hx('span', '', (d.start > 1 ? 'casa ' + d.start : 'posição aberta') + (cur.compact ? ' · 4 notas' : '')));
       cap.appendChild(hx('span', 'kshape-h', 'Toque no desenho para ouvir'));
       side.appendChild(cap);
-      if (insts.length > 1) {
+      if (keys.length > 1) {
         var nav = hx('div', 'kshape-n');
         [['‹', -1, 'Forma anterior'], ['›', 1, 'Próxima forma']].forEach(function (x, i) {
           var b = hx('button', 'kshape-b', x[0]); b.type = 'button'; b.setAttribute('aria-label', x[2]);
-          b.addEventListener('click', function () { K.pos = (K.pos + x[1] + insts.length) % insts.length; render(true); });
-          if (i === 1) nav.appendChild(hx('span', 'kshape-c', (K.pos + 1) + ' de ' + insts.length));
+          b.addEventListener('click', function () {
+            var key = keys[(ci + x[1] + keys.length) % keys.length];
+            for (var j = 0; j < cardOf.length; j++) if (cardOf[j].key === key && (!anyC || cardOf[j].compact)) { K.pos = j; break; }
+            render(true);
+          });
+          if (i === 1) nav.appendChild(hx('span', 'kshape-c', (ci + 1) + ' de ' + keys.length));
           nav.appendChild(b);
         });
         side.appendChild(nav);
