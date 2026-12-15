@@ -2401,7 +2401,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #241</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #242</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -9809,6 +9809,78 @@ html[data-theme="dark"] .cad-ed .sg-l button.b em { color: oklch(0.8 0.12 calc(v
     b.addEventListener('click', function () { set(!t.classList.contains('tg-open')); });
     new MutationObserver(function () { set(false); }).observe(document.body, { attributes: true, attributeFilter: ['data-tab'] });
   })();
+})();
+</script>
+
+<style id="m-tips">
+#tips-fab, #tips-sheet, #tips-scrim { display: none; }
+@media (max-width: 720px) {
+  .hintline, .controls .hint, .dvn, .rinfo > .fsub, .sfield > .fsub, #f-note, .mexp p.mu { display: none !important; }
+  #tips-fab { position: fixed; z-index: 58; left: 16px; bottom: calc(var(--dk, 108px) - 16px + env(safe-area-inset-bottom)); width: 48px; height: 48px; border: 0; border-radius: 16px; display: none; place-items: center; background: color-mix(in oklab, var(--surf) 92%, transparent); color: oklch(0.62 .15 82); box-shadow: 0 0 0 1px rgba(var(--ov), .1), 0 8px 18px -8px rgba(var(--shd), .5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: bottom .3s cubic-bezier(.16, 1, .3, 1), transform .15s; }
+  #tips-fab.on { display: grid; }
+  #tips-fab:active { transform: scale(.94); }
+  #tips-fab svg { width: 22px; height: 22px; fill: currentColor; }
+  #tips-fab b { position: absolute; top: -5px; right: -5px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #143065; color: #fff; font: 600 12px/20px inherit, system-ui; text-align: center; }
+  body.neck-full #tips-fab, body.neck-full #tips-sheet, body.neck-full #tips-scrim { display: none !important; }
+  #tips-scrim { position: fixed; z-index: 62; inset: 0; background: rgba(var(--shd), .32); opacity: 0; transition: opacity .2s ease-out; }
+  #tips-sheet { position: fixed; z-index: 63; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); max-height: 62dvh; padding: 0 20px 22px; border-radius: 26px; background: var(--surf); box-shadow: 0 -10px 40px -12px rgba(var(--shd), .5); overflow-y: auto; overscroll-behavior: contain; transform: translateY(calc(100% + 24px)); transition: transform .3s cubic-bezier(.16, 1, .3, 1); touch-action: pan-y; }
+  #tips-sheet.go, #tips-scrim.go { display: block; }
+  #tips-sheet.in { transform: none; }
+  #tips-scrim.in { opacity: 1; }
+  #tips-sheet.drag { transition: none; }
+  #tips-sheet .tg { position: sticky; top: 0; z-index: 1; display: block; width: 100%; height: 40px; border: 0; background: var(--surf); cursor: grab; touch-action: none; }
+  #tips-sheet .tg::before { content: ''; position: absolute; left: 50%; top: 16px; width: 44px; height: 5px; margin-left: -22px; border-radius: 5px; background: rgba(var(--ov), .26); }
+  #tips-sheet h3 { margin: 0 0 8px; font-size: 17px; font-weight: 600; }
+  #tips-sheet ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+  #tips-sheet li { position: relative; padding-left: 24px; font-size: 15px; line-height: 1.5; color: var(--ink); }
+  #tips-sheet li::before { content: ''; position: absolute; left: 2px; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: oklch(0.74 0.15 82); opacity: .9; }
+}
+@media (prefers-reduced-motion: reduce) { #tips-sheet, #tips-scrim, #tips-fab { transition: none; } }
+</style>
+
+<script>
+(function () {
+  var Q = ".hintline, .hint, .dvn, .rinfo > .fsub, .sfield > .fsub, #f-note, .mexp p.mu";
+  var mq = matchMedia('(max-width: 720px)');
+  var fab = document.createElement('button'); fab.type = 'button'; fab.id = 'tips-fab'; fab.setAttribute('aria-label', 'Ver dicas desta tela');
+  fab.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a5 5 0 0 0-2.9 9.1c.5.4.8.9.8 1.5v.4h4.2v-.4c0-.6.3-1.1.8-1.5A5 5 0 0 0 8 1z"/><path d="M6 13.2h4v.5A2 2 0 0 1 8 15.500a2 2 0 0 1-2-1.800z"/></svg><b></b>';
+  var scrim = document.createElement('div'); scrim.id = 'tips-scrim';
+  var sh = document.createElement('div'); sh.id = 'tips-sheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-label', 'Dicas');
+  sh.innerHTML = '<button type="button" class="tg" aria-label="Fechar dicas"></button><h3>Dicas desta tela</h3><ul></ul>';
+  document.body.append(fab, scrim, sh);
+  var ul = sh.querySelector('ul'), cnt = fab.querySelector('b'), tmr = 0;
+  function items() {
+    var out = [], seen = {};
+    document.querySelectorAll(Q).forEach(function (e) {
+      if (e.hidden || e.closest('[hidden]') || e.closest('[role="tabpanel"][hidden]')) return;
+      var t = (e.textContent || '').replace(/\s+/g, ' ').trim(); if (!t || seen[t]) return; seen[t] = 1; out.push(t);
+    });
+    return out;
+  }
+  function refresh() {
+    tmr = 0; var n = mq.matches ? items().length : 0;
+    fab.classList.toggle('on', n > 0); cnt.textContent = n; cnt.hidden = n < 2;
+  }
+  function sched() { if (!tmr) tmr = setTimeout(refresh, 250); }
+  new MutationObserver(sched).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
+  mq.addEventListener('change', sched); refresh();
+  function open() {
+    var it = items(); if (!it.length) return;
+    ul.textContent = ''; it.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+    sh.classList.add('go'); scrim.classList.add('go'); sh.style.transform = ''; sh.scrollTop = 0;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { sh.classList.add('in'); scrim.classList.add('in'); }); });
+  }
+  function close() {
+    sh.classList.remove('in'); scrim.classList.remove('in'); sh.style.transform = '';
+    setTimeout(function () { if (!sh.classList.contains('in')) { sh.classList.remove('go'); scrim.classList.remove('go'); } }, 320);
+  }
+  fab.addEventListener('click', open); scrim.addEventListener('click', close);
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  var g = sh.querySelector('.tg'), y0 = 0, dy = 0, dr = false;
+  g.addEventListener('pointerdown', function (e) { dr = true; y0 = e.clientY; dy = 0; sh.classList.add('drag'); try { g.setPointerCapture(e.pointerId); } catch (x) { /* ok */ } });
+  g.addEventListener('pointermove', function (e) { if (!dr) return; dy = Math.max(0, e.clientY - y0); sh.style.transform = 'translateY(' + dy + 'px)'; });
+  function end() { if (!dr) return; dr = false; sh.classList.remove('drag'); if (dy > 60 || dy < 4) close(); else sh.style.transform = ''; }
+  g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
 })();
 </script>
 </body>
