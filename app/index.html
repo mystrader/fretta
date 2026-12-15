@@ -826,8 +826,6 @@ button.b.rnd { width: 44px; min-width: 0; height: 44px; padding: 0; border-radiu
   .tempo output { font-size: 72px; }
   .tempo .bpmv { min-width: 150px; }
   .rtop { grid-template-columns: minmax(0, 1fr); }
-  .rcard { overflow-x: auto; }
-  #r-svg { min-width: 600px; }
   .mlist li { flex-direction: column; }
   button.b.mplay { width: 100%; height: 40px; }
 }
@@ -979,10 +977,10 @@ body .dict[data-inst="gt"] .dcard { background: color-mix(in oklab, var(--surf) 
 .dcard .iv.r { fill: #fff; }
 .dpanel { display: flex; flex-direction: column; overflow: hidden; }
 .dpanel .dph { flex: none; }
-#dict-w { flex: 1 1 auto; min-height: 0; }
+#dict-w { flex: none; min-height: 0; }
 .dict.compact { gap: 12px; }
 .dict.compact > * { flex: none; }
-.dict.compact .dgrid { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px 6px 4px 0; scrollbar-width: thin; scrollbar-color: rgba(var(--ov),.26) transparent; box-shadow: inset 0 1px 0 rgba(var(--ov), .08); align-content: start; }
+.dict.compact .dgrid { flex: none; min-height: 0; overflow: visible; padding: 12px 6px 4px 0; scrollbar-width: thin; scrollbar-color: rgba(var(--ov),.26) transparent; box-shadow: inset 0 1px 0 rgba(var(--ov), .08); align-content: start; }
 .dict.compact .dn1 { font-size: 40px; }
 .dict.compact .dn2 { font-size: 20px; }
 .dict.compact .dr { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
@@ -2192,6 +2190,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
     <div class="row"><span class="lbl">Tamanho</span><div class="seg ink" role="group" aria-label="Tamanho do padrão" id="g-dbars"></div></div>
     <div class="row"><span class="lbl">Opções</span><div class="seg" role="group" aria-label="Opções" id="g-dopt"></div></div>
     <div class="row"><span class="lbl">Padrão</span><div class="seg"><button type="button" class="b" id="d-reset">Restaurar estilo</button><button type="button" class="b" id="d-clear">Limpar</button></div></div>
+    <div class="row"><span class="lbl">Exportar</span><div class="seg"><button type="button" class="b" id="d-midi">Arquivo MIDI (.mid)</button></div></div>
     <details class="dr-mix"><summary>Mixer</summary><div id="d-mix"></div></details>
     <p class="dr-cred" id="d-src"></p>
   </section>
@@ -2458,7 +2457,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #243</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #244</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -8919,6 +8918,41 @@ if (typeof module !== 'undefined') {
     var was = Dru.isOn(); if (was) Dru.stop(); drApply(p); drFull(); if (was) Dru.start();
   });
   $('d-play').addEventListener('click', druToggle);
+  /* exporta o padrão como arquivo MIDI (formato 0, canal 10, mapa General MIDI), pronto para o Logic */
+  var DGM = { c: 49, rd: 51, h: 42, a: 46, p: 44, t: 48, u: 45, s: 38, x: 37, k: 36 };
+  function drMidi() {
+    var D = S.d, M = DM[D.m], PPQ = 480, tot = drTot(), st = PPQ / M.sp, ev = [], k;
+    for (k = 0; k < tot; k++) {
+      var kb = k % M.n, off = 0;
+      if (M.sp === 4 && D.sw) { var q = kb % 4, d = DSW[D.sw] * PPQ; off = q === 2 ? d : (q & 1 ? d * 0.5 : 0); }
+      var t0 = Math.round(k * st + off);
+      DRL.forEach(function (L) {
+        var r = D.rows[L.id]; if (!r) return;
+        var ch = r.charAt(k); if (!ch || ch === '.') return;
+        var v = ch === 'X' ? 118 : (ch === 'o' ? 42 : 90), n = DGM[L.id];
+        ev.push([t0, 1, n, v], [t0 + Math.round(PPQ / 8), 0, n, 0]);
+      });
+    }
+    ev.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    var out = [];
+    function vlq(n) { var b = [n & 0x7f]; while ((n >>= 7)) b.unshift((n & 0x7f) | 0x80); return b; }
+    function push(a) { for (var i = 0; i < a.length; i++) out.push(a[i]); }
+    var us = Math.round(60000000 / S.m.bpm), name = (DPRE_BY[D.pre] ? DPRE_BY[D.pre].n : 'Padrão') + ' - Fretta', nb = [];
+    for (var i = 0; i < name.length; i++) { var c = name.charCodeAt(i); nb.push(c < 128 ? c : 63); }
+    push([0, 0xff, 0x03, nb.length]); push(nb);
+    push([0, 0xff, 0x51, 3, (us >> 16) & 255, (us >> 8) & 255, us & 255]);
+    push([0, 0xff, 0x58, 4, M.bt, 2, 24, 8]);
+    var last = 0;
+    ev.forEach(function (e) { push(vlq(e[0] - last)); last = e[0]; push([e[1] ? 0x99 : 0x89, e[2], e[3]]); });
+    var endT = Math.max(last, tot * st); push(vlq(Math.round(endT) - last)); push([0xff, 0x2f, 0]);
+    var hdr = [0x4d, 0x54, 0x68, 0x64, 0, 0, 0, 6, 0, 0, 0, 1, PPQ >> 8, PPQ & 255, 0x4d, 0x54, 0x72, 0x6b, (out.length >>> 24) & 255, (out.length >>> 16) & 255, (out.length >>> 8) & 255, out.length & 255];
+    var blob = new Blob([new Uint8Array(hdr.concat(out))], { type: 'audio/midi' }), a = document.createElement('a');
+    var fn = 'fretta-bateria-' + (D.pre || 'padrao').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + S.m.bpm + 'bpm.mid';
+    a.href = URL.createObjectURL(blob); a.download = fn; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    return fn;
+  }
+  $('d-midi').addEventListener('click', drMidi);
   $('d-minus').addEventListener('click', function () { setBpm(S.m.bpm - 1); });
   $('d-plus').addEventListener('click', function () { setBpm(S.m.bpm + 1); });
   $('d-range').addEventListener('input', function (e) { setBpm(+e.target.value); });
@@ -9393,7 +9427,7 @@ if (typeof module !== 'undefined') {
     function centerNeck() { var ns = document.querySelector('.stage.stuck .neck-scroll'); if (ns) ns.scrollLeft = Math.max(0, (ns.scrollWidth - ns.clientWidth) / 2); }
     function set(v) {
       if (v === stuck) return;
-      if (v) { ph.style.height = stage.offsetHeight + 'px'; stage.classList.add('stuck'); place(); centerNeck(); }
+      if (v) { ph.style.height = stage.offsetHeight + 'px'; stage.classList.add('stuck'); place(); centerNeck(); if (window.innerWidth <= 720) ph.style.height = stage.offsetHeight + 'px'; }
       else { stage.classList.remove('stuck'); stage.style.left = stage.style.width = ''; ph.style.height = '0'; }
       stuck = v; if (typeof fit === 'function') fit();
     }
@@ -10175,9 +10209,18 @@ html[data-theme="dark"] .cad-ed .sg-l button.b em { color: oklch(0.8 0.12 calc(v
   #tips-sheet .tg { position: sticky; top: 0; z-index: 1; display: block; width: 100%; height: 40px; border: 0; background: var(--surf); cursor: grab; touch-action: none; }
   #tips-sheet .tg::before { content: ''; position: absolute; left: 50%; top: 16px; width: 44px; height: 5px; margin-left: -22px; border-radius: 5px; background: rgba(var(--ov), .26); }
   #tips-sheet h3 { margin: 0 0 8px; font-size: 17px; font-weight: 600; }
-  #tips-sheet ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
-  #tips-sheet li { position: relative; padding-left: 24px; font-size: 15px; line-height: 1.5; color: var(--ink); }
-  #tips-sheet li::before { content: ''; position: absolute; left: 2px; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: oklch(0.74 0.15 82); opacity: .9; }
+  #panel-rit > .rtop { position: sticky; top: 0; z-index: 30; gap: 2px; padding: 8px 0 10px; background: var(--bg); box-shadow: 0 12px 16px -14px rgba(var(--shd), .4); }
+  #panel-rit > .rtop .rcard { padding: 6px 8px; overflow: visible; }
+  #panel-rit > .rtop .rinfo { text-align: center; }
+  #panel-rit > .rtop .fh { font-size: 18px; margin: 0; }
+  #r-svg { min-width: 0; }
+  #r-svg .tn, #r-svg .lb { font-size: 25px; }
+  #panel-dru .dr-card { position: sticky; top: 0; z-index: 30; max-height: 52dvh; overflow-y: auto; box-shadow: 0 12px 16px -14px rgba(var(--shd), .4); }
+  .controls #acc-istudy, .controls #acc-iprog { display: none !important; }
+  #tips-sheet > ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+  #tips-sheet .acc { margin-top: 14px; }
+  #tips-sheet > ul > li { position: relative; padding-left: 24px; font-size: 15px; line-height: 1.5; color: var(--ink); }
+  #tips-sheet > ul > li::before { content: ''; position: absolute; left: 2px; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: oklch(0.74 0.15 82); opacity: .9; }
 }
 @media (prefers-reduced-motion: reduce) { #tips-sheet, #tips-scrim, #tips-fab { transition: none; } }
 </style>
@@ -10192,7 +10235,12 @@ html[data-theme="dark"] .cad-ed .sg-l button.b em { color: oklch(0.8 0.12 calc(v
   var sh = document.createElement('div'); sh.id = 'tips-sheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-label', 'Dicas');
   sh.innerHTML = '<button type="button" class="tg" aria-label="Fechar dicas"></button><h3>Dicas desta tela</h3><ul></ul>';
   document.body.append(fab, scrim, sh);
-  var ul = sh.querySelector('ul'), cnt = fab.querySelector('b'), tmr = 0;
+  var ul = sh.querySelector('ul'), cnt = fab.querySelector('b'), tmr = 0, moved = [];
+  var ACC = ['acc-istudy', 'acc-iprog'];
+  function accs() {
+    return ACC.map(function (id) { return document.getElementById(id); }).filter(function (e) { return e && !moved.some(function (m) { return m.e === e; }) && !e.closest('[hidden]'); });
+  }
+  function restore() { moved.forEach(function (m) { m.e.open = false; if (m.ph.parentNode) m.ph.parentNode.replaceChild(m.e, m.ph); }); moved = []; }
   function items() {
     var out = [], seen = {};
     document.querySelectorAll(Q).forEach(function (e) {
@@ -10202,21 +10250,22 @@ html[data-theme="dark"] .cad-ed .sg-l button.b em { color: oklch(0.8 0.12 calc(v
     return out;
   }
   function refresh() {
-    tmr = 0; var n = mq.matches ? items().length : 0;
+    tmr = 0; var n = mq.matches ? items().length + accs().length + moved.length : 0;
     fab.classList.toggle('on', n > 0); cnt.textContent = n; cnt.hidden = n < 2;
   }
   function sched() { if (!tmr) tmr = setTimeout(refresh, 250); }
   new MutationObserver(sched).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
   mq.addEventListener('change', sched); refresh();
   function open() {
-    var it = items(); if (!it.length) return;
+    restore(); var it = items(), ac = accs(); if (!it.length && !ac.length) return;
     ul.textContent = ''; it.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+    ac.forEach(function (e) { var ph = document.createComment('acc'); e.parentNode.insertBefore(ph, e); sh.appendChild(e); e.open = true; moved.push({ e: e, ph: ph }); });
     sh.classList.add('go'); scrim.classList.add('go'); sh.style.transform = ''; sh.scrollTop = 0;
     requestAnimationFrame(function () { requestAnimationFrame(function () { sh.classList.add('in'); scrim.classList.add('in'); }); });
   }
   function close() {
     sh.classList.remove('in'); scrim.classList.remove('in'); sh.style.transform = '';
-    setTimeout(function () { if (!sh.classList.contains('in')) { sh.classList.remove('go'); scrim.classList.remove('go'); } }, 320);
+    setTimeout(function () { if (!sh.classList.contains('in')) { sh.classList.remove('go'); scrim.classList.remove('go'); restore(); sched(); } }, 320);
   }
   fab.addEventListener('click', open); scrim.addEventListener('click', close);
   addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
