@@ -530,6 +530,9 @@ body[data-tab="cs"] .pos.sel, body[data-tab="cs"] .pos.tone { pointer-events: al
 .nbal::after { content: ''; position: absolute; left: var(--ax, 50%); bottom: -6px; width: 12px; height: 12px; margin-left: -6px; background: var(--surf); transform: rotate(45deg); border-radius: 2px; }
 .nbal.dn::after { bottom: auto; top: -6px; }
 @media (prefers-reduced-motion: reduce) { .nbal { transition: none; } }
+body[data-tab="cs"] .pos.vc .dot { fill: oklch(0.6 0.19 calc(var(--h) + 180)); stroke: oklch(0.4 0.16 calc(var(--h) + 180)); stroke-opacity: 1; stroke-width: 1.8; }
+body[data-tab="cs"] .pos.vc.isroot .dot { fill: oklch(0.48 0.21 calc(var(--h) + 180)); stroke: oklch(0.34 0.16 calc(var(--h) + 180)); }
+html[data-theme="dark"] body[data-tab="cs"] .pos.vc .dot { fill: oklch(0.72 0.17 calc(var(--h) + 180)); stroke: oklch(0.86 0.1 calc(var(--h) + 180)); }
 .pos.sel.land .dot { transform-box: fill-box; transform-origin: center; transform: scale(1.28); stroke-width: 2.6; stroke-opacity: 1; }
 .pos.tone.col .dot { fill: oklch(0.7 0.15 75); fill-opacity: .28; stroke: oklch(0.52 0.14 75); stroke-opacity: 1; stroke-width: 2.6; }
 .pos.tone.col .t { opacity: 1; font-weight: 700; }
@@ -2657,7 +2660,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #269</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #270</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -6464,7 +6467,7 @@ if (typeof module !== 'undefined') {
     (function () {
       var shp = $('k-shape'), chips = $('c-tones').children, inst = insts.length ? insts[K.pos] : null;
       shp.textContent = '';
-      if (!inst) { shp.hidden = true; fit(); return; }
+      if (!inst) { Object.keys(pos).forEach(function (k) { pos[k].g.classList.remove('vc'); }); shp.hidden = true; fit(); return; }
       /* acordes de 4 notas: forma compacta de cifra (tônica na 6ª: R x 7 3 5 x; na 5ª e 4ª: R 5 7 3 em cordas vizinhas) */
       function rootOf(notes) { var r = { s: 0, f: 0 }; notes.forEach(function (n) { if (n.iv === 0 && n.s > r.s) { r.s = n.s; r.f = n.f; } }); return r; }
       function compact(it) {
@@ -6482,6 +6485,14 @@ if (typeof module !== 'undefined') {
       var ci = keys.indexOf(cur.key), rs = cur.rs;
       var names = {};
       cur.notes.forEach(function (n) { var pc = (K.root + n.iv) % 12; names[n.iv] = nm[pc] || spell(root.sym, n.iv, labelOf(q, n.iv)); });
+      /* as notas do desenho aparecem no braço em outra cor (a complementar no círculo cromático) */
+      Object.keys(pos).forEach(function (k) { pos[k].g.classList.remove('vc'); });
+      cur.notes.forEach(function (n) {
+        var key = n.s + '-' + n.f, pp = pos[key], pc = pcAt(n.s, n.f), rr = byPc[pc];
+        if (!pp || !rr) return;
+        if (!pp.g.classList.contains('sel')) setPos(key, 'pos sel' + (rr.semis === 0 ? ' isroot' : ''), S.label === 'iv' ? rr.label : nm[pc]);
+        pp.g.classList.add('vc');
+      });
       var d = chordSvg(cur.notes, q, names), card = hx('div', 'dcard kshape');
       var play = hx('button', 'kshape-d'); play.type = 'button'; play.setAttribute('aria-label', 'Ouvir ' + chordName + ' com a tônica na ' + rs + 'ª corda');
       play.appendChild(d.svg); play.addEventListener('click', function () { dictStrum(cur.notes); });
@@ -6555,6 +6566,7 @@ if (typeof module !== 'undefined') {
     svg.setAttribute('aria-label', 'Braço da guitarra com ' + sc.name + ' sobre ' + chordName);
     $('legend').innerHTML =
       '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--q)"/></svg>Nota do acorde</span>' +
+      ($('k-shape').hidden ? '' : '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" style="fill:oklch(0.6 0.19 calc(var(--h) + 180));stroke:oklch(0.4 0.16 calc(var(--h) + 180));stroke-width:2"/></svg>Acorde do desenho</span>') +
       '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--q)" fill-opacity=".15" stroke="var(--q)" stroke-opacity=".5"/></svg>Tensão</span>' +
       (K.land ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--q)" stroke="var(--q)" stroke-opacity=".35" stroke-width="3"/></svg>Pousar</span>' + (an.rows.some(function (r) { return r.col; }) ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="7.5" fill="oklch(0.7 0.15 75 / .3)" stroke="oklch(0.52 0.14 75)" stroke-width="2.6"/></svg>Cor do modo</span>' : '') : '') +
       (avoids.length ? (K.avoid ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="oklch(0.58 0.22 25)"/></svg>Nota a evitar</span>' : '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--q)" fill-opacity=".05" stroke="var(--q)" stroke-opacity=".2"/></svg>Nota a evitar</span>') : '');
