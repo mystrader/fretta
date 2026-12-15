@@ -861,6 +861,17 @@ button.b.rnd { width: 44px; min-width: 0; height: 44px; padding: 0; border-radiu
 .dr-k.now { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ph) 45%, transparent); }
 .dr-k.now[data-v="0"] { background: color-mix(in srgb, var(--ph) 14%, var(--surf)); }
 .dr-k.bar0, .dr-h.bar0 { margin-left: 8px; }
+.dr-grid > .off { display: none; }
+.dr-pager { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; }
+.dr-pg-l { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.dr-pager .b:disabled { opacity: .35; cursor: default; }
+.dr-map { display: flex; gap: 6px; flex: 1 1 200px; min-width: 0; overflow-x: auto; padding: 2px; }
+.dr-mb2 { appearance: none; font: inherit; color: var(--ink); text-align: left; flex: 0 0 auto; min-width: 84px; padding: 5px 6px; border-radius: 8px; border: 1.5px solid transparent; background: rgba(var(--ov), .05); cursor: pointer; display: flex; flex-direction: column; gap: 3px; }
+.dr-mb2[aria-pressed="true"] { border-color: var(--q); }
+.dr-mb2 small { font-size: 10px; color: var(--muted); line-height: 1; min-height: 10px; }
+.dr-mini { display: grid; gap: 1px; height: 8px; }
+.dr-mini i { display: block; border-radius: 1px; background: rgba(var(--ov), .12); }
+.dr-mini i.on { background: var(--q); }
 .dr-k:focus-visible, .dr-lb:focus-visible { outline-offset: 1px; }
 .dr-bar { position: sticky; top: 0; z-index: 31; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin: 0 0 8px; padding: 10px 14px; border-radius: 14px; background: var(--surf); box-shadow: 0 1px 2px rgba(var(--shd), .06), 0 14px 18px -16px rgba(var(--shd), .45); }
 .dr-bar .rng { flex: 1 1 160px; max-width: 360px; }
@@ -2548,13 +2559,12 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
         <button type="button" class="b ico dr-mixbtn dr-clrbtn" id="d-clrbtn" aria-label="Limpar o padrão" title="Limpar"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h12M8 6V4h4v2M6 6l.7 10h6.600L14 6M8.500 9.500v4M11.500 9.500v4"/></svg></button>
       </div>
     </div>
-    <div class="dr-card"><div class="dr-scroll" id="d-scroll"><div class="dr-grid" id="d-grid" role="group" aria-label="Grade da bateria. Toque numa casa para ligar, acentuar ou deixar a nota fantasma."></div></div></div>
+    <div class="dr-card"><div class="dr-pager" id="d-pager"></div><div class="dr-scroll" id="d-scroll"><div class="dr-grid" id="d-grid" role="group" aria-label="Grade da bateria. Toque numa casa para ligar, acentuar ou deixar a nota fantasma."></div></div></div>
     <div class="row"><span class="lbl">Estilo</span><div class="grps" id="g-dsty"></div></div>
     <div class="dr-opts">
       <div class="row"><span class="lbl">Kit</span><div class="seg ink" role="group" aria-label="Kit" id="g-dkit"></div></div>
       <div class="row"><span class="lbl">Suingue</span><div class="seg ink" role="group" aria-label="Suingue das colcheias" id="g-dsw"></div></div>
       <div class="row"><span class="lbl">Compasso</span><div class="seg ink" role="group" aria-label="Compasso" id="g-dmeter"></div></div>
-      <div class="row"><span class="lbl">Tamanho</span><div class="seg ink" role="group" aria-label="Tamanho do padrão" id="g-dbars"></div></div>
       <div class="row"><span class="lbl">Opções</span><div class="seg" role="group" aria-label="Opções" id="g-dopt"></div></div>
       <div class="row"><span class="lbl">Padrão</span><div class="seg"><button type="button" class="b" id="d-reset">Restaurar estilo</button><button type="button" class="b" id="d-clear">Limpar</button><button type="button" class="b" id="d-midi" title="Exportar o padrão como arquivo MIDI">Exportar .mid</button></div></div>
     </div>
@@ -2825,7 +2835,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #284</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #285</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -9235,8 +9245,79 @@ if (typeof module !== 'undefined') {
     { id: 'reggae', g: 'Outros', n: 'Reggae', m: '44', bpm: 76, tip: 'Uma batida só: bumbo e aro juntos no 3, com o chimbal em colcheias.', r: { h: 'x.x.x.x.x.x.x.x.', x: '........X.......', k: '........X.......' } }
   ];
   var DPRE_BY = {}; DPRE.forEach(function (p) { DPRE_BY[p.id] = p; });
+  var DUSR_KEY = 'fretta.dru.user', DFAV_KEY = 'fretta.dru.fav', dStar = null;
+  function drLoadList(key) { try { var a = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function drStore(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { /* ok */ } }
+  var DUSR = drLoadList(DUSR_KEY).filter(function (p) { return p && typeof p.id === 'string' && typeof p.n === 'string' && typeof p.m === 'string' && p.raw; });
+  DUSR.forEach(function (p) { DPRE.push(p); DPRE_BY[p.id] = p; });
+  var DFAV = drLoadList(DFAV_KEY).filter(function (x) { return typeof x === 'string' && (DPRE_BY[x] !== undefined); });
   S.dr = { pre: 'rock8', gtab: 'Rock', m: '44', bars: 1, kit: 'st', sw: 0, hum: true, click: false, all: false, rows: {}, vol: {}, mute: {}, solo: {}, chords: {}, bass: {}, ci: 'piano' };
-  var dCols = [], dHead = [], dCell = {}, dPrev = -1, dOpen = null, dTabs = null, dChord = {}, dBassEl = {};
+  var dCols = [], dHead = [];
+  function drPage() {
+    var D = S.dr, n = DM[D.m].n, p = Math.min(Math.max(0, D.page || 0), D.bars - 1), k, tot = drTot();
+    D.page = p;
+    for (k = 0; k < tot; k++) { var on = Math.floor(k / n) === p; (dCols[k] || []).forEach(function (e) { e.classList.toggle('off', !on); }); }
+    $('d-grid').style.setProperty('--n', n);
+    drPager();
+  }
+  function drGoto(p) { S.dr.page = Math.max(0, Math.min(S.dr.bars - 1, p)); drPage(); }
+  function drMapBar(b) {
+    var D = S.dr, n = DM[D.m].n, bt = hx('button', 'dr-mb2', ''), mini = hx('span', 'dr-mini'), ch = null, j;
+    bt.type = 'button'; bt.setAttribute('aria-label', 'Ir para o compasso ' + (b + 1)); bt.setAttribute('aria-pressed', String(b === (D.page || 0)));
+    mini.style.gridTemplateColumns = 'repeat(' + n + ', 1fr)';
+    for (j = 0; j < n; j++) {
+      var k = b * n + j, i = hx('i', ''), hit = DRL.some(function (L) { return /[xXo]/.test(drRow(L.id).charAt(k)); });
+      if (hit) i.classList.add('on');
+      if (!ch && D.chords[k]) { var a = D.chords[k].split(':'); ch = ROOTS[+a[0]].sym + QUALITY_BY_ID[a[1]].sfx; }
+      mini.appendChild(i);
+    }
+    bt.appendChild(hx('span', '', 'Compasso ' + (b + 1)));
+    bt.appendChild(mini);
+    bt.appendChild(hx('small', '', ch || ''));
+    bt.addEventListener('click', function () { drGoto(b); });
+    return bt;
+  }
+  function drPager() {
+    var box = $('d-pager'); if (!box) return;
+    var D = S.dr, nb = D.bars, p = D.page || 0, b;
+    box.textContent = '';
+    var prev = hx('button', 'b', '‹'), next = hx('button', 'b', '›'), add = hx('button', 'b', '+ compasso'), rem = hx('button', 'b', '− compasso'), map = hx('div', 'dr-map');
+    prev.type = next.type = add.type = rem.type = 'button';
+    prev.setAttribute('aria-label', 'Compasso anterior'); next.setAttribute('aria-label', 'Próximo compasso');
+    prev.disabled = p <= 0; next.disabled = p >= nb - 1; add.disabled = nb >= 8; rem.disabled = nb <= 1;
+    prev.addEventListener('click', function () { drGoto(p - 1); });
+    next.addEventListener('click', function () { drGoto(p + 1); });
+    add.addEventListener('click', function () { drResize(D.bars + 1); });
+    rem.addEventListener('click', drRemoveBar);
+    map.setAttribute('role', 'group'); map.setAttribute('aria-label', 'Mapa do padrão');
+    for (b = 0; b < nb; b++) map.appendChild(drMapBar(b));
+    box.appendChild(prev); box.appendChild(hx('span', 'dr-pg-l', 'Compasso ' + (p + 1) + ' de ' + nb)); box.appendChild(next);
+    box.appendChild(map); box.appendChild(add); box.appendChild(rem);
+  }
+  function drResize(nb) {
+    var D = S.dr, n = DM[D.m].n, old = D.bars, rows = {}, keep = function (o) { var out = {}; Object.keys(o).forEach(function (k) { if (+k < n * nb) out[k] = o[k]; }); return out; };
+    if (nb === old || nb < 1 || nb > 8) return;
+    var was = Dru.isOn(); if (was) Dru.stop();
+    Object.keys(D.rows).forEach(function (id) { var r = D.rows[id]; rows[id] = nb > old ? r + new Array((nb - old) * n + 1).join('.') : r.substr(0, n * nb); });
+    D.rows = rows; D.chords = keep(D.chords); D.bass = keep(D.bass); D.bars = nb; D.pre = '';
+    if ((D.page || 0) >= nb) D.page = nb - 1;
+    drFull(); if (was) Dru.start();
+  }
+  function drRemoveBar() {
+    var D = S.dr, n = DM[D.m].n, last = D.bars - 1, has = false;
+    DRL.forEach(function (L) { if (/[xXo]/.test((D.rows[L.id] || '').substr(last * n, n))) has = true; });
+    Object.keys(D.chords).forEach(function (k) { if (+k >= last * n) has = true; });
+    Object.keys(D.bass).forEach(function (k) { if (+k >= last * n) has = true; });
+    if (!has) { drResize(D.bars - 1); return; }
+    drBox('Remover compasso ' + D.bars + '?', 'Os acordes, o baixo e as batidas deste compasso serão apagados.', function () {}, function (row) {
+      var c = hx('button', 'b', 'Cancelar'), ok = hx('button', 'b dr-danger', 'Remover');
+      c.type = ok.type = 'button';
+      c.addEventListener('click', drBoxClose);
+      ok.addEventListener('click', function () { drBoxClose(); drResize(D.bars - 1); });
+      row.appendChild(c); row.appendChild(ok);
+    });
+  }
+  var dCell = {}, dPrev = -1, dOpen = null, dTabs = null, dChord = {}, dBassEl = {};
   function drChordOk(v) { if (typeof v !== 'string') return false; var q = v.split(':'); return q.length === 2 && /^\d+$/.test(q[0]) && +q[0] < 12 && !!QUALITY_BY_ID[q[1]]; }
   function drChordSym(v) { var q = v.split(':'); return { r: ROOTS[+q[0]].sym, s: QUALITY_BY_ID[q[1]].sfx }; }
   function drChordNotes(v) {
@@ -9328,7 +9409,13 @@ if (typeof module !== 'undefined') {
   function drTot() { return DM[S.dr.m].n * S.dr.bars; }
   function drBlank(n) { return new Array(n + 1).join('.'); }
   function drRow(id) { return S.dr.rows[id] || drBlank(drTot()); }
+  function drApplyRaw(p) {
+    var D = S.dr, cp = function (o) { return JSON.parse(JSON.stringify(o || {})); };
+    D.m = p.m; D.bars = p.bars || 1; D.kit = p.kit || 'st'; D.sw = p.sw || 0; D.pre = p.id; D.gtab = p.g;
+    D.rows = cp(p.rows); D.chords = cp(p.chords); D.bass = cp(p.bass);
+  }
   function drApply(p) {
+    if (p.raw) { drApplyRaw(p); return; }
     var D = S.dr, n = DM[p.m].n; D.m = p.m; D.bars = p.bars || 1; D.kit = p.kit || 'st'; D.sw = p.sw || 0; D.pre = p.id; D.gtab = p.g; D.rows = {};
     DRL.forEach(function (L) {
       var v = p.r[L.id]; if (!v) return;
@@ -9343,7 +9430,7 @@ if (typeof module !== 'undefined') {
   drApply(DPRE_BY.rock8);
   try {
     var dsv = JSON.parse(localStorage.getItem('fretta_dru') || 'null');
-    if (dsv && DM[dsv.m] && (dsv.bars === 1 || dsv.bars === 2) && dsv.rows && typeof dsv.rows === 'object') {
+    if (dsv && DM[dsv.m] && Number.isInteger(dsv.bars) && dsv.bars >= 1 && dsv.bars <= 8 && dsv.rows && typeof dsv.rows === 'object') {
       var dn = DM[dsv.m].n * dsv.bars;
       var dok = DRL.every(function (L) { var r = dsv.rows[L.id]; return r === undefined || (typeof r === 'string' && r.length === dn && /^[.xXo]+$/.test(r)); });
       if (dok) {
@@ -9451,6 +9538,7 @@ if (typeof module !== 'undefined') {
   });
   function druToggle() { if (Dru.isOn()) Dru.stop(); else { hearStop(); if (Met.isOn()) Met.stop(); if (Rit.isOn()) Rit.stop(); Dru.start(); } }
   function drVis(k) {
+    if (k >= 0 && S.dr.bars > 1 && Math.floor(k / DM[S.dr.m].n) !== (S.dr.page || 0)) { S.dr.page = Math.floor(k / DM[S.dr.m].n); drPage(); }
     if (dPrev >= 0 && dCols[dPrev]) dCols[dPrev].forEach(function (e) { e.classList.remove('now'); });
     dPrev = k;
     if (k < 0 || !dCols[k]) return;
@@ -9469,7 +9557,7 @@ if (typeof module !== 'undefined') {
   var DVAL = { '.': '0', x: '1', X: '2', o: '3' };
   function drBuild() {
     var D = S.dr, M = DM[D.m], tot = drTot(), host = $('d-grid'), k;
-    host.textContent = ''; host.style.setProperty('--n', tot);
+    host.textContent = ''; host.style.setProperty('--n', DM[D.m].n);
     dCols = []; dHead = []; dCell = {}; dPrev = -1;
     for (k = 0; k < tot; k++) dCols[k] = [];
     host.appendChild(hx('span', 'dr-lw dr-h'));
@@ -9506,6 +9594,7 @@ if (typeof module !== 'undefined') {
         host.appendChild(c); dCell[L.id][k] = c; dCols[k].push(c);
       }
     });
+    drPage();
   }
   var DNEXT = { '.': 'x', x: 'X', X: 'o', o: '.' };
   function drCycle(c) {
@@ -9763,11 +9852,12 @@ if (typeof module !== 'undefined') {
   var DQ_MAIN = ['maj', 'min', '7', 'maj7', 'm7', 'm7b5', 'dim', '6', 'm6', 'sus4', '9', 'add9'];
   function drChordBox(k) {
     var D = S.dr, M = DM[D.m], j = k % M.n, cur = D.chords[k] ? D.chords[k].split(':') : ['0', 'maj'], rt = +cur[0], ql = cur[1];
-    var gr = null, gq = null;
+    var gr = null, gq = null, dLive = false;
     function pv() { try { ctxOk(); sampWarm(D.ci); drChordPlay(rt + ':' + ql, actx.currentTime + 0.02, 1.2, 0.55); } catch (e) { /* ok */ } }
     function mark() {
       gr.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.v === rt)); });
       gq.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === ql)); });
+      if (dLive) applyC();
     }
     function sgPaint() {
       var box = sgBox, R = drSuggest(k), nm = ROOTS[R.key.T].sym + ({ maj: ' maior', min: ' menor', hmin: ' menor harmônico', mmin: ' menor melódico' })[R.key.mode];
@@ -9815,6 +9905,7 @@ if (typeof module !== 'undefined') {
       ok.addEventListener('click', function () { applyC(); drBoxClose(); });
       row.appendChild(clr); row.appendChild(ok);
     }, applyC);
+    dLive = true;
   }
   function drInstBox(id) {
     var L = DRL.filter(function (x) { return x.id === id; })[0]; if (!L) return;
@@ -9959,7 +10050,7 @@ if (typeof module !== 'undefined') {
   }
   function drSync() {
     var D = S.dr, p = DPRE_BY[D.pre], M = DM[D.m];
-    mark('g-dkit', D.kit); mark('g-dsw', D.sw); mark('g-dmeter', D.m); mark('g-dbars', D.bars);
+    mark('g-dkit', D.kit); mark('g-dsw', D.sw); mark('g-dmeter', D.m); 
     markTgl('g-dopt', { hum: D.hum, click: D.click, all: D.all });
     var sw = $('g-dsw').querySelectorAll('button');
     for (var i = 0; i < sw.length; i++) sw[i].disabled = M.sp !== 4;
@@ -9968,6 +10059,7 @@ if (typeof module !== 'undefined') {
     var all = document.querySelectorAll('#g-dsty .qpanel button');
     for (var j = 0; j < all.length; j++) all[j].setAttribute('aria-pressed', String(!!p && all[j].dataset.id === D.pre));
     if (dTabs) dTabs();
+    if (dStar) { var fo = DFAV.indexOf(D.pre) >= 0; dStar.disabled = !D.pre; dStar.classList.toggle('on', fo); dStar.setAttribute('aria-pressed', String(fo)); dStar.lastChild.textContent = fo ? 'Favorito' : 'Favoritar'; }
   }
   function drFull() { drBuild(); drSync(); drWarm(false); drSrc(); drSave(); }
   function drOpen() { drWarm(false); drSrc(); }
@@ -9976,22 +10068,57 @@ if (typeof module !== 'undefined') {
     drApply(p); if (!Dru.isOn()) setBpm(p.bpm);
     drFull();
   }
-  (function () { var sel = $('d-psel'); if (!sel) return; function fill() { sel.textContent = ''; groupBy(DPRE, function (p) { return p.g; }).forEach(function (g) { var og = document.createElement('optgroup'); og.label = g.cap; g.items.forEach(function (p) { var o = document.createElement('option'); o.value = p.id; o.textContent = p.n; og.appendChild(o); }); sel.appendChild(og); }); sel.value = S.dr.pre; } fill(); sel.addEventListener('change', function () { drPick(sel.value); sel.value = S.dr.pre; }); window.drPselSync = function () { sel.value = S.dr.pre; }; })();
-  dTabs = mkTabs('g-dsty', groupBy(DPRE, function (p) { return p.g; }).map(function (g) { return { cap: g.cap, items: g.items.map(function (p) { return { id: p.id, text: p.n }; }) }; }), S.dr, 'gtab', function () { return S.dr.pre; }, drPick);
+  (function () { var sel = $('d-psel'); if (!sel) return; function fill() { sel.textContent = ''; groupBy(DPRE, function (p) { return p.g; }).forEach(function (g) { var og = document.createElement('optgroup'); og.label = g.cap; g.items.forEach(function (p) { var o = document.createElement('option'); o.value = p.id; o.textContent = p.n; og.appendChild(o); }); sel.appendChild(og); }); sel.value = S.dr.pre; } fill(); sel.addEventListener('change', function () { drPick(sel.value); sel.value = S.dr.pre; }); window.drPselSync = function () { sel.value = S.dr.pre; }; window.drPselFill = fill; })();
+  function drPresetsBuild() {
+    var groups = groupBy(DPRE, function (p) { return p.g; }).map(function (g) { return { cap: g.cap, items: g.items.map(function (p) { return { id: p.id, text: p.n }; }) }; });
+    var fv = DPRE.filter(function (p) { return DFAV.indexOf(p.id) >= 0; });
+    if (fv.length) groups.unshift({ cap: 'Favoritos', items: fv.map(function (p) { return { id: p.id, text: p.n }; }) });
+    dTabs = mkTabs('g-dsty', groups, S.dr, 'gtab', function () { return S.dr.pre; }, drPick);
+    if (window.drPselFill) window.drPselFill();
+  }
+  function drSaveBox() {
+    var D = S.dr, base = DPRE_BY[D.pre] && !DPRE_BY[D.pre].raw ? DPRE_BY[D.pre].n : 'Meu padrão', inp = null;
+    drBox('Salvar padrão', 'Fica em Meus padrões e nos favoritos, guardado neste navegador.', function (bx) {
+      inp = hx('input', 'dr-name-in', ''); inp.type = 'text'; inp.maxLength = 40; inp.value = base + ' ' + (DUSR.length + 1); inp.setAttribute('aria-label', 'Nome do padrão');
+      bx.appendChild(inp);
+    }, function (row) {
+      var c = hx('button', 'b', 'Cancelar'), ok = hx('button', 'b prim', 'Salvar');
+      c.type = ok.type = 'button';
+      c.addEventListener('click', drBoxClose);
+      ok.addEventListener('click', function () { drSaveNow((inp.value || '').trim() || base); });
+      row.appendChild(c); row.appendChild(ok);
+    });
+    setTimeout(function () { if (inp) { inp.focus(); inp.select(); } }, 30);
+  }
+  function drSaveNow(name) {
+    var D = S.dr, id = 'u' + Date.now().toString(36), cp = function (o) { return JSON.parse(JSON.stringify(o || {})); };
+    var p = { id: id, g: 'Meus padrões', n: name, m: D.m, bars: D.bars, bpm: S.m.bpm, kit: D.kit, sw: D.sw, tip: 'Padrão salvo por você neste navegador.', raw: true, rows: cp(D.rows), chords: cp(D.chords), bass: cp(D.bass) };
+    DUSR.push(p); DPRE.push(p); DPRE_BY[id] = p; drStore(DUSR_KEY, DUSR);
+    if (DFAV.indexOf(id) < 0) DFAV.push(id); drStore(DFAV_KEY, DFAV);
+    drBoxClose(); D.pre = id; D.gtab = p.g; drSave(); drPresetsBuild(); drFull();
+  }
+  drPresetsBuild();
+  (function () {
+    var sel = $('d-psel'); if (!sel) return;
+    var wrap = hx('span', 'dr-pact'), star = hx('button', 'dfs', ''), save = hx('button', 'b', 'Salvar padrão');
+    star.type = save.type = 'button';
+    star.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/></svg><span>Favoritar</span>';
+    star.addEventListener('click', function () {
+      var id = S.dr.pre, i = DFAV.indexOf(id); if (!id) return;
+      if (i >= 0) DFAV.splice(i, 1); else DFAV.push(id);
+      drStore(DFAV_KEY, DFAV); drPresetsBuild(); drSync();
+    });
+    save.addEventListener('click', drSaveBox);
+    wrap.appendChild(star); wrap.appendChild(save);
+    sel.parentNode.insertBefore(wrap, sel.nextSibling);
+    dStar = star; drSync();
+  })();
   buildSeg('g-dkit', [{ id: 'st', text: 'Baquetas' }, { id: 'br', text: 'Vassourinhas' }], function (id) { S.dr.kit = id; drWarm(false); drSync(); drSrc(); drSave(); if (!Dru.isOn()) drAudition(DRL.filter(function (L) { return L.id === 's'; })[0]); });
   buildSeg('g-dsw', [{ id: 0, text: 'Sem' }, { id: 1, text: 'Leve' }, { id: 2, text: 'Médio' }, { id: 3, text: 'Forte' }], function (id) { S.dr.sw = +id; drSync(); drSave(); });
   buildSeg('g-dmeter', [{ id: '44', text: '4/4' }, { id: '44t', text: '4/4 ternário' }, { id: '34', text: '3/4' }, { id: '24', text: '2/4' }], function (id) {
     if (S.dr.m === id) return;
     var was = Dru.isOn(); if (was) Dru.stop();
     S.dr.m = id; S.dr.rows = {}; S.dr.chords = {}; S.dr.bass = {}; S.dr.pre = ''; S.dr.sw = DM[id].sp === 4 ? S.dr.sw : 0;
-    drFull(); if (was) Dru.start();
-  });
-  buildSeg('g-dbars', [{ id: 1, text: '1 compasso' }, { id: 2, text: '2 compassos' }], function (id) {
-    id = +id; if (S.dr.bars === id) return;
-    var was = Dru.isOn(); if (was) Dru.stop();
-    var n = DM[S.dr.m].n, rows = {};
-    Object.keys(S.dr.rows).forEach(function (k) { var r = S.dr.rows[k]; rows[k] = id === 2 ? r + r : r.substr(0, n); });
-    S.dr.rows = rows; S.dr.chords = {}; S.dr.bass = {}; S.dr.bars = id; S.dr.pre = '';
     drFull(); if (was) Dru.start();
   });
   buildSeg('g-dopt', [{ id: 'hum', text: 'Humanizar' }, { id: 'click', text: 'Clique nos tempos' }, { id: 'all', text: 'Todas as peças' }], function (id) {
