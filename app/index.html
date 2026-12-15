@@ -148,6 +148,7 @@ button, select { font: inherit; color: inherit; }
 .nh { display: flex; align-items: center; gap: 8px; font-weight: inherit; }
 .ao-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 10px; margin-top: 10px; }
 .ao-row .cm-st { flex-basis: 100%; margin: 0; }
+.ao-l { font-size: 12.5px; color: var(--mut, #6b7280); margin-right: 4px; }
 em.upd { font-style: normal; font-size: 10.5px; font-weight: 600; line-height: 1; letter-spacing: .02em; padding: 4px 7px; border-radius: 999px; color: oklch(0.38 0.08 70); background: oklch(0.9 0.13 86); white-space: nowrap; }
 html[data-theme="dark"] em.upd { color: oklch(0.9 0.12 86); background: oklch(0.42 0.09 80 / .55); }
 @media (min-width: 821px) { body[data-tab="cs"] .page { gap: 16px; } }
@@ -2310,8 +2311,9 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
           <p class="ohint samp" id="samp-st" aria-live="polite"></p>
           <div class="seg" role="group" aria-label="Saída do som" id="g-cadout"></div>
           <div class="ao-row" id="ao-row" hidden>
-            <label class="cm-f"><span>Placa de som (saída do site)</span><select id="ao-sel" aria-label="Placa de som"></select></label>
+            <span class="ao-l">Placa de som: <b id="ao-name">padrão do sistema</b></span>
             <button type="button" class="b" id="ao-pick">Escolher placa</button>
+            <button type="button" class="b" id="ao-def">Usar padrão</button>
             <p class="cm-st" id="ao-st" role="status"></p>
           </div>
         <div class="cad-midi" id="cad-midi" hidden>
@@ -2701,7 +2703,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #275</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #276</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -6750,40 +6752,26 @@ if (typeof module !== 'undefined') {
     if (!actx.__aoDone) { actx.__aoDone = true; aoApply(); }
     return actx;
   }
-  /* placa de som: o site toca na saída padrão do navegador; aqui dá para fixar outra (Studio 24c etc.) */
+  /* placa de som: só pelo seletor do próprio navegador (selectAudioOutput); qualquer falha volta ao padrão */
   var AO = { id: '', name: '' };
-  try { AO.id = localStorage.getItem('fretta_ao') || ''; AO.name = localStorage.getItem('fretta_aoname') || ''; } catch (e) { /* ok */ }
-  function aoSave() { try { localStorage.setItem('fretta_ao', AO.id); localStorage.setItem('fretta_aoname', AO.name); } catch (e) { /* ok */ } }
-  function aoSt(t) { var e = document.getElementById('ao-st'); if (e) e.textContent = t || ''; }
+  try { localStorage.removeItem('fretta_ao'); localStorage.removeItem('fretta_aoname'); AO.id = localStorage.getItem('fretta_ao2') || ''; AO.name = localStorage.getItem('fretta_ao2n') || ''; } catch (e) { /* ok */ }
+  function aoSave() { try { if (AO.id) { localStorage.setItem('fretta_ao2', AO.id); localStorage.setItem('fretta_ao2n', AO.name); } else { localStorage.removeItem('fretta_ao2'); localStorage.removeItem('fretta_ao2n'); } } catch (e) { /* ok */ } }
+  function aoSt(t) { var e = document.getElementById('ao-st'), n = document.getElementById('ao-name'); if (e) e.textContent = t || ''; if (n) n.textContent = AO.id ? (AO.name || 'escolhida') : 'padrão do sistema'; }
   function aoApply() {
-    if (!actx || typeof actx.setSinkId !== 'function') return;
-    if (!AO.id && !actx.__aoSet) return;
+    if (!actx || typeof actx.setSinkId !== 'function' || (!AO.id && !actx.__aoSet)) { aoSt(''); return; }
     if (AO.id) actx.__aoSet = true;
-    actx.setSinkId(AO.id || '').then(function () { aoSt(AO.id ? 'Som saindo em: ' + (AO.name || 'placa escolhida') + '.' : 'Som saindo na saída padrão do sistema.'); })
-      .catch(function () { aoSt('Não consegui usar essa placa. Escolha outra ou volte à saída padrão.'); });
-  }
-  function aoList() {
-    var sel = document.getElementById('ao-sel'); if (!sel || !navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
-    navigator.mediaDevices.enumerateDevices().then(function (ds) {
-      var outs = ds.filter(function (d) { return d.kind === 'audiooutput' && d.deviceId !== 'default' && d.deviceId !== 'communications'; });
-      sel.innerHTML = '';
-      var o0 = document.createElement('option'); o0.value = ''; o0.textContent = 'Saída padrão do sistema'; sel.appendChild(o0);
-      outs.forEach(function (d, i) { var o = document.createElement('option'); o.value = d.deviceId; o.textContent = d.label || ('Saída ' + (i + 1)); sel.appendChild(o); });
-      if (AO.id && !outs.some(function (d) { return d.deviceId === AO.id; })) { var ox = document.createElement('option'); ox.value = AO.id; ox.textContent = AO.name || 'Placa escolhida'; sel.appendChild(ox); }
-      sel.value = AO.id;
-    }).catch(function () { /* ok */ });
+    actx.setSinkId(AO.id || '').then(function () { aoSt(''); })
+      .catch(function () { AO.id = ''; AO.name = ''; aoSave(); actx.setSinkId('').catch(function () { /* ok */ }); aoSt('Não consegui usar essa placa; voltei ao padrão.'); });
   }
   (function () {
-    var row = document.getElementById('ao-row'), sel = document.getElementById('ao-sel'), pick = document.getElementById('ao-pick');
-    if (!row || !window.AudioContext || !AudioContext.prototype.setSinkId) return;
-    row.hidden = false; aoList();
-    if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) navigator.mediaDevices.addEventListener('devicechange', aoList);
-    sel.addEventListener('change', function () { AO.id = sel.value; AO.name = sel.options[sel.selectedIndex].textContent; aoSave(); ctxOk(); aoApply(); });
-    if (!navigator.mediaDevices || !navigator.mediaDevices.selectAudioOutput) { pick.hidden = true; return; }
+    var row = document.getElementById('ao-row'), pick = document.getElementById('ao-pick'), def = document.getElementById('ao-def');
+    if (!row || !window.AudioContext || !AudioContext.prototype.setSinkId || !navigator.mediaDevices || !navigator.mediaDevices.selectAudioOutput) return;
+    row.hidden = false; aoSt('');
     pick.addEventListener('click', function () {
-      navigator.mediaDevices.selectAudioOutput().then(function (d) { AO.id = d.deviceId; AO.name = d.label || 'placa escolhida'; aoSave(); ctxOk(); aoApply(); aoList(); })
+      navigator.mediaDevices.selectAudioOutput().then(function (d) { if (!d || !d.deviceId) return; AO.id = d.deviceId; AO.name = d.label || 'escolhida'; aoSave(); ctxOk(); aoApply(); })
         .catch(function () { aoSt('Nenhuma placa foi escolhida.'); });
     });
+    def.addEventListener('click', function () { AO.id = ''; AO.name = ''; aoSave(); ctxOk(); aoApply(); });
   })();
   /* nota da Progressões: usa o instrumento escolhido em "Som" (samples, sintetizado ou MIDI), como as outras abas */
   function tone(n, t, vel, dur) { pluck(OPENM2[n.s] + n.f, t, vel, dur); }
