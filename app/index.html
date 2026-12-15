@@ -146,6 +146,11 @@ button, select { font: inherit; color: inherit; }
 .tabs .tmenu button small { font-size: 12.5px; font-weight: 400; color: var(--muted); }
 /* selo "novo": discreto, ao lado do nome */
 .nh { display: flex; align-items: center; gap: 8px; font-weight: inherit; }
+.ao-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 10px; margin-top: 10px; }
+.ao-row .cm-st { flex-basis: 100%; margin: 0; }
+em.upd { font-style: normal; font-size: 10.5px; font-weight: 600; line-height: 1; letter-spacing: .02em; padding: 4px 7px; border-radius: 999px; color: oklch(0.38 0.08 70); background: oklch(0.9 0.13 86); white-space: nowrap; }
+html[data-theme="dark"] em.upd { color: oklch(0.9 0.12 86); background: oklch(0.42 0.09 80 / .55); }
+@media (min-width: 821px) { body[data-tab="cs"] .page { gap: 16px; } }
 em.nw { font-style: normal; font-size: 10.5px; font-weight: 600; line-height: 1; letter-spacing: .02em; padding: 4px 7px; border-radius: 999px; color: oklch(0.42 0.2 292); background: color-mix(in oklab, oklch(0.52 0.2 292) 12%, var(--surf)); white-space: nowrap; }
 .tabs .tmenu button svg { width: 18px; height: 18px; }
 .tabs .tmenu button:hover, .tabs .tmenu button:focus-visible { background: rgba(var(--ov),.06); color: var(--ink); }
@@ -558,6 +563,8 @@ body[data-tab="cs"] .pos.tone.avoid .dot { fill: oklch(0.62 0.16 18 / .14); fill
 body[data-tab="cs"] .pos.tone.avoid .t { fill: oklch(0.5 0.15 18); opacity: .95; font-weight: 600; }
 html[data-theme="dark"] body[data-tab="cs"] .pos.tone.avoid .dot { fill: oklch(0.7 0.15 18 / .2); stroke: oklch(0.76 0.12 18); }
 html[data-theme="dark"] body[data-tab="cs"] .pos.tone.avoid .t { fill: oklch(0.84 0.09 18); }
+body[data-tab="cs"] .pos.land .ring { opacity: 1; stroke-dasharray: none; stroke: oklch(0.38 0.13 250); stroke-width: 1.8; stroke-opacity: .85; }
+html[data-theme="dark"] body[data-tab="cs"] .pos.land .ring { stroke: oklch(0.82 0.1 250); }
 body[data-tab="cs"] .pos.sel.land .dot { transform: scale(1.1); stroke: oklch(0.52 0.12 250); stroke-width: 2; stroke-opacity: .75; }
 html[data-theme="dark"] body[data-tab="cs"] .pos.sel.land .dot { stroke: oklch(0.8 0.1 250); }
 body[data-tab="cs"] .pos.vc.land .dot { stroke: oklch(0.4 0.16 calc(var(--h) + 180)); stroke-opacity: 1; stroke-width: 2; }
@@ -2253,7 +2260,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
       <button type="button" role="tab" id="tab-prog" aria-selected="false" aria-controls="panel-prog"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 0 1 8.5-3.5L13 6M13 8a5 5 0 0 1-8.5 3.5L3 10"/><path d="M13 3v3h-3M3 13v-3h3"/></svg>Progressões</button>
       <button type="button" role="tab" id="tab-inv" aria-selected="false" aria-controls="panel-inv"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6h9l-2.5-2.5M13 10H4l2.5 2.5"/></svg>Inversões</button>
       <button type="button" role="tab" id="tab-arp" aria-selected="false" aria-controls="panel-arp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 11l3-6 3 6 3-6 3 6"/></svg>Arpejos</button>
-      <button type="button" role="tab" id="tab-cs" aria-selected="false" aria-controls="panel-cs"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="8" r="4"/><circle cx="10" cy="8" r="4"/></svg>Acorde × escala</button>
+      <button type="button" role="tab" id="tab-cs" aria-selected="false" aria-controls="panel-cs"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="8" r="4"/><circle cx="10" cy="8" r="4"/></svg>Acorde × escala<em class="upd">atualizado</em></button>
             <button type="button" role="tab" id="tab-dic" aria-selected="false" aria-controls="panel-dic"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="10" height="12" rx="1.5"/><path d="M6 5.5h4M6 8h4M6 10.5h2.5"/></svg>Dicionário</button>
       <span class="tsep" aria-hidden="true"></span>
       <div class="tgrp" id="tgrp">
@@ -2302,6 +2309,11 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
           <p class="ohint">Vale para o site todo: acordes, escalas, progressões, arpejos, inversões, treino de ouvido e cadências. Ligue o FM-1 por USB-C, ligue-o e escolha onde o som sai.</p>
           <p class="ohint samp" id="samp-st" aria-live="polite"></p>
           <div class="seg" role="group" aria-label="Saída do som" id="g-cadout"></div>
+          <div class="ao-row" id="ao-row" hidden>
+            <label class="cm-f"><span>Placa de som (saída do site)</span><select id="ao-sel" aria-label="Placa de som"></select></label>
+            <button type="button" class="b" id="ao-pick">Escolher placa</button>
+            <p class="cm-st" id="ao-st" role="status"></p>
+          </div>
         <div class="cad-midi" id="cad-midi" hidden>
           <div class="cm-row">
             <label class="cm-f"><span>Aparelho</span><select id="cm-port" aria-label="Aparelho MIDI"></select></label>
@@ -2689,7 +2701,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #274</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #275</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -6735,8 +6747,44 @@ if (typeof module !== 'undefined') {
   function ctxOk() {
     actx = actx || new (window.AudioContext || window.webkitAudioContext)();
     if (actx.state === 'suspended') actx.resume();
+    if (!actx.__aoDone) { actx.__aoDone = true; aoApply(); }
     return actx;
   }
+  /* placa de som: o site toca na saída padrão do navegador; aqui dá para fixar outra (Studio 24c etc.) */
+  var AO = { id: '', name: '' };
+  try { AO.id = localStorage.getItem('fretta_ao') || ''; AO.name = localStorage.getItem('fretta_aoname') || ''; } catch (e) { /* ok */ }
+  function aoSave() { try { localStorage.setItem('fretta_ao', AO.id); localStorage.setItem('fretta_aoname', AO.name); } catch (e) { /* ok */ } }
+  function aoSt(t) { var e = document.getElementById('ao-st'); if (e) e.textContent = t || ''; }
+  function aoApply() {
+    if (!actx || typeof actx.setSinkId !== 'function') return;
+    if (!AO.id && !actx.__aoSet) return;
+    if (AO.id) actx.__aoSet = true;
+    actx.setSinkId(AO.id || '').then(function () { aoSt(AO.id ? 'Som saindo em: ' + (AO.name || 'placa escolhida') + '.' : 'Som saindo na saída padrão do sistema.'); })
+      .catch(function () { aoSt('Não consegui usar essa placa. Escolha outra ou volte à saída padrão.'); });
+  }
+  function aoList() {
+    var sel = document.getElementById('ao-sel'); if (!sel || !navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+    navigator.mediaDevices.enumerateDevices().then(function (ds) {
+      var outs = ds.filter(function (d) { return d.kind === 'audiooutput' && d.deviceId !== 'default' && d.deviceId !== 'communications'; });
+      sel.innerHTML = '';
+      var o0 = document.createElement('option'); o0.value = ''; o0.textContent = 'Saída padrão do sistema'; sel.appendChild(o0);
+      outs.forEach(function (d, i) { var o = document.createElement('option'); o.value = d.deviceId; o.textContent = d.label || ('Saída ' + (i + 1)); sel.appendChild(o); });
+      if (AO.id && !outs.some(function (d) { return d.deviceId === AO.id; })) { var ox = document.createElement('option'); ox.value = AO.id; ox.textContent = AO.name || 'Placa escolhida'; sel.appendChild(ox); }
+      sel.value = AO.id;
+    }).catch(function () { /* ok */ });
+  }
+  (function () {
+    var row = document.getElementById('ao-row'), sel = document.getElementById('ao-sel'), pick = document.getElementById('ao-pick');
+    if (!row || !window.AudioContext || !AudioContext.prototype.setSinkId) return;
+    row.hidden = false; aoList();
+    if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) navigator.mediaDevices.addEventListener('devicechange', aoList);
+    sel.addEventListener('change', function () { AO.id = sel.value; AO.name = sel.options[sel.selectedIndex].textContent; aoSave(); ctxOk(); aoApply(); });
+    if (!navigator.mediaDevices || !navigator.mediaDevices.selectAudioOutput) { pick.hidden = true; return; }
+    pick.addEventListener('click', function () {
+      navigator.mediaDevices.selectAudioOutput().then(function (d) { AO.id = d.deviceId; AO.name = d.label || 'placa escolhida'; aoSave(); ctxOk(); aoApply(); aoList(); })
+        .catch(function () { aoSt('Nenhuma placa foi escolhida.'); });
+    });
+  })();
   /* nota da Progressões: usa o instrumento escolhido em "Som" (samples, sintetizado ou MIDI), como as outras abas */
   function tone(n, t, vel, dur) { pluck(OPENM2[n.s] + n.f, t, vel, dur); }
   function click(t, accent) {
@@ -9156,7 +9204,13 @@ if (typeof module !== 'undefined') {
     try { dOpen.g.gain.setTargetAtTime(0, t, 0.015); dOpen.src.stop(t + 0.12); } catch (e) { /* ok */ }
     dOpen = null;
   }
+  var DRMIDI = { c: 'c', rd: 'c', h: 'h', a: 'a', p: 'h', t: 't1', u: 't3', s: 's', x: 'r', k: 'k' };
   function drHit(L, ch, t, gain) {
+    if (cadMidiOn()) {
+      var mn = MIDI.map[DRMIDI[L.id]], mv = ch === 'X' ? 1 : ch === 'x' ? 0.74 : ch === 'o' ? 0.42 : 0.95;
+      if (mn >= 0 && mn < 128) { midiRaw(t, [0x90 | MIDI.dch, mn, Math.max(1, Math.min(127, Math.round(mv * (gain || 1) * 118)))]); midiRaw(t + 0.1, [0x80 | MIDI.dch, mn, 0]); }
+    }
+    if (!cadSiteOn()) return;
     var soft = ch === 'o', key = drSmp(L) + (soft ? '-s' : '-h'), buf = DRB[key], vol = drVol(L.id), v = ch === 'X' ? 1 : ch === 'x' ? 0.74 : 0.95;
     gain = gain || 1;
     if (L.id === 'h' || L.id === 'p') drChoke(t);
