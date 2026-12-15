@@ -2401,7 +2401,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-13">13/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #240</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #241</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -9044,7 +9044,7 @@ if (typeof module !== 'undefined') {
   (function () {
     var stage = document.querySelector('.stage'), ph = $('stage-ph'), pb = $('btn-stick'), on = true, stuck = false;
     function can() { return on && ((window.innerWidth >= 1081 && window.innerHeight >= 760) || (window.innerWidth <= 720 && window.innerHeight >= 520)) && getComputedStyle(stage).display !== 'none'; }
-    function place() { var r = ph.getBoundingClientRect(); stage.style.left = r.left + 'px'; stage.style.width = r.width + 'px'; }
+    function place() { var r = ph.getBoundingClientRect(), mob = window.innerWidth <= 720; stage.style.left = (mob ? 0 : r.left) + 'px'; stage.style.width = (mob ? document.documentElement.clientWidth : r.width) + 'px'; }
     /* no braço fixo, o centro do braço (os trastes do meio) fica no centro do bloco */
     function centerNeck() { var ns = document.querySelector('.stage.stuck .neck-scroll'); if (ns) ns.scrollLeft = Math.max(0, (ns.scrollWidth - ns.clientWidth) / 2); }
     function set(v) {
@@ -9062,6 +9062,7 @@ if (typeof module !== 'undefined') {
       sp.style.height = Math.max(0, Math.ceil(top + 48 - max)) + 'px';
     }
     function upd() {
+      if (document.body.classList.contains('neck-full')) return;
       room();
       if (!can()) { set(false); return; }
       var top = (stuck ? ph : stage).getBoundingClientRect().top;
@@ -9354,7 +9355,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   .cad-hint { margin-top: 2px; }
 }
 @media (max-width: 720px) {
-  .cad-sheet { position: fixed; z-index: 30; left: 8px; right: 8px; bottom: calc(108px + env(safe-area-inset-bottom)); height: var(--sh, 188px); max-height: calc(100dvh - 190px); display: flex; flex-direction: column; border-radius: 26px; background: var(--surf); box-shadow: 0 -10px 36px -14px rgba(var(--shd), .45), 0 0 0 1px rgba(var(--ov), .06); transition: height .24s cubic-bezier(.16, 1, .3, 1); will-change: height; touch-action: none; }
+  .cad-sheet { position: fixed; z-index: 30; left: 8px; right: 8px; bottom: calc(108px + env(safe-area-inset-bottom)); height: var(--sh, 196px); max-height: calc(100dvh - 190px); display: flex; flex-direction: column; border-radius: 26px; background: var(--surf); box-shadow: 0 -10px 36px -14px rgba(var(--shd), .45), 0 0 0 1px rgba(var(--ov), .06); transition: height .24s cubic-bezier(.16, 1, .3, 1); will-change: height; touch-action: none; }
   .cad-sheet.drag { transition: none; }
   .cad-grip { display: flex; align-items: center; justify-content: center; flex: none; height: 30px; width: 100%; border: 0; background: none; cursor: grab; touch-action: none; }
   .cad-grip::before { content: ''; width: 40px; height: 4px; border-radius: 4px; background: rgba(var(--ov), .22); }
@@ -9415,28 +9416,32 @@ html[data-theme="dark"] .cad-ed .sg-l button.b em { color: oklch(0.8 0.12 calc(v
   P.appendChild(sheet);
 
   /* gaveta: arrastar a alça para cima abre, para baixo recolhe; toque alterna */
-  var PEEK = 188, y0 = 0, h0 = 0, t0 = 0, moved = false, drag = false, isOpen = false;
+  var PEEK = 196, y0 = 0, h0 = 0, t0 = 0, moved = false, drag = false, isOpen = false;
   function openH() { return Math.round(Math.min(window.innerHeight * 0.62, window.innerHeight - 190)); }
   function set_(open) {
     isOpen = open; sheet.classList.toggle('open', open); grip.setAttribute('aria-expanded', String(open));
     grip.setAttribute('aria-label', open ? 'Recolher ajustes' : 'Mostrar mais ajustes do acorde');
     sheet.style.setProperty('--sh', (open ? openH() : PEEK) + 'px'); if (!open) body.scrollTop = 0;
   }
-  grip.addEventListener('pointerdown', function (e) {
+  var edh = ed.querySelector('.cad-edh'), hot = [grip, edh];
+  function dn(e) {
+    if (e.button > 0 || window.innerWidth > 720) return;
     drag = true; moved = false; y0 = e.clientY; t0 = e.timeStamp; h0 = sheet.getBoundingClientRect().height;
-    sheet.classList.add('drag'); grip.setPointerCapture(e.pointerId);
-  });
-  grip.addEventListener('pointermove', function (e) {
+    sheet.classList.add('drag'); try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) { /* ok */ }
+  }
+  hot.forEach(function (el) { el.addEventListener('pointerdown', dn); });
+  function mv(e) {
     if (!drag) return; var dy = y0 - e.clientY; if (Math.abs(dy) > 4) moved = true;
     var h = Math.max(PEEK, Math.min(openH(), h0 + dy)); sheet.style.setProperty('--sh', h + 'px');
-  });
+  }
+  hot.forEach(function (el) { el.addEventListener('pointermove', mv); });
   function end(e) {
     if (!drag) return; drag = false; sheet.classList.remove('drag');
     var dy = y0 - e.clientY, v = dy / Math.max(1, e.timeStamp - t0);
     if (!moved) { set_(!isOpen); return; }
     var h = h0 + dy; set_(v > 0.35 ? true : v < -0.35 ? false : h > (PEEK + openH()) / 2);
   }
-  grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
+  hot.forEach(function (el) { el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end); });
   grip.addEventListener('keydown', function (e) { if (e.key === 'ArrowUp') { set_(true); e.preventDefault(); } else if (e.key === 'ArrowDown') { set_(false); e.preventDefault(); } });
   /* escolher um acorde na sequência recolhe a gaveta para a sequência continuar à vista */
   $('cad-board').addEventListener('click', function () { if (isOpen && window.innerWidth <= 720) set_(false); });
@@ -9575,6 +9580,235 @@ html[data-theme="dark"] .cad-ed .sg-l button.b em { color: oklch(0.8 0.12 calc(v
   }
   var lastTab = tab(); new MutationObserver(function () { if (tab() === lastTab) return; lastTab = tab(); paused = false; bind(); }).observe(document.body, { attributes: true, attributeFilter: ['data-tab'] });
   bind();
+})();
+</script>
+
+<style id="m-polish">
+/* ---- celular: braço em tela cheia, linhas roláveis, menu que some e desce, gaveta e visão geral ---- */
+#neck-fs, .mdock-tab, #cad-all, #tools-tg { display: none; }
+.hsm { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent 100%); }
+@media (max-width: 720px) {
+  :root { --dk: 108px; }
+  body.dock-off { --dk: 26px; }
+
+  /* ferramentas do cabeçalho: agrupadas atrás de um botão */
+  .tools { position: relative; }
+  #tools-tg { display: grid; position: absolute; right: 0; top: 0; z-index: 3; width: 44px; height: 44px; place-items: center; border: 0; border-radius: 50%; background: rgba(var(--ov), .06); color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .15s; }
+  #tools-tg[aria-expanded="true"] { background: #143065; color: #fff; }
+  #tools-tg svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  .tools .ptitle { padding-right: 52px; }
+  .tools:not(.tg-open) > *:not(.ptitle):not(#tools-tg) { display: none; }
+  .tools.tg-open > *:not(.ptitle):not(#tools-tg) { animation: mfade .2s cubic-bezier(.16, 1, .3, 1) both; }
+  .mark { font-size: 30px; }
+  .top .mark { gap: 8px; }
+  .mark .lg { width: 32px; height: 32px; }
+  .top { gap: 8px; }
+  /* braço fixo: de ponta a ponta, notas inteiras */
+  .stage { position: relative; }
+  .stage.stuck .neck-scroll { height: 176px; }
+  .stage.stuck #neck { height: 111%; margin: -13px auto; }
+  .stage.stuck .chord { padding-right: 68px; }
+
+  /* botão de tela cheia */
+  #neck-fs { position: absolute; z-index: 6; right: 12px; top: var(--fsb, 8px); width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 14px; background: color-mix(in oklab, var(--surf) 90%, transparent); color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; box-shadow: 0 0 0 1px rgba(var(--ov), .12), 0 6px 14px -6px rgba(var(--shd), .4); }
+  #neck-fs:active { transform: scale(.94); }
+  #neck-fs svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  #neck-fs .i-x { display: none; }
+  body.neck-full #neck-fs .i-x { display: block; }
+  body.neck-full #neck-fs .i-e { display: none; }
+  body.neck-full { overflow: hidden; }
+  body.neck-full .mdock, body.neck-full .mdock-tab, body.neck-full .totop, body.neck-full .cad-sheet, body.neck-full .msheet, body.neck-full .mscrim, body.neck-full #stage-sp { display: none !important; }
+  body.neck-full .stage.stuck { position: fixed; z-index: 80; left: 0 !important; top: 0 !important; width: 100vw !important; height: 100dvh; padding: calc(8px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom)); gap: 6px; animation: none; box-shadow: none; background: var(--bg); }
+  body.neck-full .stage.stuck::before { display: none; }
+  body.neck-full .stage.stuck .neck-scroll { flex: 1; min-height: 0; height: auto; overflow: hidden; }
+  body.neck-full .stage.stuck #neck { width: 100%; height: 100%; margin: 0; }
+  body.neck-full #neck-fs { top: calc(8px + env(safe-area-inset-top)); }
+}
+@media (max-width: 720px) and (orientation: portrait) {
+  body.neck-full .stage.stuck { width: 100dvh !important; height: 100vw; left: 100vw !important; transform-origin: 0 0; transform: rotate(90deg); }
+}
+@media (max-width: 720px) {
+  /* linhas rolaveis: tudo em uma linha, deslize com o dedo */
+  .kview { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px; gap: 8px; scroll-padding-inline: 16px; }
+  .kview::-webkit-scrollbar { display: none; }
+  .kview > .seg { flex: none; flex-wrap: nowrap; overflow: visible; margin: 0; padding: 0; }
+  .kview > .seg + .seg::before { content: ''; flex: none; width: 1px; height: 22px; margin: 0 4px 0 2px; align-self: center; background: rgba(var(--ov), .18); }
+  .seg, .efb .seg, .cc .seg, #g-sview, #g-flevel { flex-wrap: nowrap; }
+  #g-sview, #g-flevel { overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px; }
+  #g-sview::-webkit-scrollbar, #g-flevel::-webkit-scrollbar { display: none; }
+  #g-sview > *, #g-flevel > * { flex: none; }
+
+  /* abas: uma linha, com setas para os lados */
+  .qtabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 0 20px; margin: 0 -16px; padding: 0 16px 1px; scroll-padding-inline: 48px; }
+  .qtabs::-webkit-scrollbar { display: none; }
+  .qtab { flex: none; white-space: nowrap; }
+  .hs-a { flex: 0 0 0; width: 0; min-width: 0; padding: 0; border: 0; background: none; position: sticky; z-index: 4; overflow: visible; align-self: stretch; pointer-events: none; }
+  .hs-a.p { left: 0; margin-right: -20px; }
+  .hs-a.n { right: 0; margin-left: -20px; }
+  .hs-a i { position: absolute; top: 50%; width: 36px; height: 36px; margin-top: -22px; display: grid; place-items: center; border-radius: 50%; background: var(--surf); color: var(--ink); box-shadow: 0 0 0 1px rgba(var(--ov), .12), 0 6px 14px -6px rgba(var(--shd), .4); pointer-events: auto; visibility: hidden; opacity: 0; transform: scale(.8); transition: opacity .15s, transform .15s, visibility 0s linear .15s; }
+  .hs-a.p i { left: 2px; }
+  .hs-a.n i { right: 2px; }
+  .hs-a i::after { content: ''; position: absolute; inset: -6px; }
+  .hs-l .hs-a.p i, .hs-r .hs-a.n i { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  .hs-a svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* o menu de baixo some ao rolar e volta ao subir (ou tocando na alça) */
+  .mdock { transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+  body.dock-off .mdock { transform: translateY(calc(100% + 60px)); }
+  .mdock-tab { position: fixed; z-index: 44; display: block; left: 50%; bottom: calc(4px + env(safe-area-inset-bottom)); width: 72px; height: 22px; margin-left: -36px; padding: 0; border: 0; background: none; opacity: 0; pointer-events: none; transition: opacity .2s; -webkit-tap-highlight-color: transparent; }
+  .mdock-tab::before { content: ''; position: absolute; left: 14px; right: 14px; top: 9px; height: 5px; border-radius: 5px; background: rgba(var(--ov), .34); }
+  .mdock-tab::after { content: ''; position: absolute; inset: -22px -22px -4px; }
+  body.dock-off .mdock-tab { opacity: 1; pointer-events: auto; }
+  .totop { bottom: calc(var(--dk) - 16px + env(safe-area-inset-bottom)); transition: opacity .2s, transform .2s, background .15s, bottom .3s cubic-bezier(.16, 1, .3, 1); }
+
+  /* gaveta de cadências: alça grande e cabeçalho também arrastam */
+  .cad-sheet { bottom: calc(var(--dk) + env(safe-area-inset-bottom)); transition: height .24s cubic-bezier(.16, 1, .3, 1), bottom .3s cubic-bezier(.16, 1, .3, 1); }
+  .cad-sheet.drag { transition: none; }
+  .cad-grip { height: 44px; }
+  .cad-grip::before { width: 48px; height: 5px; }
+  .cad-grip::after { content: ''; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+  .cad-sheet { position: fixed; }
+  .cad-ed .cad-edh { touch-action: none; cursor: grab; padding-bottom: 10px; }
+
+  /* cadências: sem a linha e a folga de cima; sem a cifra em texto */
+  #panel-cad .cad-stage { border-top: 0; padding-top: 0; }
+  #panel-cad .cad-cif { display: none; }
+  #panel-cad { padding-top: 10px; }
+  #cad-all { display: inline-flex; }
+  #panel-cad .cad-tools { overflow-x: auto; scrollbar-width: none; }
+  #panel-cad .cad-tools::-webkit-scrollbar { display: none; }
+  #panel-cad .cad-tools > * { flex: none; }
+
+  /* visão geral: todos os compassos de uma vez */
+  #panel-cad.cad-all .cad-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; overflow: visible; margin: 0; padding: 4px 0 12px; scroll-snap-type: none; }
+  #panel-cad.cad-all .cad-board > .cb { min-width: 0; min-height: 74px; padding: 24px 4px 4px; gap: 3px; border-radius: 14px; }
+  #panel-cad.cad-all .cad-board > .cb.add { min-height: 74px; }
+  #panel-cad.cad-all .cb .bn { left: 4px; top: 2px; }
+  #panel-cad.cad-all .cb .tks { top: 10px; left: 4px; right: 4px; padding-left: 24px; }
+  #panel-cad.cad-all .cs { padding: 6px 7px; border-radius: 10px; align-items: center; }
+  #panel-cad.cad-all .cs strong { font-size: 15.5px; }
+  #panel-cad.cad-all .cs small, #panel-cad.cad-all .cs .rn, #panel-cad.cad-all .cs .rz { display: none; }
+  #panel-cad.cad-all .cs.tie strong { font-size: 14px; }
+  #panel-cad.cad-all .cb .pad { border-radius: 10px; font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .mdock, .mdock-tab, .totop, .cad-sheet, .hs-a i { transition: none !important; } }
+</style>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var mob = function () { return window.innerWidth <= 720; };
+  var CH = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="%d"/></svg>';
+  /* 1) braço em tela cheia */
+  (function () {
+    var stage = document.querySelector('.stage'), ph = $('stage-ph'); if (!stage || !ph) return;
+    var b = document.createElement('button'); b.type = 'button'; b.id = 'neck-fs'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Braço em tela cheia');
+    b.innerHTML = '<svg class="i-e" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8V4h4M16 8V4h-4M4 12v4h4M16 12v4h-4"/></svg><svg class="i-x" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>';
+    stage.appendChild(b);
+    var full = false, was = false, api = false, raf = 0;
+    function pos() {
+      raf = 0; if (full || !mob()) return;
+      if (stage.classList.contains('stuck')) { stage.style.setProperty('--fsb', '6px'); return; }
+      var n = $('neck'); if (!n) return; var r = n.getBoundingClientRect(), s = stage.getBoundingClientRect();
+      stage.style.setProperty('--fsb', Math.max(6, r.top - s.top + 8) + 'px');
+    }
+    function sched() { if (!raf) raf = requestAnimationFrame(pos); }
+    addEventListener('scroll', sched, { passive: true }); addEventListener('resize', sched);
+    if (window.ResizeObserver) new ResizeObserver(sched).observe(stage);
+    new MutationObserver(sched).observe(stage, { attributes: true, attributeFilter: ['class'] });
+    new MutationObserver(sched).observe(document.body, { attributes: true, attributeFilter: ['data-tab'] });
+    sched();
+    function enter() {
+      if (full) return; was = stage.classList.contains('stuck');
+      if (!was) { ph.style.height = stage.offsetHeight + 'px'; stage.classList.add('stuck'); }
+      full = true; document.body.classList.add('neck-full'); b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', 'Sair da tela cheia');
+      var el = document.documentElement;
+      if (el.requestFullscreen) el.requestFullscreen({ navigationUI: 'hide' }).then(function () { api = true; try { screen.orientation.lock('landscape').catch(function () { /* ok */ }); } catch (e) { /* ok */ } }).catch(function () { /* ok */ });
+    }
+    function leave() {
+      if (!full) return; full = false; document.body.classList.remove('neck-full'); b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Braço em tela cheia');
+      if (!was) { stage.classList.remove('stuck'); stage.style.left = stage.style.width = ''; ph.style.height = '0'; }
+      if (api) { api = false; try { if (document.fullscreenElement) document.exitFullscreen().catch(function () { /* ok */ }); screen.orientation.unlock(); } catch (e) { /* ok */ } }
+      window.dispatchEvent(new Event('scroll')); sched();
+    }
+    b.addEventListener('click', function () { if (full) leave(); else enter(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && full) leave(); });
+    document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && api && full) { api = false; leave(); } });
+    window.FrettaNeckFull = { enter: enter, leave: leave, on: function () { return full; } };
+  })();
+
+  /* 2) linhas roláveis: máscara nas bordas e setas nas abas */
+  (function () {
+    var ARW = { p: '<i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></i>', n: '<i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></i>' };
+    function hs(el, arrows) {
+      if (el._hs) return; el._hs = 1;
+      function upd() {
+        var max = el.scrollWidth - el.clientWidth, x = el.scrollLeft, L = x > 4, R = x < max - 4;
+        el.classList.toggle('hsm', !arrows && max > 4); el.classList.toggle('hs-l', L); el.classList.toggle('hs-r', R);
+        el.style.setProperty('--fl', L ? '28px' : '0px'); el.style.setProperty('--fr', R ? '28px' : '0px');
+      }
+      if (arrows) ['p', 'n'].forEach(function (k) {
+        var a = document.createElement('span'); a.className = 'hs-a ' + k; a.setAttribute('aria-hidden', 'true'); a.innerHTML = ARW[k];
+        a.firstChild.addEventListener('click', function (e) { e.stopPropagation(); el.scrollBy({ left: (k === 'p' ? -1 : 1) * el.clientWidth * 0.7, behavior: 'smooth' }); });
+        if (k === 'p') el.insertBefore(a, el.firstChild); else el.appendChild(a);
+      });
+      el.addEventListener('scroll', upd, { passive: true });
+      if (window.ResizeObserver) new ResizeObserver(upd).observe(el);
+      new MutationObserver(upd).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
+      if (arrows) el.addEventListener('click', function (e) { var t = e.target.closest('.qtab, [role="tab"]'); if (t && el.contains(t)) setTimeout(function () { try { t.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } catch (x) { /* ok */ } }, 40); });
+      upd();
+    }
+    function scan() {
+      document.querySelectorAll('.qtabs').forEach(function (e) { hs(e, true); });
+      document.querySelectorAll('.seg, .kview, .cad-pre, #panel-cad .cad-tools').forEach(function (e) { hs(e, false); });
+    }
+    var tm = 0; scan();
+    new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(scan, 120); }).observe(document.body, { childList: true, subtree: true });
+  })();
+
+  /* 3) o menu de baixo some ao rolar para baixo e volta ao rolar para cima */
+  (function () {
+    var dock = document.querySelector('.mdock'); if (!dock) return;
+    var tab = document.createElement('button'); tab.type = 'button'; tab.className = 'mdock-tab'; tab.setAttribute('aria-label', 'Mostrar o menu'); document.body.appendChild(tab);
+    var last = window.pageYOffset, off = false;
+    function set(v) { if (v === off) return; off = v; document.body.classList.toggle('dock-off', v); dock.inert = v; }
+    function chk() {
+      var y = window.pageYOffset, d = y - last;
+      if (!mob() || document.body.classList.contains('neck-full') || document.querySelector('.msheet:not([hidden])')) { set(false); last = y; return; }
+      var bottom = y + window.innerHeight >= document.documentElement.scrollHeight - 6;
+      if (y < 120 || bottom) set(false); else if (Math.abs(d) > 8) set(d > 0);
+      if (Math.abs(d) > 8) last = y;
+    }
+    addEventListener('scroll', chk, { passive: true });
+    tab.addEventListener('click', function () { set(false); });
+    new MutationObserver(function () { set(false); last = window.pageYOffset; }).observe(document.body, { attributes: true, attributeFilter: ['data-tab'] });
+    addEventListener('resize', function () { if (!mob()) set(false); });
+  })();
+
+  /* 4) cadências: ver a cadência inteira de uma vez */
+  (function () {
+    var P = $('panel-cad'), tools = P && P.querySelector('.cad-tools'); if (!tools) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'b ico'; b.id = 'cad-all'; b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1.6"/><rect x="11" y="3" width="6" height="6" rx="1.6"/><rect x="3" y="11" width="6" height="6" rx="1.6"/><rect x="11" y="11" width="6" height="6" rx="1.6"/></svg>';
+    tools.insertBefore(b, tools.firstChild);
+    function set(v, keep) {
+      P.classList.toggle('cad-all', v); b.setAttribute('aria-pressed', String(v));
+      var t = v ? 'Ver em sequência' : 'Ver a cadência inteira'; b.setAttribute('aria-label', t); b.title = t;
+      if (!keep) try { localStorage.setItem('fretta.cadall', v ? '1' : '0'); } catch (e) { /* ok */ }
+    }
+    b.addEventListener('click', function () { set(!P.classList.contains('cad-all')); });
+    try { set(localStorage.getItem('fretta.cadall') === '1', true); } catch (e) { set(false, true); }
+  })();
+  /* 5) ferramentas do cabeçalho agrupadas: um botão abre a linha de ajustes */
+  (function () {
+    var t = document.querySelector('.tools'); if (!t) return;
+    var b = document.createElement('button'); b.type = 'button'; b.id = 'tools-tg'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', 'Ajustes: tema, metrônomo, som e fonte');
+    b.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h9M16 6h1M3 14h1M8 14h9"/><circle cx="14" cy="6" r="2"/><circle cx="6" cy="14" r="2"/></svg>';
+    t.appendChild(b);
+    function set(v) { t.classList.toggle('tg-open', v); b.setAttribute('aria-expanded', String(v)); }
+    b.addEventListener('click', function () { set(!t.classList.contains('tg-open')); });
+    new MutationObserver(function () { set(false); }).observe(document.body, { attributes: true, attributeFilter: ['data-tab'] });
+  })();
 })();
 </script>
 </body>
