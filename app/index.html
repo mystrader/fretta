@@ -785,6 +785,18 @@ button.b.rnd { width: 44px; min-width: 0; height: 44px; padding: 0; border-radiu
 .dr-k:focus-visible, .dr-lb:focus-visible { outline-offset: 1px; }
 .dr-bar { position: sticky; top: 0; z-index: 31; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin: 0 0 8px; padding: 10px 14px; border-radius: 14px; background: var(--surf); box-shadow: 0 1px 2px rgba(var(--shd), .06), 0 14px 18px -16px rgba(var(--shd), .45); }
 .dr-bar .rng { flex: 1 1 160px; max-width: 360px; }
+/* tela cheia da grade (só celular): ícone de expandir/recolher */
+.dr-fsbtn { display: none; }
+.dr-fsbtn .fs-out { display: none; }
+body.dr-fs .dr-fsbtn .fs-in { display: none; }
+body.dr-fs .dr-fsbtn .fs-out { display: inline; }
+@media (max-width: 720px) {
+  .dr-fsbtn { display: grid; }
+  body.dr-fs { overflow: hidden; }
+  body.dr-fs #panel-dru .dr-bar, body.dr-fs .dr-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 90; margin: 0; border-radius: 0 0 14px 14px; background: var(--bg); }
+  body.dr-fs #panel-dru .dr-card, body.dr-fs .dr-card { position: fixed; top: 58px; left: 0; right: 0; bottom: 0; z-index: 85; max-height: none; margin: 0; border-radius: 0; padding: 14px 10px calc(env(safe-area-inset-bottom) + 16px); overflow-y: auto; background: var(--bg); box-shadow: none; }
+  body.dr-fs .mdock, body.dr-fs .totop, body.dr-fs #mod-bar, body.dr-fs #dic-bar, body.dr-fs #tips-fab, body.dr-fs header.top { display: none !important; }
+}
 .dr-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; }
 .dr-opts .row { padding: 12px 0; border-top: 1px solid rgba(var(--ov), .07); }
 #d-mix { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); column-gap: 36px; }
@@ -2257,6 +2269,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
       <button type="button" class="b prim playbtn" id="d-play">Tocar</button>
       <div class="tempo sm"><button type="button" class="b rnd" id="d-minus" aria-label="Diminuir 1 BPM">−</button><div class="bpmv"><output id="d-bpm">115</output><span class="u">BPM</span></div><button type="button" class="b rnd" id="d-plus" aria-label="Aumentar 1 BPM">+</button></div>
       <input type="range" class="rng" id="d-range" min="30" max="240" step="1" value="115" aria-label="Andamento em BPM">
+      <button type="button" class="b ico dr-fsbtn" id="d-fsbtn" aria-label="Ver a grade em tela cheia" aria-pressed="false" title="Tela cheia"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="fs-in" d="M7 3H3v4M13 3h4v4M17 13v4h-4M3 13v4h4"/><path class="fs-out" d="M3 7h4V3M17 7h-4V3M13 17v-4h4M7 17v-4H3"/></svg></button>
       <button type="button" class="b ico dr-mixbtn" id="d-mixbtn" aria-label="Abrir o mixer" aria-expanded="false" title="Mixer"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 3v14M10 3v14M15 3v14"/><circle cx="5" cy="12" r="1.8" fill="var(--surf)"/><circle cx="10" cy="7" r="1.8" fill="var(--surf)"/><circle cx="15" cy="11" r="1.8" fill="var(--surf)"/></svg></button>
     </div>
     <div class="dr-card"><div class="dr-scroll" id="d-scroll"><div class="dr-grid" id="d-grid" role="group" aria-label="Grade da bateria. Toque numa casa para ligar, acentuar ou deixar a nota fantasma."></div></div></div>
@@ -2535,7 +2548,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #254</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #255</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -9086,6 +9099,13 @@ if (typeof module !== 'undefined') {
       r.appendChild(nm); r.appendChild(rg); r.appendChild(m); r.appendChild(so); host.appendChild(r);
     });
   }
+  /* tela cheia da grade: o topo (barra e grade) ocupa a tela; o mesmo botão volta ao normal */
+  (function () {
+    var f = $('d-fsbtn'); if (!f) return;
+    function sy() { var on = document.body.classList.contains('dr-fs'); f.setAttribute('aria-pressed', String(on)); f.setAttribute('aria-label', on ? 'Sair da tela cheia' : 'Ver a grade em tela cheia'); }
+    f.addEventListener('click', function () { document.body.classList.toggle('dr-fs'); sy(); });
+    sy();
+  })();
   /* mixer: o ícone do topo abre e fecha o mixer */
   (function () {
     var b = $('d-mixbtn'), det = document.querySelector('.dr-mix'); if (!b || !det) return;
