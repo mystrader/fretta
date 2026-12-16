@@ -1106,6 +1106,18 @@ body.dr-fs .dr-grid { --lw: 104px; }
 @keyframes drPop { from { opacity: 0; transform: translate(-50%, -46%); } to { opacity: 1; transform: translate(-50%, -50%); } }
 @media (prefers-reduced-motion: reduce) { .dr-bg, .dr-box { animation: none; } }
 .dr-mixbtn { flex: none; }
+
+.dr-box.dr-wide { width: min(460px, calc(100vw - 24px)); }
+.dr-box .dr-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 3px; border-radius: 12px; background: color-mix(in oklab, var(--ink) 6%, var(--surf)); margin-bottom: 4px; }
+.dr-box .dr-tab { display: grid; gap: 1px; padding: 7px 4px; border: 0; border-radius: 9px; background: transparent; font: inherit; color: var(--muted); cursor: pointer; text-align: center; }
+.dr-box .dr-tab .tn { font-size: 13px; color: var(--ink); }
+.dr-box .dr-tab .tc { font-size: 11px; }
+.dr-box .dr-tab[aria-selected="true"] { background: var(--surf); box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+.dr-box .dr-tab[aria-selected="true"] .tc { color: oklch(0.45 0.18 292); }
+.dr-box .dr-go .n { flex: 1; }
+.dr-box .dr-go .cs { font-size: 12px; color: oklch(0.45 0.18 292); }
+.dr-box .dr-go.quiet { background: transparent; box-shadow: none; color: var(--muted); }
+.dr-box .dr-go.quiet svg { opacity: .5; }
 .dfind { display: flex; align-items: center; gap: 8px; width: 100%; margin: 10px 0 0; padding: 9px 12px; border: 0; border-radius: 10px; font: inherit; font-size: 13.5px; font-weight: 400; color: oklch(0.42 0.2 292); background: color-mix(in oklab, oklch(0.52 0.2 292) 8%, var(--surf)); cursor: pointer; }
 .dfind svg { width: 15px; height: 15px; flex: none; }
 .dfind:hover { background: color-mix(in oklab, oklch(0.52 0.2 292) 13%, var(--surf)); }
@@ -2912,7 +2924,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #298</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #299</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -10335,51 +10347,53 @@ if (typeof module !== 'undefined') {
     });
   })();
 
-  /* varinha: escalas que servem para a harmonia montada */
-  var DSC_MODES = {
-    maj: { 0: 'maj', 2: 'dor', 4: 'phr', 5: 'lyd', 7: 'mix', 9: 'nat', 11: 'loc' },
-    min: { 0: 'nat', 2: 'loc', 3: 'maj', 5: 'dor', 7: 'phr', 8: 'lyd', 10: 'mix' }
-  };
-  var DSC_Q = { maj: 'maj7', min: 'm7', dim: 'm7b5', aug: 'maj7#5', sus2: 'maj7', sus4: '7sus4', add9: 'maj7', maj9: 'maj7', m9: 'm7', '9': '7', '13': '7' };
-  var DSC_ALL = ['maj', 'nat', 'dor', 'phr', 'lyd', 'mix', 'harm', 'mel', 'pmaj', 'pmin', 'blues', 'bluesmaj'];
+  /* varinha: escalas que servem para a harmonia montada, por família */
+  var DSC_FAM = [
+    { id: 'maj', tab: 'Maior', ttl: 'Maior e seus modos', par: 'maj', ids: ['maj', 'dor', 'phr', 'lyd', 'mix', 'nat', 'loc'] },
+    { id: 'harm', tab: 'Harmônica', ttl: 'Menor harmônica e seus modos', par: 'harm', ids: ['harm', 'locn6', 'ion5', 'dor4', 'phrdom', 'lyd2', 'superloc'] },
+    { id: 'mel', tab: 'Melódica', ttl: 'Menor melódica e seus modos', par: 'mel', ids: ['mel', 'dorb2', 'lydaug', 'lyddom', 'mixb6', 'locn2', 'alt'] }
+  ];
   function dscFits(id, r, c) {
     var sc = SCALE_BY_ID[id], Q = QUALITY_BY_ID[c.q]; if (!sc || !Q) return false;
     var set = {}; sc.semis.forEach(function (x) { set[(r + x) % 12] = 1; });
     return Q.iv.every(function (i) { return set[(c.pc + i) % 12]; });
   }
   function dscName(id, r) { return ROOTS[r].sym + ' ' + SCALE_BY_ID[id].pt; }
+  function dscSym(c) { return ROOTS[c.pc].sym + QUALITY_BY_ID[c.q].sfx; }
   function drScaleInfo() {
     var D = S.dr, ks = Object.keys(D.chords || {}).map(Number).sort(function (a, b) { return a - b; }), seen = {}, uniq = [];
     var chs = ks.map(function (x) { var a = D.chords[x].split(':'); return { pc: +a[0], q: a[1] }; });
     if (!chs.length) return null;
-    chs.forEach(function (c) { var id = c.pc + ':' + c.q; if (!seen[id]) { seen[id] = 1; uniq.push(c); } });
-    var key = sgKey(chs, 'auto'), tones = {}, best = 99, hits = [], groups = {};
-    uniq.forEach(function (c) { var Q = QUALITY_BY_ID[c.q]; if (Q) Q.iv.forEach(function (i) { tones[(c.pc + i) % 12] = 1; }); });
-    var tl = Object.keys(tones).map(Number);
-    DSC_ALL.forEach(function (id, ix) {
-      var sc = SCALE_BY_ID[id]; if (!sc) return;
+    chs.forEach(function (c) { var id = c.pc + ':' + c.q; if (!seen[id] && QUALITY_BY_ID[c.q]) { seen[id] = 1; uniq.push(c); } });
+    var key = sgKey(chs, 'auto'), fams = [];
+    DSC_FAM.forEach(function (F) {
+      var best = null;
       for (var r = 0; r < 12; r++) {
-        var mask = 0; sc.semis.forEach(function (x) { mask |= 1 << ((r + x) % 12); });
-        var miss = tl.filter(function (p) { return !(mask & (1 << p)); }).length;
-        hits.push({ id: id, r: r, miss: miss, mask: mask, ix: ix, t: r === key.T ? 0 : 1 });
-        if (miss < best) best = miss;
+        var ok = uniq.filter(function (c) { return dscFits(F.par, r, c); }), pref = r === (F.id === 'maj' ? (key.mode === 'maj' ? key.T : (key.T + 3) % 12) : key.T) ? 0 : 1;
+        if (!best || ok.length > best.ok.length || (ok.length === best.ok.length && pref < best.pref)) best = { r: r, ok: ok, pref: pref };
+      }
+      var par = SCALE_BY_ID[F.par], rows = F.ids.map(function (id, i) {
+        var mr = (best.r + par.semis[i]) % 12;
+        return { id: id, r: mr, chips: uniq.filter(function (c) { return c.pc === mr && dscFits(id, mr, c); }) };
+      });
+      fams.push({ F: F, r: best.r, ok: best.ok.length, out: uniq.filter(function (c) { return best.ok.indexOf(c) < 0; }), rows: rows });
+    });
+    /* pentatônicas e blues: as que cobrem mais acordes */
+    var pen = [], pb = null;
+    ['pmaj', 'pmin', 'blues', 'bluesmaj'].forEach(function (id) {
+      if (!SCALE_BY_ID[id]) return;
+      for (var r = 0; r < 12; r++) {
+        var ok = uniq.filter(function (c) { return dscFits(id, r, c); });
+        if (ok.length) pen.push({ id: id, r: r, ok: ok.length, pref: (r === key.T || r === (key.T + 9) % 12 || r === (key.T + 3) % 12) ? 0 : 1 });
       }
     });
-    hits.filter(function (h) { return h.miss === best; }).forEach(function (h) {
-      var g = groups[h.mask]; if (!g || h.t < g.t || (h.t === g.t && h.ix < g.ix)) groups[h.mask] = h;
+    pen.sort(function (a, b) { return b.ok - a.ok || a.pref - b.pref; });
+    var pm = {}, top = [];
+    pen.forEach(function (x) {
+      var sc = SCALE_BY_ID[x.id], mask = 0; sc.semis.forEach(function (v) { mask |= 1 << ((x.r + v) % 12); });
+      if (pm[mask] || top.length >= 5) return; pm[mask] = 1; top.push(x);
     });
-    var all = Object.keys(groups).map(function (k) { return groups[k]; }).sort(function (a, b) { return a.t - b.t || a.ix - b.ix; }).slice(0, 6);
-    var tab = DSC_MODES[key.mode] || DSC_MODES.maj, per = uniq.map(function (c) {
-      var off = ((c.pc - key.T) % 12 + 12) % 12, id = tab[off], r = c.pc;
-      if (id) { var base = SCALE_BY_ID[id]; if (!dscFits(id, r, c)) id = null; }
-      if (!id) {
-        var cs = CHORD_SCALES[c.q] || CHORD_SCALES[DSC_Q[c.q]], list = cs ? cs.list : [];
-        for (var i = 0; i < list.length; i++) if (SCALE_BY_ID[list[i].s] && dscFits(list[i].s, r, c)) { id = list[i].s; break; }
-        if (!id && list.length) id = list[0].s;
-      }
-      return { c: c, id: id, r: r };
-    });
-    return { key: key, best: best, all: all, per: per };
+    return { key: key, n: uniq.length, fams: fams, pen: top };
   }
   function drScaleGo(id, r) {
     var SS = S.s, sc = SCALE_BY_ID[id]; drBoxClose();
@@ -10387,24 +10401,45 @@ if (typeof module !== 'undefined') {
     if (sc.group === 'Pentatônicas e blues' || sc.group === 'Japonesas' || sc.blue) SS.div = true;
     SS.auto = true; scBack = 'dru'; setTab('scales');
   }
+  var dscTab = null;
   function drScaleBox() {
     var I = drScaleInfo(), nm = I ? ROOTS[I.key.T].sym + (I.key.mode === 'maj' ? ' maior' : ' menor') : '';
     drBox('Escalas para esta harmonia', I ? 'Tom provável: ' + nm + '. Toque numa escala para vê-la no braço.' : 'Marque acordes na linha de cima e as escalas aparecem aqui.', function (bx) {
       if (!I) return;
-      function go(id, r, extra) {
-        var b = hx('button', 'b dr-go', ''); b.type = 'button'; b.appendChild(hx('span', 'n', dscName(id, r) + (extra || '')));
+      bx.classList.add('dr-wide');
+      var tabs = hx('div', 'dr-tabs'), host = hx('div', 'dr-sp'), tb = {};
+      tabs.setAttribute('role', 'tablist');
+      function row(id, r, chips) {
+        var b = hx('button', 'b dr-go' + (chips && !chips.length ? ' quiet' : ''), ''); b.type = 'button';
+        b.appendChild(hx('span', 'n', dscName(id, r)));
+        if (chips && chips.length) b.appendChild(hx('span', 'cs', chips.map(dscSym).join(' · ')));
         b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg>');
         b.addEventListener('click', function () { drScaleGo(id, r); }); return b;
       }
-      if (I.best <= 2) {
-        bx.appendChild(hx('h4', 'dr-sub', I.best ? 'As mais próximas' : 'Servem para todos os acordes'));
-        var l = hx('div', 'dr-scl'); I.all.forEach(function (h) { l.appendChild(go(h.id, h.r, I.best ? ' · ' + I.best + (I.best > 1 ? ' notas fora' : ' nota fora') : '')); }); bx.appendChild(l);
-      } else bx.appendChild(hx('p', 'dr-sub-n', 'Os acordes passam por tons diferentes, então nenhuma escala cobre tudo. Veja uma por acorde.'));
-      bx.appendChild(hx('h4', 'dr-sub', 'Acorde por acorde'));
-      I.per.forEach(function (x) {
-        if (!x.id) return;
-        var row = hx('div', 'dr-scr'); row.appendChild(hx('span', 'sy', ROOTS[x.c.pc].sym + QUALITY_BY_ID[x.c.q].sfx)); row.appendChild(go(x.id, x.r)); bx.appendChild(row);
+      function show(id) {
+        dscTab = id; host.textContent = '';
+        Object.keys(tb).forEach(function (k) { tb[k].setAttribute('aria-selected', String(k === id)); });
+        if (id === 'pen') {
+          host.appendChild(hx('h4', 'dr-sub', 'Pentatônicas e blues que cobrem mais acordes'));
+          var l = hx('div', 'dr-scl');
+          I.pen.forEach(function (x) { var b = row(x.id, x.r, null); b.querySelector('.n').after(hx('span', 'cs', x.ok + ' de ' + I.n + ' acordes')); l.appendChild(b); });
+          host.appendChild(l); return;
+        }
+        var f = I.fams.filter(function (x) { return x.F.id === id; })[0];
+        host.appendChild(hx('h4', 'dr-sub', dscName(f.F.par, f.r)));
+        host.appendChild(hx('p', 'dr-sub-n', f.ok === I.n ? 'Cobre todos os ' + I.n + ' acordes.' : 'Cobre ' + f.ok + ' de ' + I.n + ' acordes. Fora: ' + f.out.map(dscSym).join(', ') + '.'));
+        var l2 = hx('div', 'dr-scl'); f.rows.forEach(function (x) { l2.appendChild(row(x.id, x.r, x.chips)); });
+        host.appendChild(l2);
+      }
+      var order = I.fams.slice().sort(function (a, b) { return b.ok - a.ok; }), first = order[0].F.id;
+      I.fams.forEach(function (f) {
+        var b = hx('button', 'dr-tab', ''); b.type = 'button'; b.setAttribute('role', 'tab');
+        b.appendChild(hx('span', 'tn', f.F.tab)); b.appendChild(hx('span', 'tc', f.ok + ' de ' + I.n));
+        b.addEventListener('click', function () { show(f.F.id); }); tabs.appendChild(b); tb[f.F.id] = b;
       });
+      var pb = hx('button', 'dr-tab', ''); pb.type = 'button'; pb.setAttribute('role', 'tab'); pb.appendChild(hx('span', 'tn', 'Penta')); pb.appendChild(hx('span', 'tc', I.pen.length ? I.pen[0].ok + ' de ' + I.n : '—'));
+      pb.addEventListener('click', function () { show('pen'); }); tabs.appendChild(pb); tb.pen = pb;
+      bx.appendChild(tabs); bx.appendChild(host); show(dscTab && tb[dscTab] ? dscTab : first);
     }, function (row) { var d = hx('button', 'b prim', 'Pronto'); d.type = 'button'; d.addEventListener('click', drBoxClose); row.appendChild(d); });
   }
   (function () {
