@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Histórico de mudanças · Fretta</title>
+<meta name="description" content="Histórico de versões do Fretta, com data e o que mudou em cada uma.">
+<style>
+:root { --ink:#181A1F; --muted:#5B6372; --line:#E4E8EF; --bg:#F7F8FA; --surf:#FFFFFF; --accent:#2D63E2; --tint:#EEF3FD; --blob:#D5DFEE; }
+@media (prefers-color-scheme: dark) { :root { --ink:#EEF1F6; --muted:#A3ACBB; --line:#2A2F3A; --bg:#12151B; --surf:#1A1E26; --accent:#7EA6FF; --tint:#1E2636; --blob:#2A3550; } }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 680px; margin: 0 auto; padding: 56px 20px 72px; }
+header { text-align: center; margin-bottom: 44px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.logo svg { width: 56px; height: 56px; }
+.logo .mark { font-size: 26px; font-weight: 600; letter-spacing: -0.01em; }
+h1 { margin: 22px 0 6px; font-size: 22px; font-weight: 500; }
+.by { margin: 0; color: var(--muted); font-size: 14px; }
+.back { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surf); font-size: 14px; color: var(--accent); text-decoration: none; }
+.back:hover { text-decoration: underline; }
+article { background: var(--surf); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; margin-bottom: 16px; }
+article header { text-align: left; margin: 0 0 12px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+article h2 { margin: 0; font-size: 19px; font-weight: 600; }
+.date { font-size: 13px; color: var(--muted); }
+.pill { margin-left: auto; font-size: 12px; padding: 2px 10px; border-radius: 999px; background: var(--tint); color: var(--accent); }
+h3 { margin: 16px 0 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+ul { margin: 0; padding-left: 18px; }
+li { margin: 3px 0; }
+footer { text-align: center; margin-top: 40px; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a href="../" class="logo" aria-label="Fretta">
+    <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <path d="M17.8 5.2C24.9 4.8 30.8 10.1 31.1 17.2C31.4 24.3 25.9 30.6 18.7 31C11.5 31.4 5.3 26.1 4.9 19C4.5 11.9 10.7 5.6 17.8 5.2Z" fill="var(--blob)"/>
+      <path d="M13.5 23.2V10.4L25.5 8.8V21.6" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="11.2" cy="23.4" rx="3.3" ry="2.4" transform="rotate(-20 11.2 23.4)" fill="var(--ink)"/>
+      <ellipse cx="23.2" cy="21.8" rx="3.3" ry="2.4" transform="rotate(-20 23.2 21.8)" fill="var(--accent)"/>
+    </svg>
+    <span class="mark">Fretta</span>
+  </a>
+  <h1>Histórico de mudanças</h1>
+  <p class="by">Desenvolvido por Marcus Cunha</p>
+  <a class="back" href="./">&larr; Voltar ao app</a>
+</header>
+
+<article>
+  <header><h2>0.12.0</h2><span class="date">16/12/2026</span><span class="pill">Atual</span></header>
+  <h3>Adicionado</h3>
+  <ul>
+    <li>Duplicar e excluir compasso pelo botão direito (ou segurando) na bateria, com limite de 7 compassos.</li>
+    <li>Varinha com as escalas que servem para a harmonia, em abas: Maior, Harmônica, Melódica e Penta.</li>
+    <li>Achador de acordes pelas notas no Dicionário, com cor complementar do acento.</li>
+    <li>Força (leve, normal, forte) em acordes e baixo, e camada de segundo instrumento na linha de acordes.</li>
+    <li>Compassos 6/8 e 5/4 e novos ritmos.</li>
+  </ul>
+  <h3>Alterado</h3>
+  <ul>
+    <li>Botão direito na bateria escolhe a figura do tempo (tercina, sextina e outras).</li>
+    <li>Acordes e baixo alinhados com a bateria; pistas melódicas separadas do kit.</li>
+    <li>Janelas rolam em telas baixas.</li>
+  </ul>
+  <h3>Corrigido</h3>
+  <ul>
+    <li>Braço fixo no desktop voltou a aparecer; braço fixo maior e cartão do acorde no topo.</li>
+    <li>Logo leva para a página inicial.</li>
+  </ul>
+</article>
+
+<article>
+  <header><h2>0.11.0</h2><span class="date">15/12/2026</span></header>
+  <h3>Adicionado</h3>
+  <ul>
+    <li>Aba Bateria: grade editável, 17 estilos, kit com baquetas e vassourinhas, suingue, mixer e exportação MIDI.</li>
+    <li>Linha de acordes e de baixo na Bateria, com sugestões de próximo acorde.</li>
+    <li>Acorde x escala com desenho de acorde estilo cifra, play sustentado e destaque com cor complementar.</li>
+    <li>Ritmos e Bateria com grade fixa no topo; Tocar e tempo sempre visíveis.</li>
+    <li>Selo "novo" em Plano, Bateria e Cadências; dicas em cortina com botão de lâmpada.</li>
+  </ul>
+  <h3>Alterado</h3>
+  <ul>
+    <li>Mobile: braço em tela cheia, abas com navegação lateral, gaveta de cadências mais fácil de arrastar e visão geral.</li>
+    <li>Bateria no celular em tela cheia; barra com ícones; mixer em janela.</li>
+    <li>Carregamento mais rápido, com fontes externas, preload e splash.</li>
+  </ul>
+  <h3>Corrigido</h3>
+  <ul>
+    <li>Tremor ao rolar corrigido com altura fixa; botões flutuantes sem sobreposição.</li>
+    <li>Dicionário não quebra mais por colisão de estado.</li>
+    <li>Seleção de placa de som pelo seletor do navegador.</li>
+  </ul>
+</article>
+
+<article>
+  <header><h2>0.10.0</h2><span class="date">13/12/2026</span></header>
+  <h3>Adicionado</h3>
+  <ul>
+    <li>Página de apresentação como início, com o app em /app/.</li>
+    <li>Plano de estudo como tela inicial, agrupado por nível, com "Montar meu plano" e gamificação leve.</li>
+    <li>Aba Harmonia para treino de ouvido de função harmônica e cadências.</li>
+    <li>Cadências redesenhada, com tour em slideshow.</li>
+    <li>Índice lateral na landing, com alternância de tema claro e escuro.</li>
+  </ul>
+  <h3>Alterado</h3>
+  <ul>
+    <li>Logo azul, maior, em SVG; botões primários da landing em azul.</li>
+    <li>App mobile com barra compacta, menu com botão central de tocar e braço fixo maior.</li>
+  </ul>
+</article>
+
+<article>
+  <header><h2>0.9.0</h2><span class="date">12/12/2026</span></header>
+  <h3>Adicionado</h3>
+  <ul>
+    <li>Publicação inicial do Fretta.</li>
+  </ul>
+</article>
+
+<footer><a class="back" href="./">&larr; Voltar ao app</a><p>Fretta · Marcus Cunha</p></footer>
+</main>
+</body>
+</html>
