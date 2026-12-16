@@ -2605,6 +2605,20 @@ html[data-theme="dark"] .pl-trk i { background: linear-gradient(90deg, oklch(.5 
 .usr-medal svg { width: 62%; height: 62%; fill: none; stroke: oklch(0.99 0.01 80); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .usr-btn .usr-medal svg, .usr-av .usr-medal svg { width: 62%; height: 62%; stroke-width: 2.2; }
 </style>
+<style id="fx-sep">
+/* separador de itens: linha de ponta a ponta do container, com respiro igual em cima e embaixo (grade de 8) */
+html { --sep: #e9e9eb; }
+html[data-theme="dark"] { --sep: rgba(255, 255, 255, .09); }
+.controls { --bx: 24px; }
+.dr-box { --bx: 22px; }
+@media (max-width: 1080px) { .controls { --bx: 16px; } }
+/* só onde há vários itens empilhados: Ritmos, Bateria e as opções da Bateria */
+#panel-rit > .row, #panel-dru > .row, .dr-opts > .row { position: relative; border-top: 0 !important; padding-top: 16px !important; padding-bottom: 16px !important; }
+#panel-rit > .row + .row::before, #panel-dru > .row + .row::before, .dr-opts > .row:not(:first-child)::before { content: ""; position: absolute; top: 0; left: calc(-1 * var(--bx)); right: calc(-1 * var(--bx)); height: 1px; background: var(--sep); pointer-events: none; }
+.dr-opts > .row:first-child { padding-top: 0 !important; }
+/* cadências: sem a linha de cima */
+#panel-cad .cad-stage { border-top: 0; padding-top: 0; }
+</style>
 </head>
 <body>
 <div id="boot" aria-hidden="true"><div class="bt-bg"></div><div class="bt-logo"><b>Fretta</b></div></div>
@@ -12308,6 +12322,25 @@ Promise.all(an).then(function(){setTimeout(go,300)});setTimeout(go,6500)})();</s
   btn.addEventListener('click', open); x.addEventListener('click', close);
   lb.addEventListener('pointerdown', function (e) { if (e.target === lb) close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) close(); });
+})();
+</script>
+<script id="fx-sep">
+(function () {
+  /* nas telas largas as linhas dos painéis em duas colunas vão até a borda do container do lado em que estão */
+  function mark(c) {
+    var w = c.clientWidth; if (!w) return;
+    var rs = c.querySelectorAll(':scope > .row');
+    for (var i = 0; i < rs.length; i++) {
+      var r = rs[i], side = 'f';
+      if (c.classList.contains('cols') && r.offsetWidth < w * 0.75) side = r.offsetLeft < w / 2 ? 'l' : 'r';
+      r.setAttribute('data-sep', side);
+    }
+  }
+  function init() {
+    var cs = document.querySelectorAll('.controls');
+    for (var i = 0; i < cs.length; i++) { (function (c) { mark(c); if (window.ResizeObserver) new ResizeObserver(function () { mark(c); }).observe(c); })(cs[i]); }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
 </body>
