@@ -1,0 +1,147 @@
+# Changelog
+
+Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
+
+## Fases
+
+- **v0.9 (#226):** primeira publicação. Landing de apresentação como página inicial, app movido para `/app/`.
+- **Landing e Plano (dez/2026):** índice lateral, alternância claro/escuro, planos agrupados por nível, gamificação leve e "Montar meu plano".
+- **App mobile:** braço fixo e em tela cheia, abas com navegação lateral, dicas em cortina, Cadências redesenhadas.
+- **Bateria (#243–#295):** grade editável, 17 estilos, mixer, MIDI, paginação de compassos, acordes e baixo na linha, força e segundo instrumento, compassos 6/8 e 5/4.
+- **Acorde x escala e Dicionário:** desenho de acorde estilo cifra, play sustentado, sugestões de próximo acorde, achador de acordes pelas notas.
+- **Ajustes recentes (#296–#300):** duplicar e excluir compasso pelo botão direito, varinha com escalas da harmonia por família, cor complementar no achador de acordes.
+
+## Commits
+
+- `5874807` 2026-12-16 — Fretta #300: achador de acordes com cor complementar do acento (notas marcadas e acordes encontrados)
+- `edb849d` 2026-12-16 — Fretta #299: escalas da harmonia por família (maior, harmônica, melódica, penta)
+- `e0eaf0b` 2026-12-16 — Fretta #298: achador de acordes pelas notas no Dicionário
+- `e304b1b` 2026-12-16 — Fretta #297: varinha com as escalas que servem para a harmonia, e botão para voltar à bateria
+- `c6dba52` 2026-12-16 — Fretta #296: botão direito no compasso para duplicar ou excluir
+- `a0d13db` 2026-12-16 — Fretta #295: camada de segundo instrumento na linha de acordes
+- `dc9f314` 2026-12-16 — Fretta #294: força (leve, normal, forte) em acordes e baixo; janelas rolam em telas baixas
+- `e808b2a` 2026-12-16 — Fretta #293: compassos 6/8 e 5/4 e novos ritmos (samba suave, baião, marchinha, valsa de jazz, meio-tempo, galope, balada 6/8, 5/4)
+- `94bc2be` 2026-12-16 — Fretta #292: botão direito na bateria escolhe a figura do tempo (tercina, sextina...)
+- `1887232` 2026-12-16 — Fretta #291: braço fixo maior no desktop
+- `9688cac` 2026-12-16 — Fretta #290: cartão do acorde sobe para o topo no braço fixo do desktop
+- `f9693d7` 2026-12-16 — Fretta #289: o logo leva para a landing page
+- `da7215e` 2026-12-16 — Fretta #288: alinha acordes e baixo com a bateria e separa as pistas melódicas do kit
+- `3c506e6` 2026-12-16 — Fretta #287: corrige o braço fixo no desktop (espaçador #stage-ph voltou a existir)
+- `9445227` 2026-12-16 — Fretta #286: barra da bateria só com ícones (estrela salva/favorita/apaga, play), compassos em blocos com progresso e limite de 7, excluir compasso, M/S/play fora do mobile, botão central verde
+- `96a515e` 2026-12-15 — Fretta #285: bateria com paginação, adicionar/remover compasso e visão geral; salvar padrão de bateria em Meus padrões e favoritos; acorde atualiza em tempo real
+- `783a208` 2026-12-15 — Fretta #284: Limpar com hover vermelho, Menor harmônico e melódico no Acorde, clique fora aplica em Baixo e Acorde
+- `c0294f2` 2026-12-15 — Fretta #283: ícones do painel de opções, Limpar com confirmação, Bateria no fim do menu Treino
+- `36f5aad` 2026-12-15 — Fretta #282: Bateria com botões de linha, ícones de bateria e mudos mais visíveis
+- `2640fec` 2026-12-15 — Fretta #281: espaçamento do cabeçalho igual em todas as abas (desktop), sem vão extra do braço; mobile inalterado
+- `76baa66` 2026-12-15 — Fretta #280: mixer com Acordes e Baixo, M/S e botao de ouvir em todas as linhas
+- `ddf5dc3` 2026-12-15 — Fretta #279: Bateria com opcoes em janela (icone), limpar por escolha, botao direito em acordes e rotulos (mudo/solo), Acordes e Baixo como botoes, respiro do cabecalho
+- `d60efa7` 2026-12-15 — Fretta #278: acordes da Bateria no FM-1; sugestoes de proximo acorde (diatonicos, dominante secundario, emprestimo modal; tom auto/maior/menor)
+- `4606af8` 2026-12-15 — Fretta #277: linha de baixo na Bateria (baixo eletrico com samples, tonica no clique, mais notas no botao direito ou segurando)
+- `66a58fd` 2026-12-15 — Fretta #276: placa de som so pelo seletor do navegador, com Usar padrao; remove lista que travava o audio
+- `68e41d2` 2026-12-15 — Fretta #275: selo atualizado na aba, Bateria envia MIDI (canal 10) e respeita Site/FM-1, escolha de placa de som, aro mais visivel em Onde pousar, menos espaco no topo
+- `9ea059e` 2026-12-15 — Acorde x escala: botoes redondos de play e destaque com 40x40 (#274)
+- `4eb5b11` 2026-12-15 — Acorde x escala: play sustentado do acorde, chordVoice do desenho, evitar/pousar discretos com cor propria (#272-273)
+- `282fa4b` 2026-12-15 — Acorde x escala: Destacar vira icone na cor do desenho ao lado do combo de tocar (#271)
+- `0e40569` 2026-12-15 — Acorde x escala: notas do desenho do acorde em cor complementar no braco (#270)
+- `97e9af0` 2026-12-15 — Acorde x escala: titulo e cartao do acorde mais compactos (#269)
+- `a443aca` 2026-12-15 — Desenho do acorde: forma compacta de cifra para acordes de 4 notas (#268)
+- `18c35ef` 2026-12-15 — Acorde x escala: titulo em frase, tensoes em texto e desenho do acorde recolhivel no celular (#267)
+- `dace4e8` 2026-12-15 — Onde pousar: resumo logo abaixo do botao e legenda no braco (#266)
+- `1326c1f` 2026-12-15 — Desenho de acorde estilo cifra no Acorde x escala, com formas na 6a, 5a e 4a corda (#265)
+- `0cc7780` 2026-12-15 — Barra da Bateria no celular, tela cheia horizontal, abertura do PWA, Onde pousar e balão de nota (#260-#264)
+- `61bb487` 2026-12-15 — feat: animamacao inicial e correcao do fullscreen no modo fullscreen
+- `354dee8` 2026-12-15 — Selo 'novo' em Plano, Bateria e Cadências (#259)
+- `16c23d3` 2026-12-15 — Bateria: tela cheia só no celular (#258)
+- `c49537b` 2026-12-15 — Bateria: mixer em janela e botões da barra no celular (#257)
+- `7de60da` 2026-12-15 — Bateria: tela cheia da grade no celular (#255)
+- `6245c95` 2026-12-15 — Bateria: linha de acordes (seletor de raiz/qualidade, instrumento, reprodução) #254
+- `bee5473` 2026-12-15 — Fretta #253: linha de acordes na Bateria, janela de acorde e janela de instrumento (volume, mudo, solo)
+- `3ac2086` 2026-12-15 — Fretta #252: mixer com cor (M coral, S ambar), icone de mixer na barra da Bateria
+- `4163be2` 2026-12-15 — Fretta #251: passo atual da Bateria com tom suave, sem borda grossa
+- `6ac29ce` 2026-12-15 — Fretta #250: fim do tremor ao rolar (altura fixa), botoes flutuantes sem sobreposicao e descida suave
+- `108b3dc` 2026-12-15 — Fretta #249: Ritmos com cartão elevado, treino de função em linhas, modos de escala em cortina com play no topo
+- `1d5c53f` 2026-12-15 — Bateria: linha de andamento em laranja com coluna destacada e rotulo do tempo (#248)
+- `1c64a39` 2026-12-15 — Bateria: Tocar e tempo sempre visiveis no topo, controles em duas colunas, exportar .mid junto de Padrao (#247)
+- `e54aedf` 2026-12-15 — Carregamento mais rapido: fontes externas, preload, splash e prefetch na landing (#246)
+- `ded9e2b` 2026-12-15 — Dicionario: acorde em cima e controles na cortina inferior no celular; corrige colisao de estado que quebrava o Dicionario (#245)
+- `1b465a3` 2026-12-15 — Ritmos e Bateria com grade fixa no topo; dicas das Inversoes na lampada; braco fixo sem vao; painel do dicionario rola inteiro; exporta MIDI da Bateria (#244)
+- `604f262` 2026-12-15 — Adiciona aba Bateria: grade editavel, 17 estilos, kit baquetas/vassourinhas, suingue, mixer (#243)
+- `719359a` 2026-12-15 — Adiciona sons de bateria CC0 (Big Rusty Drums) em MP3 leve
+- `70b82b8` 2026-12-15 — Mobile: dicas agrupadas em cortina com botão de lâmpada (#242)
+- `84aa079` 2026-12-15 — Mobile: braço em tela cheia, linhas roláveis, abas com setas, menu que some ao rolar, gaveta de cadências mais fácil de arrastar, visão geral, ajustes agrupados (#241)
+- `b414ba1` 2026-12-13 — App: badge de posição escuro e arredondado, com a cor da faixa (claro e escuro)
+- `4b250a1` 2026-12-13 — App: ritmo vertical igualado na página (mesmo respiro em cima e embaixo)
+- `7bc30b9` 2026-12-13 — App: badge de posição (ex.: 3–7 de 7) nas faixas de planos
+- `c5d502b` 2026-12-13 — App: ícone de lápis também no botão Editar meu plano da home
+- `5073e98` 2026-12-13 — App: ícone de lápis em Editar, apagar plano em botão outline vermelho com confirmação
+- `2ad76ea` 2026-12-13 — App: planos em carrossel por nível, com setas no canto superior direito
+- `6baa0a8` 2026-12-13 — App: 13 planos novos (modos gregos, inversões, acordes, arpejos, progressões, drop 2/3, swing...) e títulos de nível maiores
+- `3c465a9` 2026-12-13 — App: faixas por nível em tom sobre tom, rótulos coloridos e Montar meu plano no topo
+- `f4f32b3` 2026-12-13 — App: gamificação leve (sequência de dias, 11 conquistas, painel de progresso e aviso animado em CSS)
+- `1ca3501` 2026-12-13 — App: Montar meu plano (escolher por nível, ordenar, tempo por dia e divisão em dias)
+- `a0fd119` 2026-12-13 — Landing: tooltip do índice lateral afastado da seta, sem vazar o preto
+- `77961fb` 2026-12-13 — App: cores e ícones por função na Harmonia, nível e categoria nos planos
+- `b61628c` 2026-12-13 — App: Plano agrupado por nível, novos planos Ouvir intervalos e Ouvir cadências e função
+- `4474ab8` 2026-12-13 — App: nova aba Harmonia (treino de ouvido de função harmônica e cadências, 4 níveis)
+- `81bd0c2` 2026-12-13 — App mobile: braço fixo maior e centralizado, pop-up de tempos com alvos de 44px e sem corte
+- `4c96c23` 2026-12-13 — App mobile: ferramentas da Cadências em uma linha, Minhas progressões em ícone
+- `ba7c504` 2026-12-13 — App mobile: botão central de tocar no menu, barra do Plano compacta
+- `16c03df` 2026-12-13 — App mobile: mais respiro no header e sem atalho flutuante do dicionário
+- `e7a65a1` 2026-12-13 — Cadências redesenhada, gaveta, menu de reprodução e PWA
+- `87e6c99` 2026-12-13 — Landing: barra com hambúrguer e logo centralizada; menu mobile enxuto e alinhado
+- `e1b0b06` 2026-12-13 — Landing: some o índice lateral até 1319 px e mostra barra superior fixa
+- `d0ab4cc` 2026-12-13 — Landing: versão compacta do índice a partir de 1600 px abaixo
+- `b505c5f` 2026-12-13 — Landing: índice lateral sempre visível; rótulos só em telas largas
+- `2020ce1` 2026-12-13 — Landing: índice lateral compacto, só bolas com tooltip ao passar o mouse
+- `17b9b76` 2026-12-13 — Landing: afasta o emoji de Começar e adiciona balanço único
+- `bb7d980` 2026-12-13 — Landing: emoji de festa animado uma vez ao lado de Começar no índice
+- `2e5c0c6` 2026-12-13 — Landing: bola e anel do item atual em marrom, linha mais clara e oculta dentro do item
+- `bb4d3d0` 2026-12-13 — Landing: anel do item atual afastado da bola
+- `499b48a` 2026-12-13 — Landing: linha de preenchimento do índice em marrom mais claro
+- `696bd02` 2026-12-13 — Landing: índice com linha mais discreta por trás dos pontos e mais respiro
+- `02c5fa4` 2026-12-13 — Landing: item atual do índice com ícone da seção e anel de progresso
+- `34a7155` 2026-12-13 — Landing: ponta de seta no índice acompanha o item atual e remove o balão
+- `07e0157` 2026-12-13 — Landing: balão de conversa em Interações, Início com cor própria, motion em tokens
+- `c6b6c26` 2026-12-13 — Landing: mais espaço entre os botões do hero
+- `2cb228b` 2026-12-13 — Landing: índice lateral aparece a partir do Plano e segue até o fim
+- `420edb4` 2026-12-13 — Landing: índice lateral aparece só na seção Plano, com transição suave
+- `78e8387` 2026-12-13 — Landing: índice lateral em cartão arredondado e alinhamento das bolinhas
+- `01679f5` 2026-12-13 — Landing: índice lateral com progresso e botão voltar ao topo
+- `0ccc469` 2026-12-13 — Landing: botões primários em azul #143065
+- `637bb2b` 2026-12-13 — Landing: faixa dos alternadores em cinza
+- `c4d2699` 2026-12-13 — Plano: cards neutros, cor só nos ícones
+- `e90a253` 2026-12-13 — App: sugestões de capo legíveis no tema escuro
+- `28ac778` 2026-12-13 — Landing: texto do card Piano em duas linhas
+- `4c002e4` 2026-12-13 — Landing: amostras de som nos cards e tema do alternador
+- `916f05b` 2026-12-13 — Landing: alternadores do Plano e do tema sem JavaScript
+- `0991e67` 2026-12-13 — Landing: Plano de estudo e alternância claro/escuro
+- `90986c8` 2026-12-13 — Plano: cartões tom sobre tom com ícone em chip, progresso em segmentos e roteiro redesenhado
+- `d713c6f` 2026-12-13 — Plano: ícones nos botões (ir para, marcar como feita, voltar, refazer, roteiro)
+- `556fc9f` 2026-12-13 — Plano: ícone de passo concluído em verde
+- `ef036aa` 2026-12-13 — Reduz o respiro entre o hero e a faixa de resumo
+- `3c03d3a` 2026-12-13 — Hero termina em degradê até o branco, com espaço para a sombra do cartão
+- `e93a304` 2026-12-13 — Faixas de fundo terminam em degradê até o branco; ícones das abas e pílulas em chips coloridos
+- `07a0aa3` 2026-12-13 — Faixa de resumo em cartões pastel com número grande e ícone em chip
+- `2a16679` 2026-12-13 — Botão Abrir o Fretta com ícone de abrir em outra página
+- `6424dea` 2026-12-13 — Botão Abrir o Fretta em azul escuro, com seta e pulso constante
+- `bd5d663` 2026-12-13 — Tooltip do FM-1: passo sobre o Global do aparelho (canais de notas e efeitos)
+- `2d19fea` 2026-12-13 — Botão ? no card do sintetizador com tooltip de configuração do FM-1
+- `8f72e80` 2026-12-13 — Tour de Cadências como slideshow: troca automática, progresso, setas, pausa e bolinhas
+- `bd45949` 2026-12-13 — Ícones nas abas, pílulas, gestos e resumo; botão secundário do hero em outline
+- `ecc9313` 2026-12-13 — Sintetizador em faixa pastel de largura total
+- `abf2fde` 2026-12-13 — Pequenos gestos: indica a tela de Cadencias em cada card
+- `94f67e8` 2026-12-13 — Pequenos gestos em faixa de largura total
+- `1834aee` 2026-12-13 — Rodape com imagem de violao e novo texto de chamada
+- `afdaf4d` 2026-12-13 — Demos animadas com cursor simulado, passeio de abas nas Cadências, Metrônomo e Afinador ao vivo
+- `8f7aa41` 2026-12-13 — Som: cards com foto; Sintetizador: fluxo em linha do tempo
+- `f5a51dc` 2026-12-13 — Apresentação: animações de entrada e de rolagem
+- `759c4e4` 2026-12-13 — Aviso: piano e ukulele só no Dicionário
+- `5b5ced7` 2026-12-13 — Logo azul e maior (apresentação e app)
+- `c7647c7` 2026-12-13 — Logo marrom na apresentação e tema marrom na tela inicial (Plano)
+- `3839988` 2026-12-13 — Hero: logo em SVG (nota + Fretta)
+- `7b3bb4d` 2026-12-13 — Hero: fundo alterna entre os instrumentos com crossfade
+- `897abef` 2026-12-13 — Hero: fundo em largura total
+- `9889bfb` 2026-12-13 — Hero da apresentação com fundo de instrumento, radial por CSS e fade para branco
+- `fce2e58` 2026-12-13 — Plano de estudo como tela inicial do app; logo volta ao início; link para a apresentação
+- `e1f2875` 2026-12-13 — Página de apresentação como inicial; app movido para /app/
+- `3ed49d6` 2026-12-12 — Publica Fretta v0.9 (#226)
