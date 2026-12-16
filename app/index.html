@@ -2578,6 +2578,12 @@ html[data-theme="dark"] .pl-trk i { background: linear-gradient(90deg, oklch(.5 
 <style id="fx-emph">
 .pl-step p b, .pl-sub b, .pl-card .d b { font-weight: 600; color: var(--ink); }
 </style>
+<style id="fx-medal">
+.usr-btn, .usr-av { position: relative; }
+.usr-medal { position: absolute; right: -2px; bottom: -2px; width: 44%; height: 44%; min-width: 14px; min-height: 14px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(145deg, oklch(0.80 0.09 62), oklch(0.58 0.11 50)); box-shadow: 0 0 0 2px var(--surf); pointer-events: none; }
+.usr-medal svg { width: 62%; height: 62%; fill: none; stroke: oklch(0.99 0.01 80); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.usr-btn .usr-medal svg, .usr-av .usr-medal svg { width: 62%; height: 62%; stroke-width: 2.2; }
+</style>
 </head>
 <body>
 <div id="boot" aria-hidden="true"><div class="bt-bg"></div><div class="bt-logo"><b>Fretta</b></div></div>
@@ -2612,7 +2618,7 @@ html[data-theme="dark"] .pl-trk i { background: linear-gradient(90deg, oklch(.5 
         </div>
       </div>
     </div>
-    <button type="button" class="usr-btn" id="usr-btn" aria-label="Abrir o perfil" aria-haspopup="dialog" data-tip="Seu perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.6-3.7 3.4-5.6 7-5.6s6.4 1.9 7 5.6"/></svg></button>
+    <button type="button" class="usr-btn" id="usr-btn" aria-label="Abrir o perfil" aria-haspopup="dialog" data-tip="Seu perfil"><span class="usr-medal" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9.5" r="4.6"/><path d="M9.2 13.6 8 21l4-2.2 4 2.2-1.2-7.4"/></svg></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.6-3.7 3.4-5.6 7-5.6s6.4 1.9 7 5.6"/></svg></button>
     </div>
     <div class="tools">
       <h2 class="ptitle" id="ptitle" aria-live="polite"><span class="pico" id="pico" aria-hidden="true"></span><span class="ptxt">Acordes <small>base CAGED</small></span></h2>
@@ -2886,7 +2892,7 @@ html[data-theme="dark"] .pl-trk i { background: linear-gradient(90deg, oklch(.5 
   <div class="plbar" id="pl-bar" role="status" hidden></div>
   <section class="controls plan" id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" hidden>
     <div id="pl-home">
-      <h2 class="pl-h"><b class="pl-user" id="pl-user">Usuário X</b>, o que você quer estudar hoje?</h2>
+      <h2 class="pl-h"><b class="pl-user" id="pl-user">Ludwig van Beethoven</b>, o que você quer estudar hoje?</h2>
       <p class="pl-sub">Escolha um caminho. Cada etapa leva você a uma ferramenta do Fretta e dura poucos minutos. Seu progresso fica salvo neste navegador.</p>
       <div id="pl-cont" class="pl-cont" hidden></div>
       <div class="pl-act"><button type="button" class="b prim" id="pl-mine"><svg id="pl-mine-i" class="bi" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 6h8M4 10h6M4 14h4"/><path d="M15 5v6M12 8h6" /></svg><span id="pl-mine-t">Montar meu plano</span></button><button type="button" class="b" id="pl-free"><svg class="bi" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m12.8 7.2-1.6 4-4 1.6 1.6-4z"/></svg>Explorar sem plano</button></div>
@@ -4843,7 +4849,7 @@ if (typeof module !== 'undefined') {
     var LVH = { 0: 85, 1: 160, 2: 235, 3: 295 };
     function lvHead(lv, label) {
       var lh = h('h3', 'pl-lv'), ch = h('span', 'lvi');
-      ch.appendChild(svgI(lv ? '<path d="M5 15v-3" /><path d="M10 15V9" stroke-opacity="' + (lv > 1 ? 1 : .3) + '"/><path d="M15 15V5" stroke-opacity="' + (lv > 2 ? 1 : .3) + '"/>' : '<path d="M4 6h8M4 10h6M4 14h4"/>', 14));
+      ch.appendChild(svgI(lv ? '<path d="M5 15v-3" /><path d="M10 15V9" stroke-opacity="' + (lv > 1 ? 1 : .3) + '"/><path d="M15 15V5" stroke-opacity="' + (lv > 2 ? 1 : .3) + '"/>' : '<circle cx="10" cy="7" r="2.6"/><path d="M4.6 16c.5-2.8 2.6-4.2 5.4-4.2s4.9 1.4 5.4 4.2"/>', 14));
       lh.style.setProperty('--lh', LVH[lv]); lh.appendChild(ch); lh.appendChild(document.createTextNode(label)); return lh;
     }
     function band(lv, label) {
@@ -12262,13 +12268,13 @@ Promise.all(an).then(function(){setTimeout(go,1100)});setTimeout(go,5000)})();</
 <div class="usr-lb" id="usr-lb" hidden>
   <div class="usr-card" role="dialog" aria-modal="true" aria-labelledby="usr-t">
     <div class="usr-head">
-      <span class="usr-av"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.6-3.7 3.4-5.6 7-5.6s6.4 1.9 7 5.6"/></svg></span>
-      <div class="usr-id"><h3 id="usr-t">Usuário X</h3><p>Conta de demonstração</p></div>
+      <span class="usr-av"><span class="usr-medal" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9.5" r="4.6"/><path d="M9.2 13.6 8 21l4-2.2 4 2.2-1.2-7.4"/></svg></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.6-3.7 3.4-5.6 7-5.6s6.4 1.9 7 5.6"/></svg></span>
+      <div class="usr-id"><h3 id="usr-t">Ludwig van Beethoven</h3><p>Conta de demonstração</p></div>
       <button type="button" class="usr-x" id="usr-x" aria-label="Fechar o perfil"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
     </div>
     <div class="usr-lvl"><div class="t"><span>Nível</span><b>Iniciante</b></div><div class="usr-bar"><i></i></div><small>Faltam 3 etapas para o Intermediário</small></div>
     <div class="usr-bdg"><div class="t"><span>Badge</span><b>Bronze</b></div><div class="usr-md"><div class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.7 13.2 7 21l5-2.8 5 2.8-1.7-7.8"/></svg><span>Bronze</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.7 13.2 7 21l5-2.8 5 2.8-1.7-7.8"/></svg><span>Prata</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.7 13.2 7 21l5-2.8 5 2.8-1.7-7.8"/></svg><span>Ouro</span></div></div></div>
-    <dl class="usr-dl"><dt>Instrumento</dt><dd>Guitarra</dd><dt>Cadastro</dt><dd>Conta gratuita</dd><dt>E-mail</dt><dd>usuario.x@exemplo.com</dd><dt>Membro desde</dt><dd>16/12/2026</dd></dl>
+    <dl class="usr-dl"><dt>Instrumento</dt><dd>Guitarra</dd><dt>Cadastro</dt><dd>Conta gratuita</dd><dt>E-mail</dt><dd>ludwig.beethoven@exemplo.com</dd><dt>Membro desde</dt><dd>16/12/2026</dd></dl>
     <p class="usr-note">Perfil fictício, só para demonstração. Seu progresso real fica salvo neste navegador.</p>
   </div>
 </div>
