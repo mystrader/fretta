@@ -2493,6 +2493,10 @@ html[data-theme="dark"] #btn-theme { color: oklch(0.66 0.17 262); }
 .pl-btn svg { width: 17px; height: 17px; flex: none; }
 .pl-btn:hover, .pl-btn:focus-visible { background: color-mix(in oklab, var(--q) 8%, transparent); border-color: var(--q); }
 </style>
+<style id="fx-bandgrad">
+/* degradê sutil de baixo para cima: topo igual ao atual, base um pouco mais escura na mesma matiz */
+.pl-band { background: linear-gradient(to top, color-mix(in oklab, oklch(.58 .12 var(--lh)) calc(var(--t) + 5%), transparent), color-mix(in oklab, oklch(.66 .12 var(--lh)) var(--t), transparent) 70%); }
+</style>
 </head>
 <body>
 <div id="boot" aria-hidden="true"><div class="bt-bg"></div><div class="bt-logo"><b>Fretta</b></div></div>
