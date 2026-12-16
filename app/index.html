@@ -2575,6 +2575,9 @@ html[data-theme="dark"] .pl-trk i { background: linear-gradient(90deg, oklch(.5 
 @media (max-width: 640px) { .pl-bh { flex-wrap: wrap; } .pl-trk { order: 3; flex: 1 1 100%; max-width: none; margin: 2px 0 0; } }
 @media (prefers-reduced-motion: reduce) { .pl-trk i { transition: none; } }
 </style>
+<style id="fx-emph">
+.pl-step p b, .pl-sub b, .pl-card .d b { font-weight: 600; color: var(--ink); }
+</style>
 </head>
 <body>
 <div id="boot" aria-hidden="true"><div class="bt-bg"></div><div class="bt-logo"><b>Fretta</b></div></div>
@@ -4783,6 +4786,38 @@ if (typeof module !== 'undefined') {
     function next(p, from) { for (var k = 0; k < p.steps.length; k++) { var i = (from + k) % p.steps.length; if (!isDone(p, i)) return i; } return -1; }
     function minutes(p) { return p.steps.reduce(function (a, s) { return a + s.min; }, 0); }
     function h(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+    /* destaque limpo nas instruções: acordes, graus, rótulos entre aspas, ferramentas, níveis e graus da escala viram negrito. Monta nós de texto, sem innerHTML */
+    var EM_SFX = '(?:7M\\(#5\\)|m\\(7M\\)|m7\\(b5\\)|7\\(b9\\)|7M|m7|m6|m|7|6|9|dim|aug)';
+    var EM_CH = '[A-G][#b]?' + EM_SFX + '?', EM_CHS = '[A-G][#b]?' + EM_SFX;
+    var EM_R = '(?:vii°|VII|vii|VI|vi|IV|iv|III|iii|II|ii|V|v|I|i)', EM_R2 = '(?:vii°|VII|vii|VI|vi|IV|iv|III|iii|II|ii|V|I)';
+    var EM_A = new RegExp('(^|[^\\wÀ-ÿ])(' + [
+      '"[^"]+"',
+      EM_R + '(?:\\s?[–-]\\s?' + EM_R + ')+7?',
+      EM_CHS,
+      '(?:m\\(7M\\)|7M\\(#5\\)|m7\\(b5\\)|m7|7M)',
+      EM_R2 + '7?',
+      '(?:Escalas|Acordes|Acorde × escala|Arpejos|Intervalos|Harmonia|Cadências|Partitura|Progressões|Inversões|Ritmos|Metrônomo|Dicionário|Montador|Saída do som)(?=[\\s,.:;]|$)',
+      '(?:nível|níveis)\\s(?:Iniciante|Intermediário|Avançado|\\d(?:\\se\\s\\d)?)',
+      '(?:cinco seguidos|5 acertos seguidos|desenhos? \\d(?:\\sa\\s\\d)?|drop [23])',
+      '\\d[ªº](?:\\s(?:maior|menor|aumentada|bemol))?'
+    ].join('|') + ')(?![\\wÀ-ÿ])', 'g');
+    var EM_B = new RegExp('(?:^|[^\\wÀ-ÿ])(?:de|com|sobre|menor|maior|Toque|toque|escala|veja|Veja|Compare|compare|formas|tríade|dórico|frígio|lócrio|mixolídio|lídio)\\s(' + EM_CH + '(?:(?:,\\s|\\se\\s)' + EM_CH + ')*)(?![\\wÀ-ÿ])', 'g');
+    function emph(el, txt) {
+      var sp = [], m, t = String(txt);
+      EM_A.lastIndex = 0;
+      while ((m = EM_A.exec(t))) { var a = m.index + m[1].length; if (m[2] === 'Em') continue; sp.push(m[2].charAt(0) === '"' ? { s: a, e: a + m[2].length, t: m[2].slice(1, -1) } : { s: a, e: a + m[2].length }); }
+      EM_B.lastIndex = 0;
+      while ((m = EM_B.exec(t))) { var e2 = m.index + m[0].length, a2 = e2 - m[1].length; if (m[1] === 'Em') continue; sp.push({ s: a2, e: e2 }); }
+      sp.sort(function (x, y) { return x.s - y.s; });
+      var pos = 0;
+      sp.forEach(function (x) {
+        if (x.s < pos) return;
+        if (x.s > pos) el.appendChild(document.createTextNode(t.slice(pos, x.s)));
+        var b = document.createElement('b'); b.textContent = x.t != null ? x.t : t.slice(x.s, x.e); el.appendChild(b); pos = x.e;
+      });
+      if (pos < t.length) el.appendChild(document.createTextNode(t.slice(pos)));
+      return el;
+    }
     var PIC = {
       go: '<path d="M4 10h11M11 5.5 15.5 10 11 14.5"/>',
       pencil: '<path d="M12.5 4.5l3 3L8 15l-3.5.5.5-3.5z"/><path d="M11 6l3 3"/>',
@@ -4859,7 +4894,7 @@ if (typeof module !== 'undefined') {
       var bd = band(lv, LVN[lv]), grid = bd.lastChild; cards.appendChild(bd);
       list.forEach(function (q) {
         var c = h('button', 'pl-card'); c.type = 'button'; c.style.setProperty('--h', q.h);
-        c.appendChild(ico(q.ic, 22)); c.appendChild(h('b', '', q.t)); c.appendChild(h('span', 'd', q.d));
+        c.appendChild(ico(q.ic, 22)); c.appendChild(h('b', '', q.t)); c.appendChild(emph(h('span', 'd'), q.d));
         var n = done(q).length, mt = h('div', 'mt'); if (q.cat) mt.appendChild(h('span', 'cat', q.cat)); mt.appendChild(mspan(CLK, minutes(q) + ' min')); mt.appendChild(mspan(STP, plural(q.steps.length, 'etapa', 'etapas')));
         if (n) mt.appendChild(mspan(CHK, plural(n, 'feita', 'feitas'))); c.appendChild(mt);
         if (n) c.appendChild(meter(n, q.steps.length));
@@ -4875,7 +4910,7 @@ if (typeof module !== 'undefined') {
       var ci = next(p, st.cur[p.id] || 0), nd = done(p).length;
       box.appendChild(btn('Todos os planos', 'b pl-back', function () { view = 'home'; show(); }, 'back'));
       box.style.setProperty('--h', p.h);
-      var hd = h('div', 'pl-head'); hd.appendChild(ico(p.ic, 26)); var htx = h('div'); htx.appendChild(h('h2', 'pl-h', p.t)); htx.appendChild(h('p', 'pl-sub', p.d)); hd.appendChild(htx); box.appendChild(hd);
+      var hd = h('div', 'pl-head'); hd.appendChild(ico(p.ic, 26)); var htx = h('div'); htx.appendChild(h('h2', 'pl-h', p.t)); htx.appendChild(emph(h('p', 'pl-sub'), p.d)); hd.appendChild(htx); box.appendChild(hd);
       var pr = h('div', 'pl-prog'); pr.appendChild(h('small', '', nd + ' de ' + p.steps.length + ' etapas · ' + minutes(p) + ' min no total')); pr.appendChild(meter(nd, p.steps.length)); box.appendChild(pr);
       if (p.mine) pr.appendChild(btn('Editar meu plano', 'b pl-edit', openBuild, 'pencil'));
       var ol = h('ol', 'pl-steps'), dl = p.mine ? dayList(p.steps, st.mine.min) : null;
@@ -4884,7 +4919,7 @@ if (typeof module !== 'undefined') {
         var dn = isDone(p, i), cur = i === ci, li = h('li', 'pl-step' + (dn ? ' done' : '') + (cur ? ' cur' : '')); if (p.mine && s.h != null) li.style.setProperty('--h', s.h);
         var nn = h('span', 'n', dn ? null : String(i + 1)); if (dn) nn.appendChild(svgI(CHK, 16)); li.appendChild(nn);
         var body = h('div'); if (p.mine && s.from) body.appendChild(h('small', 'pl-from', s.from)); var tt = h('h3', '', s.t); body.appendChild(tt);
-        if (cur || dn === false && i === ci) { body.appendChild(h('p', '', s.d)); }
+        if (cur || dn === false && i === ci) { body.appendChild(emph(h('p'), s.d)); }
         if (cur) {
           var ac = h('div', 'acts');
           ac.appendChild(btn('Ir para ' + TABN[s.tab], 'b prim', function () { go(i); }, 'go'));
