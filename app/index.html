@@ -1080,6 +1080,9 @@ body.dr-fs .dr-grid { --lw: 104px; }
 .dr-bs.now { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ph) 55%, transparent); }
 .dr-bs:focus-visible { outline: 2px solid var(--q); outline-offset: 1px; }
 .dr-ch:focus-visible { outline: 2px solid var(--q); outline-offset: 1px; }
+.dr-box.idfbox { width: min(980px, calc(100vw - 32px)); padding: 26px 28px 20px; }
+.dr-box.idfbox #panel-idf { display: block; padding: 0; margin: 0; background: none; box-shadow: none; border: 0; }
+.dr-box.idfbox #panel-idf .rtop.idf { margin-top: 6px; }
 .dr-box.wide { width: min(400px, calc(100vw - 32px)); }
 .dr-pick { display: grid; gap: 6px; margin-bottom: 10px; }
 .dr-pick.pr { grid-template-columns: repeat(6, minmax(0, 1fr)); }
@@ -1125,6 +1128,8 @@ body.dr-fs .dr-grid { --lw: 104px; }
 .dr-scl.fx .dr-go:hover { background: color-mix(in oklab, oklch(0.6 0.19 calc(var(--h) + 180)) 22%, var(--surf)); }
 .dfind { display: flex; align-items: center; gap: 8px; width: 100%; margin: 10px 0 0; padding: 9px 12px; border: 0; border-radius: 10px; font: inherit; font-size: 13.5px; font-weight: 400; color: oklch(0.42 0.2 292); background: color-mix(in oklab, oklch(0.52 0.2 292) 8%, var(--surf)); cursor: pointer; }
 .dfind svg { width: 15px; height: 15px; flex: none; }
+html[data-theme="dark"] .dfind { color: oklch(0.86 0.09 292); background: color-mix(in oklab, oklch(0.7 0.16 292) 16%, var(--surf)); }
+html[data-theme="dark"] .dfind:hover { background: color-mix(in oklab, oklch(0.7 0.16 292) 24%, var(--surf)); }
 .dfind:hover { background: color-mix(in oklab, oklch(0.52 0.2 292) 13%, var(--surf)); }
 
 .dr-box .dr-scl { display: grid; gap: 6px; margin: 6px 0 4px; }
@@ -2580,7 +2585,7 @@ html[data-theme="dark"] .pl-trk i { background: linear-gradient(90deg, oklch(.5 
 </style>
 <style id="fx-medal">
 .usr-btn, .usr-av { position: relative; }
-.usr-medal { position: absolute; right: -2px; bottom: -2px; width: 44%; height: 44%; min-width: 14px; min-height: 14px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(145deg, oklch(0.80 0.09 62), oklch(0.58 0.11 50)); box-shadow: 0 0 0 2px var(--surf); pointer-events: none; }
+.usr-medal { position: absolute; right: 0; bottom: 0; z-index: 1; width: 40%; height: 40%; min-width: 14px; min-height: 14px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(145deg, oklch(0.80 0.09 62), oklch(0.58 0.11 50)); box-shadow: 0 0 0 2px var(--surf); pointer-events: none; }
 .usr-medal svg { width: 62%; height: 62%; fill: none; stroke: oklch(0.99 0.01 80); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .usr-btn .usr-medal svg, .usr-av .usr-medal svg { width: 62%; height: 62%; stroke-width: 2.2; }
 </style>
@@ -10160,11 +10165,20 @@ if (typeof module !== 'undefined') {
     var n = dCell[ids[li]] && dCell[ids[li]][k]; if (n) n.focus();
   });
   /* janela de acorde e janela de instrumento (volume, mudo e solo) */
-  var dBx = null, dBxFrom = null;
+  var dBx = null, dBxFrom = null, idfHome = null;
+  /* Montador dentro da janela: o painel real é levado para a janela e volta ao fechar */
+  function idfBack() {
+    var pn = $('panel-idf'), dc = $('idf-dic');
+    if (pn && idfHome.parentNode) { idfHome.parentNode.insertBefore(pn, idfHome); pn.hidden = true; }
+    if (idfHome.parentNode) idfHome.remove();
+    if (dc) dc.textContent = 'Ver no Dicionário';
+    idfHome = null;
+  }
   function drBoxClose() {
     if (!dBx) return;
     if (dMixOn) drMixHome();
     if (dOptOn) drOptHome();
+    if (idfHome) idfBack();
     document.removeEventListener('keydown', dBx.esc);
     dBx.bg.remove(); dBx.bx.remove(); dBx = null;
     if (dBxFrom && dBxFrom.focus) { try { dBxFrom.focus(); } catch (x) { /* ok */ } }
@@ -10628,36 +10642,22 @@ if (typeof module !== 'undefined') {
     return res.sort(function (a, b) { return a.sc - b.sc; }).slice(0, 8);
   }
   function dcFindBox() {
-    var sel = [];
-    drBox('Achar o acorde', 'Toque nas notas que você toca. A primeira é o baixo.', function (bx) {
-      var g = hx('div', 'dr-pick pr fx'), out = hx('div', 'dr-scl fx'), none = hx('p', 'dr-sub-n', '');
-      function paint() {
-        g.querySelectorAll('button').forEach(function (b) { var i = sel.indexOf(+b.dataset.v); b.setAttribute('aria-pressed', String(i >= 0)); });
-        out.textContent = ''; none.textContent = '';
-        if (sel.length < 2) { none.textContent = 'Marque pelo menos duas notas.'; return; }
-        var R = dcFind(sel);
-        if (!R.length) { none.textContent = 'Nenhum acorde da lista tem essas notas. Tire ou troque uma nota.'; return; }
-        R.forEach(function (x) {
-          var b = hx('button', 'b dr-go', ''); b.type = 'button';
-          var nm = ROOT_BY_PC[x.r].sym + x.q.sfx + (x.bass >= 0 ? '/' + ROOT_BY_PC[x.bass].sym : '');
-          b.appendChild(hx('span', 'n', nm + ' · ' + (x.miss < 0 ? x.q.pt : 'sem a ' + ({ 7: 'quinta', 9: 'sexta', 2: 'nona', 5: 'quarta', 8: 'quinta aum.', 6: 'quinta bemol' }[x.miss] || 'nota'))));
-          b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg>');
-          b.addEventListener('click', function () { S.d.root = x.r; S.d.q = x.q.id; drBoxClose(); dictRefresh(); });
-          out.appendChild(b);
-        });
-      }
-      ROOTS.forEach(function (R) {
-        var b = hx('button', 'b', R.sym); b.type = 'button'; b.dataset.v = R.pc;
-        b.addEventListener('click', function () { var i = sel.indexOf(R.pc); if (i >= 0) sel.splice(i, 1); else sel.push(R.pc); paint(); });
-        g.appendChild(b);
-      });
-      bx.appendChild(g); bx.appendChild(none); bx.appendChild(out); paint();
+    drBox('Achar o acorde', 'Toque nas casas como se estivesse tocando. O nome aparece ao lado.', function (bx) {
+      var pn = $('panel-idf'), dc = $('idf-dic');
+      if (!pn) return;
+      bx.classList.add('idfbox');
+      idfHome = document.createComment('idf'); pn.parentNode.insertBefore(idfHome, pn);
+      pn.hidden = false; bx.appendChild(pn);
+      if (dc) dc.textContent = 'Usar no Dicionário';
+      setTimeout(function () { if (window.Idf && idfHome) window.Idf.set([-1, -1, -1, -1, -1, -1]); }, 0);
     }, function (row) {
-      var c = hx('button', 'b', 'Limpar'), d = hx('button', 'b prim', 'Pronto'); c.type = d.type = 'button';
-      c.addEventListener('click', function () { dcFindBox(); }); d.addEventListener('click', drBoxClose);
-      row.appendChild(c); row.appendChild(d);
+      var d = hx('button', 'b prim', 'Pronto'); d.type = 'button'; d.addEventListener('click', drBoxClose); row.appendChild(d);
     });
   }
+  (function () {
+    var dc = $('idf-dic');
+    if (dc) dc.addEventListener('click', function () { if (idfHome) { drBoxClose(); dictRefresh(); } });
+  })();
   function drMixLbl() {
     var bs = document.querySelectorAll('#d-grid .dr-lb, #d-grid .dr-cl, #d-grid .dr-bl');
     for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('mute', !drAudible(bs[i].dataset.l));
