@@ -2886,7 +2886,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #292</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #293</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -9274,7 +9274,7 @@ if (typeof module !== 'undefined') {
   var DRCORE = { rd: 1, h: 1, s: 1, k: 1 };
   var DRTRIM = { c: 0.6, rd: 0.7, h: 0.7, a: 0.6, p: 0.7, t: 0.95, u: 0.95, s: 1, x: 0.95, k: 1.05 };
   /* n = passos por compasso, sp = passos por tempo, bt = tempos */
-  var DM = { '44': { n: 16, sp: 4, bt: 4, name: '4/4' }, '44t': { n: 12, sp: 3, bt: 4, name: '4/4 ternário' }, '34': { n: 12, sp: 4, bt: 3, name: '3/4' }, '24': { n: 8, sp: 4, bt: 2, name: '2/4' } };
+  var DM = { '44': { n: 16, sp: 4, bt: 4, name: '4/4' }, '44t': { n: 12, sp: 3, bt: 4, name: '4/4 ternário' }, '34': { n: 12, sp: 4, bt: 3, name: '3/4' }, '24': { n: 8, sp: 4, bt: 2, name: '2/4' }, '68': { n: 6, sp: 3, bt: 2, name: '6/8', st: 240, ts: [6, 3], qf: 1.5 }, '54': { n: 20, sp: 4, bt: 5, name: '5/4' } };
   var DSW = [0, 0.05, 0.1, 0.1667];
   /* x normal, X acento, o nota fantasma. r: uma string por compasso (repetida) ou uma lista com uma string para cada compasso */
   var DPRE = [
@@ -9288,12 +9288,20 @@ if (typeof module !== 'undefined') {
     { id: 'funk', g: 'Fusão', n: 'Funk', m: '44', bpm: 100, tip: 'Fantasmas na caixa e bumbo sincopado sobre o chimbal em semicolcheias.', r: { h: 'XxoxXxoxXxoxXxox', s: 'o...X..o.o..X..o', k: 'X..x..x...x...x.' } },
     { id: 'bossa', g: 'Bossa nova', n: 'Bossa nova', m: '44', bars: 2, bpm: 124, tip: 'Dois compassos: aro na clave (3 e 2), chimbal em colcheias e bumbo com antecipações.', r: { h: 'X.x.X.x.X.x.X.x.', x: ['x.....x.....x...', '....x...x.......'], k: 'X.....x.X.....x.' } },
     { id: 'bossas', g: 'Bossa nova', n: 'Bossa suave', m: '44', bars: 2, bpm: 100, kit: 'br', tip: 'A mesma clave com vassourinhas, mais leve e em andamento calmo.', r: { h: 'x.x.x.x.x.x.x.x.', x: ['x.....x.....x...', '....x...x.......'], k: 'x.....o.x.....o.' } },
-    { id: 'samba', g: 'Bossa nova', n: 'Samba', m: '24', bpm: 100, tip: 'Em 2/4: bumbo marcando o segundo tempo, aro em 3 + 3 + 2 e caixa fantasma.', r: { k: 'o...X...', x: 'x..x..x.', s: 'o.o.o.o.', h: 'x.x.x.x.' } },
+    { id: 'samba', g: 'Brasil', n: 'Samba', m: '24', bpm: 100, tip: 'Em 2/4: bumbo marcando o segundo tempo, aro em 3 + 3 + 2 e caixa fantasma.', r: { k: 'o...X...', x: 'x..x..x.', s: 'o.o.o.o.', h: 'x.x.x.x.' } },
     { id: 'bal1', g: 'Balada', n: 'Balada com aro', m: '44', bpm: 68, tip: 'Aro no 2 e no 4, chimbal em colcheias suaves e bumbo discreto.', r: { h: 'x.x.x.x.x.x.x.x.', x: '....X.......X...', k: 'X.......x.x.....' } },
     { id: 'bal2', g: 'Balada', n: 'Balada 12/8', m: '44t', bpm: 60, tip: 'Pulso ternário lento: cada tempo tem três notas e a caixa cai no 2 e no 4.', r: { h: 'XooXooXooXoo', s: '...X.....X..', k: 'X.....X....x' } },
     { id: 'valsa', g: 'Balada', n: 'Valsa', m: '34', bpm: 126, tip: 'Em 3/4: bumbo no 1 e caixa leve no 2 e no 3.', r: { k: 'X...........', s: '....x...x...', h: 'x.x.x.x.x.x.' } },
     { id: 'shuffle', g: 'Outros', n: 'Shuffle', m: '44t', bpm: 116, tip: 'Pulso de tercinas usando a primeira e a terceira de cada tempo, com a caixa no 2 e no 4.', r: { h: 'X.xX.xX.xX.x', s: '...X.....X..', k: 'X.....X.....' } },
     { id: 'polca', g: 'Outros', n: 'Polca', m: '24', bpm: 112, tip: 'Em 2/4: bumbo no 1, caixa no 2 e chimbal em colcheias.', r: { k: 'X.......', s: '....X...', h: 'x.x.x.x.' } },
+    { id: 'sambas', g: 'Brasil', n: 'Samba suave', m: '24', bpm: 92, kit: 'br', tip: 'O samba com vassourinhas: bumbo leve no 2, aro em 3 + 3 + 2 e chimbal em colcheias.', r: { k: 'o...x...', x: 'x..x..x.', h: 'x.x.x.x.' } },
+    { id: 'baiao', g: 'Brasil', n: 'Baião', m: '24', bpm: 96, tip: 'Versão simplificada em 2/4: bumbo no 1, na semicolcheia antes do 2 e no 2, aro nos contratempos.', r: { k: 'X..xX...', x: '..x...x.', h: 'x.x.x.x.' } },
+    { id: 'march', g: 'Brasil', n: 'Marchinha', m: '24', bpm: 108, tip: 'Em 2/4: bumbo em cada tempo e caixa em colcheias.', r: { k: 'X...X...', s: 'x.x.x.x.' } },
+    { id: 'jwaltz', g: 'Jazz', n: 'Valsa de jazz', m: '34', bpm: 150, sw: 2, tip: 'Em 3/4 com swing: prato no 1, no 2, no \u201ce\u201d do 2 e no 3, pedal do chimbal no 2 e no 3.', r: { rd: 'X...x.x.x...', p: '....X...X...', k: 'o...........' } },
+    { id: 'half', g: 'Rock', n: 'Meio-tempo', m: '44', bpm: 84, tip: 'A caixa cai só no 3, o que deixa o ritmo mais pesado e aberto. Chimbal em colcheias.', r: { h: 'X.x.x.x.X.x.x.x.', s: '........X.......', k: 'X.......x.o.....' } },
+    { id: 'gallop', g: 'Rock', n: 'Galope (heavy)', m: '44', bpm: 140, tip: 'Bumbo em galope (1, 1 e a seguinte) em cada tempo e caixa no 2 e no 4.', r: { h: 'x.x.x.x.x.x.x.x.', s: '....X.......X...', k: 'X.xxX.xxX.xxX.xx' } },
+    { id: 'bal68', g: 'Balada', n: 'Balada 6/8', m: '68', bpm: 66, tip: 'Dois pulsos de três colcheias: bumbo no 1, caixa no 4 e chimbal em todas as colcheias.', r: { h: 'xxxxxx', s: '...X..', k: 'X....o' } },
+    { id: 'cinco', g: 'Outros', n: '5/4 (3 + 2)', m: '54', bpm: 150, tip: 'Cinco tempos agrupados em 3 + 2: bumbo no 1 e no 4, caixa no 3 e no 5 e prato em semínimas.', r: { rd: 'x...x...x...x...x...', p: '....X.......X.......', k: 'X...........X.......', s: '........X.......X...' } },
     { id: 'reggae', g: 'Outros', n: 'Reggae', m: '44', bpm: 76, tip: 'Uma batida só: bumbo e aro juntos no 3, com o chimbal em colcheias.', r: { h: 'x.x.x.x.x.x.x.x.', x: '........X.......', k: '........X.......' } }
   ];
   var DPRE_BY = {}; DPRE.forEach(function (p) { DPRE_BY[p.id] = p; });
@@ -9617,7 +9625,7 @@ if (typeof module !== 'undefined') {
         S.dr.m = dsv.m; S.dr.bars = dsv.bars; S.dr.rows = dsv.rows; S.dr.kit = dsv.kit === 'br' ? 'br' : 'st'; S.dr.sw = [0, 1, 2, 3].indexOf(dsv.sw) >= 0 ? dsv.sw : 0;
         S.dr.hum = dsv.hum !== false; S.dr.click = !!dsv.click; S.dr.all = !!dsv.all;
         S.dr.pre = DPRE_BY[dsv.pre] ? dsv.pre : '';
-        S.dr.gtab = DPRE_BY[dsv.pre] ? DPRE_BY[dsv.pre].g : (['Jazz', 'Rock', 'Fusão', 'Bossa nova', 'Balada', 'Outros'].indexOf(dsv.gtab) >= 0 ? dsv.gtab : 'Rock');
+        S.dr.gtab = DPRE_BY[dsv.pre] ? DPRE_BY[dsv.pre].g : (['Jazz', 'Rock', 'Fusão', 'Bossa nova', 'Brasil', 'Balada', 'Outros'].indexOf(dsv.gtab) >= 0 ? dsv.gtab : 'Rock');
         if (dsv.chords && typeof dsv.chords === 'object') Object.keys(dsv.chords).forEach(function (k) { var v = dsv.chords[k]; if (/^\d+$/.test(k) && +k < dn && drChordOk(v)) S.dr.chords[k] = v; });
         if (dsv.bass && typeof dsv.bass === 'object') Object.keys(dsv.bass).forEach(function (k) { var v = dsv.bass[k]; if (/^\d+$/.test(k) && +k < dn && drBassOk(v)) S.dr.bass[k] = v; });
         S.dr.sub = {};
@@ -10328,7 +10336,7 @@ if (typeof module !== 'undefined') {
   })();
   buildSeg('g-dkit', [{ id: 'st', text: 'Baquetas' }, { id: 'br', text: 'Vassourinhas' }], function (id) { S.dr.kit = id; drWarm(false); drSync(); drSrc(); drSave(); if (!Dru.isOn()) drAudition(DRL.filter(function (L) { return L.id === 's'; })[0]); });
   buildSeg('g-dsw', [{ id: 0, text: 'Sem' }, { id: 1, text: 'Leve' }, { id: 2, text: 'Médio' }, { id: 3, text: 'Forte' }], function (id) { S.dr.sw = +id; drSync(); drSave(); });
-  buildSeg('g-dmeter', [{ id: '44', text: '4/4' }, { id: '44t', text: '4/4 ternário' }, { id: '34', text: '3/4' }, { id: '24', text: '2/4' }], function (id) {
+  buildSeg('g-dmeter', [{ id: '24', text: '2/4' }, { id: '34', text: '3/4' }, { id: '44', text: '4/4' }, { id: '44t', text: '4/4 ternário' }, { id: '68', text: '6/8' }, { id: '54', text: '5/4' }], function (id) {
     if (S.dr.m === id) return;
     var was = Dru.isOn(); if (was) Dru.stop();
     S.dr.m = id; S.dr.rows = {}; S.dr.sub = {}; S.dr.chords = {}; S.dr.bass = {}; S.dr.pre = ''; S.dr.sw = DM[id].sp === 4 ? S.dr.sw : 0;
@@ -10346,7 +10354,7 @@ if (typeof module !== 'undefined') {
   /* exporta o padrão como arquivo MIDI (formato 0, canal 10, mapa General MIDI), pronto para o Logic */
   var DGM = { c: 49, rd: 51, h: 42, a: 46, p: 44, t: 48, u: 45, s: 38, x: 37, k: 36 };
   function drMidi() {
-    var D = S.dr, M = DM[D.m], PPQ = 480, tot = drTot(), st = PPQ / M.sp, ev = [], k;
+    var D = S.dr, M = DM[D.m], PPQ = 480, tot = drTot(), st = M.st || PPQ / M.sp, ev = [], k;
     for (k = 0; k < tot; k++) {
       var kb = k % M.n, off = 0;
       if (M.sp === 4 && D.sw) { var q = kb % 4, d = DSW[D.sw] * PPQ; off = q === 2 ? d : (q & 1 ? d * 0.5 : 0); }
@@ -10362,11 +10370,11 @@ if (typeof module !== 'undefined') {
     var out = [];
     function vlq(n) { var b = [n & 0x7f]; while ((n >>= 7)) b.unshift((n & 0x7f) | 0x80); return b; }
     function push(a) { for (var i = 0; i < a.length; i++) out.push(a[i]); }
-    var us = Math.round(60000000 / S.m.bpm), name = (DPRE_BY[D.pre] ? DPRE_BY[D.pre].n : 'Padrão') + ' - Fretta', nb = [];
+    var us = Math.round(60000000 / (S.m.bpm * (M.qf || 1))), name = (DPRE_BY[D.pre] ? DPRE_BY[D.pre].n : 'Padrão') + ' - Fretta', nb = [];
     for (var i = 0; i < name.length; i++) { var c = name.charCodeAt(i); nb.push(c < 128 ? c : 63); }
     push([0, 0xff, 0x03, nb.length]); push(nb);
     push([0, 0xff, 0x51, 3, (us >> 16) & 255, (us >> 8) & 255, us & 255]);
-    push([0, 0xff, 0x58, 4, M.bt, 2, 24, 8]);
+    push([0, 0xff, 0x58, 4, M.ts ? M.ts[0] : M.bt, M.ts ? M.ts[1] : 2, 24, 8]);
     var last = 0;
     ev.forEach(function (e) { push(vlq(e[0] - last)); last = e[0]; push([e[1] ? 0x99 : 0x89, e[2], e[3]]); });
     var endT = Math.max(last, tot * st); push(vlq(Math.round(endT) - last)); push([0xff, 0x2f, 0]);
