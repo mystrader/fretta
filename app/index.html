@@ -2472,23 +2472,12 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
 html[data-theme="dark"] #btn-theme { color: oklch(0.66 0.17 262); }
 #tools-tg { color: oklch(0.6 0.19 calc(var(--h) + 180)); }
 </style>
-<style id="fx-tmenu-css">
-/* ajustes em submenu (celular): cor padrão (claro/escuro) e fonte */
-.tmenu { display: none; }
-@media (max-width: 720px) {
-  .tools.tg-open > .tmenu { display: grid; gap: 6px; flex-basis: 100%; width: 100%; order: 50; }
-  #btn-theme, #btn-font { display: none !important; }
-  .tmenu #fpanel { padding: 4px 0 2px; }
-  .tmenu button.tmr { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 14px; border: 0; border-radius: 14px; background: color-mix(in oklab, var(--ink) 5%, var(--surf)); font: inherit; font-size: 15px; color: var(--ink); text-align: left; cursor: pointer; }
-  .tmenu button.tmr span { display: grid; gap: 1px; }
-  .tmenu button.tmr small { font-size: 12.5px; color: var(--muted); }
-  .tmenu .sw { position: relative; flex: none; width: 46px; height: 28px; border-radius: 999px; background: rgba(var(--ov), .18); transition: background-color .2s; }
-  .tmenu .sw::after { content: ""; position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: transform .2s; }
-  .tmenu .tmr[aria-checked="true"] .sw { background: oklch(0.6 0.19 calc(var(--h) + 180)); }
-  .tmenu .tmr[aria-checked="true"] .sw::after { transform: translateX(18px); }
-  .tmenu .chev { font-style: normal; font-size: 20px; line-height: 1; color: var(--muted); transition: transform .2s; }
-  .tmenu .tmr[aria-expanded="true"] .chev { transform: rotate(90deg); }
-}
+<style id="fx-outpop">
+.outpop .optt { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.outpop .optrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; }
+.outpop .optl { font-size: 14px; color: var(--ink); }
+.outpop .optrow + .optrow { margin-top: 6px; }
+.outpop .fpanel { margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -2528,7 +2517,6 @@ html[data-theme="dark"] #btn-theme { color: oklch(0.66 0.17 262); }
     <div class="tools">
       <h2 class="ptitle" id="ptitle" aria-live="polite"><span class="pico" id="pico" aria-hidden="true"></span><span class="ptxt">Acordes <small>base CAGED</small></span></h2>
       <button type="button" class="theme" id="btn-stick" aria-label="Fixar o braço no topo ao rolar" data-tip="Braço fixo no topo ao rolar. Clique para soltar." aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M9 10.8a2 2 0 0 1-1.1 1.8l-1.8.9A2 2 0 0 0 5 15.2V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.8a2 2 0 0 0-1.1-1.8l-1.8-.9A2 2 0 0 1 15 10.8V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg></button>
-      <button type="button" class="theme" id="btn-theme" aria-label="Ativar modo escuro" data-tip="Modo escuro" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="thm-m"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/><circle class="cut" cx="27" cy="3" r="6.4" fill="#000"/></mask></defs><circle class="core" cx="12" cy="12" r="7.2" fill="currentColor" mask="url(#thm-m)"/><g class="rays"><path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6"/></g></svg></button>
       <div class="mini">
         <button type="button" class="theme" id="btn-mini" aria-label="Metrônomo rápido" data-tip="Metrônomo rápido: um mini metrônomo que toca em qualquer aba" aria-expanded="false" aria-controls="mini-pop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 4.5h7.6l3 15.5H5.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path class="mrod" d="M12 17L15.4 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><i class="live"></i></button>
         <div class="minipop" id="mini-pop" role="dialog" aria-label="Metrônomo rápido" hidden>
@@ -2549,8 +2537,13 @@ html[data-theme="dark"] #btn-theme { color: oklch(0.66 0.17 262); }
         </div>
       </div>
       <div class="outw">
-        <button type="button" class="theme" id="btn-out" aria-label="Configurações de som" data-tip="Saída do som: site ou aparelho MIDI, como o FM-1" aria-haspopup="dialog" aria-expanded="false" aria-controls="out-pop"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><i class="odot" id="out-dot" hidden></i></button>
-        <div class="outpop" id="out-pop" role="dialog" aria-label="Configurações de som" hidden>
+        <button type="button" class="theme" id="btn-out" aria-label="Origem do som" data-tip="Origem do som: site ou aparelho MIDI, como o FM-1 · cor e fonte" aria-haspopup="dialog" aria-expanded="false" aria-controls="out-pop"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><i class="odot" id="out-dot" hidden></i></button>
+        <div class="outpop" id="out-pop" role="dialog" aria-label="Origem do som" hidden>
+          <p class="optt">Origem do som</p>
+          <div class="optrow"><span class="optl">Cor padrão</span><button type="button" class="theme" id="btn-theme" aria-label="Ativar modo escuro" data-tip="Modo escuro" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="thm-m"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/><circle class="cut" cx="27" cy="3" r="6.4" fill="#000"/></mask></defs><circle class="core" cx="12" cy="12" r="7.2" fill="currentColor" mask="url(#thm-m)"/><g class="rays"><path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6"/></g></svg></button></div>
+          <div class="optrow"><span class="optl">Fonte</span><button type="button" class="fbtn" id="btn-font" aria-expanded="false" aria-controls="fpanel"><b>Aa</b><span id="font-cur">Fonte</span></button></div>
+          <div class="fpanel" id="fpanel" hidden></div>
+
           <div class="oph"><strong>Saída do som</strong><button type="button" class="oclose" id="out-x" aria-label="Fechar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
           <p class="ohint">Vale para o site todo: acordes, escalas, progressões, arpejos, inversões, treino de ouvido e cadências. Ligue o FM-1 por USB-C, ligue-o e escolha onde o som sai.</p>
           <p class="ohint samp" id="samp-st" aria-live="polite"></p>
@@ -2579,10 +2572,8 @@ html[data-theme="dark"] #btn-theme { color: oklch(0.66 0.17 262); }
         </div>
         </div>
       </div>
-      <button type="button" class="fbtn" id="btn-font" aria-expanded="false" aria-controls="fpanel"><b>Aa</b><span id="font-cur">Fonte</span></button>
       <div class="seg ink" role="group" aria-label="Rótulo dos pontos" id="g-label"></div>
     </div>
-    <div class="fpanel" id="fpanel" hidden></div>
   </header>
 
   <div id="stage-ph" aria-hidden="true"></div>
@@ -12126,26 +12117,5 @@ var rm=matchMedia("(prefers-reduced-motion: reduce)").matches,done=0;function go
 if(rm){go();return}
 var an=b.getAnimations?b.getAnimations({subtree:true}).filter(function(a){var t=a.effect&&a.effect.getComputedTiming();return t&&isFinite(t.iterations)}).map(function(a){return a.finished.catch(function(){})}):[];
 Promise.all(an).then(function(){setTimeout(go,1100)});setTimeout(go,5000)})();</script>
-<script id="fx-tmenu">
-(function () {
-  var t = document.querySelector(".tools"); if (!t) return;
-  var m = document.createElement("div"); m.className = "tmenu";
-  m.innerHTML = '<button type="button" class="tmr" id="tm-theme" role="switch" aria-checked="false"><span>Cor padrão<small id="tm-theme-s">Claro</small></span><i class="sw" aria-hidden="true"></i></button>'
-    + '<button type="button" class="tmr" id="tm-font" aria-expanded="false"><span>Fonte<small id="tm-font-s"></small></span><i class="chev" aria-hidden="true">›</i></button>';
-  t.appendChild(m);
-  var fp = document.getElementById("fpanel"); if (fp) m.appendChild(fp);
-  var root = document.documentElement, bt = document.getElementById("btn-theme"), bf = document.getElementById("btn-font");
-  var tt = document.getElementById("tm-theme"), tf = document.getElementById("tm-font");
-  function syncTheme() { var d = root.getAttribute("data-theme") === "dark"; tt.setAttribute("aria-checked", String(d)); document.getElementById("tm-theme-s").textContent = d ? "Escuro" : "Claro"; }
-  function syncFont() { document.getElementById("tm-font-s").textContent = (document.getElementById("font-cur") || {}).textContent || ""; }
-  function syncOpen() { tf.setAttribute("aria-expanded", bf.getAttribute("aria-expanded") || "false"); }
-  tt.addEventListener("click", function () { bt && bt.click(); });
-  tf.addEventListener("click", function () { bf && bf.click(); });
-  new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-  new MutationObserver(syncFont).observe(document.getElementById("font-cur"), { childList: true, characterData: true, subtree: true });
-  new MutationObserver(syncOpen).observe(bf, { attributes: true, attributeFilter: ["aria-expanded"] });
-  syncTheme(); syncFont(); syncOpen();
-})();
-</script>
 </body>
 </html>
