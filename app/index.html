@@ -2472,30 +2472,37 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
 html[data-theme="dark"] #btn-theme { color: oklch(0.66 0.17 262); }
 #tools-tg { color: oklch(0.6 0.19 calc(var(--h) + 180)); }
 </style>
-<style id="fx-outpop">
-.outpop { padding: 12px; display: grid; gap: 10px; }
-.outpop .ops { padding: 12px 14px 14px; border-radius: 14px; background: color-mix(in oklab, var(--q) 6%, var(--surf)); }
-.outpop .opsh { margin: 0 0 8px; font-size: 12.5px; font-weight: 600; letter-spacing: .01em; color: color-mix(in oklab, var(--q) 78%, var(--ink)); }
-.outpop .oph { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 4px; }
-.outpop .oph .opsh { margin: 0; }
-.outpop .optrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
-.outpop .optrow + .optrow { border-top: 1px solid color-mix(in oklab, var(--q) 12%, transparent); }
-.outpop .optname { display: flex; align-items: center; gap: 10px; }
-.outpop .optic { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: color-mix(in oklab, var(--q) 14%, var(--surf)); color: color-mix(in oklab, var(--q) 80%, var(--ink)); flex: none; }
-.outpop .optic svg { width: 16px; height: 16px; }
-.outpop .optic b { font-size: 12.5px; font-weight: 600; }
-.outpop .optl { font-size: 14px; color: var(--ink); }
-.outpop .fpanel { margin-top: 6px; }
-.outpop .ohint { margin: 4px 0 10px; font-size: 13px; color: var(--muted); }
-</style>
-<style id="fx-plbtn">
-.pl-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 1px solid color-mix(in oklab, var(--ink) 22%, transparent); border-radius: 999px; background: transparent; color: var(--ink); font-size: 14px; text-decoration: none; transition: background-color .2s, border-color .2s; }
-.pl-btn svg { width: 17px; height: 17px; flex: none; }
-.pl-btn:hover, .pl-btn:focus-visible { background: color-mix(in oklab, var(--q) 8%, transparent); border-color: var(--q); }
-</style>
 <style id="fx-bandgrad">
 /* degradê sutil de baixo para cima: topo igual ao atual, base um pouco mais escura na mesma matiz */
 .pl-band { background: linear-gradient(to top, color-mix(in oklab, oklch(.58 .12 var(--lh)) calc(var(--t) + 5%), transparent), color-mix(in oklab, oklch(.66 .12 var(--lh)) var(--t), transparent) 70%); }
+</style>
+<style id="fx-plbtn">
+.pl-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 1px solid color-mix(in oklab, var(--q) 50%, transparent); border-radius: 999px; background: color-mix(in oklab, var(--q) 6%, transparent); color: color-mix(in oklab, var(--q) 78%, var(--ink)); font-size: 14px; font-weight: 500; text-decoration: none; transition: background-color .2s, border-color .2s; }
+.pl-btn svg { width: 17px; height: 17px; flex: none; }
+.pl-btn:hover, .pl-btn:focus-visible { background: color-mix(in oklab, var(--q) 14%, transparent); border-color: var(--q); }
+</style>
+<style id="fx-outpop">
+.outpop { padding: 12px; display: grid; gap: 10px; }
+.outpop .ops { padding: 12px 12px 14px; border-radius: 14px; background: color-mix(in oklab, var(--q) 7%, var(--surf)); }
+.outpop .opsh { margin: 0 0 10px 4px; font-size: 12.5px; font-weight: 600; color: color-mix(in oklab, var(--q) 78%, var(--ink)); }
+.outpop .opcard { border-radius: 12px; background: var(--surf); box-shadow: 0 0 0 1px color-mix(in oklab, var(--q) 10%, transparent); padding: 0 12px; }
+.outpop .optrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; }
+.outpop .optrow + .optrow { border-top: 1px solid color-mix(in oklab, var(--q) 12%, transparent); }
+.outpop .optname { display: flex; align-items: center; gap: 10px; }
+.outpop .optic { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: color-mix(in oklab, var(--q) 13%, var(--surf)); color: color-mix(in oklab, var(--q) 80%, var(--ink)); flex: none; }
+.outpop .optic svg { width: 16px; height: 16px; }
+.outpop .optic b { font-size: 12.5px; font-weight: 600; }
+.outpop .optl { font-size: 14.5px; color: var(--ink); }
+.outpop .fbtn { height: 34px; padding: 0 12px; border-radius: 999px; background: color-mix(in oklab, var(--q) 8%, var(--surf)); border-color: color-mix(in oklab, var(--q) 35%, transparent); }
+.outpop .fpanel { display: grid; gap: 16px; margin-top: 12px; padding: 0 4px; }
+.outpop .fpanel[hidden] { display: none; }
+.outpop .fgrp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.outpop .fgrp > span { grid-column: 1 / -1; margin: 0 0 2px; font-size: 12px; font-weight: 600; color: color-mix(in oklab, var(--q) 70%, var(--muted)); }
+.outpop .fchip { height: 40px; padding: 0 8px; border-radius: 10px; font-size: 15px; background: var(--surf); border-color: color-mix(in oklab, var(--q) 14%, transparent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.outpop .fchip:hover { border-color: var(--q); }
+.outpop .fchip[aria-pressed="true"] { background: color-mix(in oklab, var(--q) 16%, var(--surf)); border-color: var(--q); }
+.outpop .ohint { margin: 0 4px 10px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+@media (max-width: 480px) { .outpop .fgrp { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
 </head>
 <body>
@@ -2557,11 +2564,11 @@ html[data-theme="dark"] #btn-theme { color: oklch(0.66 0.17 262); }
         <button type="button" class="theme" id="btn-out" aria-label="Origem do som" data-tip="Origem do som: site ou aparelho MIDI, como o FM-1 · cor e fonte" aria-haspopup="dialog" aria-expanded="false" aria-controls="out-pop"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><i class="odot" id="out-dot" hidden></i></button>
         <div class="outpop" id="out-pop" role="dialog" aria-label="Origem do som" hidden>
           <section class="ops"><h4 class="opsh">Aparência</h4>
-          <div class="optrow"><span class="optname"><span class="optic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5v13" fill="currentColor"/></svg></span><span class="optl">Cor padrão</span></span><button type="button" class="theme" id="btn-theme" aria-label="Ativar modo escuro" data-tip="Modo escuro" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="thm-m"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/><circle class="cut" cx="27" cy="3" r="6.4" fill="#000"/></mask></defs><circle class="core" cx="12" cy="12" r="7.2" fill="currentColor" mask="url(#thm-m)"/><g class="rays"><path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6"/></g></svg></button></div>
-          <div class="optrow"><span class="optname"><span class="optic" aria-hidden="true"><b>Aa</b></span><span class="optl">Fonte</span></span><button type="button" class="fbtn" id="btn-font" aria-expanded="false" aria-controls="fpanel"><b>Aa</b><span id="font-cur">Fonte</span></button></div>
+<div class="opcard">          <div class="optrow"><span class="optname"><span class="optic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5v13" fill="currentColor"/></svg></span><span class="optl">Cor padrão</span></span><button type="button" class="theme" id="btn-theme" aria-label="Ativar modo escuro" data-tip="Modo escuro" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="thm-m"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/><circle class="cut" cx="27" cy="3" r="6.4" fill="#000"/></mask></defs><circle class="core" cx="12" cy="12" r="7.2" fill="currentColor" mask="url(#thm-m)"/><g class="rays"><path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6"/></g></svg></button></div>
+          <div class="optrow"><span class="optname"><span class="optic" aria-hidden="true"><b>Aa</b></span><span class="optl">Fonte</span></span><button type="button" class="fbtn" id="btn-font" aria-expanded="false" aria-controls="fpanel"><b>Aa</b><span id="font-cur">Fonte</span></button></div></div>
           <div class="fpanel" id="fpanel" hidden></div>
           </section>
-          <section class="ops"><div class="oph"><h4 class="opsh">Saída do som</h4><button type="button" class="oclose" id="out-x" aria-label="Fechar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+          <section class="ops"><h4 class="opsh">Saída do som</h4>
           <p class="ohint">Vale para o site todo: acordes, escalas, progressões, arpejos, inversões, treino de ouvido e cadências. Ligue o FM-1 por USB-C, ligue-o e escolha onde o som sai.</p>
           <p class="ohint samp" id="samp-st" aria-live="polite"></p>
           <div class="seg" role="group" aria-label="Saída do som" id="g-cadout"></div>
@@ -8170,7 +8177,7 @@ if (typeof module !== 'undefined') {
     }
     btn.addEventListener('click', function () { open(pop.hidden); });
     if (chip) chip.addEventListener('click', function () { open(true); pop.scrollIntoView({ block: 'nearest' }); });
-    $('out-x').addEventListener('click', function () { open(false); btn.focus(); });
+    /* fecha ao tocar fora ou com Esc */
     document.addEventListener('pointerdown', function (e) {
       if (pop.hidden || !e.target.closest) return;
       if (e.target.closest('.outw, #cad-outchip')) return;
