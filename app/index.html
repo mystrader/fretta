@@ -2619,6 +2619,21 @@ html[data-theme="dark"] { --sep: rgba(255, 255, 255, .09); }
 /* cadências: sem a linha de cima */
 #panel-cad .cad-stage { border-top: 0; padding-top: 0; }
 </style>
+<style id="fx-mais">
+/* menu Mais: itens entram em sequência e o selo aparece por último */
+@keyframes msItem { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes msTag { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+@media (max-width: 720px) {
+  .msheet:not([hidden]) > button, .msheet:not([hidden]) > .msh { animation: msItem .24s cubic-bezier(.16, 1, .3, 1) backwards; }
+  .msheet:not([hidden]) > :nth-child(1) { animation-delay: .02s; } .msheet:not([hidden]) > :nth-child(2) { animation-delay: .05s; }
+  .msheet:not([hidden]) > :nth-child(3) { animation-delay: .08s; } .msheet:not([hidden]) > :nth-child(4) { animation-delay: .11s; }
+  .msheet:not([hidden]) > :nth-child(5) { animation-delay: .14s; } .msheet:not([hidden]) > :nth-child(6) { animation-delay: .17s; }
+  .msheet:not([hidden]) > :nth-child(n+7) { animation-delay: .2s; }
+  .msheet:not([hidden]) em.nw, .msheet:not([hidden]) em.upd { animation: msTag .28s cubic-bezier(.16, 1, .3, 1) .3s backwards; }
+  .msheet .nh { gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .msheet > *, .msheet em { animation: none !important; } }
+</style>
 </head>
 <body>
 <div id="boot" aria-hidden="true"><div class="bt-bg"></div><div class="bt-logo"><b>Fretta</b></div></div>
@@ -11524,13 +11539,13 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   more.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span>Mais</span>';
   dock.appendChild(more);
   function close() { sheet.hidden = true; scrim.hidden = true; more.setAttribute('aria-expanded', 'false'); }
-  function lab(t) { var s = ''; (function walk(n) { [].forEach.call(n.childNodes, function (c) { if (c.nodeType === 3) s += c.textContent; else if (c.nodeType === 1 && c.tagName !== 'SVG' && c.tagName !== 'SMALL' && !c.classList.contains('nw')) walk(c); }); })(t.querySelector('span') || t); return s.trim(); }
+  function lab(t) { var s = ''; (function walk(n) { [].forEach.call(n.childNodes, function (c) { if (c.nodeType === 3) s += c.textContent; else if (c.nodeType === 1 && c.tagName !== 'SVG' && c.tagName !== 'SMALL' && !c.classList.contains('nw') && !c.classList.contains('upd')) walk(c); }); })(t.querySelector('span') || t); return s.trim(); }
   function item(t) {
     var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitem');
     if (t.getAttribute('aria-selected') === 'true') b.className = 'on';
     b.innerHTML = (t.querySelector('svg') ? t.querySelector('svg').outerHTML : '') + '<span class="nh"></span>';
     var sp = b.lastChild; sp.textContent = lab(t);
-    var nw = t.querySelector('em.nw'); if (nw) sp.appendChild(nw.cloneNode(true));
+    var nw = t.querySelector('em.nw, em.upd'); if (nw) sp.appendChild(nw.cloneNode(true));
     b.addEventListener('click', function () { close(); t.click(); });
     return b;
   }
