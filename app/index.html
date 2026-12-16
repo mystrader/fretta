@@ -1021,6 +1021,8 @@ body.dr-fs .dr-grid { --lw: 104px; }
 .dr-bs[data-s="on"][data-v="l"] { background: color-mix(in oklab, oklch(0.62 0.11 195) 14%, var(--surf)); color: color-mix(in oklab, currentColor 60%, transparent); }
 .dr-bs[data-s="on"][data-v="f"] { background: color-mix(in oklab, oklch(0.55 0.12 195) 52%, var(--surf)); font-weight: 700; }
 .dr-box > .dr-pick.dr-vel:not(.pr):not(.pq) { grid-template-columns: auto repeat(3, minmax(0, 1fr)); align-items: center; margin: 12px 0 0; }
+.dr-box h4.dr-sub { margin: 16px 0 2px; font-size: 13px; font-weight: 600; color: var(--ink); }
+.dr-box p.dr-sub-n { margin: 0 0 8px; font-size: 12.5px; color: var(--muted); }
 .dr-vel .vl { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-right: 4px; }
 .dr-ch:hover { box-shadow: inset 0 0 0 1px oklch(0.52 0.18 292 / .35); }
 .dr-ch.now { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ph) 55%, transparent); }
@@ -1085,6 +1087,8 @@ body.dr-fs .dr-grid { --lw: 104px; }
 .dr-pick .b { min-height: 44px; padding-inline: 0; }
 .dr-pick .b[aria-pressed="true"] { background: oklch(0.5 0.16 292); border-color: oklch(0.5 0.16 292); color: #fff; }
 .dr-box > .dr-pick:not(.pr):not(.pq) { grid-template-columns: 1fr; margin-bottom: 0; }
+.dr-box > .dr-pick.two:not(.pr):not(.pq) { grid-template-columns: 1fr 1fr; }
+.dr-box > .dr-pick.two .b { min-height: 40px; }
 /* janelas: acorde e instrumento */
 .dr-bg { position: fixed; inset: 0; z-index: 90; background: rgba(var(--shd), .28); animation: drIn .2s ease-out; }
 .dr-box { max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; position: fixed; z-index: 91; left: 50%; top: 50%; width: min(340px, calc(100vw - 32px)); padding: 22px 22px 18px; border-radius: 22px; background: var(--surf); box-shadow: 0 24px 60px -20px rgba(var(--shd), .55); transform: translate(-50%, -50%); animation: drPop .2s ease-out; }
@@ -2894,7 +2898,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #294</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #295</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -9319,7 +9323,7 @@ if (typeof module !== 'undefined') {
   var DUSR = drLoadList(DUSR_KEY).filter(function (p) { return p && typeof p.id === 'string' && typeof p.n === 'string' && typeof p.m === 'string' && p.raw; });
   DUSR.forEach(function (p) { DPRE.push(p); DPRE_BY[p.id] = p; });
   var DFAV = drLoadList(DFAV_KEY).filter(function (x) { return typeof x === 'string' && (DPRE_BY[x] !== undefined); });
-  S.dr = { pre: 'rock8', gtab: 'Rock', m: '44', bars: 1, kit: 'st', sw: 0, hum: true, click: false, all: false, rows: {}, vol: {}, mute: {}, solo: {}, chords: {}, bass: {}, sub: {}, cv: {}, bv: {}, ci: 'piano' };
+  S.dr = { pre: 'rock8', gtab: 'Rock', m: '44', bars: 1, kit: 'st', sw: 0, hum: true, click: false, all: false, rows: {}, vol: {}, mute: {}, solo: {}, chords: {}, bass: {}, sub: {}, cv: {}, bv: {}, ci: 'piano', c2: '' };
   var dCols = [], dHead = [];
   function drPage() {
     var D = S.dr, n = DM[D.m].n, p = Math.min(Math.max(0, D.page || 0), D.bars - 1), k, tot = drTot();
@@ -9424,10 +9428,14 @@ if (typeof module !== 'undefined') {
   }
   /* toca o acorde com o instrumento escolhido para a linha de acordes */
   function drChordPlay(v, t, dur, vel) {
-    var old = Au.inst, ns = drChordNotes(v), gap = S.dr.ci === 'guitar' || S.dr.ci === 'nylon' ? 0.016 : 0.006;
-    Au.inst = S.dr.ci;
-    try { if (cadSiteOn()) ns.forEach(function (m, i) { pluckSite(m, t + i * gap, vel || 0.55, dur); }); } catch (e) { /* ok */ } finally { Au.inst = old; }
-    if (cadMidiOn()) ns.forEach(function (m, i) { midiNote(m, t + i * gap, vel || 0.55, Math.min(dur, 8), MIDI.ch); });
+    var old = Au.inst, ns = drChordNotes(v), ins = [[S.dr.ci, 1]];
+    if (S.dr.c2 && S.dr.c2 !== S.dr.ci) ins.push([S.dr.c2, 0.7]);
+    ins.forEach(function (x) {
+      var gap = x[0] === 'guitar' || x[0] === 'nylon' ? 0.016 : 0.006, g = (vel || 0.55) * x[1];
+      Au.inst = x[0];
+      try { if (cadSiteOn()) ns.forEach(function (m, i) { pluckSite(m, t + i * gap, g, dur); }); } catch (e) { /* ok */ } finally { Au.inst = old; }
+    });
+    if (cadMidiOn()) ns.forEach(function (m, i) { midiNote(m, t + i * (S.dr.ci === 'guitar' || S.dr.ci === 'nylon' ? 0.016 : 0.006), vel || 0.55, Math.min(dur, 8), MIDI.ch); });
   }
   /* linha do baixo: cada casa guarda as notas do acorde vigente (R, 3, 5, 7, 8) */
   var DBS = ['R', '3', '5', '7', '8'];
@@ -9636,7 +9644,7 @@ if (typeof module !== 'undefined') {
   }
   function drSave() {
     var D = S.dr;
-    try { localStorage.setItem('fretta_dru', JSON.stringify({ pre: D.pre, gtab: D.gtab, m: D.m, bars: D.bars, kit: D.kit, sw: D.sw, hum: D.hum, click: D.click, all: D.all, rows: D.rows, vol: D.vol, mute: D.mute, chords: D.chords, bass: D.bass, sub: D.sub, cv: D.cv, bv: D.bv, ci: D.ci })); } catch (e) { /* ok */ }
+    try { localStorage.setItem('fretta_dru', JSON.stringify({ pre: D.pre, gtab: D.gtab, m: D.m, bars: D.bars, kit: D.kit, sw: D.sw, hum: D.hum, click: D.click, all: D.all, rows: D.rows, vol: D.vol, mute: D.mute, chords: D.chords, bass: D.bass, sub: D.sub, cv: D.cv, bv: D.bv, ci: D.ci, c2: D.c2 })); } catch (e) { /* ok */ }
   }
   drApply(DPRE_BY.rock8);
   try {
@@ -9659,6 +9667,7 @@ if (typeof module !== 'undefined') {
           Object.keys(o).forEach(function (k) { var v = o[k]; if (/^\d+$/.test(k) && +k < dn && +k % DM[dsv.m].sp === 0 && typeof v === 'string' && /^[.xXo]{2,12}$/.test(v) && /[xXo]/.test(v)) (S.dr.sub[id] = S.dr.sub[id] || {})[k] = v; });
         });
         if (['guitar', 'piano', 'organ', 'pad', 'flute', 'rhodes', 'nylon'].indexOf(dsv.ci) >= 0) S.dr.ci = dsv.ci;
+        S.dr.c2 = CH_INSTS.some(function (I) { return I.id === dsv.c2; }) && dsv.c2 !== S.dr.ci ? dsv.c2 : '';
         DRL.forEach(function (L) {
           if (dsv.vol && typeof dsv.vol[L.id] === 'number' && dsv.vol[L.id] >= 0 && dsv.vol[L.id] <= 1) S.dr.vol[L.id] = dsv.vol[L.id];
           if (dsv.mute && dsv.mute[L.id] === true) S.dr.mute[L.id] = true;
@@ -9753,7 +9762,7 @@ if (typeof module !== 'undefined') {
       });
     },
     vis: function (i) { drVis(i % drTot()); },
-    begin: function () { var b = $('d-play'); b.setAttribute('aria-label', 'Parar'); b.title = 'Parar'; b.classList.add('on'); sampWarm(S.dr.ci); if (Object.keys(S.dr.bass || {}).length) sampWarm('bass'); try { auDrums().gain.value = 0.9; } catch (e) { /* ok */ } drWarm(false); },
+    begin: function () { var b = $('d-play'); b.setAttribute('aria-label', 'Parar'); b.title = 'Parar'; b.classList.add('on'); sampWarm(S.dr.ci); if (S.dr.c2) sampWarm(S.dr.c2); if (Object.keys(S.dr.bass || {}).length) sampWarm('bass'); try { auDrums().gain.value = 0.9; } catch (e) { /* ok */ } drWarm(false); },
     end: function () { var b = $('d-play'); b.setAttribute('aria-label', 'Tocar'); b.title = 'Tocar'; b.classList.remove('on'); drVis(-1); dOpen = null; sampStop(); }
   });
   function druToggle() { if (Dru.isOn()) Dru.stop(); else { hearStop(); if (Met.isOn()) Met.stop(); if (Rit.isOn()) Rit.stop(); Dru.start(); } }
@@ -9973,21 +9982,34 @@ if (typeof module !== 'undefined') {
   }
   function drChInstLbl() {
     var b = $('d-chi'); if (!b) return;
-    b.textContent = ''; b.appendChild(hx('span', 'n', 'Acordes')); b.appendChild(hx('span', 'v', chInst(S.dr.ci).text));
+    b.textContent = ''; b.appendChild(hx('span', 'n', 'Acordes')); b.appendChild(hx('span', 'v', chInst(S.dr.ci).text + (S.dr.c2 ? ' + ' + chInst(S.dr.c2).text : '')));
   }
   function drChInstBox() {
     drBox('Instrumento dos acordes', 'Soa durante o padrão, até o próximo acorde', function (bx) {
-      var g = hx('div', 'dr-pick');
+      var g = hx('div', 'dr-pick two'), h2 = hx('h4', 'dr-sub', 'Camada'), g2 = hx('div', 'dr-pick two'), n2 = hx('p', 'dr-sub-n', 'Um segundo instrumento toca os mesmos acordes, mais baixo.');
+      function play() { try { ctxOk(); drChordPlay('0:maj7', actx.currentTime + 0.02, 1.2, 0.55); } catch (e) { /* ok */ } }
+      function mk() {
+        g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.v === S.dr.ci)); });
+        g2.textContent = '';
+        var none = hx('button', 'b', 'Nenhuma'); none.type = 'button'; none.setAttribute('aria-pressed', String(!S.dr.c2));
+        none.addEventListener('click', function () { S.dr.c2 = ''; drSave(); drChInstLbl(); mk(); });
+        g2.appendChild(none);
+        CH_INSTS.forEach(function (I) {
+          if (I.id === S.dr.ci) return;
+          var c = hx('button', 'b', I.text); c.type = 'button'; c.setAttribute('aria-pressed', String(S.dr.c2 === I.id));
+          c.addEventListener('click', function () { S.dr.c2 = I.id; drSave(); drChInstLbl(); sampWarm(I.id); mk(); play(); });
+          g2.appendChild(c);
+        });
+      }
       CH_INSTS.forEach(function (I) {
-        var b = hx('button', 'b', I.text); b.type = 'button'; b.setAttribute('aria-pressed', String(S.dr.ci === I.id));
+        var b = hx('button', 'b', I.text); b.type = 'button'; b.dataset.v = I.id;
         b.addEventListener('click', function () {
-          S.dr.ci = I.id; drSave(); drChInstLbl(); sampWarm(I.id);
-          g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-          try { ctxOk(); drChordPlay('0:maj7', actx.currentTime + 0.02, 1.2, 0.55); } catch (e) { /* ok */ }
+          S.dr.ci = I.id; if (S.dr.c2 === I.id) S.dr.c2 = '';
+          drSave(); drChInstLbl(); sampWarm(I.id); mk(); play();
         });
         g.appendChild(b);
       });
-      bx.appendChild(g);
+      bx.appendChild(g); bx.appendChild(h2); bx.appendChild(n2); bx.appendChild(g2); mk();
     }, function (row) { var d = hx('button', 'b prim', 'Pronto'); d.type = 'button'; d.addEventListener('click', drBoxClose); row.appendChild(d); });
   }
   /* sugestões: acha o tom pelo que já foi marcado e propõe o acorde da casa */
