@@ -2567,6 +2567,14 @@ html[data-theme="dark"] .usr-id h3 { color: oklch(0.78 0.14 65); }
 .usr-note { margin: 16px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) { .usr-lb, .usr-card { transition: none; } .usr-btn.ping::before, .usr-btn.ping::after { animation: none; } }
 </style>
+<style id="fx-trk">
+.pl-trk { flex: 1 1 0; min-width: 60px; max-width: 520px; margin: 0 6px 0 auto; height: 4px; border-radius: 99px; background: rgba(var(--ov), .1); overflow: hidden; }
+.pl-trk[hidden] { display: none; }
+.pl-trk i { display: block; width: 100%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, oklch(.82 .06 var(--lh, 250)), oklch(.64 .12 var(--lh, 250)) 55%, oklch(.46 .14 var(--lh, 250))); clip-path: inset(0 var(--r, 100%) 0 0 round 99px); transition: clip-path .3s cubic-bezier(.16, 1, .3, 1); }
+html[data-theme="dark"] .pl-trk i { background: linear-gradient(90deg, oklch(.5 .07 var(--lh, 250)), oklch(.72 .11 var(--lh, 250)) 55%, oklch(.88 .1 var(--lh, 250))); }
+@media (max-width: 640px) { .pl-bh { flex-wrap: wrap; } .pl-trk { order: 3; flex: 1 1 100%; max-width: none; margin: 2px 0 0; } }
+@media (prefers-reduced-motion: reduce) { .pl-trk i { transition: none; } }
+</style>
 </head>
 <body>
 <div id="boot" aria-hidden="true"><div class="bt-bg"></div><div class="bt-logo"><b>Fretta</b></div></div>
@@ -4811,15 +4819,17 @@ if (typeof module !== 'undefined') {
         var x = h('button', 'pl-arw'); x.type = 'button'; x.setAttribute('aria-label', d < 0 ? 'Planos anteriores' : 'Mais planos'); x.appendChild(svgI(AR[d], 20)); bt[d] = x; nav.appendChild(x);
         x.addEventListener('click', function () { g.scrollBy({ left: d * Math.max(240, g.clientWidth * 0.8), behavior: 'smooth' }); });
       });
+      var trk = h('div', 'pl-trk'), fl = h('i'); trk.setAttribute('aria-hidden', 'true'); trk.appendChild(fl);
       var cnt = h('span', 'pl-cnt'); cnt.setAttribute('aria-live', 'polite'); nav.insertBefore(cnt, nav.firstChild);
       function upd() {
         var m = g.scrollWidth - g.clientWidth - 2, tot = g.children.length, first = 0, last = 0, cs = g.children;
         for (var k = 0; k < tot; k++) { var c = cs[k]; if (c.offsetLeft + c.offsetWidth > g.scrollLeft + 4) { if (!first) first = k + 1; if (c.offsetLeft < g.scrollLeft + g.clientWidth - 4) last = k + 1; } }
         cnt.textContent = tot && first ? (first === last ? first + ' de ' + tot : first + '–' + last + ' de ' + tot) : '';
-        nav.hidden = m <= 0; bt[-1].disabled = g.scrollLeft <= 2; bt[1].disabled = g.scrollLeft >= m;
+        var pc = tot ? last / tot : 0; fl.style.setProperty('--r', (100 - pc * 100).toFixed(1) + '%'); trk.classList.toggle('done', tot > 0 && last === tot);
+        nav.hidden = m <= 0; trk.hidden = nav.hidden; bt[-1].disabled = g.scrollLeft <= 2; bt[1].disabled = g.scrollLeft >= m;
       }
       g.addEventListener('scroll', upd, { passive: true }); if (window.ResizeObserver) new ResizeObserver(upd).observe(g); requestAnimationFrame(upd);
-      hd.appendChild(lvHead(lv, label)); hd.appendChild(nav); b.appendChild(hd); b.appendChild(g); return b;
+      hd.appendChild(lvHead(lv, label)); hd.appendChild(trk); hd.appendChild(nav); b.appendChild(hd); b.appendChild(g); return b;
     }
     function renderHome() {
       var cont = $('pl-cont'), cards = $('pl-cards'); cards.textContent = ''; cont.textContent = ''; renderG();
