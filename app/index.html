@@ -860,7 +860,9 @@ button.b.rnd { width: 44px; min-width: 0; height: 44px; padding: 0; border-radiu
 .dr-k[data-v="3"]::after { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--q); opacity: .75; }
 .dr-k.now { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ph) 45%, transparent); }
 .dr-k.now[data-v="0"] { background: color-mix(in srgb, var(--ph) 14%, var(--surf)); }
-.dr-k.bar0, .dr-h.bar0 { margin-left: 8px; }
+.dr-k.bar0, .dr-h.bar0, .dr-ch.bar0, .dr-bs.bar0 { margin-left: 8px; }
+/* pistas melódicas (acordes e baixo) ficam um pouco afastadas do kit, para não parecerem peças da bateria */
+.dr-bs, .dr-lwrap:has(> .dr-bl) { margin-bottom: 10px; }
 .dr-grid > .off { display: none; }
 .dr-pager { display: flex; align-items: stretch; gap: 8px; margin: 0 0 12px; }
 .dr-map { display: flex; gap: 8px; flex: 0 1 auto; min-width: 0; overflow-x: auto; padding: 2px; scrollbar-width: none; }
@@ -2864,7 +2866,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #287</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #288</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
