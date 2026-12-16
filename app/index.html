@@ -2898,7 +2898,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #295</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #296</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -9337,12 +9337,12 @@ if (typeof module !== 'undefined') {
   function drBlock(b) {
     var D = S.dr, M = DM[D.m], bt = hx('button', 'dr-bk', ''), dots = hx('span', 'dots'), j, g = Math.round(M.n / M.sp);
     bt.type = 'button'; bt.dataset.b = b; bt.dataset.st = 'idle';
-    bt.setAttribute('aria-label', 'Compasso ' + (b + 1) + (D.bars > 1 ? '. Toque de novo para excluir' : '')); bt.setAttribute('aria-pressed', String(b === (D.page || 0)));
+    bt.setAttribute('aria-label', 'Compasso ' + (b + 1) + (D.bars > 1 ? '. Toque de novo para duplicar ou excluir' : '. Botão direito para duplicar')); bt.setAttribute('aria-pressed', String(b === (D.page || 0)));
     bt.appendChild(hx('span', 'n', String(b + 1)));
     for (j = 0; j < g; j++) dots.appendChild(hx('i', ''));
     bt.appendChild(dots);
     bt.addEventListener('click', function () { if (b === (S.dr.page || 0) && S.dr.bars > 1) drBarBox(b); else drGoto(b); });
-    bt.addEventListener('contextmenu', function (e) { e.preventDefault(); if (S.dr.bars > 1) drBarBox(b); });
+    bt.addEventListener('contextmenu', function (e) { e.preventDefault(); drBarBox(b); });
     return bt;
   }
   function drPagerState(k) {
@@ -9387,13 +9387,25 @@ if (typeof module !== 'undefined') {
     D.page = Math.min(b, D.bars - 1);
     drFull(); if (was) Dru.start();
   }
+  function drDupAt(b) {
+    var D = S.dr, n = DM[D.m].n, rows = {}, was;
+    if (D.bars >= 7) return;
+    was = Dru.isOn(); if (was) Dru.stop();
+    Object.keys(D.rows).forEach(function (id) { var r = D.rows[id]; rows[id] = r.substr(0, (b + 1) * n) + r.substr(b * n, n) + r.substr((b + 1) * n); });
+    var dup = function (o) { var out = {}; Object.keys(o || {}).forEach(function (key) { var kk = +key; if (kk < (b + 1) * n) out[kk] = o[key]; else out[kk + n] = o[key]; if (kk >= b * n && kk < (b + 1) * n) out[kk + n] = o[key]; }); return out; };
+    D.rows = rows; D.chords = dup(D.chords); D.bass = dup(D.bass); D.cv = dup(D.cv); D.bv = dup(D.bv); Object.keys(D.sub).forEach(function (id) { D.sub[id] = dup(D.sub[id]); });
+    D.bars += 1; D.pre = ''; D.page = b + 1;
+    drFull(); if (was) Dru.start();
+  }
   function drBarBox(b) {
-    drBox('Excluir o compasso ' + (b + 1) + '?', 'As batidas, os acordes e o baixo deste compasso são apagados e os seguintes sobem uma posição.', function () {}, function (row) {
-      var c = hx('button', 'b', 'Cancelar'), ok = hx('button', 'b dr-danger', 'Excluir');
-      c.type = ok.type = 'button';
+    var D = S.dr;
+    drBox('Compasso ' + (b + 1), D.bars >= 7 ? 'Limite de 7 compassos: para duplicar, exclua outro antes.' : 'Duplicar cria uma cópia logo depois, com batidas, acordes e baixo.', function () {}, function (row) {
+      var c = hx('button', 'b', 'Cancelar'), dp = hx('button', 'b prim', 'Duplicar'), ok = hx('button', 'b dr-danger', 'Excluir');
+      c.type = dp.type = ok.type = 'button'; dp.disabled = D.bars >= 7; ok.hidden = D.bars <= 1;
       c.addEventListener('click', drBoxClose);
+      dp.addEventListener('click', function () { drBoxClose(); drDupAt(b); });
       ok.addEventListener('click', function () { drBoxClose(); drRemoveAt(b); });
-      row.appendChild(c); row.appendChild(ok);
+      row.appendChild(c); row.appendChild(ok); row.appendChild(dp);
     });
   }
   function drResize(nb) {
