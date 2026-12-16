@@ -1106,10 +1106,15 @@ body.dr-fs .dr-grid { --lw: 104px; }
 @keyframes drPop { from { opacity: 0; transform: translate(-50%, -46%); } to { opacity: 1; transform: translate(-50%, -50%); } }
 @media (prefers-reduced-motion: reduce) { .dr-bg, .dr-box { animation: none; } }
 .dr-mixbtn { flex: none; }
+.dfind { display: flex; align-items: center; gap: 8px; width: 100%; margin: 10px 0 0; padding: 9px 12px; border: 0; border-radius: 10px; font: inherit; font-size: 13.5px; font-weight: 400; color: oklch(0.42 0.2 292); background: color-mix(in oklab, oklch(0.52 0.2 292) 8%, var(--surf)); cursor: pointer; }
+.dfind svg { width: 15px; height: 15px; flex: none; }
+.dfind:hover { background: color-mix(in oklab, oklch(0.52 0.2 292) 13%, var(--surf)); }
+
 .dr-box .dr-scl { display: grid; gap: 6px; margin: 6px 0 4px; }
 .dr-box .dr-scr { display: grid; grid-template-columns: 64px 1fr; gap: 8px; align-items: center; margin-top: 6px; }
 .dr-box .dr-scr .sy { font-weight: 600; font-size: 14px; color: var(--ink); }
-.dr-box .dr-go { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left; font-weight: 400; background: color-mix(in oklab, oklch(0.52 0.2 292) 7%, var(--surf)); }
+.dr-box .dr-scl, .dr-box .dr-scr { flex: none; }
+.dr-box .dr-go { flex: none; min-height: 40px; display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left; font-weight: 400; background: color-mix(in oklab, oklch(0.52 0.2 292) 7%, var(--surf)); }
 .dr-box .dr-go svg { width: 14px; height: 14px; flex: none; color: oklch(0.45 0.18 292); }
 .bk-dru { display: flex; width: max-content; margin-top: 8px; font-size: 13px; padding: 6px 12px 6px 8px; align-items: center; gap: 6px; font-weight: 400; background: color-mix(in oklab, oklch(0.52 0.2 292) 8%, var(--surf)); color: oklch(0.42 0.2 292); }
 .bk-dru svg { width: 14px; height: 14px; }
@@ -2907,7 +2912,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #297</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #298</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -5511,6 +5516,9 @@ if (typeof module !== 'undefined') {
       b.addEventListener('click', function () { S.d.inst = x[0]; dictRefresh(); }); instBox.appendChild(b); ibtn[x[0]] = b;
     });
     host.appendChild(instBox);
+    var fbtn = hx('button', 'dfind', 'Achar o acorde pelas notas'); fbtn.type = 'button';
+    fbtn.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.2"/><path d="M10.2 10.2L14 14"/></svg>');
+    fbtn.addEventListener('click', function () { dcFindBox(); }); host.appendChild(fbtn);
     var rootsBox = hx('div', 'dr'); rootsBox.setAttribute('role', 'group'); rootsBox.setAttribute('aria-label', 'Tônica');
     var rb = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function (pc) {
       var b = hx('button', 'dc', ROOT_BY_PC[pc].sym); b.type = 'button'; b.addEventListener('click', function () { S.d.root = pc; dictRefresh(); }); rootsBox.appendChild(b); return b;
@@ -10405,6 +10413,55 @@ if (typeof module !== 'undefined') {
     bkEl.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"/></svg>');
     bkEl.addEventListener('click', function () { scBack = null; setTab('dru'); });
   })();
+
+  /* achador de acordes: marque as notas e veja o nome */
+  function dcFind(sel) {
+    var N = {}, res = [], bass = sel[0];
+    sel.forEach(function (p) { N[p] = 1; });
+    sel.forEach(function (r) {
+      QUALITIES.forEach(function (q, qi) {
+        var set = {}, n = 0, miss = [];
+        q.iv.forEach(function (i) { set[(r + i) % 12] = i; });
+        for (var k in set) n++;
+        for (var p in N) if (set[p] === undefined) return;
+        q.iv.forEach(function (i) { if (!N[(r + i) % 12]) miss.push(i); });
+        if (miss.length > 1 || (miss.length && (miss[0] === 0 || miss[0] === 4 || miss[0] === 3 || miss[0] === 10 || miss[0] === 11))) return;
+        res.push({ r: r, q: q, miss: miss.length ? miss[0] : -1, bass: bass !== r ? bass : -1, sc: (miss.length ? 10 : 0) + (bass !== r ? 3 : 0) + qi * 0.01 });
+      });
+    });
+    return res.sort(function (a, b) { return a.sc - b.sc; }).slice(0, 8);
+  }
+  function dcFindBox() {
+    var sel = [];
+    drBox('Achar o acorde', 'Toque nas notas que você toca. A primeira é o baixo.', function (bx) {
+      var g = hx('div', 'dr-pick pr'), out = hx('div', 'dr-scl'), none = hx('p', 'dr-sub-n', '');
+      function paint() {
+        g.querySelectorAll('button').forEach(function (b) { var i = sel.indexOf(+b.dataset.v); b.setAttribute('aria-pressed', String(i >= 0)); });
+        out.textContent = ''; none.textContent = '';
+        if (sel.length < 2) { none.textContent = 'Marque pelo menos duas notas.'; return; }
+        var R = dcFind(sel);
+        if (!R.length) { none.textContent = 'Nenhum acorde da lista tem essas notas. Tire ou troque uma nota.'; return; }
+        R.forEach(function (x) {
+          var b = hx('button', 'b dr-go', ''); b.type = 'button';
+          var nm = ROOT_BY_PC[x.r].sym + x.q.sfx + (x.bass >= 0 ? '/' + ROOT_BY_PC[x.bass].sym : '');
+          b.appendChild(hx('span', 'n', nm + ' · ' + (x.miss < 0 ? x.q.pt : 'sem a ' + ({ 7: 'quinta', 9: 'sexta', 2: 'nona', 5: 'quarta', 8: 'quinta aum.', 6: 'quinta bemol' }[x.miss] || 'nota'))));
+          b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg>');
+          b.addEventListener('click', function () { S.d.root = x.r; S.d.q = x.q.id; drBoxClose(); dictRefresh(); });
+          out.appendChild(b);
+        });
+      }
+      ROOTS.forEach(function (R) {
+        var b = hx('button', 'b', R.sym); b.type = 'button'; b.dataset.v = R.pc;
+        b.addEventListener('click', function () { var i = sel.indexOf(R.pc); if (i >= 0) sel.splice(i, 1); else sel.push(R.pc); paint(); });
+        g.appendChild(b);
+      });
+      bx.appendChild(g); bx.appendChild(none); bx.appendChild(out); paint();
+    }, function (row) {
+      var c = hx('button', 'b', 'Limpar'), d = hx('button', 'b prim', 'Pronto'); c.type = d.type = 'button';
+      c.addEventListener('click', function () { dcFindBox(); }); d.addEventListener('click', drBoxClose);
+      row.appendChild(c); row.appendChild(d);
+    });
+  }
   function drMixLbl() {
     var bs = document.querySelectorAll('#d-grid .dr-lb, #d-grid .dr-cl, #d-grid .dr-bl');
     for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('mute', !drAudible(bs[i].dataset.l));
