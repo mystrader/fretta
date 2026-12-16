@@ -155,7 +155,7 @@ html[data-theme="dark"] em.upd { color: oklch(0.9 0.12 86); background: oklch(0.
    #stage-ph (espaçador de altura 0) saía como item flex e somava um segundo vão. */
 @media (min-width: 821px) {
   .page, body[data-tab="cs"] .page { gap: 24px; }
-  #stage-ph { display: none; }
+  #stage-ph { display: block; height: 0; margin-top: -24px; }
   .top .tools { margin-top: 10px; }
 }
 em.nw { font-style: normal; font-size: 10.5px; font-weight: 600; line-height: 1; letter-spacing: .02em; padding: 4px 7px; border-radius: 999px; color: oklch(0.42 0.2 292); background: color-mix(in oklab, oklch(0.52 0.2 292) 12%, var(--surf)); white-space: nowrap; }
@@ -2864,7 +2864,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #286</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><time datetime="2026-12-15">15/12/2026</time><i aria-hidden="true"></i><span data-tip="Número da publicação">v0.9 · #287</span><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -10714,8 +10714,8 @@ if (typeof module !== 'undefined') {
     function centerNeck() { var ns = document.querySelector('.stage.stuck .neck-scroll'); if (ns) ns.scrollLeft = Math.max(0, (ns.scrollWidth - ns.clientWidth) / 2); }
     function set(v) {
       if (v === stuck) return;
-      if (v) { ph.style.height = stage.offsetHeight + 'px'; stage.classList.add('stuck'); place(); centerNeck(); if (window.innerWidth <= 720) ph.style.height = stage.offsetHeight + 'px'; }
-      else { stage.classList.remove('stuck'); stage.style.left = stage.style.width = ''; ph.style.height = '0'; }
+      if (v) { ph.style.height = stage.offsetHeight + 'px'; ph.style.marginTop = '0'; stage.classList.add('stuck'); place(); centerNeck(); if (window.innerWidth <= 720) ph.style.height = stage.offsetHeight + 'px'; }
+      else { stage.classList.remove('stuck'); stage.style.left = stage.style.width = ''; ph.style.height = '0'; ph.style.marginTop = ''; }
       stuck = v; if (typeof fit === 'function') fit();
     }
     var sp = document.createElement('div'); sp.id = 'stage-sp'; sp.setAttribute('aria-hidden', 'true'); document.body.appendChild(sp);
