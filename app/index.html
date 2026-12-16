@@ -4888,7 +4888,7 @@ if (typeof module !== 'undefined') {
         for (var k = 0; k < tot; k++) { var c = cs[k]; if (c.offsetLeft + c.offsetWidth > g.scrollLeft + 4) { if (!first) first = k + 1; if (c.offsetLeft < g.scrollLeft + g.clientWidth - 4) last = k + 1; } }
         cnt.textContent = tot && first ? (first === last ? first + ' de ' + tot : first + '–' + last + ' de ' + tot) : '';
         var pc = tot ? last / tot : 0; fl.style.setProperty('--r', (100 - pc * 100).toFixed(1) + '%'); trk.classList.toggle('done', tot > 0 && last === tot);
-        nav.hidden = m <= 0; trk.hidden = nav.hidden; bt[-1].disabled = g.scrollLeft <= 2; bt[1].disabled = g.scrollLeft >= m;
+        var noOv = m <= 0; nav.hidden = !tot; trk.hidden = !tot; bt[-1].hidden = bt[1].hidden = noOv; bt[-1].disabled = g.scrollLeft <= 2; bt[1].disabled = g.scrollLeft >= m;
       }
       g.addEventListener('scroll', upd, { passive: true }); if (window.ResizeObserver) new ResizeObserver(upd).observe(g); requestAnimationFrame(upd);
       hd.appendChild(lvHead(lv, label)); hd.appendChild(trk); hd.appendChild(nav); b.appendChild(hd); b.appendChild(g); return b;
@@ -4904,7 +4904,7 @@ if (typeof module !== 'undefined') {
       }
       var mt0 = $('pl-mine-t'), mi0 = $('pl-mine-i'); if (mt0) mt0.textContent = st.mine.ids.length ? 'Editar meu plano' : 'Montar meu plano'; if (mi0) mi0.innerHTML = st.mine.ids.length ? PIC.pencil : '<path d="M4 6h8M4 10h6M4 14h4"/><path d="M15 5v6M12 8h6" />';
       if (st.mine.ids.length) {
-        var mp = buildMine(), mb = band(0, 'Criado por você'), mgrid = mb.lastChild;
+        var mp = buildMine(), mb = band(0, 'Criado por mim'), mgrid = mb.lastChild;
         var mc = h('button', 'pl-card'); mc.type = 'button'; mc.style.setProperty('--h', mp.h); mc.appendChild(ico(mp.ic, 22)); mc.appendChild(h('b', '', mp.t));
         mc.appendChild(h('span', 'd', st.mine.ids.map(function (id) { var q = byPL(id); return q ? q.t : ''; }).join(' · ')));
         var dl0 = dayList(mp.steps, st.mine.min), nd0 = dl0.length ? dl0[dl0.length - 1] : 0, n0 = done(mp).length, mt1 = h('div', 'mt');
