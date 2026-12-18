@@ -10727,6 +10727,27 @@ if (typeof module !== 'undefined') {
     drApply(p); if (!Dru.isOn()) setBpm(p.bpm);
     drFull();
   }
+  /* API pública mínima para controle externo (console, ponte MCP). Só a Bateria por enquanto; não altera o visual. */
+  window.FrettaAPI = (function () {
+    var norm = function (t) { return String(t == null ? '' : t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ''); };
+    var ALIAS = { rock: 'rock8', jazz: 'swing', balada: 'bal1', pop: 'popd', baiao: 'baiao', bossanova: 'bossa' };
+    function find(q) {
+      var k = norm(q); if (!k) return null;
+      if (DPRE_BY[q]) return DPRE_BY[q];
+      if (ALIAS[k] && DPRE_BY[ALIAS[k]]) return DPRE_BY[ALIAS[k]];
+      var a = DPRE.filter(function (x) { return norm(x.id) === k || norm(x.n) === k; })[0];
+      return a || DPRE.filter(function (x) { return norm(x.n).indexOf(k) === 0; })[0] || DPRE.filter(function (x) { return norm(x.n).indexOf(k) >= 0; })[0] || null;
+    }
+    function state() { var pr = DPRE_BY[S.dr.pre]; return { style: S.dr.pre, name: pr ? pr.n : '', bpm: S.m.bpm, playing: !!Dru.isOn(), meter: S.dr.m, bars: S.dr.bars }; }
+    return {
+      styles: function () { return DPRE.map(function (x) { return { id: x.id, name: x.n, group: x.g, bpm: x.bpm, meter: x.m }; }); },
+      setStyle: function (q) { var pr = find(q); if (!pr) return { ok: false, error: 'estilo não encontrado: ' + q }; drPick(pr.id); return Object.assign({ ok: true }, state()); },
+      setBpm: function (v) { v = Number(v); if (!isFinite(v)) return { ok: false, error: 'bpm inválido' }; setBpm(v); return Object.assign({ ok: true }, state()); },
+      play: function () { if (S.tab !== 'dru') setTab('dru'); if (!Dru.isOn()) druToggle(); return Object.assign({ ok: true }, state()); },
+      stop: function () { if (Dru.isOn()) Dru.stop(); return Object.assign({ ok: true }, state()); },
+      state: state
+    };
+  })();
   (function () { var sel = $('d-psel'); if (!sel) return; function fill() { sel.textContent = ''; groupBy(DPRE, function (p) { return p.g; }).forEach(function (g) { var og = document.createElement('optgroup'); og.label = g.cap; g.items.forEach(function (p) { var o = document.createElement('option'); o.value = p.id; o.textContent = p.n; og.appendChild(o); }); sel.appendChild(og); }); sel.value = S.dr.pre; } fill(); sel.addEventListener('change', function () { drPick(sel.value); sel.value = S.dr.pre; }); window.drPselSync = function () { sel.value = S.dr.pre; }; window.drPselFill = fill; })();
   function drPresetsBuild() {
     var groups = groupBy(DPRE, function (p) { return p.g; }).map(function (g) { return { cap: g.cap, items: g.items.map(function (p) { return { id: p.id, text: p.n }; }) }; });
