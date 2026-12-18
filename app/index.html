@@ -8784,7 +8784,7 @@ if (typeof module !== 'undefined') {
       if (nn >= 0 && nn < C.chords.length) cadSet(function () { var t = C.chords[i]; C.chords[i] = C.chords[nn]; C.chords[nn] = t; C.sel = nn; });
       ctbMenu(false);
     }
-    else if (a === 'clear') { cadHalt(); cadSet(function () { C.chords = [{ pc: C.key, q: 'maj', b: cadBarBeats() }]; C.sel = 0; }); ctbClose(); return; }
+    else if (a === 'clear') { ctbClose(); cadClearConfirm(); return; }
     ctbShow(S.cad.sel);
   });
   /* esticar/encurtar o acorde arrastando a borda direita */
@@ -8969,10 +8969,24 @@ if (typeof module !== 'undefined') {
     function sep() { var e = document.createElement('span'); e.className = 'sep'; e.setAttribute('aria-hidden', 'true'); return e; }
     var hist = document.querySelector('.cad-hist');
     ['cad-undo', 'cad-redo', 'cad-copy'].forEach(function (id) { $(id).classList.add('ico'); $(id).setAttribute('aria-label', id === 'cad-copy' ? 'Copiar cifra' : $(id).getAttribute('aria-label')); });
-    tools.appendChild(hist); tools.appendChild($('cad-copy')); tools.appendChild(sep());
+    var clr = document.createElement('button'); clr.type = 'button'; clr.className = 'b tgl ib ico'; clr.id = 'cad-clear'; clr.title = 'Limpar a sequência'; clr.setAttribute('aria-label', 'Limpar a sequência');
+    clr.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h12M8 6V4h4v2M6 6l.7 10h6.600L14 6M8.500 9.500v4M11.500 9.500v4"/></svg><span>Limpar a sequência</span>';
+    tools.appendChild(hist); tools.appendChild($('cad-copy')); tools.appendChild(clr); tools.appendChild(sep());
     tools.appendChild($('cad-fn')); tools.appendChild($('cad-lp')); tools.appendChild(document.querySelector('.libw'));
     head.insertBefore(tools, play);
   })();
+  /* limpar a sequência: pede confirmação; fica um acorde só (a tônica) e dá para desfazer */
+  function cadClearConfirm() {
+    var C = S.cad;
+    if (C.chords.length <= 1 && C.chords[0] && C.chords[0].q === 'maj' && C.chords[0].pc === C.key) return;
+    drBox('Limpar a sequência?', C.chords.length + (C.chords.length === 1 ? ' acorde será removido' : ' acordes serão removidos') + '. Dá para desfazer com Ctrl+Z.', function () {}, function (row) {
+      var c = hx('button', 'b', 'Cancelar'); c.type = 'button'; c.addEventListener('click', drBoxClose);
+      var d = hx('button', 'b dr-danger', 'Limpar'); d.type = 'button';
+      d.addEventListener('click', function () { drBoxClose(); cadHalt(); ctbClose(); cadSet(function () { C.chords = [{ pc: C.key, q: 'maj', b: cadBarBeats() }]; C.sel = 0; }); });
+      row.appendChild(c); row.appendChild(d);
+    });
+  }
+  $('cad-clear').addEventListener('click', cadClearConfirm);
   $('cad-copy').addEventListener('click', function () {
     var b = $('cad-copy'), txt = cadCifra();
     function done(ok) { var sp = b.querySelector('span'); sp.textContent = ok ? 'Copiado' : 'Não foi possível copiar'; setTimeout(function () { sp.textContent = 'Copiar cifra'; }, 1400); }
