@@ -10750,6 +10750,23 @@ if (typeof module !== 'undefined') {
       var C = S.cad;
       return { chords: C.chords.map(function (c) { return ROOT_BY_PC[c.pc].sym + QUALITY_BY_ID[c.q].sfx + ':' + c.b; }), meter: C.meter, bpm: C.bpm, style: C.sty, drums: C.dr, bass: C.bass, loop: C.loop, playing: !!Cad.isOn() };
     }
+    /* espelha a progressão nas linhas de Acordes e Baixo da Bateria (batidas do compasso da Bateria; as batidas de bateria não mudam) */
+    function batFromCad(list, bassCad) {
+      var D = S.dr, sp = DM[D.m].sp, bt = DM[D.m].bt, pos = 0, total = 0, need, tot, k, lost = 0;
+      list.forEach(function (c) { total += c.b; });
+      need = Math.max(1, Math.min(7, Math.ceil(total / bt)));
+      if (need > D.bars) drResize(need);
+      D = S.dr; tot = drTot();
+      D.chords = {}; D.cv = {}; D.bass = {}; D.bv = {};
+      list.forEach(function (c) {
+        k = Math.round(pos * sp); pos += c.b;
+        if (k >= tot) { lost++; return; }
+        D.chords[k] = c.pc + ':' + c.q;
+        if (bassCad === 'root') D.bass[k] = 'R'; else if (bassCad === 'rf') D.bass[k] = 'R5';
+      });
+      drFull();
+      return lost;
+    }
     function state() { var pr = DPRE_BY[S.dr.pre]; return { style: S.dr.pre, name: pr ? pr.n : '', bpm: S.m.bpm, playing: !!Dru.isOn(), meter: S.dr.m, bars: S.dr.bars }; }
     return {
       styles: function () { return DPRE.map(function (x) { return { id: x.id, name: x.n, group: x.g, bpm: x.bpm, meter: x.m }; }); },
@@ -10784,12 +10801,15 @@ if (typeof module !== 'undefined') {
           if (typeof o.drums === 'string') C.dr = o.drums;
           cadDrFix();
         });
-        return Object.assign({ ok: true }, chordsState());
+        var lost = batFromCad(out, S.cad.bass), res = Object.assign({ ok: true }, chordsState());
+        if (lost) res.aviso = 'A Bateria tem limite de 7 compassos: ' + lost + ' acorde(s) do fim não foram espelhados nela (a Cadência toca todos).';
+        return res;
       },
       setChordsBpm: function (v) { v = Number(v); if (!isFinite(v)) return { ok: false, error: 'bpm inválido' }; cadSet(function () { S.cad.bpm = Math.max(40, Math.min(200, Math.round(v))); }); return Object.assign({ ok: true }, chordsState()); },
       playChords: function () { if (S.tab !== 'cad') setTab('cad'); if (!Cad.isOn()) cadToggle(false); return Object.assign({ ok: true }, chordsState()); },
       stopChords: function () { if (Cad.isOn()) Cad.stop(); return Object.assign({ ok: true }, chordsState()); },
       chordsState: chordsState,
+      batChords: function () { return { bars: S.dr.bars, meter: S.dr.m, chords: Object.assign({}, S.dr.chords), bass: Object.assign({}, S.dr.bass) }; },
       chordDrums: function () { return CAD_DR.filter(function (g) { return g.m === S.cad.meter; }).map(function (g) { return { id: g.id, name: g.n }; }); }
     };
   })();
