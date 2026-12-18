@@ -8749,6 +8749,13 @@ if (typeof module !== 'undefined') {
     if (to === from) return;
     clearTimeout(ctbT); ctbT = setTimeout(function () { if (ctq('ctb-menu').hidden) ctbClose(); }, 320);
   });
+  /* a barra fica no body (fora do cdb): precisa dos próprios ouvintes, senão fecha ao passar o mouse nela */
+  ctb.addEventListener('mouseover', function () { clearTimeout(ctbT); });
+  ctb.addEventListener('mouseout', function (e) {
+    var to = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest('.cs, .cad-tb') : null;
+    if (to) return;
+    clearTimeout(ctbT); ctbT = setTimeout(function () { if (ctq('ctb-menu').hidden) ctbClose(); }, 320);
+  });
   cdb.addEventListener('focusin', function (e) { var sg = e.target.closest && e.target.closest('.cs'); if (sg && sg.matches(':focus-visible')) ctbShow(+sg.dataset.i); });
   document.addEventListener('pointerdown', function (e) {
     if (ctb.hidden || !e.target.closest) return;
