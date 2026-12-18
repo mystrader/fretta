@@ -2002,6 +2002,7 @@ html[data-theme="dark"] .cm-st.err { color: oklch(0.78 0.12 25); }
 .fn-key i:first-child { margin-left: 0; }
 .cad-ctx { --fn: oklch(0.6 0.15 65); position: fixed; z-index: 60; min-width: 250px; padding: 6px; border-radius: 16px; background: var(--surf); box-shadow: 0 14px 40px -10px rgba(0,0,0,.32), 0 2px 8px rgba(0,0,0,.08); display: flex; flex-direction: column; }
 .cx-h { padding: 8px 10px 4px; font-size: 12px; color: var(--muted); }
+.cad-ctx { max-height: min(76vh, 560px); overflow-y: auto; overscroll-behavior: contain; }
 .cx-i { display: grid; grid-template-columns: 62px 34px 1fr; align-items: center; gap: 4px; padding: 8px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 .cx-i b { font-size: 16px; font-weight: 500; }
 .cx-i i { font-style: normal; font-size: 12px; font-weight: 500; color: var(--fn); }
@@ -2015,6 +2016,8 @@ html[data-theme="dark"] .cm-st.err { color: oklch(0.78 0.12 25); }
 .sg-l button.b { display: inline-flex; align-items: center; gap: 7px; }
 .sg-l button.b em { font-style: normal; font-size: 11px; font-weight: 500; color: var(--fn); }
 .sg-t b + span, .sg-t .rf { color: var(--fn); font-weight: 500; }
+.sg-l .sg-g { flex: none; align-self: center; padding: 0 2px 0 8px; font-size: 12px; color: var(--muted); }
+.sg-l button.b.sg-more { color: var(--muted); }
 .cad-ed { margin-top: 12px; padding: 4px 18px 6px; border-radius: 18px; background: color-mix(in oklab, var(--qc, var(--q)) 6%, rgba(var(--ov), .025)); }
 .cad-edh { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 16px 0 6px; }
 .cad-edh small { display: block; font-size: 12.5px; color: var(--muted); }
@@ -7988,20 +7991,78 @@ if (typeof module !== 'undefined') {
     });
     return out;
   }
+  /* ---- além do diatônico: dominantes secundários, menor harmônica, menor melódica e empréstimo modal ---- */
+  var CAD_DEG_MAJ = { 0: 'maj7', 2: 'm7', 4: 'm7', 5: 'maj7', 7: '7', 9: 'm7', 11: 'm7b5' }, CAD_DEG_MIN = { 0: 'm7', 2: 'm7b5', 3: 'maj7', 5: 'm7', 7: '7', 8: 'maj7', 10: 'maj7' };
+  /* modo da sequência: menor se os acordes sobre a tônica forem menores */
+  function cadMode() {
+    var C = S.cad, mj = 0, mn = 0;
+    C.chords.forEach(function (c) { if (((c.pc - C.key) % 12 + 12) % 12 === 0) { if (cadKind(c.q) === 'min') mn++; else mj++; } });
+    return mn > mj ? 'min' : 'maj';
+  }
+  /* para onde o acorde costuma resolver (dominante, diminuto ou meio-diminuto); null se não pede resolução */
+  function cadResolve(c) {
+    if (c.res) return c.res;
+    var k = cadKind(c.q), tp, tq = null;
+    if (k === 'dom') tp = (c.pc + 5) % 12;
+    else if (k === 'hdim' && QUALITY_BY_ID[c.q].iv.indexOf(10) >= 0) { tp = (c.pc + 5) % 12; tq = '7'; }
+    else if (c.q === 'dim7' || c.q === 'dim') tp = (c.pc + 1) % 12;
+    else return null;
+    var tbl = cadMode() === 'min' ? CAD_DEG_MIN : CAD_DEG_MAJ;
+    return { pc: tp, q: tq || tbl[((tp - S.cad.key) % 12 + 12) % 12] || 'maj7' };
+  }
+  function cadWhy(n) { var r = /resolve/.test(n.why) ? null : cadResolve(n); return n.why + (r ? ', resolve em ' + cadSym(r) : ''); }
+  function cadNextGroups(c) {
+    var K = S.cad.key, mode = cadMode(), seen = {}, groups = [];
+    function it(rel, q, why, rn, rr, rq) { var n = { pc: (K + rel) % 12, q: q, why: why }; if (rn) n.rn = rn; if (rr !== undefined) n.res = { pc: (K + rr) % 12, q: rq }; return n; }
+    function add(cap, arr) {
+      var out = [];
+      arr.forEach(function (n) {
+        var key = n.pc + ':' + n.q; if (seen[key] || !QUALITY_BY_ID[n.q] || (n.pc === c.pc && n.q === c.q)) return;
+        seen[key] = 1; out.push(n);
+      });
+      if (out.length) groups.push({ cap: cap, items: out });
+    }
+    add('Diatônico', cadNextList(c));
+    add('Dominantes secundários', mode === 'min'
+      ? [it(2, '7', 'dominante do V', 'V7/V'), it(0, '7', 'dominante do iv', 'V7/iv'), it(10, '7', 'dominante do bIII', 'V7/bIII'), it(3, '7', 'dominante do bVI', 'V7/bVI')]
+      : [it(2, '7', 'dominante do V', 'V7/V'), it(9, '7', 'dominante do ii', 'V7/ii'), it(4, '7', 'dominante do vi', 'V7/vi'), it(0, '7', 'dominante do IV', 'V7/IV')]);
+    add('Menor harmônica', mode === 'min'
+      ? [it(11, 'dim7', 'sensível', 'vii°7'), it(7, '7b9', 'dominante com 9ª menor', 'V7(b9)'), it(0, 'mMaj7', 'tônica com 7ª maior', 'i(7M)')]
+      : [it(7, '7b9', 'dominante com 9ª menor', 'V7(b9)'), it(11, 'dim7', 'sensível', 'vii°7')]);
+    add('Menor melódica', [it(5, '7', 'IV7 da melódica', 'IV7'), it(9, 'm7b5', 'vi meio-diminuto', 'viø'), it(0, 'mMaj7', 'tônica com 7ª maior', 'i(7M)')]);
+    add('Empréstimo modal', mode === 'min'
+      ? [it(1, 'maj7', 'napolitano', 'bII', 7, '7'), it(0, 'maj7', 'terça de Picardy, fecha em maior', 'I'), it(5, 'maj7', 'IV maior (dórico)', 'IV'), it(10, '7', 'bVII dominante', 'bVII7')]
+      : [it(5, 'm7', 'iv do modo paralelo menor', 'iv'), it(10, '7', 'porta dos fundos, resolve na tônica', 'bVII7', 0, 'maj7'), it(8, 'maj7', 'bVI do modo paralelo', 'bVI'), it(3, 'maj7', 'bIII do modo paralelo', 'bIII'), it(2, 'm7b5', 'iiø do modo paralelo', 'iiø'), it(1, 'maj7', 'napolitano', 'bII', 7, '7')]);
+    return groups;
+  }
+  var cadSugMore = false; try { cadSugMore = localStorage.getItem('fretta_cadsug') === '1'; } catch (e) { /* ok */ }
   function cadSugUI() {
     var C = S.cad, cur = C.chords[C.sel], box = $('cad-sug'); if (!cur) { box.hidden = true; return; }
-    $('sg-t').innerHTML = 'Depois de <b>' + cadSym(cur) + '</b> (<span class="rf">' + cadRoman(cur) + '</span>) costuma vir';
+    var rc = cadResolve(cur);
+    $('sg-t').innerHTML = 'Depois de <b>' + cadSym(cur) + '</b> (<span class="rf">' + cadRoman(cur) + '</span>)' + (rc ? ', que resolve em <b>' + cadSym(rc) + '</b> (<span class="rf">' + cadRoman(rc) + '</span>),' : '') + ' costuma vir';
     var l = $('sg-l'); l.textContent = '';
-    cadNextList(cur).forEach(function (n) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'b'; b.title = n.why;
-      b.innerHTML = cadSym(n) + '<em>' + cadRoman(n) + '</em>';
-      b.setAttribute('aria-label', 'Inserir ' + cadSym(n) + ', ' + n.why); b.style.setProperty('--ch', cadHue(n));
+    var gs = cadNextGroups(cur);
+    function chip(n) {
+      var b = document.createElement('button'), why = cadWhy(n); b.type = 'button'; b.className = 'b'; b.title = why;
+      b.innerHTML = cadSym(n) + '<em>' + (n.rn || cadRoman(n)) + '</em>';
+      b.setAttribute('aria-label', 'Inserir ' + cadSym(n) + ', ' + why); b.style.setProperty('--ch', cadHue(n));
       b.addEventListener('click', function () {
         cadSet(function () { var nb = cadBarBeats(); C.chords.splice(C.sel + 1, 0, { pc: n.pc, q: n.q, b: Math.min(cur.b, nb) }); C.sel++; });
         cadPreview(C.chords[C.sel]);
       });
-      l.appendChild(b);
+      return b;
+    }
+    gs.forEach(function (g, gi) {
+      if (gi > 0 && !cadSugMore) return;
+      if (gi > 0) { var cap = document.createElement('span'); cap.className = 'sg-g'; cap.textContent = g.cap; l.appendChild(cap); }
+      g.items.forEach(function (n) { l.appendChild(chip(n)); });
     });
+    if (gs.length > 1) {
+      var mb = document.createElement('button'); mb.type = 'button'; mb.className = 'b sg-more'; mb.textContent = cadSugMore ? 'Menos' : 'Mais opções';
+      mb.setAttribute('aria-expanded', String(cadSugMore)); mb.title = 'Dominantes secundários, menor harmônica e melódica, empréstimo modal';
+      mb.addEventListener('click', function () { cadSugMore = !cadSugMore; try { localStorage.setItem('fretta_cadsug', cadSugMore ? '1' : '0'); } catch (e) { /* ok */ } cadSugUI(); });
+      l.appendChild(mb);
+    }
     box.hidden = false;
   }
   /* função harmônica do acorde no tom: tônica, subdominante, dominante (ou nenhuma) */
@@ -8857,11 +8918,11 @@ if (typeof module !== 'undefined') {
       var h = document.createElement('div'); h.className = 'cx-h'; h.textContent = t; m.appendChild(h);
       list.forEach(function (n) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'cx-i'; b.setAttribute('role', 'menuitem');
-        b.innerHTML = '<b>' + cadSym(n) + '</b><i>' + cadRoman(n) + '</i><em>' + n.why + '</em>';
+        b.innerHTML = '<b>' + cadSym(n) + '</b><i>' + (n.rn || cadRoman(n)) + '</i><em>' + cadWhy(n) + '</em>';
         b.addEventListener('click', function () { ctxClose(); fn(n); }); m.appendChild(b);
       });
     }
-    sec('Inserir depois', cadNextList(base), function (n) { onPick.add(n); });
+    cadNextGroups(base).forEach(function (g) { sec(g.cap === 'Diatônico' ? 'Inserir depois' : g.cap, g.items, function (n) { onPick.add(n); }); });
     if (onPick.rep) sec('Trocar por', cadSubs(base), function (n) { onPick.rep(n); });
     document.body.appendChild(m); CTX.el = m;
     var r = m.getBoundingClientRect();
@@ -10779,6 +10840,39 @@ if (typeof module !== 'undefined') {
       drFull();
       return lost;
     }
+    /* catálogo da API (o "swagger" do Fretta): nome, argumentos em JSON Schema e retorno; é a base das ferramentas MCP */
+    function describe(name) {
+      var obj = function (props, req) { return { type: 'object', properties: props, required: req || [] }; };
+      var none = obj({});
+      var chordList = { oneOf: [{ type: 'string', description: "cifras separadas por espaço, ex.: 'Dm7 G7 Cmaj7'" }, { type: 'array', items: { oneOf: [{ type: 'string', description: "'Dm7' ou 'Dm7:2' (2 tempos)" }, obj({ chord: { type: 'string' }, beats: { type: 'integer', minimum: 1, maximum: 64 } }, ['chord'])] } }], description: 'de 1 a 64 acordes; cada um dura 1 compasso, salvo se informar os tempos' };
+      var T = [
+        { name: 'styles', description: 'Lista os padrões de bateria.', inputSchema: none, returns: '[{id, name, group, bpm, meter}]' },
+        { name: 'setStyle', description: 'Escolhe o padrão da Bateria (id ou nome, com ou sem acento). Se estiver parada, ajusta o andamento do padrão.', inputSchema: obj({ style: { type: 'string', description: "id ou nome, ex.: 'bossa', 'Samba'", examples: DPRE.slice(0, 5).map(function (x) { return x.id; }) } }, ['style']), returns: '{ok, style, name, bpm, playing, meter, bars}' },
+        { name: 'setBpm', description: 'Andamento da Bateria.', inputSchema: obj({ bpm: { type: 'number', minimum: 30, maximum: 240 } }, ['bpm']), returns: 'estado da Bateria' },
+        { name: 'play', description: 'Abre a aba Bateria e toca.', inputSchema: none, returns: 'estado da Bateria' },
+        { name: 'stop', description: 'Para a Bateria.', inputSchema: none, returns: 'estado da Bateria' },
+        { name: 'state', description: 'Estado atual da Bateria.', inputSchema: none, returns: '{style, name, bpm, playing, meter, bars}' },
+        { name: 'setChords', description: 'Define a progressão nas Cadências e espelha acordes e baixo na Bateria.', inputSchema: obj({ chords: chordList, options: obj({ bpm: { type: 'number', minimum: 40, maximum: 200 }, meter: { type: 'string', enum: Object.keys(CAD_M) }, key: { type: 'integer', minimum: 0, maximum: 11, description: 'tônica (0 = C)' }, style: { type: 'string', enum: ['hold', 'beat', 'arp'] }, bass: { type: 'string', enum: ['off', 'root', 'rf'] }, drums: { type: 'string', description: "'off' ou um id de chordDrums()" }, loop: { type: 'boolean' } }) }, ['chords']), returns: '{ok, chords, meter, bpm, style, drums, bass, loop, playing, aviso?} ou {ok:false, error}' },
+        { name: 'setChordsBpm', description: 'Andamento das Cadências.', inputSchema: obj({ bpm: { type: 'number', minimum: 40, maximum: 200 } }, ['bpm']), returns: 'estado das Cadências' },
+        { name: 'playChords', description: 'Abre a aba Cadências e toca.', inputSchema: none, returns: 'estado das Cadências' },
+        { name: 'stopChords', description: 'Para as Cadências.', inputSchema: none, returns: 'estado das Cadências' },
+        { name: 'chordsState', description: 'Estado atual das Cadências.', inputSchema: none, returns: '{chords, meter, bpm, style, drums, bass, loop, playing}' },
+        { name: 'chordDrums', description: 'Bateria de acompanhamento disponível no compasso atual das Cadências.', inputSchema: none, returns: '[{id, name}]' },
+        { name: 'batChords', description: 'Acordes e baixo espelhados na grade da Bateria.', inputSchema: none, returns: '{bars, meter, chords, bass}' },
+        { name: 'suggestNext', description: 'Acordes que costumam vir depois de um acorde da sequência, em grupos (diatônico, dominantes secundários, menor harmônica, menor melódica, empréstimo modal), com a resolução de cada um.', inputSchema: obj({ index: { type: 'integer', minimum: 0, description: 'posição do acorde (padrão: o selecionado)' } }), returns: '[{group, chords:[{chord, degree, why, resolvesTo?}]}]' },
+        { name: 'describe', description: 'Este catálogo. Com um nome, devolve só aquela função.', inputSchema: obj({ name: { type: 'string' } }), returns: 'lista de funções' },
+        { name: 'help', description: 'Mostra o catálogo em tabela no console.', inputSchema: none, returns: 'nada (imprime)' }
+      ];
+      T.forEach(function (t) { var ks = Object.keys(t.inputSchema.properties); t.signature = t.name + '(' + ks.join(', ') + ')'; });
+      return name ? T.filter(function (t) { return t.name === name; }) : T;
+    }
+    function suggestNext(i) {
+      var C = S.cad, ix = i === undefined || i === null ? C.sel : +i, c = C.chords[ix];
+      if (!c) return { ok: false, error: 'posição inválida: ' + i };
+      return cadNextGroups(c).map(function (g) {
+        return { group: g.cap, chords: g.items.map(function (n) { var r = cadResolve(n), o = { chord: cadSym(n), degree: n.rn || cadRoman(n), why: n.why }; if (r) o.resolvesTo = cadSym(r); return o; }) };
+      });
+    }
     function state() { var pr = DPRE_BY[S.dr.pre]; return { style: S.dr.pre, name: pr ? pr.n : '', bpm: S.m.bpm, playing: !!Dru.isOn(), meter: S.dr.m, bars: S.dr.bars }; }
     return {
       styles: function () { return DPRE.map(function (x) { return { id: x.id, name: x.n, group: x.g, bpm: x.bpm, meter: x.m }; }); },
@@ -10821,6 +10915,9 @@ if (typeof module !== 'undefined') {
       playChords: function () { if (S.tab !== 'cad') setTab('cad'); if (!Cad.isOn()) cadToggle(false); return Object.assign({ ok: true }, chordsState()); },
       stopChords: function () { if (Cad.isOn()) Cad.stop(); return Object.assign({ ok: true }, chordsState()); },
       chordsState: chordsState,
+      suggestNext: suggestNext,
+      describe: describe,
+      help: function () { var rows = describe().map(function (t) { return { funcao: t.signature, descricao: t.description, retorno: t.returns }; }); if (console.table) console.table(rows); return rows.length + ' funções. FrettaAPI.describe() traz os argumentos em JSON Schema.'; },
       batChords: function () { return { bars: S.dr.bars, meter: S.dr.m, chords: Object.assign({}, S.dr.chords), bass: Object.assign({}, S.dr.bass) }; },
       chordDrums: function () { return CAD_DR.filter(function (g) { return g.m === S.cad.meter; }).map(function (g) { return { id: g.id, name: g.n }; }); }
     };
