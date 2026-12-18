@@ -895,6 +895,15 @@ button.b.rnd { width: 44px; min-width: 0; height: 44px; padding: 0; border-radiu
   .dr-pm { height: 36px; align-self: center; border-radius: 18px; }
   .dr-pm button { width: 38px; }
 }
+/* mais de 7 compassos: o mapa fica abreviado, igual ao do celular (bolinhas numeradas, sem pontos); no computador quebra em linhas */
+.dr-pager.cp { align-items: center; gap: 6px; }
+.dr-pager.cp .dr-map { gap: 6px; flex: 1 1 auto; flex-wrap: wrap; overflow: visible; }
+.dr-pager.cp .dr-bk { flex: 0 0 36px; width: 36px; height: 36px; padding: 0; border-radius: 50%; align-items: center; justify-content: center; }
+.dr-pager.cp .dr-bk .dots { display: none; }
+.dr-pager.cp .dr-bk[data-st="idle"][aria-pressed="true"] { background: color-mix(in oklab, oklch(0.6 0.2 292) 16%, var(--surf)); }
+.dr-pager.cp .dr-pm { height: 36px; align-self: center; border-radius: 18px; }
+.dr-pager.cp .dr-pm button { width: 38px; }
+@media (max-width: 720px) { .dr-pager.cp .dr-map { flex-wrap: nowrap; overflow-x: auto; } }
 .dr-k:focus-visible, .dr-lb:focus-visible { outline-offset: 1px; }
 .dr-bar { position: sticky; top: 0; z-index: 31; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin: 0 0 8px; padding: 10px 14px; border-radius: 14px; background: var(--surf); box-shadow: 0 1px 2px rgba(var(--shd), .06), 0 14px 18px -16px rgba(var(--shd), .45); }
 .dr-bar .rng { flex: 1 1 160px; max-width: 360px; }
@@ -9534,6 +9543,7 @@ if (typeof module !== 'undefined') {
   var DRTRIM = { c: 0.6, rd: 0.7, h: 0.7, a: 0.6, p: 0.7, t: 0.95, u: 0.95, s: 1, x: 0.95, k: 1.05 };
   /* n = passos por compasso, sp = passos por tempo, bt = tempos */
   var DM = { '44': { n: 16, sp: 4, bt: 4, name: '4/4' }, '44t': { n: 12, sp: 3, bt: 4, name: '4/4 ternário' }, '34': { n: 12, sp: 4, bt: 3, name: '3/4' }, '24': { n: 8, sp: 4, bt: 2, name: '2/4' }, '68': { n: 6, sp: 3, bt: 2, name: '6/8', st: 240, ts: [6, 3], qf: 1.5 }, '54': { n: 20, sp: 4, bt: 5, name: '5/4' } };
+  var DR_MAXB = 64, DR_COMPACT = 7; /* teto de compassos da Bateria; acima de DR_COMPACT o mapa de compassos fica abreviado, como no celular */
   var DSW = [0, 0.05, 0.1, 0.1667];
   /* x normal, X acento, o nota fantasma. r: uma string por compasso (repetida) ou uma lista com uma string para cada compasso */
   var DPRE = [
@@ -9594,7 +9604,7 @@ if (typeof module !== 'undefined') {
   }
   function drPagerState(k) {
     var D = S.dr, M = DM[D.m], bar = k >= 0 ? Math.floor(k / M.n) : -1, beat = k >= 0 ? Math.floor((k % M.n) / M.sp) : -1;
-    var bl = document.querySelectorAll('#d-pager .dr-bk');
+    var box = $('d-pager'), bl = box ? box.querySelectorAll('.dr-bk') : [];
     for (var i = 0; i < bl.length; i++) {
       var el = bl[i], b = +el.dataset.b, dots = el.querySelectorAll('.dots i'), j;
       el.dataset.st = k < 0 ? 'idle' : b < bar ? 'done' : b === bar ? 'cur' : 'next';
@@ -9606,16 +9616,18 @@ if (typeof module !== 'undefined') {
         dots[j].className = cls;
       }
     }
+    var mp = box && box.querySelector('.dr-map'), tg = box && (k >= 0 ? box.querySelector('.dr-bk[data-st="cur"]') : box.querySelector('.dr-bk[aria-pressed="true"]'));
+    if (mp && tg && mp.scrollWidth > mp.clientWidth + 1) mp.scrollLeft += tg.getBoundingClientRect().left - mp.getBoundingClientRect().left - (mp.clientWidth - tg.offsetWidth) / 2;
   }
   function drPager() {
     var box = $('d-pager'); if (!box) return;
     var D = S.dr, nb = D.bars, b;
-    box.textContent = '';
+    box.textContent = ''; box.classList.toggle('cp', nb > DR_COMPACT);
     var map = hx('div', 'dr-map'), pm = hx('div', 'dr-pm'), add = hx('button', 'pl', ''), rem = hx('button', 'mn', '');
     add.type = rem.type = 'button'; add.innerHTML = ICO_PL; rem.innerHTML = ICO_MN;
     add.setAttribute('aria-label', 'Adicionar compasso'); rem.setAttribute('aria-label', 'Remover o último compasso');
-    add.title = nb >= 7 ? 'Limite de 7 compassos' : 'Adicionar compasso'; rem.title = 'Remover o último compasso';
-    add.disabled = nb >= 7; rem.disabled = nb <= 1;
+    add.title = nb >= DR_MAXB ? 'Limite de ' + DR_MAXB + ' compassos' : 'Adicionar compasso'; rem.title = 'Remover o último compasso';
+    add.disabled = nb >= DR_MAXB; rem.disabled = nb <= 1;
     add.addEventListener('click', function () { drResize(D.bars + 1); drGoto(S.dr.bars - 1); });
     rem.addEventListener('click', drRemoveBar);
     map.setAttribute('role', 'group'); map.setAttribute('aria-label', 'Compassos do padrão');
@@ -9636,7 +9648,7 @@ if (typeof module !== 'undefined') {
   }
   function drDupAt(b) {
     var D = S.dr, n = DM[D.m].n, rows = {}, was;
-    if (D.bars >= 7) return;
+    if (D.bars >= DR_MAXB) return;
     was = Dru.isOn(); if (was) Dru.stop();
     Object.keys(D.rows).forEach(function (id) { var r = D.rows[id]; rows[id] = r.substr(0, (b + 1) * n) + r.substr(b * n, n) + r.substr((b + 1) * n); });
     var dup = function (o) { var out = {}; Object.keys(o || {}).forEach(function (key) { var kk = +key; if (kk < (b + 1) * n) out[kk] = o[key]; else out[kk + n] = o[key]; if (kk >= b * n && kk < (b + 1) * n) out[kk + n] = o[key]; }); return out; };
@@ -9646,9 +9658,9 @@ if (typeof module !== 'undefined') {
   }
   function drBarBox(b) {
     var D = S.dr;
-    drBox('Compasso ' + (b + 1), D.bars >= 7 ? 'Limite de 7 compassos: para duplicar, exclua outro antes.' : 'Duplicar cria uma cópia logo depois, com batidas, acordes e baixo.', function () {}, function (row) {
+    drBox('Compasso ' + (b + 1), D.bars >= DR_MAXB ? 'Limite de ' + DR_MAXB + ' compassos: para duplicar, exclua outro antes.' : 'Duplicar cria uma cópia logo depois, com batidas, acordes e baixo.', function () {}, function (row) {
       var c = hx('button', 'b', 'Cancelar'), dp = hx('button', 'b prim', 'Duplicar'), ok = hx('button', 'b dr-danger', 'Excluir');
-      c.type = dp.type = ok.type = 'button'; dp.disabled = D.bars >= 7; ok.hidden = D.bars <= 1;
+      c.type = dp.type = ok.type = 'button'; dp.disabled = D.bars >= DR_MAXB; ok.hidden = D.bars <= 1;
       c.addEventListener('click', drBoxClose);
       dp.addEventListener('click', function () { drBoxClose(); drDupAt(b); });
       ok.addEventListener('click', function () { drBoxClose(); drRemoveAt(b); });
@@ -9657,7 +9669,7 @@ if (typeof module !== 'undefined') {
   }
   function drResize(nb) {
     var D = S.dr, n = DM[D.m].n, old = D.bars, rows = {}, keep = function (o) { var out = {}; Object.keys(o).forEach(function (k) { if (+k < n * nb) out[k] = o[k]; }); return out; };
-    if (nb === old || nb < 1 || nb > 7) return;
+    if (nb === old || nb < 1 || nb > DR_MAXB) return;
     var was = Dru.isOn(); if (was) Dru.stop();
     Object.keys(D.rows).forEach(function (id) { var r = D.rows[id]; rows[id] = nb > old ? r + new Array((nb - old) * n + 1).join('.') : r.substr(0, n * nb); });
     D.rows = rows; D.chords = keep(D.chords); D.bass = keep(D.bass); D.cv = keep(D.cv); D.bv = keep(D.bv); Object.keys(D.sub).forEach(function (id) { D.sub[id] = keep(D.sub[id]); }); D.bars = nb; D.pre = '';
@@ -9908,7 +9920,7 @@ if (typeof module !== 'undefined') {
   drApply(DPRE_BY.rock8);
   try {
     var dsv = JSON.parse(localStorage.getItem('fretta_dru') || 'null');
-    if (dsv && DM[dsv.m] && Number.isInteger(dsv.bars) && dsv.bars >= 1 && dsv.bars <= 7 && dsv.rows && typeof dsv.rows === 'object') {
+    if (dsv && DM[dsv.m] && Number.isInteger(dsv.bars) && dsv.bars >= 1 && dsv.bars <= DR_MAXB && dsv.rows && typeof dsv.rows === 'object') {
       var dn = DM[dsv.m].n * dsv.bars;
       var dok = DRL.every(function (L) { var r = dsv.rows[L.id]; return r === undefined || (typeof r === 'string' && r.length === dn && /^[.xXo]+$/.test(r)); });
       if (dok) {
@@ -10754,7 +10766,7 @@ if (typeof module !== 'undefined') {
     function batFromCad(list, bassCad) {
       var D = S.dr, sp = DM[D.m].sp, bt = DM[D.m].bt, pos = 0, total = 0, need, tot, k, lost = 0;
       list.forEach(function (c) { total += c.b; });
-      need = Math.max(1, Math.min(7, Math.ceil(total / bt)));
+      need = Math.max(1, Math.min(DR_MAXB, Math.ceil(total / bt)));
       if (need > D.bars) drResize(need);
       D = S.dr; tot = drTot();
       D.chords = {}; D.cv = {}; D.bass = {}; D.bv = {};
@@ -10802,7 +10814,7 @@ if (typeof module !== 'undefined') {
           cadDrFix();
         });
         var lost = batFromCad(out, S.cad.bass), res = Object.assign({ ok: true }, chordsState());
-        if (lost) res.aviso = 'A Bateria tem limite de 7 compassos: ' + lost + ' acorde(s) do fim não foram espelhados nela (a Cadência toca todos).';
+        if (lost) res.aviso = 'A Bateria tem limite de ' + DR_MAXB + ' compassos: ' + lost + ' acorde(s) do fim não foram espelhados nela (a Cadência toca todos).';
         return res;
       },
       setChordsBpm: function (v) { v = Number(v); if (!isFinite(v)) return { ok: false, error: 'bpm inválido' }; cadSet(function () { S.cad.bpm = Math.max(40, Math.min(200, Math.round(v))); }); return Object.assign({ ok: true }, chordsState()); },
