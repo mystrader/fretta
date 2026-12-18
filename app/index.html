@@ -8932,7 +8932,7 @@ if (typeof module !== 'undefined') {
     var f = m.querySelector('.cx-i'); if (f) f.focus({ preventScroll: true });
   }
   document.addEventListener('pointerdown', function (e) { if (CTX.el && !e.target.closest('.cad-ctx')) ctxClose(); }, true);
-  document.addEventListener('scroll', ctxClose, true); window.addEventListener('resize', ctxClose);
+  document.addEventListener('scroll', function (e) { if (CTX.el && e.target && e.target.nodeType === 1 && CTX.el.contains(e.target)) return; ctxClose(); }, true); window.addEventListener('resize', ctxClose);
   document.addEventListener('keydown', function (e) {
     if (!CTX.el) return;
     var its = [].slice.call(CTX.el.querySelectorAll('.cx-i')), k = its.indexOf(document.activeElement);
