@@ -1665,20 +1665,29 @@ body[data-tab="tun"] .stage { display: none; }
 .cp-c.ez .sh { color: oklch(0.5 .13 150); }
 .cp-c.bad { opacity: .65; }
 .cp-lg { grid-column: 1 / -1; font-size: 13px; color: var(--mute); margin: 0 0 2px; }
-.cp-sug { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.cp-sug { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.cp-sug .b[aria-pressed="true"] .cr i, .cp-sug .b[aria-pressed="true"] .cr i.ez, .cp-sug .b[aria-pressed="true"] .cr i.ez span { color: inherit; }
 .cp-sug .b { height: auto; align-items: flex-start; gap: 8px; padding: 12px 14px; min-width: 0; border-radius: 14px; }
 .cp-sug .ch { display: flex; align-items: center; gap: 8px; width: 100%; }
 .cp-sug .t { font-size: 16px; font-weight: 650; letter-spacing: -.01em; }
 .cp-sug .best { margin-left: auto; font-size: 11.5px; font-weight: 650; padding: 2px 9px; border-radius: 999px; background: color-mix(in oklab, var(--q) 18%, transparent); color: var(--q); }
-.cp-sug .cr { display: flex; flex-wrap: wrap; gap: 4px; }
-.cp-sug .cr i { font-style: normal; font-size: 13px; font-weight: 600; padding: 2px 8px; border-radius: 7px; background: rgba(var(--ov), .07); color: var(--muted); }
-.cp-sug .cr i.ez { background: color-mix(in oklab, var(--q) 16%, transparent); color: var(--ink); box-shadow: inset 0 -2px 0 var(--q); }
+.cp-sug .cr { display: flex; flex-wrap: wrap; gap: 6px 4px; }
+.cp-sug .cr i { display: flex; flex-direction: column; align-items: center; gap: 1px; font-style: normal; color: var(--mute); }
+.cp-sug .cr i span { font-size: 13.5px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
+.cp-sug .cr i.ez { color: var(--ink); }
+.cp-sug .cr i.ez span { color: var(--q); }
+.cp-sug .cr .dg { width: 40px; height: 44px; overflow: visible; fill: none; stroke: currentColor; stroke-width: .8; opacity: .78; }
+.cp-sug .cr i.ez .dg { opacity: 1; }
+.cp-sug .dg .gl { stroke-opacity: .45; }
+.cp-sug .dg .nut { stroke-width: 2; stroke-linecap: round; }
+.cp-sug .dg .dt { fill: currentColor; stroke: none; }
+.cp-sug .dg .op { stroke-width: 1; }
+.cp-sug .dg .mx { stroke-width: 1; stroke-linecap: round; }
+.cp-sug .dg .bf { fill: currentColor; stroke: none; font-size: 7px; font-weight: 600; }
 .cp-sug .sc { display: flex; align-items: center; gap: 4px; font-size: 12.5px; color: var(--mute); }
 .cp-sug .sc u { width: 14px; height: 4px; border-radius: 2px; background: rgba(var(--ov), .14); text-decoration: none; }
 .cp-sug .sc u.on { background: var(--q); }
 .cp-sug .sc u:last-of-type { margin-right: 4px; }
-.cp-sug .b[aria-pressed="true"] .cr i { background: color-mix(in oklab, var(--bg) 14%, transparent); color: inherit; box-shadow: none; }
-.cp-sug .b[aria-pressed="true"] .cr i.ez { background: color-mix(in oklab, var(--bg) 26%, transparent); box-shadow: inset 0 -2px 0 var(--q); }
 html[data-theme="dark"] .cp-sug .b[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .cp-sug .b[aria-pressed="true"] .best { background: color-mix(in oklab, var(--bg) 18%, transparent); color: inherit; }
 .cp-sug .b[aria-pressed="true"] .sc { color: inherit; opacity: .8; }
@@ -4422,6 +4431,37 @@ if (typeof module !== 'undefined') {
       return minor ? (pc === 9 || pc === 4 || pc === 2) : (pc === 0 || pc === 2 || pc === 4 || pc === 7 || pc === 9);
     }
     function score(list, sh) { var n = 0; list.forEach(function (c) { if (easy(c, sh)) n++; }); return n; }
+    /* mini diagrama de acorde (cordas 6 a 1; -1 = abafada, 0 = solta): formas abertas e pestana em forma de E ou de A */
+    var OPEN_SH = { '0:': [-1, 3, 2, 0, 1, 0], '0:7': [-1, 3, 2, 3, 1, 0], '0:maj7': [-1, 3, 2, 0, 0, 0], '2:': [-1, -1, 0, 2, 3, 2], '2:m': [-1, -1, 0, 2, 3, 1], '2:7': [-1, -1, 0, 2, 1, 2], '2:m7': [-1, -1, 0, 2, 1, 1], '2:maj7': [-1, -1, 0, 2, 2, 2],
+      '4:': [0, 2, 2, 1, 0, 0], '4:m': [0, 2, 2, 0, 0, 0], '4:7': [0, 2, 0, 1, 0, 0], '4:m7': [0, 2, 0, 0, 0, 0], '5:maj7': [-1, -1, 3, 2, 1, 0], '7:': [3, 2, 0, 0, 0, 3], '7:7': [3, 2, 0, 0, 0, 1],
+      '9:': [-1, 0, 2, 2, 2, 0], '9:m': [-1, 0, 2, 2, 1, 0], '9:7': [-1, 0, 2, 0, 2, 0], '9:m7': [-1, 0, 2, 0, 1, 0], '9:maj7': [-1, 0, 2, 1, 2, 0], '11:7': [-1, 2, 1, 2, 0, 2] };
+    var BAR_E = { '': [0, 2, 2, 1, 0, 0], m: [0, 2, 2, 0, 0, 0], '7': [0, 2, 0, 1, 0, 0], m7: [0, 2, 0, 0, 0, 0], maj7: [0, 2, 1, 1, 0, 0] };
+    var BAR_A = { '': [-1, 0, 2, 2, 2, 0], m: [-1, 0, 2, 2, 1, 0], '7': [-1, 0, 2, 0, 2, 0], m7: [-1, 0, 2, 0, 1, 0], maj7: [-1, 0, 2, 1, 2, 0] };
+    function qcls(sfx) { if (sfx === '' || sfx === 'M') return ''; if (sfx === 'm' || sfx === 'min' || sfx === '-') return 'm'; if (sfx === '7') return '7'; if (sfx === 'm7') return 'm7'; if (sfx === 'maj7' || sfx === '7M' || sfx === 'M7') return 'maj7'; return null; }
+    function shapeOf(pc, sfx) {
+      var q = qcls(sfx); if (q === null) return null;
+      if (OPEN_SH[pc + ':' + q]) return { f: OPEN_SH[pc + ':' + q], bar: false };
+      var fe = (pc - 4 + 12) % 12, fa = (pc - 9 + 12) % 12, useE = fe <= fa + 2, f = useE ? fe : fa, base = (useE ? BAR_E : BAR_A)[q];
+      if (!base) return null;
+      return { f: base.map(function (x) { return x < 0 ? -1 : x + f; }), bar: f > 0 };
+    }
+    function diagram(sh) {
+      var NSV = 'http://www.w3.org/2000/svg', f = sh.f, pr = f.filter(function (x) { return x > 0; }), mx = pr.length ? Math.max.apply(null, pr) : 1, mn = pr.length ? Math.min.apply(null, pr) : 1;
+      var base = mx <= 4 ? 1 : mn, X = function (i) { return 9 + i * 6.2; }, Y = function (j) { return 12 + j * 8; };
+      var v = document.createElementNS(NSV, 'svg'); v.setAttribute('viewBox', '0 0 46 50'); v.setAttribute('class', 'dg'); v.setAttribute('aria-hidden', 'true');
+      function el(n, a, txt) { var e = document.createElementNS(NSV, n); for (var k in a) e.setAttribute(k, a[k]); if (txt) e.textContent = txt; v.appendChild(e); return e; }
+      for (var j = 0; j <= 4; j++) el('line', { x1: X(0), x2: X(5), y1: Y(j), y2: Y(j), 'class': j === 0 && base === 1 ? 'nut' : 'gl' });
+      for (var i = 0; i < 6; i++) el('line', { x1: X(i), x2: X(i), y1: Y(0), y2: Y(4), 'class': 'gl' });
+      if (base > 1) el('text', { x: 1, y: Y(0) + 6, 'class': 'bf' }, String(base));
+      if (sh.bar) { var bi = [], k; for (k = 0; k < 6; k++) if (f[k] === mn) bi.push(k); if (bi.length > 1) el('rect', { x: X(bi[0]) - 2.6, y: Y(mn - base) + 1.4, width: X(bi[bi.length - 1]) - X(bi[0]) + 5.2, height: 5.2, rx: 2.6, 'class': 'dt' }); }
+      f.forEach(function (fr, i) {
+        if (fr < 0) { el('path', { d: 'M' + (X(i) - 2) + ' 4.5l4 4M' + (X(i) + 2) + ' 4.5l-4 4', 'class': 'mx' }); return; }
+        if (fr === 0) { el('circle', { cx: X(i), cy: 6.5, r: 2.2, 'class': 'op' }); return; }
+        if (sh.bar && fr === mn && f.filter(function (x) { return x === mn; }).length > 1) return;
+        el('circle', { cx: X(i), cy: Y(fr - base) + 4, r: 2.7, 'class': 'dt' });
+      });
+      return v;
+    }
     function ordn(n) { return n === 0 ? 'sem capotraste' : n + 'ª casa'; }
     function render() {
       var P = parse(C.txt), L = P.list, tr = C.tr, res = $('cp-res'), good = L.filter(function (c) { return !c.bad; });
@@ -4447,7 +4487,10 @@ if (typeof module !== 'undefined') {
         if (oi === 0) { var bt = document.createElement('span'); bt.className = 'best'; bt.textContent = 'melhor'; h.appendChild(bt); }
         b.appendChild(h);
         var cr = document.createElement('span'); cr.className = 'cr';
-        good.forEach(function (c) { var x = document.createElement('i'); if (easy(c, tr - o.k)) x.className = 'ez'; x.textContent = fmt(c, tr - o.k, sharp); cr.appendChild(x); });
+        good.forEach(function (c) {
+          var x = document.createElement('i'), sh2 = tr - o.k, nme = document.createElement('span'), shp = shapeOf(((c.pc + sh2) % 12 + 12) % 12, c.sfx);
+          if (easy(c, sh2)) x.className = 'ez'; nme.textContent = fmt(c, sh2, sharp); x.appendChild(nme); if (shp) x.appendChild(diagram(shp)); cr.appendChild(x);
+        });
         b.appendChild(cr);
         var sc = document.createElement('span'); sc.className = 'sc';
         for (var d = 0; d < good.length; d++) { var dt = document.createElement('u'); if (d < o.sc) dt.className = 'on'; sc.appendChild(dt); }
