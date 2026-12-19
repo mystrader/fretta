@@ -1951,6 +1951,15 @@ html[data-theme="dark"] .cs:hover:not(.on) { background: oklch(0.4 0.11 var(--ch
 html[data-theme="dark"] .cs.tie { background: oklch(0.27 0.035 var(--ch)); }
 html[data-theme="dark"] .cs.on { background: oklch(0.62 0.15 var(--ch)); color: #101216; }
 .cad-cif { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: space-between; padding: 12px 14px 12px 16px; border-radius: 14px; background: rgba(var(--ov), .045); }
+.cad-cif code.edt { cursor: text; border-radius: 8px; padding: 2px 6px; margin: -2px -6px; transition: background-color .15s; }
+.cad-cif code.edt:hover { background: rgba(var(--ov), .06); }
+.cad-cif code.edt:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.cif-ed { display: flex; flex-direction: column; gap: 4px; min-width: min(480px, 70vw); }
+.cif-in { font: inherit; font-size: 15px; font-weight: 500; letter-spacing: .01em; padding: 6px 10px; border-radius: 10px; border: 1.5px solid color-mix(in oklab, var(--q) 55%, transparent); background: var(--surf); color: var(--ink); outline: none; width: 100%; }
+.cif-in:focus { border-color: var(--q); box-shadow: 0 0 0 3px color-mix(in oklab, var(--q) 20%, transparent); }
+.cif-in[aria-invalid="true"] { border-color: oklch(0.58 0.2 25); box-shadow: 0 0 0 3px oklch(0.58 0.2 25 / .2); }
+.cif-err { font-size: 12.5px; font-weight: 400; color: oklch(0.52 0.2 25); }
+html[data-theme="dark"] .cif-err { color: oklch(0.8 0.14 25); }
 .cad-cif code { font: inherit; font-size: 15px; font-weight: 500; letter-spacing: .01em; overflow-wrap: anywhere; }
 .cad-cif .b { height: 34px; font-size: 13.5px; }
 .cad-cif { gap: 8px 16px; padding: 12px 16px; }
@@ -9072,6 +9081,52 @@ if (typeof module !== 'undefined') {
     function done(ok) { var sp = b.querySelector('span'); sp.textContent = ok ? 'Copiado' : 'Não foi possível copiar'; setTimeout(function () { sp.textContent = 'Copiar cifra'; }, 1400); }
     try { navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(false); }); } catch (e) { done(false); }
   });
+  /* cifra editável: clique no texto, escreva e confirme com Enter (Esc cancela) */
+  (function () {
+    var code = $('cad-cifra'); if (!code) return;
+    code.tabIndex = 0; code.setAttribute('role', 'button'); code.title = 'Clique para editar a cifra'; code.classList.add('edt');
+    function parseCifra(txt) {
+      var nb = cadBarBeats(), bars = String(txt).split('|').map(function (b) { return b.trim(); }).filter(Boolean), out = [], bad = null;
+      if (bars.length === 1 && bars[0].indexOf(' ') < 0 && txt.indexOf('|') < 0) bars = [bars[0]];
+      if (bars.length <= 1 && String(txt).indexOf('|') < 0) bars = String(txt).split(/[\s,;]+/).filter(Boolean);   // sem barras: um acorde por compasso
+      bars.forEach(function (bar) {
+        if (bad) return;
+        var tk = bar.split(/[\s,;]+/).filter(Boolean), n = tk.length, base = Math.floor(nb / n), extra = nb - base * n;
+        if (!n) return;
+        if (base < 1) { bad = 'Muitos acordes em um compasso: ' + bar; return; }
+        tk.forEach(function (t, i) {
+          var d = base + (i < extra ? 1 : 0);
+          if (t === '%') { if (!out.length) { bad = '"%" precisa de um acorde antes'; return; } out[out.length - 1].b += d; return; }
+          var c = window.FrettaAPI && FrettaAPI.parseChord(t); if (!c) { if (!bad) bad = 'Acorde não reconhecido: ' + t; return; }
+          out.push({ pc: c.pc, q: c.q, b: d });
+        });
+      });
+      if (!bad && !out.length) bad = 'Escreva ao menos um acorde';
+      if (!bad && out.length > 64) bad = 'No máximo 64 acordes';
+      return { list: out, err: bad };
+    }
+    function edit() {
+      if (code.querySelector('input')) return;
+      var cur = cadCifra(), inp = document.createElement('input'), msg = document.createElement('small'), wrap = document.createElement('span');
+      inp.type = 'text'; inp.value = cur; inp.spellcheck = false; inp.autocomplete = 'off'; inp.className = 'cif-in'; inp.setAttribute('aria-label', 'Editar a cifra. Separe os compassos com barra vertical.');
+      msg.className = 'cif-err'; msg.setAttribute('role', 'alert'); msg.hidden = true; wrap.className = 'cif-ed'; wrap.appendChild(inp); wrap.appendChild(msg);
+      code.textContent = ''; code.appendChild(wrap); inp.focus(); inp.select();
+      var done = false;
+      function back() { done = true; code.textContent = cadCifra(); code.focus({ preventScroll: true }); }
+      function apply() {
+        var r = parseCifra(inp.value);
+        if (r.err) { inp.setAttribute('aria-invalid', 'true'); msg.textContent = r.err; msg.hidden = false; return false; }
+        done = true; cadHalt(); if (typeof ctbClose === 'function') ctbClose();
+        cadSet(function () { var C = S.cad; C.chords = r.list; C.sel = Math.min(C.sel, C.chords.length - 1); });
+        code.textContent = cadCifra(); code.focus({ preventScroll: true }); return true;
+      }
+      inp.addEventListener('input', function () { inp.removeAttribute('aria-invalid'); msg.hidden = true; });
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); apply(); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); back(); } });
+      inp.addEventListener('blur', function () { if (done) return; if (inp.value.trim() === cur.trim() || !apply()) { if (!done) { /* mantém aberto com erro */ if (inp.value.trim() === cur.trim()) back(); } } });
+    }
+    code.addEventListener('click', edit);
+    code.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target === code) { e.preventDefault(); edit(); } });
+  })();
   $('cad-play').addEventListener('click', function () { cadToggle(false); });
   $('cad-board').addEventListener('click', function (e) {
     if (cdr.just) { cdr.just = false; return; }
@@ -11018,6 +11073,7 @@ if (typeof module !== 'undefined') {
       playChords: function () { if (S.tab !== 'cad') setTab('cad'); if (!Cad.isOn()) cadToggle(false); return Object.assign({ ok: true }, chordsState()); },
       stopChords: function () { if (Cad.isOn()) Cad.stop(); return Object.assign({ ok: true }, chordsState()); },
       chordsState: chordsState,
+      parseChord: parseChord,
       suggestNext: suggestNext,
       describe: describe,
       help: function () { var rows = describe().map(function (t) { return { funcao: t.signature, descricao: t.description, retorno: t.returns }; }); if (console.table) console.table(rows); return rows.length + ' funções. FrettaAPI.describe() traz os argumentos em JSON Schema.'; },
