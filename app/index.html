@@ -999,6 +999,8 @@ body.dr-fs .dr-grid { --lw: 104px; }
 .dr-bar #d-play:hover { background: oklch(0.62 0.15 150); }
 .cad-head #cad-play { background: oklch(0.66 0.15 150); border-color: oklch(0.66 0.15 150); color: #fff; }
 .cad-head #cad-play:hover:not(:disabled) { background: oklch(0.62 0.15 150); border-color: oklch(0.62 0.15 150); }
+#p-play, #m-play, #r-play { background: oklch(0.66 0.15 150); border-color: oklch(0.66 0.15 150); color: #fff; }
+#p-play:hover:not(:disabled), #m-play:hover:not(:disabled), #r-play:hover:not(:disabled) { background: oklch(0.62 0.15 150); border-color: oklch(0.62 0.15 150); }
 .dr-psel { height: 40px; min-width: 0; max-width: 150px; padding: 0 28px 0 12px; border-radius: 10px; border: 1.5px solid color-mix(in oklab, var(--ink) 16%, transparent); background: var(--surf); color: var(--ink); font: inherit; font-size: 13px; }
 @media (max-width: 720px) { .dr-psel { display: none; } }
 .dr-mb[aria-label^="Silenciar"] { color: oklch(0.5 0.18 25); background: color-mix(in oklab, oklch(0.66 0.17 25) 16%, var(--surf)); }
@@ -4828,6 +4830,17 @@ if (typeof module !== 'undefined') {
       if (n >= 3) unlock('s3'); if (n >= 7) unlock('s7');
       save();
     }
+    /* qualquer prática conta o dia na sequência (não só etapas do plano) */
+    function markDay() {
+      var g = st.g, t = dkey(new Date()); if (g.days.indexOf(t) >= 0) return;
+      g.days.push(t); g.days = g.days.slice(-90);
+      var n = streak(); if (n >= 3) unlock('s3'); if (n >= 7) unlock('s7');
+      save();
+    }
+    window.FrettaStudy = { mark: markDay };
+    document.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('#cad-play, #p-play, #m-play, #r-play, #d-play, #e-play, #f-play, #n-play, .mfab')) markDay();
+    }, true);
     function renderG() {
       var box = $('pl-g'); if (!box) return; box.textContent = '';
       var n = streak(), set = {}; st.g.days.forEach(function (x) { set[x] = 1; });
