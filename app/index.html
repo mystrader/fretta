@@ -1669,7 +1669,7 @@ body[data-tab="tun"] .stage { display: none; }
 .cp-c.ez .sh { color: oklch(0.5 .13 150); }
 .cp-c.bad { opacity: .65; }
 .cp-lg { grid-column: 1 / -1; font-size: 13px; color: var(--mute); margin: 0 0 2px; }
-.cp-sug { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.cp-sug { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 10px; }
 .cp-sug .b[aria-pressed="true"] .cr i, .cp-sug .b[aria-pressed="true"] .cr i.ez, .cp-sug .b[aria-pressed="true"] .cr i.ez span { color: inherit; }
 .cp-sug .b { height: auto; align-items: flex-start; gap: 8px; padding: 12px 14px; min-width: 0; border-radius: 14px; }
 .cp-sug .ch { display: flex; align-items: center; gap: 8px; width: 100%; }
@@ -1677,11 +1677,42 @@ body[data-tab="tun"] .stage { display: none; }
 .cp-sug .best { margin-left: auto; font-size: 11.5px; font-weight: 650; padding: 2px 9px; border-radius: 999px; background: color-mix(in oklab, var(--q) 18%, transparent); color: var(--q); }
 .cp-sug .cr { display: flex; flex-wrap: wrap; gap: 6px 4px; }
 .cp-sug .cr i { display: flex; flex-direction: column; align-items: center; gap: 1px; font-style: normal; color: var(--mute); }
-.cp-sug .cr i span { font-size: 13.5px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
+.cp-sug .cr i span { font-size: 15px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
 .cp-sug .cr i.ez { color: var(--ink); }
 .cp-sug .cr i.ez span { color: var(--q); }
-.cp-sug .cr .dg { width: 40px; height: 44px; overflow: visible; fill: none; stroke: currentColor; stroke-width: .8; opacity: .78; }
+.cp-sug .cr { gap: 10px 8px; }
+.cp-sug .cr i.zm { cursor: zoom-in; border-radius: 10px; padding: 2px 3px; transition: background-color .15s; }
+.cp-sug .cr i.zm:hover { background: color-mix(in oklab, currentColor 10%, transparent); }
+.cp-sug .cr .dg { width: 62px; height: 68px; margin: 0; overflow: visible; fill: none; stroke: currentColor; color: inherit; stroke-width: .8; opacity: .85; }
 .cp-sug .cr i.ez .dg { opacity: 1; }
+.cp-sug .b[aria-pressed="true"] .cr .dg { opacity: 1; }
+.cp-lb { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 18px; background: rgba(20, 20, 24, .5); backdrop-filter: blur(3px); animation: cplb .16s ease-out; }
+@keyframes cplb { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cp-lb { animation: none; } }
+.cp-lb-box { width: min(720px, 100%); max-height: min(88vh, 760px); overflow-y: auto; border-radius: 22px; background: var(--surf); color: var(--ink); padding: 20px 22px 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, .28); display: flex; flex-direction: column; gap: 18px; }
+.cp-lb-h { position: sticky; top: -20px; z-index: 1; margin: -20px -22px 0; padding: 16px 22px 8px; background: var(--surf); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cp-lb-t { font-size: 20px; font-weight: 650; letter-spacing: -.015em; }
+.cp-lb-x { appearance: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; border: 1.5px solid rgba(var(--ov), .16); background: transparent; color: var(--ink); cursor: pointer; }
+.cp-lb-x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.cp-lb-x:hover { background: rgba(var(--ov), .06); }
+.cp-lb-x:focus-visible, .cp-lb-box .b:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.cp-lb-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; }
+.cp-lb-c { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 8px 12px; border-radius: 16px; background: rgba(var(--ov), .045); }
+.cp-lb-c.at { background: color-mix(in oklab, var(--q) 13%, var(--surf)); }
+.cp-lb-c .n { font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+.cp-lb-c.ez .n { color: var(--q); }
+.cp-lb-c .nd { height: 120px; display: grid; place-items: center; font-size: 12.5px; color: var(--mute); }
+.cp-lb-c .sd { font-size: 12.5px; color: var(--mute); }
+.cp-lb-c .sd b { font-weight: 600; color: var(--ink); }
+.cp-lb .dg { width: 108px; height: 118px; margin: 0; flex: none; overflow: visible; fill: none; stroke: currentColor; color: var(--ink); stroke-width: .8; }
+.cp-lb .dg .gl { stroke-opacity: .45; }
+.cp-lb .dg .nut { stroke-width: 2; stroke-linecap: round; }
+.cp-lb .dg .dt { fill: currentColor; stroke: none; }
+.cp-lb .dg .op, .cp-lb .dg .mx { stroke-width: 1; stroke-linecap: round; }
+.cp-lb .dg .bf { fill: currentColor; stroke: none; font-size: 7px; font-weight: 600; }
+.cp-lb-f { display: flex; justify-content: flex-end; }
+.cp-lb-f .b { height: 42px; padding: 0 20px; }
+@media (max-width: 520px) { .cp-lb { padding: 10px; align-items: end; } .cp-lb-box { border-radius: 20px; padding: 16px 16px 18px; } .cp-lb-g { grid-template-columns: repeat(2, 1fr); } .cp-lb-f .b { width: 100%; } }
 .cp-sug .dg .gl { stroke-opacity: .45; }
 .cp-sug .dg .nut { stroke-width: 2; stroke-linecap: round; }
 .cp-sug .dg .dt { fill: currentColor; stroke: none; }
@@ -2962,7 +2993,7 @@ html[data-theme="dark"] { --sep: rgba(255, 255, 255, .09); }
     <div class="row"><span class="lbl">Capotraste</span><div class="seg ink" role="group" aria-label="Casa do capotraste" id="g-cpf"></div></div>
     <div class="row"><span class="lbl">Transpor</span><div class="cp-tr"><button type="button" class="b rnd" id="cp-m" aria-label="Meio tom abaixo">−</button><output id="cp-ts">0</output><button type="button" class="b rnd" id="cp-p" aria-label="Meio tom acima">+</button><span class="cp-trn" id="cp-trn"></span></div></div>
     <div class="cp-res" id="cp-res"></div>
-    <div class="row"><span class="lbl">Sugestões</span><div><div class="cp-sug" id="cp-sug"></div><p class="hintline nogrid">Pontuação = acordes com forma aberta fácil (C, A, G, E, D, Am, Em, Dm). Toque numa sugestão para aplicar.</p></div></div>
+    <div class="row"><span class="lbl">Sugestões</span><div><div class="cp-sug" id="cp-sug"></div><p class="hintline nogrid">Pontuação = acordes com forma aberta fácil (C, A, G, E, D, Am, Em, Dm). Toque num acorde para ampliar e numa sugestão para aplicar.</p></div></div>
   </section>
 
   <section class="controls" id="panel-idf" role="tabpanel" aria-labelledby="tab-idf" hidden>
@@ -4475,6 +4506,35 @@ if (typeof module !== 'undefined') {
       });
       return v;
     }
+    function lightbox(k, good, tr, sharp, at) {
+      var prev = document.activeElement, sh2 = tr - k;
+      var ov = hx('div', 'cp-lb', ''), box = hx('div', 'cp-lb-box', ''); ov.appendChild(box);
+      box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', k === 0 ? 'Formas sem capotraste' : 'Formas com capotraste na ' + k + 'ª casa');
+      var hd = hx('div', 'cp-lb-h', ''), tt = hx('div', 'cp-lb-t', k === 0 ? 'Sem capotraste' : 'Capo na ' + k + 'ª casa'), cx = hx('button', 'cp-lb-x', '');
+      cx.type = 'button'; cx.setAttribute('aria-label', 'Fechar'); cx.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>';
+      hd.appendChild(tt); hd.appendChild(cx); box.appendChild(hd);
+      var gr = hx('div', 'cp-lb-g', '');
+      good.forEach(function (c, i) {
+        var shp = shapeOf(((c.pc + sh2) % 12 + 12) % 12, c.sfx), cell = hx('div', 'cp-lb-c' + (easy(c, sh2) ? ' ez' : '') + (i === at ? ' at' : ''), '');
+        cell.appendChild(hx('div', 'n', fmt(c, sh2, sharp)));
+        if (shp) cell.appendChild(diagram(shp)); else cell.appendChild(hx('div', 'nd', 'sem desenho'));
+        var sd = hx('div', 'sd', 'soa '); sd.appendChild(hx('b', '', fmt(c, tr, sharp))); cell.appendChild(sd);
+        gr.appendChild(cell);
+      });
+      box.appendChild(gr);
+      var ft = hx('div', 'cp-lb-f', ''), use = hx('button', 'b prim', C.capo === k ? 'Em uso' : (k === 0 ? 'Usar sem capo' : 'Usar capo na ' + k + 'ª'));
+      use.type = 'button'; if (C.capo === k) use.disabled = true; ft.appendChild(use); box.appendChild(ft);
+      function close() { document.removeEventListener('keydown', key, true); ov.remove(); document.body.style.overflow = ''; if (prev && prev.focus) { try { prev.focus({ preventScroll: true }); } catch (e) { } } }
+      function key(e) {
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
+        else if (e.key === 'Tab') { var f = [cx, use].filter(function (n) { return !n.disabled; }), i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus(); }
+      }
+      cx.addEventListener('click', close);
+      ov.addEventListener('mousedown', function (e) { if (e.target === ov) close(); });
+      use.addEventListener('click', function () { C.capo = k; save(); close(); render(); });
+      document.addEventListener('keydown', key, true);
+      document.body.style.overflow = 'hidden'; document.body.appendChild(ov); (C.capo === k ? cx : use).focus({ preventScroll: true }); box.scrollTop = 0;
+    }
     function ordn(n) { return n === 0 ? 'sem capotraste' : n + 'ª casa'; }
     function render() {
       var P = parse(C.txt), L = P.list, tr = C.tr, res = $('cp-res'), good = L.filter(function (c) { return !c.bad; });
@@ -4502,12 +4562,13 @@ if (typeof module !== 'undefined') {
         var cr = document.createElement('span'); cr.className = 'cr';
         good.forEach(function (c) {
           var x = document.createElement('i'), sh2 = tr - o.k, nme = document.createElement('span'), shp = shapeOf(((c.pc + sh2) % 12 + 12) % 12, c.sfx);
-          if (easy(c, sh2)) x.className = 'ez'; nme.textContent = fmt(c, sh2, sharp); x.appendChild(nme); if (shp) x.appendChild(diagram(shp)); cr.appendChild(x);
+          if (easy(c, sh2)) x.className = 'ez'; nme.textContent = fmt(c, sh2, sharp); x.appendChild(nme); if (shp) { x.appendChild(diagram(shp)); x.classList.add('zm'); } x.addEventListener('click', function (ev) { if (!shp) return; ev.stopPropagation(); lightbox(o.k, good, tr, sharp, x.dataset.i | 0); }); x.dataset.i = String(good.indexOf(c)); cr.appendChild(x);
         });
         b.appendChild(cr);
         var sc = document.createElement('span'); sc.className = 'sc';
         for (var d = 0; d < good.length; d++) { var dt = document.createElement('u'); if (d < o.sc) dt.className = 'on'; sc.appendChild(dt); }
         sc.appendChild(document.createTextNode(o.sc + '/' + good.length + ' fáceis')); b.appendChild(sc);
+        b.setAttribute('aria-keyshortcuts', '+'); b.addEventListener('keydown', function (ev) { if (ev.key === '+' || ev.key === 'z') { ev.preventDefault(); lightbox(o.k, good, tr, sharp, 0); } });
         b.addEventListener('click', function () { C.capo = o.k; save(); render(); }); sg.appendChild(b);
       });
     }
