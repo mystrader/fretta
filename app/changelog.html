@@ -49,7 +49,43 @@ footer { text-align: center; margin-top: 40px; font-size: 13px; color: var(--mut
 </header>
 
 <article>
-  <header><h2>0.12.0</h2><span class="date">16/12/2026</span><span class="pill">Atual</span></header>
+  <header><h2>0.13.0</h2><span class="date">20/12/2026</span><span class="pill">Atual</span></header>
+  <h3>Adicionado</h3>
+  <ul>
+    <li>Capotraste: sugestões com mini diagramas de braço (formas abertas e pestana), legenda das cores, troféu laranja para os mais fáceis e texto curto explicando a seção.</li>
+    <li>Bateria: soar dos pratos (curto, normal, longo), abafar, chimbal meio aberto, sino do ride, flam e rufo.</li>
+    <li>Bateria: humanização em níveis (desligada, leve, média, solta), com variação de afinação a cada batida.</li>
+    <li>Bateria: reverb com tipos Seca, Room, Plate, Hall e Spring, e controle de nível de 0 a 100%.</li>
+    <li>Bateria: força normal, forte ou fantasma em cada slot das subdivisões.</li>
+    <li>Bateria: acorde "só guia" (fantasma), que fica marcado para o baixo seguir sem tocar o acorde.</li>
+    <li>Baixo: escolha de timbre (elétrico, palheta, contrabaixo, fretless e slap) na Bateria e nas Cadências.</li>
+    <li>Cadências: cifra editável (clique, escreva, Enter aplica, Esc cancela) e botão Limpar com confirmação.</li>
+    <li>Cadências: sugestões em abas, com dominantes secundários, menor harmônica e melódica e empréstimo modal, cada uma com a resolução.</li>
+    <li>Cadências: a bateria usa os sons gravados, com fallback sintetizado.</li>
+    <li>Conexão com o Claude (MCP): servidor local opcional e ponte <code>?mcp</code>, com ferramentas para tocar ritmos e acordes, sugerir o próximo acorde e a escala de cada acorde, e controlar som, divisão rítmica, linhas, acorde e baixo da Bateria.</li>
+    <li>Perfil: zona de perigo para apagar planos e progresso, com confirmação.</li>
+  </ul>
+  <h3>Alterado</h3>
+  <ul>
+    <li>Opções em interruptor, azul-escuro desligado e verde ligado, em Metrônomo, Ritmos, Bateria, Notas e Cadências.</li>
+    <li>Opções com muitos itens (suingue, compasso, reverb, humanização) viram combo, para economizar espaço no celular.</li>
+    <li>Cor primária azul-escuro no lugar de preto em botões e seleções ativas, com azul mais claro no modo escuro.</li>
+    <li>Bateria sem o limite de 7 compassos, com teto de 64 e mapa abreviado como no celular.</li>
+    <li>Botões Tocar em verde, no mesmo tom da Bateria.</li>
+    <li>Favoritos com estrela amarela; sequência de dias passa a contar qualquer prática.</li>
+  </ul>
+  <h3>Corrigido</h3>
+  <ul>
+    <li>Seletor de timbre do baixo não deixa mais o texto vazar da janela.</li>
+    <li>Ícones das linhas do painel de opções da Bateria voltaram a aparecer.</li>
+    <li>Contraste no modo escuro: barra de ações da Bateria, selo "novo", aba ativa do menu inferior e item selecionado do Mais.</li>
+    <li>Cadências: barra flutuante do acorde e menu de botão direito não somem mais ao passar o mouse ou rolar.</li>
+    <li>Contraste do card selecionado no Capotraste.</li>
+  </ul>
+</article>
+
+<article>
+  <header><h2>0.12.0</h2><span class="date">16/12/2026</span></header>
   <h3>Adicionado</h3>
   <ul>
     <li>Duplicar e excluir compasso pelo botão direito (ou segurando) na bateria, com limite de 7 compassos.</li>

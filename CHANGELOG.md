@@ -9,6 +9,7 @@ Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem d
 - **App mobile:** braço fixo e em tela cheia, abas com navegação lateral, dicas em cortina, Cadências redesenhadas.
 - **Bateria (#243–#295):** grade editável, 17 estilos, mixer, MIDI, paginação de compassos, acordes e baixo na linha, força e segundo instrumento, compassos 6/8 e 5/4.
 - **Acorde x escala e Dicionário:** desenho de acorde estilo cifra, play sustentado, sugestões de próximo acorde, achador de acordes pelas notas.
+- **0.13.0 (20/12/2026):** Capotraste com mini diagramas, bateria com pratos, humanização, reverb por tipo, acorde só guia e força por subdivisão, timbres de baixo, Cadências com abas de sugestão e cifra editável, MCP para o Claude, interruptores azul-escuro/verde, combos e cor primária azul-escuro.
 - **Ajustes recentes (#296–#300):** duplicar e excluir compasso pelo botão direito, varinha com escalas da harmonia por família, cor complementar no achador de acordes.
 
 ## Commits
