@@ -8148,7 +8148,7 @@ if (typeof module !== 'undefined') {
   function cadDrEnd(t) { auDrums().gain.value = CAD_DV[S.cad.dv].v; cadHit('k', t, 1); cadHit('c', t, 1); }
   function cadDrPreview() {
     try {
-      if (Cad.isOn()) return; ctxOk(); auKill(); midiPanic();
+      if (Cad.isOn()) return; ctxOk(); auKill(); midiPanic(); cadWarm();
       var P = cadPlan(), G = null, n;
       CAD_DR.forEach(function (g) { if (g.id === S.cad.dr) G = g; });
       if (!G) return;
@@ -8551,9 +8551,24 @@ if (typeof module !== 'undefined') {
   function cadSiteOn() { return MIDI.out !== 'fm1' || !MIDI.dev; }
   function cadMidiOn() { return MIDI.out !== 'site' && !!MIDI.dev; }
   function cadNote(m, t, vel, dur, len) { vel *= cadHv; if (cadSiteOn()) pluckSite(m, t, vel, dur); if (cadMidiOn()) midiNote(m, t, vel, len || dur); }
+  /* bateria das Cadências: usa os mesmos sons gravados da aba Bateria; enquanto não carregam (ou se falharem), vale o som sintetizado */
+  var CAD_SMP = { k: ['kick', 'k'], s: ['snare', 's'], r: ['sidestick', 'x'], h: ['hat-closed', 'h'], a: ['hat-open', 'a'], t1: ['tom-high', 't'], t2: ['tom-high', 't'], t3: ['tom-low', 'u'], c: ['crash', 'c'] };
+  function cadWarm() {
+    var G = CAD_DR.filter(function (g) { return g.id === S.cad.dr; })[0]; if (!G) return;
+    Object.keys(G.r).concat(['c', 's', 't2', 't3']).forEach(function (k) { var m = CAD_SMP[k]; if (m) ['-h', '-s'].forEach(function (x) { drFetch(m[0] + x); }); });
+  }
   function cadHit(key, t, v) {
     v *= cadHv;
-    if (cadSiteOn()) DRUM[key](t, v);
+    if (cadSiteOn()) {
+      var m = CAD_SMP[key], soft = v < 0.5, sk = m && m[0] + (soft ? '-s' : '-h'), buf = sk && DRB[sk];
+      if (buf) {
+        if (key === 'h') drChoke(t);
+        var src = actx.createBufferSource(), g = actx.createGain();
+        src.buffer = buf; g.gain.value = (soft ? 0.95 : v) * DRTRIM[m[1]] * 0.96;
+        src.connect(g); g.connect(auDrums()); src.start(t);
+        if (key === 'a') dOpen = { g: g, src: src };
+      } else { if (sk) drFetch(sk); DRUM[key](t, v); }
+    }
     if (cadMidiOn()) {
       var n = MIDI.map[key];
       if (n >= 0 && n < 128) { midiRaw(t, [0x90 | MIDI.dch, n, Math.max(1, Math.min(127, Math.round(v * 118)))]); midiRaw(t + 0.1, [0x80 | MIDI.dch, n, 0]); }
@@ -8733,6 +8748,7 @@ if (typeof module !== 'undefined') {
   });
   function cadToggle(fromSel) {
     if (Cad.isOn()) { Cad.stop(); return; }
+    try { ctxOk(); cadWarm(); } catch (e) { /* sem áudio */ }
     var P0 = cadPlan(); cadFrom = fromSel === true && !cadLp(P0) ? (P0.starts[S.cad.sel] || 0) : 0;
     hearStop(); if (Met.isOn()) Met.stop(); if (Rit.isOn()) Rit.stop(); if (typeof Dru !== 'undefined' && Dru && Dru.isOn()) Dru.stop(); if (BT) BT.stop(); stopProg(); if (MIDI.out !== 'site' && !MIDI.acc) midiEnsure(); midiPanic(); Cad.start();
   }
