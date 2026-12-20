@@ -1132,6 +1132,9 @@ html[data-theme="dark"] .dr-star.on svg { fill: oklch(0.84 0.16 85); stroke: okl
 .dr-box > .dr-pick:not(.pr):not(.pq) { grid-template-columns: 1fr; margin-bottom: 0; }
 .dr-box > .dr-pick.two:not(.pr):not(.pq) { grid-template-columns: 1fr 1fr; }
 .dr-box > .dr-pick.two .b { min-height: 40px; }
+.dr-pick .b { min-width: 0; white-space: normal; overflow-wrap: break-word; line-height: 1.15; padding-block: 6px; }
+.dr-box > .dr-pick.tm:not(.pr):not(.pq) { grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); margin-bottom: 10px; }
+.dr-box > .dr-pick.tm .b { min-height: 44px; padding-inline: 4px; font-size: 13.5px; overflow-wrap: normal; }
 /* janelas: acorde e instrumento */
 .dr-bg { position: fixed; inset: 0; z-index: 90; background: rgba(var(--shd), .28); animation: drIn .2s ease-out; }
 .dr-box { max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; position: fixed; z-index: 91; left: 50%; top: 50%; width: min(340px, calc(100vw - 32px)); padding: 22px 22px 18px; border-radius: 22px; background: var(--surf); box-shadow: 0 24px 60px -20px rgba(var(--shd), .55); transform: translate(-50%, -50%); animation: drPop .2s ease-out; }
@@ -2137,8 +2140,15 @@ html[data-theme="dark"] .cm-st.err { color: oklch(0.78 0.12 25); }
 .sg-l button.b { display: inline-flex; align-items: center; gap: 7px; }
 .sg-l button.b em { font-style: normal; font-size: 11px; font-weight: 500; color: var(--fn); }
 .sg-t b + span, .sg-t .rf { color: var(--fn); font-weight: 500; }
-.sg-l .sg-g { flex: none; align-self: center; padding: 0 2px 0 8px; font-size: 12px; color: var(--muted); }
-.sg-l button.b.sg-more { color: var(--muted); }
+.cad-sug { flex-direction: column; align-items: stretch; gap: 10px; }
+.sg-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.sg-tabs[hidden], .sg-d[hidden] { display: none; }
+.sg-tab { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(var(--ov), .07); color: var(--muted); font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; }
+.sg-tab i { font-style: normal; font-size: 11px; opacity: .7; }
+.sg-tab:hover { color: var(--ink); background: rgba(var(--ov), .12); }
+.sg-tab[aria-selected="true"] { background: var(--ink); color: var(--surf); }
+.sg-tab:focus-visible { outline: 2px solid oklch(0.62 0.17 250); outline-offset: 2px; }
+.sg-d { font-size: 12px; color: var(--muted); }
 .cad-ed { margin-top: 12px; padding: 4px 18px 6px; border-radius: 18px; background: color-mix(in oklab, var(--qc, var(--q)) 6%, rgba(var(--ov), .025)); }
 .cad-edh { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 16px 0 6px; }
 .cad-edh small { display: block; font-size: 12.5px; color: var(--muted); }
@@ -3243,7 +3253,7 @@ html[data-theme="dark"] { --sep: rgba(255, 255, 255, .09); }
       <h2 class="sec-t" id="sec-cfg">Configurações</h2>
       <div class="ctp" role="group" aria-labelledby="sec-cfg"><section class="cc cc-rit" aria-labelledby="cc-rit"><h3 id="cc-rit"><span class="cci"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h2.5l1.5-5 3 10 2-7 1.5 2H17"/></svg></span>Ritmo</h3><div class="seg" role="group" aria-label="Como tocar" id="g-cadsty"></div><div class="ccr"><span class="ccl">Suingue</span><div class="seg" role="group" aria-label="Suingue" id="g-cadsw"></div></div><div class="ccr"><span class="ccl">Humanizar</span><div class="seg" role="group" aria-label="Humanizar tempo e dinâmica" id="g-cadhu"></div></div></section><section class="cc cc-som" aria-labelledby="cc-som"><h3 id="cc-som"><span class="cci"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8v4h3l4 3.5v-11L7 8H4Z"/><path d="M14 7.5a3.6 3.6 0 0 1 0 5M15.8 5.2a6.8 6.8 0 0 1 0 9.6"/></svg></span>Som</h3><div class="ccr"><div class="cbo" id="g-cadinst"><button type="button" class="b cbo-b" id="cbo-b" aria-haspopup="listbox" aria-expanded="false" aria-label="Instrumento"></button><ul class="cbo-l" id="cbo-l" role="listbox" aria-label="Instrumento" hidden></ul></div><button type="button" class="b outchip" id="cad-outchip" aria-haspopup="dialog" aria-controls="out-pop"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-gear"/></svg><span id="cad-outv">Site</span></button></div></section><section class="cc cc-rep" aria-labelledby="cc-rep"><h3 id="cc-rep"><span class="cci"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8V7.5A2.5 2.5 0 0 1 7.500 5H14M12 3l2.500 2L12 7M15 12v.5a2.500 2.500 0 0 1-2.500 2.500H6M8 17l-2.500-2L8 13"/></svg></span>Reprodução</h3><div class="seg" role="group" aria-label="Opções" id="g-cadopt"></div></section><section class="cc cc-bat" aria-labelledby="cc-bat"><h3 id="cc-bat"><span class="cci"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="10" cy="8" rx="6.5" ry="2.4"/><path d="M3.5 8v4.6c0 1.3 2.9 2.4 6.5 2.4s6.5-1.1 6.5-2.4V8M7 14.8l-2 2.2M13 14.8l2 2.2"/></svg></span>Bateria</h3><div class="seg" role="group" aria-label="Bateria" id="g-caddr"></div><div class="ccw off" id="cad-drx"><div class="ccr"><span class="ccl">Volume</span><div class="seg" role="group" aria-label="Volume da bateria" id="g-caddv"></div></div><div class="ccr"><span class="ccl">Viradas</span><div class="seg" role="group" aria-label="Viradas" id="g-caddf"></div></div></div></section><section class="cc cc-bai" aria-labelledby="cc-bai"><h3 id="cc-bai"><span class="cci"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10"/><path d="M6 10l4 4 4-4"/><path d="M4.5 17h11"/></svg></span>Baixo</h3><div class="seg" role="group" aria-label="Linha de baixo" id="g-cadbass"></div></section></div>
     </div>
-    <div class="cad-sug" id="cad-sug" aria-live="polite" hidden><span class="sg-t" id="sg-t"></span><div class="sg-l" id="sg-l"></div></div>
+    <div class="cad-sug" id="cad-sug" aria-live="polite" hidden><span class="sg-t" id="sg-t"></span><div class="sg-tabs" id="sg-tabs" role="tablist" aria-label="Tipo de sugestão"></div><span class="sg-d" id="sg-d"></span><div class="sg-l" id="sg-l"></div></div>
     <div class="cad-ed">
       <div class="cad-edh"><div><small id="cad-sel"></small><strong id="cad-selname"></strong></div><span id="cad-selnotes"></span></div>
       <div class="row"><span class="lbl">Tônica</span><div class="seg ink" role="group" aria-label="Tônica do acorde" id="g-cadr"></div></div>
@@ -8275,7 +8285,8 @@ if (typeof module !== 'undefined') {
       : [it(5, 'm7', 'iv do modo paralelo menor', 'iv'), it(10, '7', 'porta dos fundos, resolve na tônica', 'bVII7', 0, 'maj7'), it(8, 'maj7', 'bVI do modo paralelo', 'bVI'), it(3, 'maj7', 'bIII do modo paralelo', 'bIII'), it(2, 'm7b5', 'iiø do modo paralelo', 'iiø'), it(1, 'maj7', 'napolitano', 'bII', 7, '7')]);
     return groups;
   }
-  var cadSugMore = false; try { cadSugMore = localStorage.getItem('fretta_cadsug') === '1'; } catch (e) { /* ok */ }
+  var cadSugTab = 'Diatônico'; try { cadSugTab = localStorage.getItem('fretta_cadsugtab') || cadSugTab; } catch (e) { /* ok */ }
+  var CAD_SG_D = { 'Diatônico': 'Acordes que já fazem parte do tom.', 'Dominantes secundários': 'Dominantes que puxam para outro grau do tom, como o V do V.', 'Menor harmônica': 'Acordes que vêm da escala menor harmônica.', 'Menor melódica': 'Acordes que vêm da escala menor melódica.', 'Empréstimo modal': 'Acordes emprestados do modo paralelo, como o iv numa música maior.' };
   function cadSugUI() {
     var C = S.cad, cur = C.chords[C.sel], box = $('cad-sug'); if (!cur) { box.hidden = true; return; }
     var rc = cadResolve(cur);
@@ -8292,17 +8303,20 @@ if (typeof module !== 'undefined') {
       });
       return b;
     }
-    gs.forEach(function (g, gi) {
-      if (gi > 0 && !cadSugMore) return;
-      if (gi > 0) { var cap = document.createElement('span'); cap.className = 'sg-g'; cap.textContent = g.cap; l.appendChild(cap); }
-      g.items.forEach(function (n) { l.appendChild(chip(n)); });
+    var tabs = $('sg-tabs'), dsc = $('sg-d'), cur2 = null;
+    gs.forEach(function (g) { if (g.cap === cadSugTab) cur2 = g; });
+    if (!cur2) cur2 = gs[0];
+    tabs.textContent = '';
+    gs.forEach(function (g) {
+      var t = document.createElement('button'); t.type = 'button'; t.className = 'sg-tab'; t.setAttribute('role', 'tab');
+      t.setAttribute('aria-selected', String(g === cur2)); t.title = CAD_SG_D[g.cap] || '';
+      t.innerHTML = g.cap + '<i>' + g.items.length + '</i>';
+      t.addEventListener('click', function () { cadSugTab = g.cap; try { localStorage.setItem('fretta_cadsugtab', g.cap); } catch (e) { /* ok */ } cadSugUI(); });
+      tabs.appendChild(t);
     });
-    if (gs.length > 1) {
-      var mb = document.createElement('button'); mb.type = 'button'; mb.className = 'b sg-more'; mb.textContent = cadSugMore ? 'Menos' : 'Mais opções';
-      mb.setAttribute('aria-expanded', String(cadSugMore)); mb.title = 'Dominantes secundários, menor harmônica e melódica, empréstimo modal';
-      mb.addEventListener('click', function () { cadSugMore = !cadSugMore; try { localStorage.setItem('fretta_cadsug', cadSugMore ? '1' : '0'); } catch (e) { /* ok */ } cadSugUI(); });
-      l.appendChild(mb);
-    }
+    tabs.hidden = gs.length < 2;
+    dsc.textContent = CAD_SG_D[cur2.cap] || ''; dsc.hidden = !dsc.textContent;
+    cur2.items.forEach(function (n) { l.appendChild(chip(n)); });
     box.hidden = false;
   }
   /* função harmônica do acorde no tom: tônica, subdominante, dominante (ou nenhuma) */
@@ -10638,10 +10652,10 @@ if (typeof module !== 'undefined') {
       m.addEventListener('click', function () { S.dr.mute.bs = !S.dr.mute.bs; st(); drMixLbl(); drSave(); });
       so.addEventListener('click', function () { S.dr.solo.bs = !S.dr.solo.bs; st(); drMixLbl(); });
       r2.appendChild(hx('span', 'lbl', 'Estado')); r2.appendChild(m); r2.appendChild(so); bx.appendChild(r2); st();
-      var tg = hx('div', 'dr-pick two'), th = hx('h4', 'dr-sub', 'Timbre');
+      var tg = hx('div', 'dr-pick tm'), th = hx('h4', 'dr-sub', 'Timbre');
       function bmk() { tg.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.v === S.dr.bi)); }); }
       BS_INSTS.forEach(function (I) {
-        var b = hx('button', 'b', I.text); b.type = 'button'; b.dataset.v = I.id;
+        var b = hx('button', 'b', I.short); b.type = 'button'; b.dataset.v = I.id; b.title = I.text; b.setAttribute('aria-label', I.text);
         b.addEventListener('click', function () {
           S.dr.bi = I.id; drSave(); sampWarm(I.id); bmk();
           var lb = document.querySelector('.dr-bl .v'); if (lb) lb.textContent = I.short;
@@ -12351,8 +12365,11 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   .cad-sheet.open .cad-sh-body { overflow-y: auto; overscroll-behavior: contain; }
   .cad-ed { margin: 0; padding: 0; background: none; border-radius: 0; }
   .cad-ed .cad-edh { padding: 0 0 8px; }
-  .cad-ed .cad-sug { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .cad-ed .cad-sug::-webkit-scrollbar { display: none; }
+  .cad-ed .cad-sug { overflow: visible; }
+  .cad-ed .sg-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .cad-ed .sg-tabs::-webkit-scrollbar, .cad-ed .sg-l::-webkit-scrollbar { display: none; }
+  .cad-ed .sg-tab { flex: none; min-height: 40px; }
+  .cad-ed .sg-l { overflow-x: auto; scrollbar-width: none; }
   .cad-ed .sg-t { display: none; }
   .cad-ed .sg-l { flex-wrap: nowrap; }
   .cad-ed .sg-l button.b { flex: none; min-height: 44px; }
