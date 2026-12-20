@@ -1669,7 +1669,50 @@ body[data-tab="tun"] .stage { display: none; }
 .cp-c.ez .sh { color: oklch(0.5 .13 150); }
 .cp-c.bad { opacity: .65; }
 .cp-lg { grid-column: 1 / -1; font-size: 13px; color: var(--mute); margin: 0 0 2px; }
-.cp-sug { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 10px; }
+.cp-sug { display: flex !important; flex-direction: column; gap: 12px; }
+.cp-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.cp-opt { appearance: none; display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 8px 0 14px; border-radius: 999px; border: 1.5px solid rgba(var(--ov), .14); background: var(--surf); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; letter-spacing: -.005em; cursor: pointer; transition: background-color .15s, border-color .15s; }
+.cp-opt:hover { background: rgba(var(--ov), .05); }
+.cp-opt:focus-visible, .cp-tile:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.cp-opt .tr { display: grid; place-items: center; width: 22px; height: 22px; margin-left: -6px; border-radius: 50%; background: oklch(0.94 0.08 90); color: oklch(0.5 0.14 70); }
+.cp-opt .tr svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.cp-opt .sc2 { font-size: 12.5px; font-weight: 650; padding: 3px 9px; border-radius: 999px; background: rgba(var(--ov), .07); color: var(--mute); }
+.cp-opt.full .sc2 { background: oklch(0.93 0.07 150); color: oklch(0.4 0.12 150); }
+.cp-opt.mid .sc2 { background: oklch(0.94 0.07 85); color: oklch(0.45 0.11 70); }
+.cp-opt[aria-pressed="true"] { background: color-mix(in oklab, var(--q) 12%, var(--surf)); border-color: var(--q); color: var(--ink); }
+.cp-panel { border-radius: 18px; background: rgba(var(--ov), .035); padding: 14px; }
+.cp-row { display: flex; gap: 12px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.cp-tile { appearance: none; flex: none; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 112px; padding: 12px 8px 10px; border-radius: 16px; border: 1.5px solid transparent; background: oklch(0.96 0.03 var(--h)); color: oklch(0.4 0.14 var(--h)); font: inherit; cursor: zoom-in; transition: transform .15s, border-color .15s; }
+.cp-tile:hover { border-color: oklch(0.75 0.1 var(--h)); transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .cp-tile { transition: none; } .cp-tile:hover { transform: none; } }
+.cp-tile .n { font-size: 22px; font-weight: 650; letter-spacing: -.02em; line-height: 1.1; }
+.cp-tile .dg { width: 78px; height: 85px; margin: 0; overflow: visible; fill: none; stroke: currentColor; stroke-width: .8; color: inherit; }
+.cp-tile .dg .gl { stroke-opacity: .4; }
+.cp-tile .dg .nut { stroke-width: 2; stroke-linecap: round; }
+.cp-tile .dg .dt { fill: oklch(0.52 0.17 var(--h)); stroke: none; }
+.cp-tile .dg .op, .cp-tile .dg .mx { stroke-width: 1; stroke-linecap: round; }
+.cp-tile .dg .bf { fill: currentColor; stroke: none; font-size: 7px; font-weight: 600; }
+.cp-tile .nd { height: 85px; display: grid; place-items: center; font-size: 12px; opacity: .7; }
+.cp-tile .tgx { font-size: 11.5px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: rgba(255, 255, 255, .62); opacity: .95; }
+.cp-tile:not(.ez) .tgx { background: transparent; opacity: .65; font-weight: 500; }
+html[data-theme="dark"] .cp-opt { border-color: rgba(var(--ov), .22); }
+html[data-theme="dark"] .cp-opt .tr { background: oklch(0.4 0.08 85); color: oklch(0.9 0.13 88); }
+html[data-theme="dark"] .cp-opt.full .sc2 { background: oklch(0.38 0.08 150); color: oklch(0.9 0.12 150); }
+html[data-theme="dark"] .cp-opt.mid .sc2 { background: oklch(0.4 0.08 85); color: oklch(0.9 0.1 88); }
+html[data-theme="dark"] .cp-tile { background: oklch(0.32 0.05 var(--h)); color: oklch(0.9 0.08 var(--h)); }
+html[data-theme="dark"] .cp-tile:hover { border-color: oklch(0.6 0.12 var(--h)); }
+html[data-theme="dark"] .cp-tile .dg .dt { fill: oklch(0.84 0.13 var(--h)); }
+html[data-theme="dark"] .cp-tile .tgx { background: rgba(0, 0, 0, .28); }
+.cp-lb-c { background: oklch(0.96 0.03 var(--h, 250)); color: oklch(0.4 0.14 var(--h, 250)); }
+.cp-lb-c.ez .n, .cp-lb-c .n { color: inherit; }
+.cp-lb .cp-lb-c .dg { color: inherit; }
+.cp-lb .cp-lb-c .dg .dt { fill: oklch(0.52 0.17 var(--h)); }
+.cp-lb-c.at { outline: 2px solid oklch(0.62 0.16 var(--h, 250)); outline-offset: -2px; background: oklch(0.96 0.03 var(--h, 250)); }
+.cp-lb-c .sd b { color: inherit; }
+html[data-theme="dark"] .cp-lb-c { background: oklch(0.32 0.05 var(--h, 250)); color: oklch(0.9 0.08 var(--h, 250)); }
+html[data-theme="dark"] .cp-lb .cp-lb-c .dg .dt { fill: oklch(0.84 0.13 var(--h)); }
+html[data-theme="dark"] .cp-lb-c.at { background: oklch(0.32 0.05 var(--h, 250)); }
+.cp-sug.old { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 10px; }
 .cp-sug .b[aria-pressed="true"] .cr i, .cp-sug .b[aria-pressed="true"] .cr i.ez, .cp-sug .b[aria-pressed="true"] .cr i.ez span { color: inherit; }
 .cp-sug .b { height: auto; align-items: flex-start; gap: 8px; padding: 12px 14px; min-width: 0; border-radius: 14px; }
 .cp-sug .ch { display: flex; align-items: center; gap: 8px; width: 100%; }
@@ -2993,7 +3036,7 @@ html[data-theme="dark"] { --sep: rgba(255, 255, 255, .09); }
     <div class="row"><span class="lbl">Capotraste</span><div class="seg ink" role="group" aria-label="Casa do capotraste" id="g-cpf"></div></div>
     <div class="row"><span class="lbl">Transpor</span><div class="cp-tr"><button type="button" class="b rnd" id="cp-m" aria-label="Meio tom abaixo">−</button><output id="cp-ts">0</output><button type="button" class="b rnd" id="cp-p" aria-label="Meio tom acima">+</button><span class="cp-trn" id="cp-trn"></span></div></div>
     <div class="cp-res" id="cp-res"></div>
-    <div class="row"><span class="lbl">Sugestões</span><div><div class="cp-sug" id="cp-sug"></div><p class="hintline nogrid">Pontuação = acordes com forma aberta fácil (C, A, G, E, D, Am, Em, Dm). Toque num acorde para ampliar e numa sugestão para aplicar.</p></div></div>
+    <div class="row"><span class="lbl">Sugestões</span><div><div class="cp-sug" id="cp-sug"></div><p class="hintline nogrid">Pontuação = acordes com forma aberta fácil (C, A, G, E, D, Am, Em, Dm). Escolha a posição do capo acima e toque num acorde para ampliar.</p></div></div>
   </section>
 
   <section class="controls" id="panel-idf" role="tabpanel" aria-labelledby="tab-idf" hidden>
@@ -4515,7 +4558,7 @@ if (typeof module !== 'undefined') {
       hd.appendChild(tt); hd.appendChild(cx); box.appendChild(hd);
       var gr = hx('div', 'cp-lb-g', '');
       good.forEach(function (c, i) {
-        var shp = shapeOf(((c.pc + sh2) % 12 + 12) % 12, c.sfx), cell = hx('div', 'cp-lb-c' + (easy(c, sh2) ? ' ez' : '') + (i === at ? ' at' : ''), '');
+        var shp = shapeOf(((c.pc + sh2) % 12 + 12) % 12, c.sfx), cell = hx('div', 'cp-lb-c' + (easy(c, sh2) ? ' ez' : '') + (i === at ? ' at' : ''), ''); var qh = qcls(c.sfx), HU = { '': 250, m: 300, '7': 55, m7: 335, maj7: 185 }; cell.style.setProperty('--h', qh !== null && HU.hasOwnProperty(qh) ? HU[qh] : 150);
         cell.appendChild(hx('div', 'n', fmt(c, sh2, sharp)));
         if (shp) cell.appendChild(diagram(shp)); else cell.appendChild(hx('div', 'nd', 'sem desenho'));
         var sd = hx('div', 'sd', 'soa '); sd.appendChild(hx('b', '', fmt(c, tr, sharp))); cell.appendChild(sd);
@@ -4551,26 +4594,34 @@ if (typeof module !== 'undefined') {
       });
       var sg = $('cp-sug'); sg.textContent = '';
       var opts = []; for (var k = 0; k <= 9; k++) opts.push({ k: k, sc: score(good, tr - k) });
-      opts.sort(function (a, b) { return b.sc - a.sc || a.k - b.k; });
-      opts.slice(0, 4).forEach(function (o, oi) {
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'b'; b.dataset.id = String(o.k);
-        b.setAttribute('aria-pressed', String(o.k === C.capo));
-        var h = document.createElement('span'); h.className = 'ch';
-        var t = document.createElement('span'); t.className = 't'; t.textContent = o.k === 0 ? 'Sem capo' : 'Capo na ' + o.k + 'ª'; h.appendChild(t);
-        if (oi === 0) { var bt = document.createElement('span'); bt.className = 'best'; bt.textContent = 'melhor'; h.appendChild(bt); }
-        b.appendChild(h);
-        var cr = document.createElement('span'); cr.className = 'cr';
-        good.forEach(function (c) {
-          var x = document.createElement('i'), sh2 = tr - o.k, nme = document.createElement('span'), shp = shapeOf(((c.pc + sh2) % 12 + 12) % 12, c.sfx);
-          if (easy(c, sh2)) x.className = 'ez'; nme.textContent = fmt(c, sh2, sharp); x.appendChild(nme); if (shp) { x.appendChild(diagram(shp)); x.classList.add('zm'); } x.addEventListener('click', function (ev) { if (!shp) return; ev.stopPropagation(); lightbox(o.k, good, tr, sharp, x.dataset.i | 0); }); x.dataset.i = String(good.indexOf(c)); cr.appendChild(x);
-        });
-        b.appendChild(cr);
-        var sc = document.createElement('span'); sc.className = 'sc';
-        for (var d = 0; d < good.length; d++) { var dt = document.createElement('u'); if (d < o.sc) dt.className = 'on'; sc.appendChild(dt); }
-        sc.appendChild(document.createTextNode(o.sc + '/' + good.length + ' fáceis')); b.appendChild(sc);
-        b.setAttribute('aria-keyshortcuts', '+'); b.addEventListener('keydown', function (ev) { if (ev.key === '+' || ev.key === 'z') { ev.preventDefault(); lightbox(o.k, good, tr, sharp, 0); } });
-        b.addEventListener('click', function () { C.capo = o.k; save(); render(); }); sg.appendChild(b);
+      var ranked = opts.slice().sort(function (a, b) { return b.sc - a.sc || a.k - b.k; }), top = ranked.slice(0, 4), bestK = top[0].k;
+      var TROPHY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2h6v4a3 3 0 0 1-6 0zM5 3.5H2.8c0 2 .9 3 2.4 3.2M11 3.5h2.2c0 2-.9 3-2.4 3.2M8 9v2.6M5.6 14h4.8M6.4 11.6h3.2"/></svg>';
+      var bar = hx('div', 'cp-opts', ''); bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Escolher posição do capotraste');
+      if (top.every(function (o) { return o.k !== C.capo; })) top.push(opts[C.capo]);
+      top.forEach(function (o) {
+        var b2 = document.createElement('button'); b2.type = 'button'; b2.className = 'cp-opt' + (o.sc === good.length ? ' full' : o.sc >= good.length * 0.6 ? ' mid' : ' low');
+        b2.setAttribute('aria-pressed', String(o.k === C.capo)); b2.dataset.id = String(o.k);
+        var lab = o.k === 0 ? 'Sem capo' : 'Capo ' + o.k + 'ª';
+        b2.innerHTML = (o.k === bestK ? '<span class="tr" title="Melhor opção">' + TROPHY + '</span>' : '') + '<span class="l">' + lab + '</span><span class="sc2">' + o.sc + '/' + good.length + '</span>';
+        if (o.k === bestK) b2.setAttribute('aria-label', lab + ', melhor opção, ' + o.sc + ' de ' + good.length + ' fáceis'); else b2.setAttribute('aria-label', lab + ', ' + o.sc + ' de ' + good.length + ' fáceis');
+        b2.addEventListener('click', function () { C.capo = o.k; save(); render(); });
+        bar.appendChild(b2);
       });
+      sg.appendChild(bar);
+      var cur = opts[C.capo], sh3 = tr - C.capo, pn = hx('div', 'cp-panel', ''), row = hx('div', 'cp-row', '');
+      var HUE = { '': 250, m: 300, '7': 55, m7: 335, maj7: 185 };
+      good.forEach(function (c, i) {
+        var shp = shapeOf(((c.pc + sh3) % 12 + 12) % 12, c.sfx), q = qcls(c.sfx), ez = easy(c, sh3);
+        var t = document.createElement('button'); t.type = 'button'; t.className = 'cp-tile' + (ez ? ' ez' : ''); t.style.setProperty('--h', q !== null && HUE.hasOwnProperty(q) ? HUE[q] : 150);
+        t.setAttribute('aria-label', fmt(c, sh3, sharp) + ', ampliar'); 
+        t.appendChild(hx('span', 'n', fmt(c, sh3, sharp)));
+        if (shp) t.appendChild(diagram(shp)); else t.appendChild(hx('span', 'nd', 'sem desenho'));
+        t.appendChild(hx('span', 'tgx', ez ? 'fácil' : shp && shp.bar ? 'pestana' : 'mais difícil'));
+        t.addEventListener('click', function () { lightbox(C.capo, good, tr, sharp, i); });
+        row.appendChild(t);
+      });
+      pn.appendChild(row); sg.appendChild(pn);
+      void cur;
     }
     var items = []; for (var i = 0; i <= 9; i++) items.push({ id: i, text: i === 0 ? 'Sem' : String(i) });
     buildSeg('g-cpf', items, function (id) { C.capo = +id; save(); render(); });
