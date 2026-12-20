@@ -235,7 +235,7 @@
    "properties": {},
    "required": []
   },
-  "returns": "{chords, meter, bpm, style, drums, bass, loop, playing}",
+  "returns": "{chords, spoken, meter, bpm, style, drums, bass, loop, playing}",
   "signature": "chordsState()"
  },
  {
@@ -274,8 +274,31 @@
    },
    "required": []
   },
-  "returns": "[{group, chords:[{chord, degree, why, resolvesTo?}]}]",
+  "returns": "[{group, chords:[{chord, spoken, degree, why, resolvesTo?, resolvesToSpoken?}]}]",
   "signature": "suggestNext(index)"
+ },
+ {
+  "name": "suggestScale",
+  "description": "Qual escala tocar sobre cada acorde da progressão, escolhida pelo papel do acorde (ii de um ii-V, V que resolve em menor, IV, tônica...). Traz as notas, as notas-guia (3ª e 7ª), as tensões, as notas a evitar, o porquê e escalas alternativas. O tom vem do setChords (key, padrão 0 = Dó); informe key para analisar em outro tom.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "index": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "posição do acorde (padrão: todos os acordes da progressão)"
+    },
+    "key": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 11,
+     "description": "tônica do tom, 0 = Dó, 2 = Ré, 7 = Sol... (padrão: a do setChords)"
+    }
+   },
+   "required": []
+  },
+  "returns": "{ok, key, mode, chords:[{index, chord, spoken, degree, recommended:{id, name, root, notes, why, how, guideTones, tensions, avoid}, alternatives:[{id, name, notes, how}]}]}",
+  "signature": "suggestScale(index, key)"
  },
  {
   "name": "describe",

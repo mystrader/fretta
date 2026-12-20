@@ -11109,9 +11109,11 @@ if (typeof module !== 'undefined') {
       q = QMAP.hasOwnProperty(sf) ? QMAP[sf] : QMAP.hasOwnProperty(sf.toLowerCase()) ? QMAP[sf.toLowerCase()] : QUALITY_BY_ID[sf] ? sf : null;
       return q && QUALITY_BY_ID[q] ? { pc: ((pc % 12) + 12) % 12, q: q } : null;
     }
+    /* nome falado do acorde: "Sol com sétima", "Ré menor com sétima" */
+    function spoken(c) { var q = QUALITY_BY_ID[c.q]; return ptName(ROOT_BY_PC[c.pc].sym) + (q && q.pt ? ' ' + q.pt : ''); }
     function chordsState() {
       var C = S.cad;
-      return { chords: C.chords.map(function (c) { return ROOT_BY_PC[c.pc].sym + QUALITY_BY_ID[c.q].sfx + ':' + c.b; }), meter: C.meter, bpm: C.bpm, style: C.sty, drums: C.dr, bass: C.bass, loop: C.loop, playing: !!Cad.isOn() };
+      return { chords: C.chords.map(function (c) { return ROOT_BY_PC[c.pc].sym + QUALITY_BY_ID[c.q].sfx + ':' + c.b; }), spoken: C.chords.map(spoken), meter: C.meter, bpm: C.bpm, style: C.sty, drums: C.dr, bass: C.bass, loop: C.loop, playing: !!Cad.isOn() };
     }
     /* espelha a progressão nas linhas de Acordes e Baixo da Bateria (batidas do compasso da Bateria; as batidas de bateria não mudam) */
     function batFromCad(list, bassCad) {
@@ -11146,10 +11148,11 @@ if (typeof module !== 'undefined') {
         { name: 'setChordsBpm', description: 'Andamento das Cadências.', inputSchema: obj({ bpm: { type: 'number', minimum: 40, maximum: 200 } }, ['bpm']), returns: 'estado das Cadências' },
         { name: 'playChords', description: 'Abre a aba Cadências e toca.', inputSchema: none, returns: 'estado das Cadências' },
         { name: 'stopChords', description: 'Para as Cadências.', inputSchema: none, returns: 'estado das Cadências' },
-        { name: 'chordsState', description: 'Estado atual das Cadências.', inputSchema: none, returns: '{chords, meter, bpm, style, drums, bass, loop, playing}' },
+        { name: 'chordsState', description: 'Estado atual das Cadências.', inputSchema: none, returns: '{chords, spoken, meter, bpm, style, drums, bass, loop, playing}' },
         { name: 'chordDrums', description: 'Bateria de acompanhamento disponível no compasso atual das Cadências.', inputSchema: none, returns: '[{id, name}]' },
         { name: 'batChords', description: 'Acordes e baixo espelhados na grade da Bateria.', inputSchema: none, returns: '{bars, meter, chords, bass}' },
-        { name: 'suggestNext', description: 'Acordes que costumam vir depois de um acorde da sequência, em grupos (diatônico, dominantes secundários, menor harmônica, menor melódica, empréstimo modal), com a resolução de cada um.', inputSchema: obj({ index: { type: 'integer', minimum: 0, description: 'posição do acorde (padrão: o selecionado)' } }), returns: '[{group, chords:[{chord, degree, why, resolvesTo?}]}]' },
+        { name: 'suggestNext', description: 'Acordes que costumam vir depois de um acorde da sequência, em grupos (diatônico, dominantes secundários, menor harmônica, menor melódica, empréstimo modal), com a resolução de cada um.', inputSchema: obj({ index: { type: 'integer', minimum: 0, description: 'posição do acorde (padrão: o selecionado)' } }), returns: '[{group, chords:[{chord, spoken, degree, why, resolvesTo?, resolvesToSpoken?}]}]' },
+        { name: 'suggestScale', description: 'Qual escala tocar sobre cada acorde da progressão, escolhida pelo papel do acorde (ii de um ii-V, V que resolve em menor, IV, tônica...). Traz as notas, as notas-guia (3ª e 7ª), as tensões, as notas a evitar, o porquê e escalas alternativas. O tom vem do setChords (key, padrão 0 = Dó); informe key para analisar em outro tom.', inputSchema: obj({ index: { type: 'integer', minimum: 0, description: 'posição do acorde (padrão: todos os acordes da progressão)' }, key: { type: 'integer', minimum: 0, maximum: 11, description: 'tônica do tom, 0 = Dó, 2 = Ré, 7 = Sol... (padrão: a do setChords)' } }), returns: '{ok, key, mode, chords:[{index, chord, spoken, degree, recommended:{id, name, root, notes, why, how, guideTones, tensions, avoid}, alternatives:[{id, name, notes, how}]}]}' },
         { name: 'describe', description: 'Este catálogo. Com um nome, devolve só aquela função.', inputSchema: obj({ name: { type: 'string' } }), returns: 'lista de funções' },
         { name: 'help', description: 'Mostra o catálogo em tabela no console.', inputSchema: none, returns: 'nada (imprime)' }
       ];
@@ -11160,8 +11163,71 @@ if (typeof module !== 'undefined') {
       var C = S.cad, ix = i === undefined || i === null ? C.sel : +i, c = C.chords[ix];
       if (!c) return { ok: false, error: 'posição inválida: ' + i };
       return cadNextGroups(c).map(function (g) {
-        return { group: g.cap, chords: g.items.map(function (n) { var r = cadResolve(n), o = { chord: cadSym(n), degree: n.rn || cadRoman(n), why: n.why }; if (r) o.resolvesTo = cadSym(r); return o; }) };
+        return { group: g.cap, chords: g.items.map(function (n) { var r = cadResolve(n), o = { chord: cadSym(n), spoken: spoken(n), degree: n.rn || cadRoman(n), why: n.why }; if (r) { o.resolvesTo = cadSym(r); o.resolvesToSpoken = spoken(r); } return o; }) };
       });
+    }
+    /* qual escala tocar sobre cada acorde: a escolha vem do papel do acorde na sequência (ii de um ii–V, V que resolve em menor, IV, tônica...) */
+    var SC_FALL = { maj: 'maj7', min: 'm7', sus2: 'maj7', add9: 'maj7', maj9: 'maj7', m9: 'm7', '9': '7', '13': '7', sus4: '7sus4', dim: 'm7b5', aug: '7#5' };
+    var PT_LBL = { '2': '2ª', '3': '3ª maior', 'b3': '3ª menor', '4': '4ª', '5': '5ª', 'b5': '5ª diminuta', '#5': '5ª aumentada', '6': '6ª', '7': '7ª maior', 'b7': '7ª menor', 'bb7': '7ª diminuta', 'b9': '9ª menor', '9': '9ª', '#9': '9ª aumentada', '11': '11ª', '#11': '11ª aumentada', 'b13': '13ª menor', '13': '13ª' };
+    function scaleFor(c, ix, minorKey) {
+      var C = S.cad, K = C.key, q = c.q, kd = cadKind(q), lk = CHORD_SCALES[q] ? q : (SC_FALL[q] || (kd === 'dom' ? '7' : kd === 'min' ? 'm7' : 'maj7')), info = CHORD_SCALES[lk];
+      var d = ((c.pc - K) % 12 + 12) % 12, nx = C.chords[ix + 1] || (C.loop ? C.chords[0] : null);
+      var down5 = !!nx && nx.pc === (c.pc + 5) % 12, nk = nx ? cadKind(nx.q) : '';
+      var pick = info.list[0].s, ctx = info.fn ? info.fn.charAt(0).toUpperCase() + info.fn.slice(1) + '.' : '', res, rk, toMin;
+      if (lk === '7' || lk === '7b9') {
+        res = down5 ? nx : cadResolve(c); rk = res ? cadKind(res.q) : ''; toMin = rk === 'min' || rk === 'hdim';
+        if (lk === '7' && d === 0 && !down5) { pick = 'mix'; ctx = 'Dominante sobre a tônica (som de blues): o mixolídio é a base; a pentatônica menor e o blues dão o tempero.'; }
+        else if (res) {
+          var how = (down5 ? 'Resolve em ' : 'Costuma resolver em ') + spoken(res);
+          if (toMin) { pick = 'phrdom'; ctx = how + ': o frígio dominante traz b9 e b13, as cores do tom menor.'; }
+          else if (lk === '7b9') { pick = 'hw'; ctx = how + ': a diminuta semitom-tom tem a b9 e a #9 do acorde.'; }
+          else { pick = 'mix'; ctx = how + ': o mixolídio mantém as notas do tom, com 9 e 13 disponíveis.'; }
+        }
+      } else if (lk === '7sus4') { pick = 'mix'; ctx = 'Dominante suspenso, sem terça no acorde: o mixolídio funciona porque a 11 deixa de ser nota a evitar.'; }
+      else if (lk === 'm7') {
+        if (down5 && nk === 'dom') { pick = 'dor'; ctx = 'ii de um ii–V (segue ' + spoken(nx) + '): o dórico tem a 6ª natural e prepara o dominante.'; }
+        else if (d === 9 && !minorKey) { pick = 'nat'; ctx = 'vi grau: o eólio usa as notas do próprio tom maior.'; }
+        else if (d === 4 && !minorKey) { pick = 'phr'; ctx = 'iii grau: o frígio dá a cor escura, com as notas do tom maior.'; }
+        else if (d === 0 && minorKey) { pick = 'dor'; ctx = 'i menor: o dórico é a escolha do jazz, com a 6ª natural; o eólio soa mais escuro.'; }
+        else if (d === 2) { pick = 'dor'; ctx = 'ii grau: o dórico usa as notas do tom maior.'; }
+        else { pick = 'dor'; ctx = 'Menor fora do campo (empréstimo ou passagem): o dórico é a escolha mais segura.'; }
+      } else if (lk === 'm6') { pick = 'dor'; ctx = 'Menor com sexta: o dórico já tem a 6ª natural.'; }
+      else if (lk === 'm7b5') {
+        if (down5 && nk === 'dom') { pick = 'locn2'; ctx = 'iiø de um ii–V menor (segue ' + spoken(nx) + '): o lócrio #2 mantém a 9 natural, sem a b9 do lócrio puro.'; }
+        else if (d === 11 && !minorKey) { pick = 'loc'; ctx = 'viiø do tom maior: o lócrio usa as notas do próprio tom.'; }
+        else { pick = 'locn2'; ctx = 'Meio-diminuto: o lócrio #2 é o mais usado no jazz, com a 9 natural.'; }
+      } else if (lk === 'maj7' || lk === '6') {
+        if (q === 'maj' && d === 7) { pick = minorKey ? 'phrdom' : 'mix'; ctx = minorKey ? 'V no tom menor: o frígio dominante traz a b9 e a b13 da menor harmônica.' : 'V grau: o mixolídio usa as notas do tom maior.'; }
+        else if (minorKey && (d === 3 || d === 10)) { pick = 'maj'; ctx = (d === 3 ? 'bIII' : 'bVII') + ' do tom menor: o jônio usa as notas do próprio tom.'; }
+        else if (d === 5) { pick = 'lyd'; ctx = 'IV grau: o lídio, com #11 que não bate com a terça, é o som natural do IV maior.'; }
+        else if (d === 0) { pick = 'maj'; ctx = 'Tônica: o jônio. A 4ª (11ª) bate com a terça, então passe por ela sem parar.'; }
+        else { pick = 'lyd'; ctx = 'Maior fora do campo (empréstimo ou cromático): o lídio evita o choque da 4ª com a terça.'; }
+      }
+      if (!SCALE_BY_ID[pick]) pick = info.list[0].s;
+      var entry = info.list.filter(function (x) { return x.s === pick; })[0], sc = SCALE_BY_ID[pick], rootSym = ROOT_BY_PC[c.pc].sym;
+      var an = analyzeChordScale(c.pc, q, pick, entry ? entry.rule : sc.semis.length === 7);
+      var nm = function (r) { return ptName(spell(rootSym, r.semis, r.deg)); };
+      var names = function (id) { return scaleNotes(SCALE_BY_ID[id], rootSym).map(function (n) { return ptName(n.name); }); };
+      return {
+        index: ix, chord: cadSym(c), spoken: spoken(c), degree: cadRoman(c),
+        recommended: {
+          id: pick, name: sc.name, root: ptName(rootSym), notes: names(pick), why: ctx, how: entry ? entry.use : '',
+          guideTones: an.rows.filter(function (r) { return r.kind === 'chord' && /^(b?3|b*7|6)$/.test(r.label); }).map(function (r) { return { note: nm(r), label: r.label, role: PT_LBL[r.label] || r.label }; }),
+          tensions: an.rows.filter(function (r) { return r.kind === 'tension'; }).map(function (r) { return { note: nm(r), label: r.label, role: PT_LBL[r.label] || r.label }; }),
+          avoid: an.rows.filter(function (r) { return r.kind === 'avoid'; }).map(function (r) { return { note: nm(r), label: r.label, role: PT_LBL[r.label] || r.label, why: 'Fica meio tom acima da ' + r.avoidFrom + ' do acorde: passe por ela, sem parar.' }; })
+        },
+        alternatives: info.list.filter(function (x) { return x.s !== pick && SCALE_BY_ID[x.s]; }).slice(0, 4).map(function (x) { return { id: x.s, name: SCALE_BY_ID[x.s].name, notes: names(x.s), how: x.use }; })
+      };
+    }
+    function suggestScale(index, keyArg) {
+      var C = S.cad, k0 = C.key, only = index === undefined || index === null || index === '' ? null : +index, out = [], kk;
+      if (only !== null && !C.chords[only]) return { ok: false, error: 'posição inválida: ' + index };
+      if (keyArg !== undefined && keyArg !== null && keyArg !== '') { kk = +keyArg; if (!(kk >= 0 && kk < 12)) return { ok: false, error: 'key deve ir de 0 a 11 (0 = Dó)' }; C.key = kk | 0; }
+      try {
+        var minorKey = cadMode() === 'min';
+        C.chords.forEach(function (c, ix) { if (only === null || ix === only) out.push(scaleFor(c, ix, minorKey)); });
+        return { ok: true, key: ptName(ROOT_BY_PC[C.key].sym), mode: minorKey ? 'menor' : 'maior', chords: out };
+      } finally { C.key = k0; }
     }
     function state() { var pr = DPRE_BY[S.dr.pre]; return { style: S.dr.pre, name: pr ? pr.n : '', bpm: S.m.bpm, playing: !!Dru.isOn(), meter: S.dr.m, bars: S.dr.bars }; }
     return {
@@ -11207,6 +11273,7 @@ if (typeof module !== 'undefined') {
       chordsState: chordsState,
       parseChord: parseChord,
       suggestNext: suggestNext,
+      suggestScale: suggestScale,
       describe: describe,
       help: function () { var rows = describe().map(function (t) { return { funcao: t.signature, descricao: t.description, retorno: t.returns }; }); if (console.table) console.table(rows); return rows.length + ' funções. FrettaAPI.describe() traz os argumentos em JSON Schema.'; },
       batChords: function () { return { bars: S.dr.bars, meter: S.dr.m, chords: Object.assign({}, S.dr.chords), bass: Object.assign({}, S.dr.bass) }; },
