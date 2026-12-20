@@ -6,6 +6,8 @@ Deixa uma IA (Claude, MCP Inspector…) controlar o Fretta aberto no navegador.
 cliente MCP ──stdio──▶ server.mjs ──WebSocket (127.0.0.1:8787)──▶ página do Fretta (?mcp)
 ```
 
+Vários clientes ao mesmo tempo (Inspector, Claude Code, Claude Desktop, Cowork) funcionam: o primeiro servidor vira o *hub* (dono da porta e da conexão com a página) e os demais se ligam a ele como *relés*. Se o hub fechar, um relé assume.
+
 O servidor só aceita conexões da própria máquina e de origens conhecidas (GitHub Pages, localhost, file).
 
 ## Usar
