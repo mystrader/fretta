@@ -10224,7 +10224,7 @@ if (typeof module !== 'undefined') {
   function drSubToggle(c, q) {
     var id = c.dataset.l, k0 = +c.dataset.k, p = (drSubGet(id, k0) || '').split('');
     if (!p.length || q >= p.length) return;
-    p[q] = p[q] === '.' ? 'x' : '.';
+    p[q] = DNEXT[p[q]] || 'x'; /* . → normal → forte → fantasma → vazio */
     if (!/[xXo]/.test(p.join(''))) { drSubClear(id, k0); return; }
     var r = drRow(id).split(''); r[k0] = /[xXo]/.test(p[0]) ? p[0] : 'x'; S.dr.rows[id] = r.join('');
     drSubSet(id, k0, p.join('')); drSubRefresh(id, k0);
