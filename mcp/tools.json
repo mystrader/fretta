@@ -1,318 +1,562 @@
 [
- {
-  "name": "styles",
-  "description": "Lista os padrões de bateria.",
-  "inputSchema": {
-   "type": "object",
-   "properties": {},
-   "required": []
+  {
+    "name": "styles",
+    "description": "Lista os padrões de bateria.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "returns": "[{id, name, group, bpm, meter}]",
+    "signature": "styles()"
   },
-  "returns": "[{id, name, group, bpm, meter}]",
-  "signature": "styles()"
- },
- {
-  "name": "setStyle",
-  "description": "Escolhe o padrão da Bateria (id ou nome, com ou sem acento). Se estiver parada, ajusta o andamento do padrão.",
-  "inputSchema": {
-   "type": "object",
-   "properties": {
-    "style": {
-     "type": "string",
-     "description": "id ou nome, ex.: 'bossa', 'Samba'",
-     "examples": [
-      "swing",
-      "swingb",
-      "rock8",
-      "rock16",
-      "popd"
-     ]
-    }
-   },
-   "required": [
-    "style"
-   ]
-  },
-  "returns": "{ok, style, name, bpm, playing, meter, bars}",
-  "signature": "setStyle(style)"
- },
- {
-  "name": "setBpm",
-  "description": "Andamento da Bateria.",
-  "inputSchema": {
-   "type": "object",
-   "properties": {
-    "bpm": {
-     "type": "number",
-     "minimum": 30,
-     "maximum": 240
-    }
-   },
-   "required": [
-    "bpm"
-   ]
-  },
-  "returns": "estado da Bateria",
-  "signature": "setBpm(bpm)"
- },
- {
-  "name": "play",
-  "description": "Abre a aba Bateria e toca.",
-  "inputSchema": {
-   "type": "object",
-   "properties": {},
-   "required": []
-  },
-  "returns": "estado da Bateria",
-  "signature": "play()"
- },
- {
-  "name": "stop",
-  "description": "Para a Bateria.",
-  "inputSchema": {
-   "type": "object",
-   "properties": {},
-   "required": []
-  },
-  "returns": "estado da Bateria",
-  "signature": "stop()"
- },
- {
-  "name": "state",
-  "description": "Estado atual da Bateria.",
-  "inputSchema": {
-   "type": "object",
-   "properties": {},
-   "required": []
-  },
-  "returns": "{style, name, bpm, playing, meter, bars}",
-  "signature": "state()"
- },
- {
-  "name": "setChords",
-  "description": "Define a progressão nas Cadências e espelha acordes e baixo na Bateria.",
-  "inputSchema": {
-   "type": "object",
-   "properties": {
-    "chords": {
-     "oneOf": [
-      {
-       "type": "string",
-       "description": "cifras separadas por espaço, ex.: 'Dm7 G7 Cmaj7'"
-      },
-      {
-       "type": "array",
-       "items": {
-        "oneOf": [
-         {
+  {
+    "name": "setStyle",
+    "description": "Escolhe o padrão da Bateria (id ou nome, com ou sem acento). Se estiver parada, ajusta o andamento do padrão.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "style": {
           "type": "string",
-          "description": "'Dm7' ou 'Dm7:2' (2 tempos)"
-         },
-         {
+          "description": "id ou nome, ex.: 'bossa', 'Samba'",
+          "examples": [
+            "swing",
+            "swingb",
+            "rock8",
+            "rock16",
+            "popd"
+          ]
+        }
+      },
+      "required": [
+        "style"
+      ]
+    },
+    "returns": "{ok, style, name, bpm, playing, meter, bars}",
+    "signature": "setStyle(style)"
+  },
+  {
+    "name": "setBpm",
+    "description": "Andamento da Bateria.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "bpm": {
+          "type": "number",
+          "minimum": 30,
+          "maximum": 240
+        }
+      },
+      "required": [
+        "bpm"
+      ]
+    },
+    "returns": "estado da Bateria",
+    "signature": "setBpm(bpm)"
+  },
+  {
+    "name": "play",
+    "description": "Abre a aba Bateria e toca.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "returns": "estado da Bateria",
+    "signature": "play()"
+  },
+  {
+    "name": "stop",
+    "description": "Para a Bateria.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "returns": "estado da Bateria",
+    "signature": "stop()"
+  },
+  {
+    "name": "state",
+    "description": "Estado atual da Bateria.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "returns": "{style, name, bpm, playing, meter, bars}",
+    "signature": "state()"
+  },
+  {
+    "name": "setChords",
+    "description": "Define a progressão nas Cadências e espelha acordes e baixo na Bateria.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "chords": {
+          "oneOf": [
+            {
+              "type": "string",
+              "description": "cifras separadas por espaço, ex.: 'Dm7 G7 Cmaj7'"
+            },
+            {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "description": "'Dm7' ou 'Dm7:2' (2 tempos)"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "chord": {
+                        "type": "string"
+                      },
+                      "beats": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 64
+                      }
+                    },
+                    "required": [
+                      "chord"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "description": "de 1 a 64 acordes; cada um dura 1 compasso, salvo se informar os tempos"
+        },
+        "options": {
           "type": "object",
           "properties": {
-           "chord": {
-            "type": "string"
-           },
-           "beats": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 64
-           }
+            "bpm": {
+              "type": "number",
+              "minimum": 40,
+              "maximum": 200
+            },
+            "meter": {
+              "type": "string",
+              "enum": [
+                "2/4",
+                "3/4",
+                "4/4",
+                "6/8"
+              ]
+            },
+            "key": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 11,
+              "description": "tônica (0 = C)"
+            },
+            "style": {
+              "type": "string",
+              "enum": [
+                "hold",
+                "beat",
+                "arp"
+              ]
+            },
+            "bass": {
+              "type": "string",
+              "enum": [
+                "off",
+                "root",
+                "rf"
+              ]
+            },
+            "drums": {
+              "type": "string",
+              "description": "'off' ou um id de chordDrums()"
+            },
+            "loop": {
+              "type": "boolean"
+            }
           },
-          "required": [
-           "chord"
+          "required": []
+        }
+      },
+      "required": [
+        "chords"
+      ]
+    },
+    "returns": "{ok, chords, meter, bpm, style, drums, bass, loop, playing, aviso?} ou {ok:false, error}",
+    "signature": "setChords(chords, options)"
+  },
+  {
+    "name": "setChordsBpm",
+    "description": "Andamento das Cadências.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "bpm": {
+          "type": "number",
+          "minimum": 40,
+          "maximum": 200
+        }
+      },
+      "required": [
+        "bpm"
+      ]
+    },
+    "returns": "estado das Cadências",
+    "signature": "setChordsBpm(bpm)"
+  },
+  {
+    "name": "playChords",
+    "description": "Abre a aba Cadências e toca.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "returns": "estado das Cadências",
+    "signature": "playChords()"
+  },
+  {
+    "name": "stopChords",
+    "description": "Para as Cadências.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "returns": "estado das Cadências",
+    "signature": "stopChords()"
+  },
+  {
+    "name": "chordsState",
+    "description": "Estado atual das Cadências.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "returns": "{chords, spoken, meter, bpm, style, drums, bass, loop, playing}",
+    "signature": "chordsState()"
+  },
+  {
+    "name": "chordDrums",
+    "description": "Bateria de acompanhamento disponível no compasso atual das Cadências.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "returns": "[{id, name}]",
+    "signature": "chordDrums()"
+  },
+  {
+    "name": "batChords",
+    "description": "Acordes e baixo espelhados na grade da Bateria.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "returns": "{bars, meter, chords, bass}",
+    "signature": "batChords()"
+  },
+  {
+    "name": "suggestNext",
+    "description": "Acordes que costumam vir depois de um acorde da sequência, em grupos (diatônico, dominantes secundários, menor harmônica, menor melódica, empréstimo modal), com a resolução de cada um.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "posição do acorde (padrão: o selecionado)"
+        }
+      },
+      "required": []
+    },
+    "returns": "[{group, chords:[{chord, spoken, degree, why, resolvesTo?, resolvesToSpoken?}]}]",
+    "signature": "suggestNext(index)"
+  },
+  {
+    "name": "suggestScale",
+    "description": "Qual escala tocar sobre cada acorde da progressão, escolhida pelo papel do acorde (ii de um ii-V, V que resolve em menor, IV, tônica...). Traz as notas, as notas-guia (3ª e 7ª), as tensões, as notas a evitar, o porquê e escalas alternativas. O tom vem do setChords (key, padrão 0 = Dó); informe key para analisar em outro tom.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "posição do acorde (padrão: todos os acordes da progressão)"
+        },
+        "key": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 11,
+          "description": "tônica do tom, 0 = Dó, 2 = Ré, 7 = Sol... (padrão: a do setChords)"
+        }
+      },
+      "required": []
+    },
+    "returns": "{ok, key, mode, chords:[{index, chord, spoken, degree, recommended:{id, name, root, notes, why, how, guideTones, tensions, avoid}, alternatives:[{id, name, notes, how}]}]}",
+    "signature": "suggestScale(index, key)"
+  },
+  {
+    "name": "setSound",
+    "description": "Som da Bateria, todos os campos opcionais: reverb (seca, room, plate, hall, spring), nível do reverb de 0 a 100, timbre do baixo, humanização (desligado, leve, media, solta) e quanto os pratos soam (curto, normal, longo).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "reverb": {
+          "type": "string",
+          "enum": [
+            "seca",
+            "room",
+            "plate",
+            "hall",
+            "spring"
           ]
-         }
-        ]
-       }
-      }
-     ],
-     "description": "de 1 a 64 acordes; cada um dura 1 compasso, salvo se informar os tempos"
+        },
+        "reverbLevel": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "quantidade de reverb (50 = padrão)"
+        },
+        "bassTimbre": {
+          "type": "string",
+          "enum": [
+            "elétrico",
+            "palheta",
+            "contrabaixo",
+            "fretless",
+            "slap"
+          ],
+          "description": "eletrico (dedos), palheta, contrabaixo, fretless ou slap"
+        },
+        "humanize": {
+          "type": "string",
+          "enum": [
+            "desligado",
+            "leve",
+            "media",
+            "solta"
+          ]
+        },
+        "ring": {
+          "type": "string",
+          "enum": [
+            "curto",
+            "normal",
+            "longo"
+          ],
+          "description": "quanto pratos e chimbal aberto soam"
+        }
+      },
+      "required": []
     },
-    "options": {
-     "type": "object",
-     "properties": {
-      "bpm": {
-       "type": "number",
-       "minimum": 40,
-       "maximum": 200
+    "returns": "{ok, reverb, reverbLevel, bassTimbre, humanize, ring}",
+    "signature": "setSound(reverb, reverbLevel, bassTimbre, humanize, ring)"
+  },
+  {
+    "name": "setDivision",
+    "description": "Divisão rítmica de um tempo de uma peça: semínima (1), colcheias (2), tercina (3), semicolcheias (4), quintina (5) ou sextina (6). Opcionalmente já define a força de cada nota com pattern (. pausa, x normal, X acento, o fantasma).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "piece": {
+          "type": "string",
+          "enum": [
+            "c",
+            "rd",
+            "rb",
+            "h",
+            "hm",
+            "a",
+            "p",
+            "t",
+            "u",
+            "s",
+            "fl",
+            "ru",
+            "x",
+            "k"
+          ],
+          "description": "peça (ver gridState): k bumbo, s caixa, h chimbal, rd condução, c prato de ataque..."
+        },
+        "bar": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "compasso (padrão 1)"
+        },
+        "beat": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "tempo dentro do compasso (1 = primeiro)"
+        },
+        "figure": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6
+            },
+            {
+              "type": "string",
+              "enum": [
+                "semínima",
+                "colcheias",
+                "tercina",
+                "semicolcheias",
+                "quintina",
+                "sextina"
+              ]
+            }
+          ]
+        },
+        "pattern": {
+          "type": "string",
+          "description": "uma letra por nota da figura, ex.: 'xxXxxo' numa sextina"
+        }
       },
-      "meter": {
-       "type": "string",
-       "enum": [
-        "2/4",
-        "3/4",
-        "4/4",
-        "6/8"
-       ]
-      },
-      "key": {
-       "type": "integer",
-       "minimum": 0,
-       "maximum": 11,
-       "description": "tônica (0 = C)"
-      },
-      "style": {
-       "type": "string",
-       "enum": [
-        "hold",
+      "required": [
+        "piece",
         "beat",
-        "arp"
-       ]
-      },
-      "bass": {
-       "type": "string",
-       "enum": [
-        "off",
-        "root",
-        "rf"
-       ]
-      },
-      "drums": {
-       "type": "string",
-       "description": "'off' ou um id de chordDrums()"
-      },
-      "loop": {
-       "type": "boolean"
-      }
-     },
-     "required": []
-    }
-   },
-   "required": [
-    "chords"
-   ]
-  },
-  "returns": "{ok, chords, meter, bpm, style, drums, bass, loop, playing, aviso?} ou {ok:false, error}",
-  "signature": "setChords(chords, options)"
- },
- {
-  "name": "setChordsBpm",
-  "description": "Andamento das Cadências.",
-  "inputSchema": {
-   "type": "object",
-   "properties": {
-    "bpm": {
-     "type": "number",
-     "minimum": 40,
-     "maximum": 200
-    }
-   },
-   "required": [
-    "bpm"
-   ]
-  },
-  "returns": "estado das Cadências",
-  "signature": "setChordsBpm(bpm)"
- },
- {
-  "name": "playChords",
-  "description": "Abre a aba Cadências e toca.",
-  "inputSchema": {
-   "type": "object",
-   "properties": {},
-   "required": []
-  },
-  "returns": "estado das Cadências",
-  "signature": "playChords()"
- },
- {
-  "name": "stopChords",
-  "description": "Para as Cadências.",
-  "inputSchema": {
-   "type": "object",
-   "properties": {},
-   "required": []
-  },
-  "returns": "estado das Cadências",
-  "signature": "stopChords()"
- },
- {
-  "name": "chordsState",
-  "description": "Estado atual das Cadências.",
-  "inputSchema": {
-   "type": "object",
-   "properties": {},
-   "required": []
-  },
-  "returns": "{chords, spoken, meter, bpm, style, drums, bass, loop, playing}",
-  "signature": "chordsState()"
- },
- {
-  "name": "chordDrums",
-  "description": "Bateria de acompanhamento disponível no compasso atual das Cadências.",
-  "inputSchema": {
-   "type": "object",
-   "properties": {},
-   "required": []
-  },
-  "returns": "[{id, name}]",
-  "signature": "chordDrums()"
- },
- {
-  "name": "batChords",
-  "description": "Acordes e baixo espelhados na grade da Bateria.",
-  "inputSchema": {
-   "type": "object",
-   "properties": {},
-   "required": []
-  },
-  "returns": "{bars, meter, chords, bass}",
-  "signature": "batChords()"
- },
- {
-  "name": "suggestNext",
-  "description": "Acordes que costumam vir depois de um acorde da sequência, em grupos (diatônico, dominantes secundários, menor harmônica, menor melódica, empréstimo modal), com a resolução de cada um.",
-  "inputSchema": {
-   "type": "object",
-   "properties": {
-    "index": {
-     "type": "integer",
-     "minimum": 0,
-     "description": "posição do acorde (padrão: o selecionado)"
-    }
-   },
-   "required": []
-  },
-  "returns": "[{group, chords:[{chord, spoken, degree, why, resolvesTo?, resolvesToSpoken?}]}]",
-  "signature": "suggestNext(index)"
- },
- {
-  "name": "suggestScale",
-  "description": "Qual escala tocar sobre cada acorde da progressão, escolhida pelo papel do acorde (ii de um ii-V, V que resolve em menor, IV, tônica...). Traz as notas, as notas-guia (3ª e 7ª), as tensões, as notas a evitar, o porquê e escalas alternativas. O tom vem do setChords (key, padrão 0 = Dó); informe key para analisar em outro tom.",
-  "inputSchema": {
-   "type": "object",
-   "properties": {
-    "index": {
-     "type": "integer",
-     "minimum": 0,
-     "description": "posição do acorde (padrão: todos os acordes da progressão)"
+        "figure"
+      ]
     },
-    "key": {
-     "type": "integer",
-     "minimum": 0,
-     "maximum": 11,
-     "description": "tônica do tom, 0 = Dó, 2 = Ré, 7 = Sol... (padrão: a do setChords)"
-    }
-   },
-   "required": []
+    "returns": "{ok, piece, name, bar, beat, figure, pattern}",
+    "signature": "setDivision(piece, bar, beat, figure, pattern)"
   },
-  "returns": "{ok, key, mode, chords:[{index, chord, spoken, degree, recommended:{id, name, root, notes, why, how, guideTones, tensions, avoid}, alternatives:[{id, name, notes, how}]}]}",
-  "signature": "suggestScale(index, key)"
- },
- {
-  "name": "describe",
-  "description": "Este catálogo. Com um nome, devolve só aquela função.",
-  "inputSchema": {
-   "type": "object",
-   "properties": {
-    "name": {
-     "type": "string"
-    }
-   },
-   "required": []
+  {
+    "name": "setRow",
+    "description": "Padrão inteiro de uma peça da Bateria: . pausa, x normal, X acento, o fantasma. Informe as casas de um compasso (repete nos demais) ou de todos. Também ajusta volume, mudo e solo da peça.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "piece": {
+          "type": "string",
+          "description": "id ou nome da peça (ver gridState)"
+        },
+        "pattern": {
+          "type": "string",
+          "description": "ex.: 'x.x.x.x.' em casas de colcheia"
+        },
+        "volume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "mute": {
+          "type": "boolean"
+        },
+        "solo": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "piece"
+      ]
+    },
+    "returns": "{ok, piece, pattern, volume, mute, solo}",
+    "signature": "setRow(piece, pattern, volume, mute, solo)"
   },
-  "returns": "lista de funções",
-  "signature": "describe(name)"
- }
+  {
+    "name": "setBatChord",
+    "description": "Acorde numa casa da linha de acordes da Bateria (chord vazio apaga). Com ghost: true o acorde fica só como guia: o baixo o segue, mas ele não toca.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "bar": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "step": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "casa dentro do compasso (1 = primeira)"
+        },
+        "chord": {
+          "type": "string",
+          "description": "ex.: 'Dm7'; vazio apaga"
+        },
+        "ghost": {
+          "type": "boolean",
+          "description": "só guia do baixo, sem tocar"
+        },
+        "force": {
+          "type": "string",
+          "enum": [
+            "leve",
+            "normal",
+            "forte"
+          ]
+        }
+      },
+      "required": [
+        "step"
+      ]
+    },
+    "returns": "gridState",
+    "signature": "setBatChord(bar, step, chord, ghost, force)"
+  },
+  {
+    "name": "setBatBass",
+    "description": "Notas do baixo numa casa da Bateria, relativas ao acorde vigente: R tônica, 3, 5, 7 e 8 oitava, juntas (ex.: 'R5'). Vazio apaga.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "bar": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "step": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "notes": {
+          "type": "string",
+          "description": "ex.: 'R', 'R5', '3'; vazio apaga"
+        },
+        "force": {
+          "type": "string",
+          "enum": [
+            "leve",
+            "normal",
+            "forte"
+          ]
+        }
+      },
+      "required": [
+        "step"
+      ]
+    },
+    "returns": "gridState",
+    "signature": "setBatBass(bar, step, notes, force)"
+  },
+  {
+    "name": "gridState",
+    "description": "Grade da Bateria: peças com batidas, subdivisões (tercina, sextina...), acordes (com ghost), baixo e o som atual. Use para ler antes de editar.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "returns": "{bars, meter, stepsPerBar, stepsPerBeat, rows, subdivisions, chords, bass, sound}",
+    "signature": "gridState()"
+  },
+  {
+    "name": "describe",
+    "description": "Este catálogo. Com um nome, devolve só aquela função.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": []
+    },
+    "returns": "lista de funções",
+    "signature": "describe(name)"
+  }
 ]

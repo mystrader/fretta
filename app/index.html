@@ -10280,14 +10280,14 @@ if (typeof module !== 'undefined') {
     for (i = 0; i < sp; i++) if (dCell[id] && dCell[id][k0 + i]) dCell[id][k0 + i].dataset.v = DVAL[r.charAt(k0 + i)] || '0';
     drSubPaint(id, k0); D.pre = ''; drSync(); drSave(); drSrc();
   }
-  function drSubFig(id, k0, n) {
+  function drSubFig(id, k0, n, quiet) {
     var D = S.dr, sp = DM[D.m].sp, r = drRow(id).split(''), prev = r[k0] !== '.' ? r[k0] : 'x', i;
     for (i = 0; i < sp; i++) r[k0 + i] = '.';
     drSubSet(id, k0, null);
     if (sp % n === 0) { var st = sp / n; for (i = 0; i < n; i++) r[k0 + i * st] = i === 0 ? prev : 'x'; }
     else { r[k0] = prev; drSubSet(id, k0, prev + new Array(n).join('x')); }
     D.rows[id] = r.join(''); drSubRefresh(id, k0);
-    if (!Dru.isOn()) {
+    if (!quiet && !Dru.isOn()) {
       var L = DRL.filter(function (x) { return x.id === id; })[0]; if (!L) return;
       try { ctxOk(); auDrums().gain.value = 0.9; var t0 = actx.currentTime + 0.02, span = 60 / S.m.bpm, p = drSubGet(id, k0);
         if (p) drSubPlay(L, p, t0, span, 0.9); else for (i = 0; i < sp; i++) { var ch = D.rows[id].charAt(k0 + i); if (ch !== '.') drHit(L, ch, t0 + i * span / sp, 0.9); } } catch (e) { /* sem áudio */ }
@@ -11327,6 +11327,12 @@ if (typeof module !== 'undefined') {
         { name: 'batChords', description: 'Acordes e baixo espelhados na grade da Bateria.', inputSchema: none, returns: '{bars, meter, chords, bass}' },
         { name: 'suggestNext', description: 'Acordes que costumam vir depois de um acorde da sequência, em grupos (diatônico, dominantes secundários, menor harmônica, menor melódica, empréstimo modal), com a resolução de cada um.', inputSchema: obj({ index: { type: 'integer', minimum: 0, description: 'posição do acorde (padrão: o selecionado)' } }), returns: '[{group, chords:[{chord, spoken, degree, why, resolvesTo?, resolvesToSpoken?}]}]' },
         { name: 'suggestScale', description: 'Qual escala tocar sobre cada acorde da progressão, escolhida pelo papel do acorde (ii de um ii-V, V que resolve em menor, IV, tônica...). Traz as notas, as notas-guia (3ª e 7ª), as tensões, as notas a evitar, o porquê e escalas alternativas. O tom vem do setChords (key, padrão 0 = Dó); informe key para analisar em outro tom.', inputSchema: obj({ index: { type: 'integer', minimum: 0, description: 'posição do acorde (padrão: todos os acordes da progressão)' }, key: { type: 'integer', minimum: 0, maximum: 11, description: 'tônica do tom, 0 = Dó, 2 = Ré, 7 = Sol... (padrão: a do setChords)' } }), returns: '{ok, key, mode, chords:[{index, chord, spoken, degree, recommended:{id, name, root, notes, why, how, guideTones, tensions, avoid}, alternatives:[{id, name, notes, how}]}]}' },
+        { name: 'setSound', description: 'Som da Bateria, todos os campos opcionais: reverb (seca, room, plate, hall, spring), nível do reverb de 0 a 100, timbre do baixo, humanização (desligado, leve, media, solta) e quanto os pratos soam (curto, normal, longo).', inputSchema: obj({ reverb: { type: 'string', enum: ['seca', 'room', 'plate', 'hall', 'spring'] }, reverbLevel: { type: 'number', minimum: 0, maximum: 100, description: 'quantidade de reverb (50 = padrão)' }, bassTimbre: { type: 'string', enum: BS_INSTS.map(function (I) { return I.short.toLowerCase(); }), description: 'eletrico (dedos), palheta, contrabaixo, fretless ou slap' }, humanize: { type: 'string', enum: ['desligado', 'leve', 'media', 'solta'] }, ring: { type: 'string', enum: ['curto', 'normal', 'longo'], description: 'quanto pratos e chimbal aberto soam' } }), returns: '{ok, reverb, reverbLevel, bassTimbre, humanize, ring}' },
+        { name: 'setDivision', description: 'Divisão rítmica de um tempo de uma peça: semínima (1), colcheias (2), tercina (3), semicolcheias (4), quintina (5) ou sextina (6). Opcionalmente já define a força de cada nota com pattern (. pausa, x normal, X acento, o fantasma).', inputSchema: obj({ piece: { type: 'string', enum: DRL.filter(function (L) { return !L.fx; }).map(function (L) { return L.id; }), description: 'peça (ver gridState): k bumbo, s caixa, h chimbal, rd condução, c prato de ataque...' }, bar: { type: 'integer', minimum: 1, description: 'compasso (padrão 1)' }, beat: { type: 'integer', minimum: 1, description: 'tempo dentro do compasso (1 = primeiro)' }, figure: { oneOf: [{ type: 'integer', minimum: 1, maximum: 6 }, { type: 'string', enum: DFIG.map(function (f) { return f.l.toLowerCase(); }) }] }, pattern: { type: 'string', description: "uma letra por nota da figura, ex.: 'xxXxxo' numa sextina" } }, ['piece', 'beat', 'figure']), returns: '{ok, piece, name, bar, beat, figure, pattern}' },
+        { name: 'setRow', description: 'Padrão inteiro de uma peça da Bateria: . pausa, x normal, X acento, o fantasma. Informe as casas de um compasso (repete nos demais) ou de todos. Também ajusta volume, mudo e solo da peça.', inputSchema: obj({ piece: { type: 'string', description: 'id ou nome da peça (ver gridState)' }, pattern: { type: 'string', description: "ex.: 'x.x.x.x.' em casas de colcheia" }, volume: { type: 'number', minimum: 0, maximum: 100 }, mute: { type: 'boolean' }, solo: { type: 'boolean' } }, ['piece']), returns: '{ok, piece, pattern, volume, mute, solo}' },
+        { name: 'setBatChord', description: "Acorde numa casa da linha de acordes da Bateria (chord vazio apaga). Com ghost: true o acorde fica só como guia: o baixo o segue, mas ele não toca.", inputSchema: obj({ bar: { type: 'integer', minimum: 1 }, step: { type: 'integer', minimum: 1, description: 'casa dentro do compasso (1 = primeira)' }, chord: { type: 'string', description: "ex.: 'Dm7'; vazio apaga" }, ghost: { type: 'boolean', description: 'só guia do baixo, sem tocar' }, force: { type: 'string', enum: ['leve', 'normal', 'forte'] } }, ['step']), returns: 'gridState' },
+        { name: 'setBatBass', description: "Notas do baixo numa casa da Bateria, relativas ao acorde vigente: R tônica, 3, 5, 7 e 8 oitava, juntas (ex.: 'R5'). Vazio apaga.", inputSchema: obj({ bar: { type: 'integer', minimum: 1 }, step: { type: 'integer', minimum: 1 }, notes: { type: 'string', description: "ex.: 'R', 'R5', '3'; vazio apaga" }, force: { type: 'string', enum: ['leve', 'normal', 'forte'] } }, ['step']), returns: 'gridState' },
+        { name: 'gridState', description: 'Grade da Bateria: peças com batidas, subdivisões (tercina, sextina...), acordes (com ghost), baixo e o som atual. Use para ler antes de editar.', inputSchema: none, returns: '{bars, meter, stepsPerBar, stepsPerBeat, rows, subdivisions, chords, bass, sound}' },
         { name: 'describe', description: 'Este catálogo. Com um nome, devolve só aquela função.', inputSchema: obj({ name: { type: 'string' } }), returns: 'lista de funções' },
         { name: 'help', description: 'Mostra o catálogo em tabela no console.', inputSchema: none, returns: 'nada (imprime)' }
       ];
@@ -11403,7 +11409,90 @@ if (typeof module !== 'undefined') {
         return { ok: true, key: ptName(ROOT_BY_PC[C.key].sym), mode: minorKey ? 'menor' : 'maior', chords: out };
       } finally { C.key = k0; }
     }
-    function state() { var pr = DPRE_BY[S.dr.pre]; return { style: S.dr.pre, name: pr ? pr.n : '', bpm: S.m.bpm, playing: !!Dru.isOn(), meter: S.dr.m, bars: S.dr.bars }; }
+    function soundState() { var D = S.dr; return { reverb: D.room === 'n' ? 'seca' : D.room, reverbLevel: Math.round(D.rv * 100), bassTimbre: bsInst(D.bi).short, humanize: ['desligado', 'leve', 'media', 'solta'][D.hl | 0], ring: { s: 'curto', n: 'normal', l: 'longo' }[D.ring] }; }
+    function state() { var pr = DPRE_BY[S.dr.pre]; return { style: S.dr.pre, name: pr ? pr.n : '', bpm: S.m.bpm, playing: !!Dru.isOn(), meter: S.dr.m, bars: S.dr.bars, sound: soundState() }; }
+    function setSound(o) {
+      o = o || {}; var D = S.dr, bad = [], v, m, k;
+      if (o.reverb != null) { m = { seca: 'n', off: 'n', none: 'n', nenhum: 'n', room: 'room', sala: 'room', plate: 'plate', placa: 'plate', hall: 'hall', salao: 'hall', spring: 'spring', mola: 'spring' }[norm(o.reverb)]; if (m) D.room = m; else bad.push('reverb'); }
+      if (o.reverbLevel != null) { v = Number(o.reverbLevel); if (v >= 0 && v <= 100) D.rv = v / 100; else bad.push('reverbLevel'); }
+      if (o.bassTimbre != null) { k = norm(o.bassTimbre); m = BS_INSTS.filter(function (I) { return norm(I.id) === k || norm(I.short) === k || norm(I.text).indexOf(k) >= 0; })[0]; if (m && k) D.bi = m.id; else bad.push('bassTimbre'); }
+      if (o.humanize != null) { v = typeof o.humanize === 'number' ? o.humanize : { desligado: 0, off: 0, leve: 1, media: 2, solta: 3 }[norm(o.humanize)]; if ([0, 1, 2, 3].indexOf(v) >= 0) { D.hl = v; D.hum = v > 0; } else bad.push('humanize'); }
+      if (o.ring != null) { m = { curto: 's', short: 's', normal: 'n', longo: 'l', long: 'l' }[norm(o.ring)]; if (m) D.ring = m; else bad.push('ring'); }
+      if (bad.length) return { ok: false, error: 'valor inválido em: ' + bad.join(', ') };
+      try { sampWarm(D.bi); } catch (e) { /* ok */ }
+      drSync(); drSave(); return Object.assign({ ok: true }, soundState());
+    }
+    function dLine(piece) { var k = norm(piece); return DRL.filter(function (L) { return !L.fx && (norm(L.id) === k || norm(L.n) === k); })[0] || null; }
+    function dStep(bar, step, perBeat) {
+      var D = S.dr, M = DM[D.m], b = bar == null ? 1 : +bar, st = step == null ? 1 : +step, per = perBeat ? M.n / M.sp : M.n;
+      if (!(b >= 1 && b <= D.bars && b === (b | 0))) return { error: 'bar deve ir de 1 a ' + D.bars };
+      if (!(st >= 1 && st <= per && st === (st | 0))) return { error: (perBeat ? 'beat' : 'step') + ' deve ir de 1 a ' + per };
+      return { k: (b - 1) * M.n + (perBeat ? (st - 1) * M.sp : st - 1) };
+    }
+    function setDivision(o) {
+      o = o || {}; var D = S.dr, M = DM[D.m], L = dLine(o.piece), c = dStep(o.bar, o.beat, true), f, n, pat = o.pattern, k, r, i, st, p, seg;
+      if (!L) return { ok: false, error: 'peça não encontrada: ' + o.piece + ' (use gridState para ver as peças)' };
+      if (c.error) return { ok: false, error: c.error };
+      f = typeof o.figure === 'number' ? DFIG.filter(function (x) { return x.n === o.figure; })[0] : DFIG.filter(function (x) { return norm(x.l) === norm(o.figure) || String(x.n) === String(o.figure); })[0];
+      if (!f) return { ok: false, error: 'figura inválida; use ' + DFIG.map(function (x) { return x.n + ' (' + x.l.toLowerCase() + ')'; }).join(', ') };
+      n = f.n; k = c.k;
+      if (pat != null && (typeof pat !== 'string' || pat.length !== n || !/^[.xXo]+$/.test(pat) || !/[xXo]/.test(pat))) return { ok: false, error: 'pattern deve ter ' + n + ' caracteres entre . x X o e ao menos uma batida' };
+      drSubFig(L.id, k, n, true);
+      if (pat) {
+        r = drRow(L.id).split('');
+        if (drSubGet(L.id, k)) { drSubSet(L.id, k, pat); r[k] = /[xXo]/.test(pat.charAt(0)) ? pat.charAt(0) : 'x'; }
+        else { st = M.sp / n; for (i = 0; i < n; i++) r[k + i * st] = pat.charAt(i); }
+        D.rows[L.id] = r.join(''); drSubRefresh(L.id, k);
+      }
+      D.pre = ''; drFull();
+      p = drSubGet(L.id, k); seg = p || drRow(L.id).substr(k, M.sp);
+      return { ok: true, piece: L.id, name: L.n, bar: +(o.bar || 1), beat: +o.beat, figure: f.l, pattern: seg };
+    }
+    function setRow(o) {
+      o = o || {}; var D = S.dr, M = DM[D.m], tot = M.n * D.bars, L = dLine(o.piece), pat = o.pattern, v;
+      if (!L) return { ok: false, error: 'peça não encontrada: ' + o.piece };
+      if (pat != null) {
+        if (typeof pat !== 'string' || !/^[.xXo]+$/.test(pat)) return { ok: false, error: 'pattern usa só . x X o' };
+        if (pat.length === M.n && D.bars > 1) pat = new Array(D.bars + 1).join(pat);
+        if (pat.length !== tot) return { ok: false, error: 'pattern deve ter ' + M.n + ' ou ' + tot + ' caracteres (' + M.n + ' casas por compasso, ' + D.bars + ' compasso(s))' };
+        D.rows[L.id] = pat; delete D.sub[L.id];
+      }
+      if (o.volume != null) { v = Number(o.volume); if (!(v >= 0 && v <= 100)) return { ok: false, error: 'volume vai de 0 a 100' }; D.vol[L.id] = v / 100; }
+      if (typeof o.mute === 'boolean') D.mute[L.id] = o.mute;
+      if (typeof o.solo === 'boolean') D.solo[L.id] = o.solo;
+      D.pre = ''; drFull(); return { ok: true, piece: L.id, name: L.n, pattern: drRow(L.id), volume: Math.round(drVol(L.id) * 100), mute: !!D.mute[L.id], solo: !!D.solo[L.id] };
+    }
+    function forceCode(f) { var x = norm(f); return x === 'leve' || x === 'l' ? 'l' : (x === 'forte' || x === 'f' ? 'f' : ''); }
+    function setBatChord(o) {
+      o = o || {}; var D = S.dr, c = dStep(o.bar, o.step, false), q, v;
+      if (c.error) return { ok: false, error: c.error };
+      if (o.chord == null || o.chord === '') { delete D.chords[c.k]; delete D.cv[c.k]; }
+      else {
+        q = parseChord(String(o.chord)); v = q && q.pc + ':' + q.q;
+        if (!q || !drChordOk(v)) return { ok: false, error: 'acorde não reconhecido: ' + o.chord };
+        D.chords[c.k] = v; var fc = o.ghost === true ? 'g' : forceCode(o.force);
+        if (fc) D.cv[c.k] = fc; else delete D.cv[c.k];
+      }
+      D.pre = ''; drFull(); return Object.assign({ ok: true }, gridState());
+    }
+    function setBatBass(o) {
+      o = o || {}; var D = S.dr, c = dStep(o.bar, o.step, false), nt;
+      if (c.error) return { ok: false, error: c.error };
+      if (o.notes == null || o.notes === '') { delete D.bass[c.k]; delete D.bv[c.k]; }
+      else {
+        nt = DBS.filter(function (x) { return String(o.notes).toUpperCase().indexOf(x) >= 0; }).join('');
+        if (!nt || !drBassOk(nt)) return { ok: false, error: "notes usa R (tônica), 3, 5, 7 e 8 (oitava), ex.: 'R', 'R5'" };
+        D.bass[c.k] = nt; var fb = forceCode(o.force); if (fb) D.bv[c.k] = fb; else delete D.bv[c.k];
+      }
+      D.pre = ''; drFull(); return Object.assign({ ok: true }, gridState());
+    }
+    function gridState() {
+      var D = S.dr, M = DM[D.m], rows = {}, ch = {}, bs = {};
+      DRL.forEach(function (L) { if (!L.fx && /[xXo]/.test(drRow(L.id))) rows[L.id] = { name: L.n, pattern: drRow(L.id) }; });
+      Object.keys(D.chords).forEach(function (k) { var y = drChordSym(D.chords[k]); ch[k] = { chord: y.r + y.s, ghost: D.cv[k] === 'g', force: D.cv[k] === 'l' ? 'leve' : (D.cv[k] === 'f' ? 'forte' : 'normal') }; });
+      Object.keys(D.bass).forEach(function (k) { bs[k] = { notes: D.bass[k], force: D.bv[k] === 'l' ? 'leve' : (D.bv[k] === 'f' ? 'forte' : 'normal') }; });
+      return { bars: D.bars, meter: D.m, stepsPerBar: M.n, stepsPerBeat: M.sp, rows: rows, subdivisions: JSON.parse(JSON.stringify(D.sub)), chords: ch, bass: bs, sound: soundState() };
+    }
     return {
       styles: function () { return DPRE.map(function (x) { return { id: x.id, name: x.n, group: x.g, bpm: x.bpm, meter: x.m }; }); },
       setStyle: function (q) { var pr = find(q); if (!pr) return { ok: false, error: 'estilo não encontrado: ' + q }; drPick(pr.id); return Object.assign({ ok: true }, state()); },
@@ -11450,6 +11539,7 @@ if (typeof module !== 'undefined') {
       suggestScale: suggestScale,
       describe: describe,
       help: function () { var rows = describe().map(function (t) { return { funcao: t.signature, descricao: t.description, retorno: t.returns }; }); if (console.table) console.table(rows); return rows.length + ' funções. FrettaAPI.describe() traz os argumentos em JSON Schema.'; },
+      setSound: setSound, setDivision: setDivision, setRow: setRow, setBatChord: setBatChord, setBatBass: setBatBass, gridState: gridState,
       batChords: function () { return { bars: S.dr.bars, meter: S.dr.m, chords: Object.assign({}, S.dr.chords), bass: Object.assign({}, S.dr.bass) }; },
       chordDrums: function () { return CAD_DR.filter(function (g) { return g.m === S.cad.meter; }).map(function (g) { return { id: g.id, name: g.n }; }); }
     };

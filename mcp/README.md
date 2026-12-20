@@ -27,6 +27,6 @@ Porta diferente: `FRETTA_PORT=9000` no servidor e `?mcp=ws://127.0.0.1:9000` na 
 
 - `tocar_ritmo { style, bpm? }`: escolhe o padrão de bateria e toca.
 - `acompanhar { chords, bpm?, meter?, style?, bass?, drums?, loop? }`: monta a progressão (cifras como `Dm7 G7 Cmaj7`, ou `Dm7:2` para 2 tempos) e toca.
-- As demais vêm do catálogo da `FrettaAPI` (`tools.json`): `styles`, `setStyle`, `setBpm`, `play`, `stop`, `state`, `setChords`, `setChordsBpm`, `playChords`, `stopChords`, `chordsState`, `chordDrums`, `batChords`, `suggestNext`, `suggestScale`.
+- As demais vêm do catálogo da `FrettaAPI` (`tools.json`): `styles`, `setStyle`, `setBpm`, `play`, `stop`, `state`, `setChords`, `setChordsBpm`, `playChords`, `stopChords`, `chordsState`, `chordDrums`, `batChords`, `suggestNext`, `suggestScale`, `setSound` (reverb, nível, timbre do baixo, humanização, duração dos pratos), `setDivision` (tercina, quintina, sextina...), `setRow`, `setBatChord` (com acorde só guia), `setBatBass`, `gridState`.
 
 Se a `FrettaAPI` ganhar funções, regenere `tools.json` com `FrettaAPI.describe()` no console.
