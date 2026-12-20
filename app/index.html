@@ -1718,6 +1718,7 @@ html[data-theme="dark"] .cp-tile .tgx { background: rgba(0, 0, 0, .28); }
 html[data-theme="dark"] .cp-lb-c { background: oklch(0.32 0.05 var(--h, 250)); color: oklch(0.9 0.08 var(--h, 250)); }
 html[data-theme="dark"] .cp-lb .cp-lb-c .dg .dt { fill: oklch(0.84 0.13 var(--h)); }
 html[data-theme="dark"] .cp-lb-c.at { background: oklch(0.32 0.05 var(--h, 250)); }
+.cap-lead { margin: 0 0 14px; max-width: 62ch; font-size: 14px; line-height: 1.5; color: var(--mute); }
 .cp-sug.old { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 10px; }
 .cp-sug .b[aria-pressed="true"] .cr i, .cp-sug .b[aria-pressed="true"] .cr i.ez, .cp-sug .b[aria-pressed="true"] .cr i.ez span { color: inherit; }
 .cp-sug .b { height: auto; align-items: flex-start; gap: 8px; padding: 12px 14px; min-width: 0; border-radius: 14px; }
@@ -3038,6 +3039,7 @@ html[data-theme="dark"] { --sep: rgba(255, 255, 255, .09); }
   </section>
 
   <section class="controls" id="panel-cap" role="tabpanel" aria-labelledby="tab-cap" hidden>
+    <p class="cap-lead">O capotraste sobe o tom da música sem mudar as formas dos seus dedos. Escolha a casa em que os acordes ficam mais fáceis de tocar.</p>
     <div class="row"><span class="lbl">Cifra</span><div><input type="text" class="cpin" id="cp-in" value="G Em C D" spellcheck="false" autocomplete="off" aria-label="Sequência de acordes separados por espaço" placeholder="Ex.: Am F C G7"><p class="hintline nogrid">Acordes separados por espaço, como na cifra original. Aceita m, 7, maj7, sus4, add9 e baixo (D/F#).</p></div></div>
     <div class="row"><span class="lbl">Capotraste</span><div class="seg ink" role="group" aria-label="Casa do capotraste" id="g-cpf"></div></div>
     <div class="row"><span class="lbl">Transpor</span><div class="cp-tr"><button type="button" class="b rnd" id="cp-m" aria-label="Meio tom abaixo">−</button><output id="cp-ts">0</output><button type="button" class="b rnd" id="cp-p" aria-label="Meio tom acima">+</button><span class="cp-trn" id="cp-trn"></span></div></div>
