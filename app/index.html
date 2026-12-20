@@ -1044,6 +1044,9 @@ html[data-theme="dark"] .dr-star.on svg { fill: oklch(0.84 0.16 85); stroke: okl
 /* força de acordes e baixo: leve fica mais claro, forte mais cheio, com uma linha no pé da casa */
 .dr-ch[data-s="on"][data-v="l"] { background: color-mix(in oklab, oklch(0.6 0.16 292) 12%, var(--surf)); }
 .dr-ch[data-s="on"][data-v="l"] b, .dr-ch[data-s="on"][data-v="l"] i { opacity: .6; }
+.dr-box > .dr-pick.dr-vel.gh:not(.pr):not(.pq) { grid-template-columns: auto repeat(2, minmax(0, 1fr)); margin-top: 12px; }
+.dr-ch[data-s="on"][data-v="g"] { background: transparent; outline: 1.5px dashed color-mix(in oklab, oklch(0.6 0.16 292) 55%, transparent); outline-offset: -3px; }
+.dr-ch[data-s="on"][data-v="g"] b, .dr-ch[data-s="on"][data-v="g"] i { opacity: .55; }
 .dr-ch[data-s="on"][data-v="f"] { background: color-mix(in oklab, oklch(0.55 0.18 292) 46%, var(--surf)); }
 .dr-bs[data-s="on"][data-v="l"] { background: color-mix(in oklab, oklch(0.62 0.11 195) 14%, var(--surf)); color: color-mix(in oklab, currentColor 60%, transparent); }
 .dr-bs[data-s="on"][data-v="f"] { background: color-mix(in oklab, oklch(0.55 0.12 195) 52%, var(--surf)); font-weight: 700; }
@@ -10351,7 +10354,7 @@ if (typeof module !== 'undefined') {
         if (dsv.chords && typeof dsv.chords === 'object') Object.keys(dsv.chords).forEach(function (k) { var v = dsv.chords[k]; if (/^\d+$/.test(k) && +k < dn && drChordOk(v)) S.dr.chords[k] = v; });
         if (dsv.bass && typeof dsv.bass === 'object') Object.keys(dsv.bass).forEach(function (k) { var v = dsv.bass[k]; if (/^\d+$/.test(k) && +k < dn && drBassOk(v)) S.dr.bass[k] = v; });
         S.dr.cv = {}; S.dr.bv = {};
-        ['cv', 'bv'].forEach(function (f) { var o = dsv[f], src = f === 'cv' ? S.dr.chords : S.dr.bass; if (o && typeof o === 'object') Object.keys(o).forEach(function (k) { if (/^\d+$/.test(k) && +k < dn && src[k] && (o[k] === 'l' || o[k] === 'f')) S.dr[f][k] = o[k]; }); });
+        ['cv', 'bv'].forEach(function (f) { var o = dsv[f], src = f === 'cv' ? S.dr.chords : S.dr.bass; if (o && typeof o === 'object') Object.keys(o).forEach(function (k) { if (/^\d+$/.test(k) && +k < dn && src[k] && (o[k] === 'l' || o[k] === 'f' || (f === 'cv' && o[k] === 'g'))) S.dr[f][k] = o[k]; }); });
         S.dr.sub = {};
         if (dsv.sub && typeof dsv.sub === 'object') Object.keys(dsv.sub).forEach(function (id) {
           var o = dsv.sub[id]; if (!o || typeof o !== 'object' || !DRL.some(function (L) { return L.id === id; })) return;
@@ -10486,7 +10489,7 @@ if (typeof module !== 'undefined') {
       var D = S.dr, M = DM[D.m], tot = drTot(), k = i % tot, kb = k % M.n, beat = 60 / S.m.bpm, sh = 0, HL = DHUM[D.hl | 0] || null, hj = HL ? Math.random() * HL.t * 0.5 : 0;
       if (M.sp === 4 && D.sw) { var q = kb % 4, d = DSW[D.sw] * beat; sh = q === 2 ? d : (q & 1 ? d * 0.5 : 0); }
       if (D.click && kb % M.sp === 0) metClick(t, kb === 0 ? 2 : 1, S.m.snd, 0.55);
-      if (D.chords[k] && drAudible('ch')) {
+      if (D.chords[k] && D.cv[k] !== 'g' && drAudible('ch')) {
         var cks = Object.keys(D.chords).map(Number).sort(function (a, b) { return a - b; }), nx = cks.filter(function (x) { return x > k; })[0];
         var steps = nx !== undefined ? nx - k : (cks[0] !== k ? tot - k + cks[0] : tot);
         drChordPlay(D.chords[k], Math.max(actx.currentTime, t + hj), Math.max(0.2, steps * (60 / S.m.bpm / M.sp) * 0.97), 0.55 * dVm(D.cv[k]));
@@ -10873,7 +10876,7 @@ if (typeof module !== 'undefined') {
   function drChordBox(k) {
     var D = S.dr, M = DM[D.m], j = k % M.n, cur = D.chords[k] ? D.chords[k].split(':') : ['0', 'maj'], rt = +cur[0], ql = cur[1], cvl = D.cv[k] || '';
     var gr = null, gq = null, dLive = false;
-    function pv() { try { ctxOk(); sampWarm(D.ci); drChordPlay(rt + ':' + ql, actx.currentTime + 0.02, 1.2, 0.55 * dVm(cvl)); } catch (e) { /* ok */ } }
+    function pv() { if (cvl === 'g') return; try { ctxOk(); sampWarm(D.ci); drChordPlay(rt + ':' + ql, actx.currentTime + 0.02, 1.2, 0.55 * dVm(cvl)); } catch (e) { /* ok */ } }
     function mark() {
       gr.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.v === rt)); });
       gq.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === ql)); });
@@ -10918,7 +10921,20 @@ if (typeof module !== 'undefined') {
         b.addEventListener('click', function () { ql = id; mark(); pv(); }); gq.appendChild(b);
       });
       bx.appendChild(gr); bx.appendChild(gq);
-      bx.appendChild(drVelRow(cvl, function (v) { cvl = v; if (dLive) applyC(); pv(); }));
+      var vr = drVelRow(cvl, function (v) { cvl = v; if (dLive) applyC(); syncGh(); pv(); }), gh = hx('div', 'dr-pick dr-vel gh');
+      gh.appendChild(hx('span', 'vl', 'Acorde'));
+      [['', 'Tocar'], ['g', 'Só guia']].forEach(function (x) {
+        var b = hx('button', 'b', x[1]); b.type = 'button'; b.dataset.v = x[0];
+        if (x[0] === 'g') b.title = 'O acorde não toca; o baixo continua seguindo ele';
+        b.addEventListener('click', function () { cvl = x[0] === 'g' ? 'g' : (cvl === 'g' ? '' : cvl); if (dLive) applyC(); syncGh(); pv(); });
+        gh.appendChild(b);
+      });
+      function syncGh() {
+        gh.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.v === 'g') === (cvl === 'g'))); });
+        vr.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(cvl !== 'g' && b.dataset.v === cvl)); });
+      }
+      bx.appendChild(gh); bx.appendChild(vr); syncGh();
+      bx.appendChild(hx('p', 'sub', 'Só guia: o acorde fica marcado para o baixo seguir, mas não toca.'));
       mark(); sgPaint();
     }, function (row) {
       var clr = hx('button', 'b', 'Limpar'), ok = hx('button', 'b prim', 'Aplicar');
