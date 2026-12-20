@@ -11618,7 +11618,9 @@ if (typeof module !== 'undefined') {
         var out;
         try {
           if (m.name === 'help' || !window.FrettaAPI.describe(m.name).length) throw new Error('função desconhecida: ' + m.name);
-          out = { id: m.id, ok: true, result: window.FrettaAPI[m.name].apply(null, args(m.name, m.args)) };
+          var av = args(m.name, m.args), OBJ = { setSound: 1, setDivision: 1, setRow: 1, setBatChord: 1, setBatBass: 1 };
+          if (OBJ[m.name]) { var ob = {}, pk = Object.keys(window.FrettaAPI.describe(m.name)[0].inputSchema.properties); pk.forEach(function (k, i) { if (av[i] !== undefined) ob[k] = av[i]; }); av = [ob]; }
+          out = { id: m.id, ok: true, result: window.FrettaAPI[m.name].apply(null, av) };
         } catch (e) { out = { id: m.id, ok: false, error: String(e && e.message || e) }; }
         try { ws.send(JSON.stringify(out)); } catch (e) { }
       };
