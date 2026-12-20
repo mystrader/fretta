@@ -792,6 +792,8 @@ button.b.mplay[aria-pressed="true"]::before { width: 11px; height: 12px; border:
 button.b.rnd { width: 44px; min-width: 0; height: 44px; padding: 0; border-radius: 50%; font-size: 22px; line-height: 1; }
 .tempo.sm button.b.rnd { width: 36px; height: 36px; font-size: 19px; }
 .mslide { display: grid; gap: 4px; min-width: 0; }
+.rvl { display: flex; align-items: center; gap: 10px; }
+.rvl output { min-width: 38px; text-align: right; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .rng { width: 100%; height: 28px; accent-color: var(--ink); }
 .tname { margin: 0; font-size: 15px; font-weight: 500; color: var(--muted); }
 .mbtns { display: flex; gap: 8px; }
@@ -2993,6 +2995,7 @@ html[data-theme="dark"] { --sep: rgba(255, 255, 255, .09); }
       <div class="row"><span class="lbl">Compasso</span><div class="seg ink" role="group" aria-label="Compasso" id="g-dmeter"></div></div>
       <div class="row"><span class="lbl">Pratos</span><div class="seg ink" role="group" aria-label="Quanto os pratos soam" id="g-dring"></div></div>
       <div class="row"><span class="lbl">Reverb</span><div class="seg ink" role="group" aria-label="Tipo de reverb da bateria" id="g-droom"></div></div>
+      <div class="row"><span class="lbl">Nível</span><div class="rvl"><input type="range" class="rng" id="g-drv" min="0" max="100" step="1" aria-label="Quantidade de reverb"><output id="g-drvv"></output></div></div>
       <div class="row"><span class="lbl">Humanizar</span><div class="seg ink" role="group" aria-label="Variação de força e de tempo" id="g-dhum"></div></div>
       <div class="row"><span class="lbl">Opções</span><div class="seg" role="group" aria-label="Opções" id="g-dopt"></div></div>
       <div class="row"><span class="lbl">Padrão</span><div class="seg"><button type="button" class="b" id="d-reset">Restaurar estilo</button><button type="button" class="b" id="d-clear">Limpar</button><button type="button" class="b" id="d-midi" title="Exportar o padrão como arquivo MIDI">Exportar .mid</button></div></div>
@@ -9980,7 +9983,7 @@ if (typeof module !== 'undefined') {
   }
   function drRoomSend(g, amt) {
     var k = S.dr.room; if (!amt || !k || k === 'n') return;
-    try { var w = actx.createGain(); w.gain.value = amt * ((DRVERB[k] || DRVERB.room).g); g.connect(w); w.connect(auRoom(k)); } catch (e) { /* ok */ }
+    try { var w = actx.createGain(); w.gain.value = amt * ((DRVERB[k] || DRVERB.room).g) * 2 * S.dr.rv; g.connect(w); w.connect(auRoom(k)); } catch (e) { /* ok */ }
   }
   /* n = passos por compasso, sp = passos por tempo, bt = tempos */
   var DM = { '44': { n: 16, sp: 4, bt: 4, name: '4/4' }, '44t': { n: 12, sp: 3, bt: 4, name: '4/4 ternário' }, '34': { n: 12, sp: 4, bt: 3, name: '3/4' }, '24': { n: 8, sp: 4, bt: 2, name: '2/4' }, '68': { n: 6, sp: 3, bt: 2, name: '6/8', st: 240, ts: [6, 3], qf: 1.5 }, '54': { n: 20, sp: 4, bt: 5, name: '5/4' } };
@@ -10021,7 +10024,7 @@ if (typeof module !== 'undefined') {
   var DUSR = drLoadList(DUSR_KEY).filter(function (p) { return p && typeof p.id === 'string' && typeof p.n === 'string' && typeof p.m === 'string' && p.raw; });
   DUSR.forEach(function (p) { DPRE.push(p); DPRE_BY[p.id] = p; });
   var DFAV = drLoadList(DFAV_KEY).filter(function (x) { return typeof x === 'string' && (DPRE_BY[x] !== undefined); });
-  S.dr = { pre: 'rock8', gtab: 'Rock', m: '44', bars: 1, kit: 'st', sw: 0, hum: true, hl: 1, ring: 'n', bi: 'bass', room: 'room', click: false, all: false, rows: {}, vol: {}, mute: {}, solo: {}, chords: {}, bass: {}, sub: {}, cv: {}, bv: {}, ci: 'piano', c2: '' };
+  S.dr = { pre: 'rock8', gtab: 'Rock', m: '44', bars: 1, kit: 'st', sw: 0, hum: true, hl: 1, ring: 'n', bi: 'bass', room: 'room', rv: 0.5, click: false, all: false, rows: {}, vol: {}, mute: {}, solo: {}, chords: {}, bass: {}, sub: {}, cv: {}, bv: {}, ci: 'piano', c2: '' };
   var dCols = [], dHead = [];
   function drPage() {
     var D = S.dr, n = DM[D.m].n, p = Math.min(Math.max(0, D.page || 0), D.bars - 1), k, tot = drTot();
@@ -10356,7 +10359,7 @@ if (typeof module !== 'undefined') {
   }
   function drSave() {
     var D = S.dr;
-    try { localStorage.setItem('fretta_dru', JSON.stringify({ pre: D.pre, gtab: D.gtab, m: D.m, bars: D.bars, kit: D.kit, sw: D.sw, hum: D.hl > 0, hl: D.hl, ring: D.ring, bi: D.bi, room: D.room, click: D.click, all: D.all, rows: D.rows, vol: D.vol, mute: D.mute, chords: D.chords, bass: D.bass, sub: D.sub, cv: D.cv, bv: D.bv, ci: D.ci, c2: D.c2 })); } catch (e) { /* ok */ }
+    try { localStorage.setItem('fretta_dru', JSON.stringify({ pre: D.pre, gtab: D.gtab, m: D.m, bars: D.bars, kit: D.kit, sw: D.sw, hum: D.hl > 0, hl: D.hl, ring: D.ring, bi: D.bi, room: D.room, rv: D.rv, click: D.click, all: D.all, rows: D.rows, vol: D.vol, mute: D.mute, chords: D.chords, bass: D.bass, sub: D.sub, cv: D.cv, bv: D.bv, ci: D.ci, c2: D.c2 })); } catch (e) { /* ok */ }
   }
   drApply(DPRE_BY.rock8);
   try {
@@ -10366,7 +10369,7 @@ if (typeof module !== 'undefined') {
       var dok = DRL.every(function (L) { var r = dsv.rows[L.id]; return r === undefined || (typeof r === 'string' && r.length === dn && /^[.xXo]+$/.test(r)); });
       if (dok) {
         S.dr.m = dsv.m; S.dr.bars = dsv.bars; S.dr.rows = dsv.rows; S.dr.kit = dsv.kit === 'br' ? 'br' : 'st'; S.dr.sw = [0, 1, 2, 3].indexOf(dsv.sw) >= 0 ? dsv.sw : 0;
-        S.dr.hl = [0, 1, 2, 3].indexOf(dsv.hl) >= 0 ? dsv.hl : (dsv.hum === false ? 0 : 1); S.dr.hum = S.dr.hl > 0; S.dr.ring = ['s', 'n', 'l'].indexOf(dsv.ring) >= 0 ? dsv.ring : 'n'; S.dr.bi = BS_BY[dsv.bi] ? dsv.bi : 'bass'; S.dr.room = { n: 'n', p: 'room', g: 'hall', room: 'room', hall: 'hall', plate: 'plate', spring: 'spring' }[dsv.room] || 'room'; S.dr.click = !!dsv.click; S.dr.all = !!dsv.all;
+        S.dr.hl = [0, 1, 2, 3].indexOf(dsv.hl) >= 0 ? dsv.hl : (dsv.hum === false ? 0 : 1); S.dr.hum = S.dr.hl > 0; S.dr.ring = ['s', 'n', 'l'].indexOf(dsv.ring) >= 0 ? dsv.ring : 'n'; S.dr.bi = BS_BY[dsv.bi] ? dsv.bi : 'bass'; S.dr.rv = typeof dsv.rv === 'number' && dsv.rv >= 0 && dsv.rv <= 1 ? dsv.rv : 0.5; S.dr.room = { n: 'n', p: 'room', g: 'hall', room: 'room', hall: 'hall', plate: 'plate', spring: 'spring' }[dsv.room] || 'room'; S.dr.click = !!dsv.click; S.dr.all = !!dsv.all;
         S.dr.pre = DPRE_BY[dsv.pre] ? dsv.pre : '';
         S.dr.gtab = DPRE_BY[dsv.pre] ? DPRE_BY[dsv.pre].g : (['Jazz', 'Rock', 'Fusão', 'Bossa nova', 'Brasil', 'Balada', 'Outros'].indexOf(dsv.gtab) >= 0 ? dsv.gtab : 'Rock');
         if (dsv.chords && typeof dsv.chords === 'object') Object.keys(dsv.chords).forEach(function (k) { var v = dsv.chords[k]; if (/^\d+$/.test(k) && +k < dn && drChordOk(v)) S.dr.chords[k] = v; });
@@ -11244,7 +11247,7 @@ if (typeof module !== 'undefined') {
   function drSync() {
     var D = S.dr, p = DPRE_BY[D.pre], M = DM[D.m];
     mark('g-dkit', D.kit); mark('g-dsw', D.sw); mark('g-dmeter', D.m); 
-    markTgl('g-dopt', { click: D.click, all: D.all }); mark('g-dring', D.ring); mark('g-droom', D.room); mark('g-dhum', D.hl);
+    markTgl('g-dopt', { click: D.click, all: D.all }); mark('g-dring', D.ring); mark('g-droom', D.room); (function () { var r = $('g-drv'); if (r) { r.value = String(Math.round(D.rv * 100)); r.disabled = D.room === 'n'; $('g-drvv').textContent = Math.round(D.rv * 100) + '%'; } })(); mark('g-dhum', D.hl);
     var sw = $('g-dsw').querySelectorAll('button');
     for (var i = 0; i < sw.length; i++) sw[i].disabled = M.sp !== 4;
     $('d-name').textContent = p ? p.n : 'Padrão livre';
@@ -11562,6 +11565,11 @@ if (typeof module !== 'undefined') {
     drFull(); if (was) Dru.start();
   });
   buildSeg('g-dring', [{ id: 's', text: 'Curto' }, { id: 'n', text: 'Normal' }, { id: 'l', text: 'Longo' }], function (id) { S.dr.ring = id; drSync(); drSave(); if (!Dru.isOn()) drAudition(DRL.filter(function (L) { return L.id === 'c'; })[0]); });
+  (function () {
+    var r = $('g-drv'), o = $('g-drvv'); if (!r) return;
+    r.addEventListener('input', function () { S.dr.rv = +r.value / 100; o.textContent = r.value + '%'; });
+    r.addEventListener('change', function () { drSave(); if (!Dru.isOn()) drAudition(DRL.filter(function (L) { return L.id === 's'; })[0]); });
+  })();
   buildSeg('g-droom', [{ id: 'n', text: 'Seca' }, { id: 'room', text: 'Room' }, { id: 'plate', text: 'Plate' }, { id: 'hall', text: 'Hall' }, { id: 'spring', text: 'Spring' }], function (id) { S.dr.room = id; drSync(); drSave(); if (!Dru.isOn()) drAudition(DRL.filter(function (L) { return L.id === 's'; })[0]); });
   buildSeg('g-dhum', [{ id: 0, text: 'Desligado' }, { id: 1, text: 'Leve' }, { id: 2, text: 'Média' }, { id: 3, text: 'Solta' }], function (id) { S.dr.hl = +id; S.dr.hum = S.dr.hl > 0; drSync(); drSave(); });
   buildSeg('g-dopt', [{ id: 'click', text: 'Clique nos tempos' }, { id: 'all', text: 'Todas as peças' }], function (id) {
