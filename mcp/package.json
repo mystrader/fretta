@@ -1,0 +1,10 @@
+{
+  "name": "fretta-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Servidor MCP local que controla o Fretta aberto no navegador (ponte WebSocket).",
+  "bin": { "fretta-mcp": "server.mjs" },
+  "scripts": { "start": "node server.mjs", "inspect": "npx @modelcontextprotocol/inspector node server.mjs" },
+  "dependencies": { "@modelcontextprotocol/sdk": "^1.0.0", "ws": "^8.18.0" }
+}

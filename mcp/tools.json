@@ -1,0 +1,295 @@
+[
+ {
+  "name": "styles",
+  "description": "Lista os padrões de bateria.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "returns": "[{id, name, group, bpm, meter}]",
+  "signature": "styles()"
+ },
+ {
+  "name": "setStyle",
+  "description": "Escolhe o padrão da Bateria (id ou nome, com ou sem acento). Se estiver parada, ajusta o andamento do padrão.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "style": {
+     "type": "string",
+     "description": "id ou nome, ex.: 'bossa', 'Samba'",
+     "examples": [
+      "swing",
+      "swingb",
+      "rock8",
+      "rock16",
+      "popd"
+     ]
+    }
+   },
+   "required": [
+    "style"
+   ]
+  },
+  "returns": "{ok, style, name, bpm, playing, meter, bars}",
+  "signature": "setStyle(style)"
+ },
+ {
+  "name": "setBpm",
+  "description": "Andamento da Bateria.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "bpm": {
+     "type": "number",
+     "minimum": 30,
+     "maximum": 240
+    }
+   },
+   "required": [
+    "bpm"
+   ]
+  },
+  "returns": "estado da Bateria",
+  "signature": "setBpm(bpm)"
+ },
+ {
+  "name": "play",
+  "description": "Abre a aba Bateria e toca.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "returns": "estado da Bateria",
+  "signature": "play()"
+ },
+ {
+  "name": "stop",
+  "description": "Para a Bateria.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "returns": "estado da Bateria",
+  "signature": "stop()"
+ },
+ {
+  "name": "state",
+  "description": "Estado atual da Bateria.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "returns": "{style, name, bpm, playing, meter, bars}",
+  "signature": "state()"
+ },
+ {
+  "name": "setChords",
+  "description": "Define a progressão nas Cadências e espelha acordes e baixo na Bateria.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "chords": {
+     "oneOf": [
+      {
+       "type": "string",
+       "description": "cifras separadas por espaço, ex.: 'Dm7 G7 Cmaj7'"
+      },
+      {
+       "type": "array",
+       "items": {
+        "oneOf": [
+         {
+          "type": "string",
+          "description": "'Dm7' ou 'Dm7:2' (2 tempos)"
+         },
+         {
+          "type": "object",
+          "properties": {
+           "chord": {
+            "type": "string"
+           },
+           "beats": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 64
+           }
+          },
+          "required": [
+           "chord"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "description": "de 1 a 64 acordes; cada um dura 1 compasso, salvo se informar os tempos"
+    },
+    "options": {
+     "type": "object",
+     "properties": {
+      "bpm": {
+       "type": "number",
+       "minimum": 40,
+       "maximum": 200
+      },
+      "meter": {
+       "type": "string",
+       "enum": [
+        "2/4",
+        "3/4",
+        "4/4",
+        "6/8"
+       ]
+      },
+      "key": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 11,
+       "description": "tônica (0 = C)"
+      },
+      "style": {
+       "type": "string",
+       "enum": [
+        "hold",
+        "beat",
+        "arp"
+       ]
+      },
+      "bass": {
+       "type": "string",
+       "enum": [
+        "off",
+        "root",
+        "rf"
+       ]
+      },
+      "drums": {
+       "type": "string",
+       "description": "'off' ou um id de chordDrums()"
+      },
+      "loop": {
+       "type": "boolean"
+      }
+     },
+     "required": []
+    }
+   },
+   "required": [
+    "chords"
+   ]
+  },
+  "returns": "{ok, chords, meter, bpm, style, drums, bass, loop, playing, aviso?} ou {ok:false, error}",
+  "signature": "setChords(chords, options)"
+ },
+ {
+  "name": "setChordsBpm",
+  "description": "Andamento das Cadências.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "bpm": {
+     "type": "number",
+     "minimum": 40,
+     "maximum": 200
+    }
+   },
+   "required": [
+    "bpm"
+   ]
+  },
+  "returns": "estado das Cadências",
+  "signature": "setChordsBpm(bpm)"
+ },
+ {
+  "name": "playChords",
+  "description": "Abre a aba Cadências e toca.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "returns": "estado das Cadências",
+  "signature": "playChords()"
+ },
+ {
+  "name": "stopChords",
+  "description": "Para as Cadências.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "returns": "estado das Cadências",
+  "signature": "stopChords()"
+ },
+ {
+  "name": "chordsState",
+  "description": "Estado atual das Cadências.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "returns": "{chords, meter, bpm, style, drums, bass, loop, playing}",
+  "signature": "chordsState()"
+ },
+ {
+  "name": "chordDrums",
+  "description": "Bateria de acompanhamento disponível no compasso atual das Cadências.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "returns": "[{id, name}]",
+  "signature": "chordDrums()"
+ },
+ {
+  "name": "batChords",
+  "description": "Acordes e baixo espelhados na grade da Bateria.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "returns": "{bars, meter, chords, bass}",
+  "signature": "batChords()"
+ },
+ {
+  "name": "suggestNext",
+  "description": "Acordes que costumam vir depois de um acorde da sequência, em grupos (diatônico, dominantes secundários, menor harmônica, menor melódica, empréstimo modal), com a resolução de cada um.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "index": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "posição do acorde (padrão: o selecionado)"
+    }
+   },
+   "required": []
+  },
+  "returns": "[{group, chords:[{chord, degree, why, resolvesTo?}]}]",
+  "signature": "suggestNext(index)"
+ },
+ {
+  "name": "describe",
+  "description": "Este catálogo. Com um nome, devolve só aquela função.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string"
+    }
+   },
+   "required": []
+  },
+  "returns": "lista de funções",
+  "signature": "describe(name)"
+ }
+]

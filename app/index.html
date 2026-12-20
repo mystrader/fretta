@@ -1718,6 +1718,10 @@ html[data-theme="dark"] .cp-tile .tgx { background: rgba(0, 0, 0, .28); }
 html[data-theme="dark"] .cp-lb-c { background: oklch(0.32 0.05 var(--h, 250)); color: oklch(0.9 0.08 var(--h, 250)); }
 html[data-theme="dark"] .cp-lb .cp-lb-c .dg .dt { fill: oklch(0.84 0.13 var(--h)); }
 html[data-theme="dark"] .cp-lb-c.at { background: oklch(0.32 0.05 var(--h, 250)); }
+.mcp-pill { position: fixed; left: 14px; bottom: 14px; z-index: 90; padding: 6px 12px 6px 26px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--surf); color: var(--mute); box-shadow: 0 2px 10px rgba(0, 0, 0, .12); pointer-events: none; }
+.mcp-pill::before { content: ''; position: absolute; left: 11px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: oklch(0.75 0.14 80); }
+.mcp-pill[data-s="on"] { color: var(--ink); }
+.mcp-pill[data-s="on"]::before { background: oklch(0.66 0.15 150); }
 .cap-lead { margin: 0 0 14px; max-width: 62ch; font-size: 14px; line-height: 1.5; color: var(--mute); }
 .cp-sug.old { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 10px; }
 .cp-sug .b[aria-pressed="true"] .cr i, .cp-sug .b[aria-pressed="true"] .cr i.ez, .cp-sug .b[aria-pressed="true"] .cr i.ez span { color: inherit; }
@@ -11208,6 +11212,47 @@ if (typeof module !== 'undefined') {
       batChords: function () { return { bars: S.dr.bars, meter: S.dr.m, chords: Object.assign({}, S.dr.chords), bass: Object.assign({}, S.dr.bass) }; },
       chordDrums: function () { return CAD_DR.filter(function (g) { return g.m === S.cad.meter; }).map(function (g) { return { id: g.id, name: g.n }; }); }
     };
+  })();
+  /* ponte MCP (opcional): ?mcp liga a página a um servidor local (ws://127.0.0.1:8787); ?mcp=off desliga.
+     O servidor manda {id, name, args}; a página chama FrettaAPI[name] e devolve {id, ok, result|error}. */
+  (function () {
+    var KEY = 'fretta_mcp', url = null, ws = null, tries = 0, timer = null, pill = null, state = 'off';
+    try {
+      var q = new URLSearchParams(location.search).get('mcp');
+      if (q === 'off') localStorage.removeItem(KEY);
+      else if (q !== null) localStorage.setItem(KEY, q === '' || q === 'on' ? 'ws://127.0.0.1:8787' : q);
+      url = localStorage.getItem(KEY);
+    } catch (e) { }
+    if (!url || !/^wss?:\/\/(127\.0\.0\.1|localhost|\[::1\])(:\d+)?(\/|$)/.test(url)) return;   /* só aceita servidor na própria máquina */
+    function ui(st) {
+      state = st;
+      if (!pill) { pill = document.createElement('div'); pill.className = 'mcp-pill'; pill.setAttribute('role', 'status'); document.body.appendChild(pill); }
+      pill.dataset.s = st; pill.textContent = st === 'on' ? 'MCP conectado' : 'MCP aguardando servidor';
+    }
+    function args(name, a) {
+      var d = window.FrettaAPI.describe(name)[0]; if (!d) throw new Error('função desconhecida: ' + name);
+      a = a || {}; return Object.keys(d.inputSchema.properties).map(function (k) { return a[k]; });
+    }
+    function open() {
+      clearTimeout(timer);
+      try { ws = new WebSocket(url); } catch (e) { return retry(); }
+      ws.onopen = function () { tries = 0; ui('on'); ws.send(JSON.stringify({ hello: 'fretta', version: (window.FrettaAPI.describe().length) })); };
+      ws.onmessage = function (ev) {
+        var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+        if (!m || m.id == null || typeof m.name !== 'string') return;
+        var out;
+        try {
+          if (m.name === 'help' || !window.FrettaAPI.describe(m.name).length) throw new Error('função desconhecida: ' + m.name);
+          out = { id: m.id, ok: true, result: window.FrettaAPI[m.name].apply(null, args(m.name, m.args)) };
+        } catch (e) { out = { id: m.id, ok: false, error: String(e && e.message || e) }; }
+        try { ws.send(JSON.stringify(out)); } catch (e) { }
+      };
+      ws.onclose = function () { ws = null; ui('wait'); retry(); };
+      ws.onerror = function () { try { ws.close(); } catch (e) { } };
+    }
+    function retry() { tries++; timer = setTimeout(open, Math.min(8000, 800 * tries)); }
+    ui('wait'); open();
+    window.FrettaAPI.bridge = { state: function () { return state; }, url: url };
   })();
   (function () { var sel = $('d-psel'); if (!sel) return; function fill() { sel.textContent = ''; var ph = document.createElement('option'); ph.value = ''; ph.textContent = 'Padrão…'; ph.disabled = true; sel.appendChild(ph); groupBy(DPRE, function (p) { return p.g; }).forEach(function (g) { var og = document.createElement('optgroup'); og.label = g.cap; g.items.forEach(function (p) { var o = document.createElement('option'); o.value = p.id; o.textContent = p.n; og.appendChild(o); }); sel.appendChild(og); }); sel.value = S.dr.pre; } fill(); sel.addEventListener('change', function () { if (!sel.value) return; drPick(sel.value); sel.value = S.dr.pre; }); window.drPselSync = function () { sel.value = S.dr.pre; }; window.drPselFill = fill; })();
   function drPresetsBuild() {
