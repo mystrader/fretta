@@ -40,6 +40,7 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 - Checar sintaxe dos scripts e fazer um teste rápido no fim, sem excesso.
 - Cifras são de músicas protegidas: uso pessoal, sem publicar o acervo.
 - Cor primária é azul-escuro, nunca preto. Interruptores: azul-escuro desligado e verde ligado.
+- No desktop, containers lado a lado têm a mesma altura (ex.: card do acorde e card do Tom em Cadências). Vale para qualquer tela nova com essa situação.
 
 ## Acervo de cifras (análise de 21/12/2026)
 
@@ -63,4 +64,3 @@ Primeiro passo quando retomar: parser em Python (detectar encoding, achar linhas
 1. **Decidir como o MCP será publicado** (hoje roda só local) e a **separação dos arquivos** do projeto (código, dados, acervo). Ainda não analisado.
 2. Retomar o RAG em conversa nova, partindo deste arquivo.
 3. Para publicar qualquer coisa: guardar só acordes e progressões extraídas, nunca a letra nem a cifra completa.
-
