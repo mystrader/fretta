@@ -1030,6 +1030,21 @@ html[data-theme="dark"] .dr-star.on svg { fill: oklch(0.84 0.16 85); stroke: okl
 .dr-box #d-mix { grid-template-columns: 1fr; column-gap: 0; }
 .dr-box #d-mix .dr-mr { grid-template-columns: minmax(78px, .9fr) minmax(70px, 1.4fr) 36px 36px 36px; gap: 6px; }
 .dr-mr .dr-ou { font-size: 12px; }
+.dr-fd { display: contents; }
+/* desktop: o mixer vira uma mesa horizontal, um canal por instrumento (fader vertical, M, S, ouvir e nome embaixo) */
+@media (min-width: 900px) {
+  .dr-box.mix { width: min(1200px, calc(100vw - 48px)); }
+  .dr-box.mix #d-mix { display: flex; gap: 4px; overflow-x: auto; padding: 6px 0 10px; }
+  .dr-box.mix #d-mix .dr-mr { flex: 0 0 64px; display: flex; flex-direction: column; align-items: center; gap: 8px; min-height: 0; padding: 12px 0 10px; border-radius: 14px; background: rgba(var(--ov), .04); }
+  .dr-box.mix #d-mix .dr-mn { order: 5; flex-direction: column; gap: 6px; width: 100%; padding: 0 4px; text-align: center; font-size: 11px; line-height: 1.2; color: var(--muted); }
+  .dr-box.mix #d-mix .dr-mt { min-height: 3.6em; display: flex; align-items: flex-start; justify-content: center; overflow-wrap: anywhere; }
+  .dr-box.mix #d-mix .dr-fd, .dr-box.mix #d-mix .dr-mr.nov .dr-nv { order: 1; display: block; position: relative; width: 28px; height: 160px; flex: none; }
+  .dr-box.mix #d-mix .dr-fd .rng { position: absolute; left: 50%; top: 50%; width: 160px; height: 28px; margin: 0; transform: translate(-50%, -50%) rotate(-90deg); }
+  .dr-box.mix #d-mix .dr-mr > .dr-mb { width: 40px; height: 34px; min-width: 0; min-height: 0; }
+  .dr-box.mix #d-mix .dr-mr > .dr-mb:nth-of-type(1) { order: 2; }
+  .dr-box.mix #d-mix .dr-mr > .dr-mb:nth-of-type(2) { order: 3; }
+  .dr-box.mix #d-mix .dr-mr > .dr-mb:nth-of-type(3) { order: 4; }
+}
 .dr-mr.nov .dr-nv { display: block; }
 .dr-box #d-mix .dr-mr .b { min-width: 0; }
 #d-mix .dr-mn { color: var(--ink); }
@@ -3301,7 +3316,7 @@ html[data-theme="dark"] { --sep: rgba(255, 255, 255, .09); }
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.14.2 · 21/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.14.3 · 21/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -11106,7 +11121,7 @@ if (typeof module !== 'undefined') {
         rg.type = 'range'; rg.className = 'rng'; rg.min = '0'; rg.max = '100'; rg.step = '1'; rg.value = String(Math.round(drVol(it.id) * 100)); rg.setAttribute('aria-label', 'Volume: ' + it.n);
         rg.addEventListener('input', function () { S.dr.vol[it.id] = +rg.value / 100; });
         rg.addEventListener('change', function () { drSave(); drAudition({ id: it.id, n: it.n, smp: null }); });
-        r.appendChild(rg);
+        var fd = hx('span', 'dr-fd', ''); fd.appendChild(rg); r.appendChild(fd);
       } else r.appendChild(hx('span', 'dr-nv', ''));
       m.addEventListener('click', function () { S.dr.mute[it.id] = !S.dr.mute[it.id]; m.setAttribute('aria-pressed', String(!!S.dr.mute[it.id])); drMixLbl(); drSave(); });
       so.addEventListener('click', function () { S.dr.solo[it.id] = !S.dr.solo[it.id]; so.setAttribute('aria-pressed', String(!!S.dr.solo[it.id])); drMixLbl(); drMixBuild(); });
@@ -11191,6 +11206,7 @@ if (typeof module !== 'undefined') {
     b.addEventListener('click', function () {
       if (dMixOn) { drBoxClose(); return; }
       drBox('Mixer', 'Volume, mudo e solo de cada instrumento', function (bx) {
+        bx.classList.add('mix');
         var m = $('d-mix'); if (m) bx.appendChild(m);
         dMixOn = true; b.setAttribute('aria-expanded', 'true');
       }, function (row) {
