@@ -10416,7 +10416,7 @@ if (typeof module !== 'undefined') {
       var dn = DM[dsv.m].n * dsv.bars;
       var dok = DRL.every(function (L) { var r = dsv.rows[L.id]; return r === undefined || (typeof r === 'string' && r.length === dn && /^[.xXo]+$/.test(r)); });
       if (dok) {
-        S.dr.m = dsv.m; S.dr.bars = dsv.bars; S.dr.rows = dsv.rows; S.dr.kit = dsv.kit === 'br' ? 'br' : 'st'; S.dr.sw = [0, 1, 2, 3].indexOf(dsv.sw) >= 0 ? dsv.sw : 0;
+        S.dr.m = dsv.m; S.dr.bars = dsv.bars; S.dr.rows = dsv.rows; S.dr.kit = ['br', 'es'].indexOf(dsv.kit) >= 0 ? dsv.kit : 'st'; S.dr.sw = [0, 1, 2, 3].indexOf(dsv.sw) >= 0 ? dsv.sw : 0;
         S.dr.hl = [0, 1, 2, 3].indexOf(dsv.hl) >= 0 ? dsv.hl : (dsv.hum === false ? 0 : 1); S.dr.hum = S.dr.hl > 0; S.dr.ring = ['s', 'n', 'l'].indexOf(dsv.ring) >= 0 ? dsv.ring : 'n'; S.dr.bi = BS_BY[dsv.bi] ? dsv.bi : 'bass'; S.dr.rv = typeof dsv.rv === 'number' && dsv.rv >= 0 && dsv.rv <= 1 ? dsv.rv : 0.5; S.dr.room = { n: 'n', p: 'room', g: 'hall', room: 'room', hall: 'hall', plate: 'plate', spring: 'spring' }[dsv.room] || 'room'; S.dr.click = !!dsv.click; S.dr.all = !!dsv.all;
         S.dr.pre = DPRE_BY[dsv.pre] ? dsv.pre : '';
         S.dr.gtab = DPRE_BY[dsv.pre] ? DPRE_BY[dsv.pre].g : (['Jazz', 'Rock', 'Fusão', 'Bossa nova', 'Brasil', 'Balada', 'Outros'].indexOf(dsv.gtab) >= 0 ? dsv.gtab : 'Rock');
@@ -10444,6 +10444,11 @@ if (typeof module !== 'undefined') {
     return any ? !!S.dr.solo[id] : !S.dr.mute[id];
   }
   function drSmp(L) { return S.dr.kit === 'br' && L.smpB ? L.smpB : L.smp; }
+  /* kit Estúdio: um golpe por peça (Versilian Studios, CC0); linhas sem peça usam o kit normal */
+  var DRSTU = { c: 'crash', rd: 'ride', h: 'hat-closed', hm: 'hat-open', a: 'hat-open', t: 'tom-high', u: 'tom-low', s: 'snare', fl: 'snare', ru: 'snare', x: 'sidestick', k: 'kick' };
+  function drKeys(L) { return S.dr.kit === 'es' && DRSTU[L.id] ? ['@' + DRSTU[L.id]] : [drSmp(L) + '-s', drSmp(L) + '-h']; }
+  function drKey(L, soft) { return S.dr.kit === 'es' && DRSTU[L.id] ? '@' + DRSTU[L.id] : drSmp(L) + (soft ? '-s' : '-h'); }
+  function drPath(key) { return key.charAt(0) === '@' ? 'sounds/drums-studio/' + key.slice(1) + '.mp3' : 'sounds/drums/' + key + '.mp3'; }
 
   /* sons gravados: baixa cada arquivo uma vez; se não der, toca o sintetizado */
   var DRB = {}, DRQ = {}, DRX = {};
@@ -10452,7 +10457,7 @@ if (typeof module !== 'undefined') {
     if (!/^https?:$/.test(location.protocol)) { DRX[key] = 1; drSrc(); return; }
     DRQ[key] = 1;
     try { ctxOk(); } catch (e) { DRQ[key] = 0; return; }
-    fetch('sounds/drums/' + key + '.mp3').then(function (r) { if (!r.ok) throw new Error('x'); return r.arrayBuffer(); })
+    fetch(drPath(key)).then(function (r) { if (!r.ok) throw new Error('x'); return r.arrayBuffer(); })
       .then(function (ab) { return new Promise(function (ok, no) { var p = actx.decodeAudioData(ab, ok, no); if (p && p.then) p.then(ok, no); }); })
       .then(function (buf) { DRB[key] = buf; DRQ[key] = 0; drSrc(); })
       .catch(function () { DRQ[key] = 0; DRX[key] = 1; drSrc(); });
@@ -10460,15 +10465,15 @@ if (typeof module !== 'undefined') {
   function drWarm(all) {
     DRL.forEach(function (L) {
       if (L.fx || (!all && !/[xXo]/.test(drRow(L.id)))) return;
-      ['-s', '-h'].forEach(function (sfx) { drFetch(drSmp(L) + sfx); });
+      drKeys(L).forEach(function (k) { drFetch(k); });
     });
   }
   function drSrc() {
     var el = $('d-src'); if (!el) return;
     var need = [], bad = 0, ok = 0;
-    DRL.forEach(function (L) { if (!L.fx && /[xXo]/.test(drRow(L.id))) ['-s', '-h'].forEach(function (sfx) { need.push(drSmp(L) + sfx); }); });
+    DRL.forEach(function (L) { if (!L.fx && /[xXo]/.test(drRow(L.id))) drKeys(L).forEach(function (k) { need.push(k); }); });
     need.forEach(function (k) { if (DRX[k]) bad++; else if (DRB[k]) ok++; });
-    el.textContent = bad ? 'Sons sintetizados: os sons gravados não carregaram.' : ok < need.length ? 'Carregando os sons…' : 'Bateria acústica gravada por Karoryfer Samples (CC0).';
+    el.textContent = bad ? 'Sons sintetizados: os sons gravados não carregaram.' : ok < need.length ? 'Carregando os sons…' : 'Bateria acústica gravada (CC0): Karoryfer Samples e Versilian Studios.';
   }
   var DSYN = {
     rd: function (t, v) { drNoise(t, 0.7, v, { hp: 5200, peak: 0.16, att: 0.002 }); drNoise(t, 0.3, v, { bp: 7800, q: 2, peak: 0.08, att: 0.002 }); },
@@ -10530,7 +10535,7 @@ if (typeof module !== 'undefined') {
       if (mn >= 0 && mn < 128) { midiRaw(t, [0x90 | MIDI.dch, mn, Math.max(1, Math.min(127, Math.round(mv * (gain || 1) * 118)))]); midiRaw(t + 0.1, [0x80 | MIDI.dch, mn, 0]); }
     }
     if (!cadSiteOn()) return;
-    var soft = ch === 'o', key = drSmp(L) + (soft ? '-s' : '-h'), buf = DRB[key], vol = drVol(L.id), v = ch === 'X' ? 1 : ch === 'x' ? 0.74 : 0.95;
+    var soft = ch === 'o', key = drKey(L, soft), buf = DRB[key], vol = drVol(L.id), v = ch === 'X' ? 1 : ch === 'x' ? 0.74 : 0.95;
     gain = gain || 1;
     if (L.id === 'h' || L.id === 'hm' || L.id === 'p') drChoke(t);
     if (buf) {
@@ -10543,14 +10548,14 @@ if (typeof module !== 'undefined') {
       if (L.id === 'hm') { try { g.gain.setValueAtTime(g0, t); g.gain.setTargetAtTime(0, t + 0.1, 0.045); src.stop(t + 0.5); } catch (e) { /* ok */ } }
       if (L.id === 'a' || L.id === 'hm') dOpen = { g: g, src: src };
     } else {
-      drFetch(drSmp(L) + (soft ? '-s' : '-h'));
+      drFetch(key);
       var sv = (soft ? 0.42 : ch === 'x' ? 0.72 : 1) * vol * gain, f = DSYN[L.syn] || DRUM[L.syn];
       if (f) f(t, sv);
     }
   }
   function drAudition(L) {
     if (L.fx) return;
-    try { ctxOk(); auDrums().gain.value = 0.9; drWarm(false); drFetch(drSmp(L) + '-h'); drHit(L, 'X', actx.currentTime + 0.02, 1); } catch (e) { /* sem áudio */ }
+    try { ctxOk(); auDrums().gain.value = 0.9; drWarm(false); drFetch(drKey(L, false)); drHit(L, 'X', actx.currentTime + 0.02, 1); } catch (e) { /* sem áudio */ }
   }
   var Dru = mkClock({
     dur: function () { return 60 / S.m.bpm / DM[S.dr.m].sp; },
@@ -11719,7 +11724,7 @@ if (typeof module !== 'undefined') {
     sel.parentNode.insertBefore(star, sel);
     dStar = star; drSync();
   })();
-  buildSeg('g-dkit', [{ id: 'st', text: 'Baquetas' }, { id: 'br', text: 'Vassourinhas' }], function (id) { S.dr.kit = id; drWarm(false); drSync(); drSrc(); drSave(); if (!Dru.isOn()) drAudition(DRL.filter(function (L) { return L.id === 's'; })[0]); });
+  buildSeg('g-dkit', [{ id: 'st', text: 'Baquetas' }, { id: 'br', text: 'Vassourinhas' }, { id: 'es', text: 'Estúdio' }], function (id) { S.dr.kit = id; drWarm(false); drSync(); drSrc(); drSave(); if (!Dru.isOn()) drAudition(DRL.filter(function (L) { return L.id === 's'; })[0]); });
   buildSeg('g-dsw', [{ id: 0, text: 'Sem' }, { id: 1, text: 'Leve' }, { id: 2, text: 'Médio' }, { id: 3, text: 'Forte' }], function (id) { S.dr.sw = +id; drSync(); drSave(); });
   buildSeg('g-dmeter', [{ id: '24', text: '2/4' }, { id: '34', text: '3/4' }, { id: '44', text: '4/4' }, { id: '44t', text: '4/4 ternário' }, { id: '68', text: '6/8' }, { id: '54', text: '5/4' }], function (id) {
     if (S.dr.m === id) return;
