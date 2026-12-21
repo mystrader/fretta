@@ -1070,6 +1070,10 @@ html[data-theme="dark"] .dr-star.on svg { fill: oklch(0.84 0.16 85); stroke: okl
 .dr-ch[data-s="on"][data-v="f"] { background: color-mix(in oklab, oklch(0.55 0.18 292) 46%, var(--surf)); }
 .dr-bs[data-s="on"][data-v="l"] { background: color-mix(in oklab, oklch(0.62 0.11 195) 14%, var(--surf)); color: color-mix(in oklab, currentColor 60%, transparent); }
 .dr-bs[data-s="on"][data-v="f"] { background: color-mix(in oklab, oklch(0.55 0.12 195) 52%, var(--surf)); font-weight: 700; }
+/* marcador de força no pé da nota: curto = leve, médio = normal, cheio = forte */
+.dr-bs[data-s="on"]::after { content: ''; position: absolute; left: 50%; bottom: 4px; height: 3px; width: 46%; transform: translateX(-50%); border-radius: 2px; background: currentColor; opacity: .38; }
+.dr-bs[data-s="on"][data-v="l"]::after { width: 22%; opacity: .3; }
+.dr-bs[data-s="on"][data-v="f"]::after { width: 78%; opacity: .75; }
 .dr-box > .dr-pick.dr-vel:not(.pr):not(.pq) { grid-template-columns: auto repeat(3, minmax(0, 1fr)); align-items: center; margin: 12px 0 0; }
 .dr-box h4.dr-sub { margin: 16px 0 2px; font-size: 13px; font-weight: 600; color: var(--ink); }
 .dr-box p.dr-sub-n { margin: 0 0 8px; font-size: 12.5px; color: var(--muted); }
@@ -3316,7 +3320,7 @@ html[data-theme="dark"] { --sep: rgba(255, 255, 255, .09); }
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.14.4 · 21/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.14.5 · 21/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
