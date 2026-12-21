@@ -1982,7 +1982,8 @@ html[data-theme="dark"] .ptitle .pico { color: var(--tb, var(--q)); }
 html[data-theme="dark"] #panel-cad, html[data-theme="dark"] .cad-ctx { --fn: oklch(0.8 0.13 72); }
 html[data-theme="dark"] #panel-cad { --q: oklch(0.72 0.14 var(--h)); --qd: oklch(0.82 0.1 var(--h)); }
 body[data-tab="cad"] .stage, body[data-tab="cad"] .legend, body[data-tab="cad"] #g-label, body[data-tab="cad"] #btn-stick, body[data-tab="fun"] .stage, body[data-tab="fun"] .legend, body[data-tab="fun"] #g-label, body[data-tab="fun"] #btn-stick { display: none; }
-.cad-pre { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.cad-pre { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; padding: 2px 2px 8px; margin: 0 -2px; }
+.cad-pre .b { flex: 0 0 176px; scroll-snap-align: start; }
 .cad-pre .b { height: auto; min-height: 56px; padding: 10px 14px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; text-align: left; border-radius: 14px; }
 .cad-pre .b b { font-weight: 600; font-size: 15px; letter-spacing: -.01em; }
 .cad-pre .b small { font-size: 12.5px; font-weight: 400; opacity: .68; }
@@ -2090,6 +2091,7 @@ html[data-theme="dark"] .cif-err { color: oklch(0.8 0.14 25); }
 .cc .ccw.off { opacity: .4; pointer-events: none; }
 .cc .ccr.nolab { flex-wrap: nowrap; }
 .cc-som .ccr { gap: 8px; }
+@media (min-width: 641px) { .cc-rep .seg { flex-wrap: nowrap; } .cc-rep .seg .b { white-space: nowrap; } }
 .cc .ccl { flex: 0 0 72px; font-size: 12.5px; font-weight: 500; color: var(--muted); }
 .cc .seg { gap: 6px; flex-wrap: wrap; }
 .cc .cbo-b { min-width: 0; }
