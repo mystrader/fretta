@@ -40,4 +40,27 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 - Checar sintaxe dos scripts e fazer um teste rápido no fim, sem excesso.
 - Cifras são de músicas protegidas: uso pessoal, sem publicar o acervo.
 - Cor primária é azul-escuro, nunca preto. Interruptores: azul-escuro desligado e verde ligado.
-- Não colocar pasta `.claude` nem `CLAUDE.md` no repositório.
+
+## Acervo de cifras (análise de 21/12/2026)
+
+Pasta local `pacote_cifras_64mil` (fora do repositório). Amostra de 400 arquivos analisada, sem processar tudo.
+
+- 61.189 arquivos, 289 MB. Quase tudo `.txt` (61.152); sobram 18 `.rar`, 11 `.htm` e 3 `.doc`.
+- Nacionais: 39.764 cifras, 877 artistas. Internacionais: 21.424 cifras, 2.429 artistas.
+- Estrutura `origem/letra/artista/música.txt`: artista e origem vêm do caminho.
+- Acordes em linha própria acima da letra. Pelo menos 84% dos arquivos têm 3+ linhas só de acordes (detector simples, que não reconhece `C7+`; o real deve ser maior).
+- Encoding misto: ~86% UTF-8 e ~14% Latin-1, com alguns casos de texto já corrompido (`TÃ¡`).
+- Notação variada (`C7+`, `C7M`, `Dm7(b5)`, `Dm7b5`): precisa de normalizador para o vocabulário do Fretta.
+- Cabeçalhos e avisos de licença nos internacionais; linha `Intro:` nos nacionais.
+- 5.937 nomes de arquivo repetidos: provavelmente títulos genéricos, duplicata real só comparando conteúdo.
+
+Direção decidida: **parsear antes de embutir**. Extrair acordes, tom e funções (I, IV, V...) e guardar em Postgres. RAG com embeddings só para a camada de explicação, porque busca semântica distingue mal progressões parecidas. O `suggestNext` pode passar a usar estatística real (o que costuma vir depois de cada acorde, por gênero ou artista).
+
+Primeiro passo quando retomar: parser em Python (detectar encoding, achar linhas de acordes, normalizar, detectar o tom), rodado nas 400 amostras para medir a taxa de acerto antes de processar tudo.
+
+## Pendências antes do RAG
+
+1. **Decidir como o MCP será publicado** (hoje roda só local) e a **separação dos arquivos** do projeto (código, dados, acervo). Ainda não analisado.
+2. Retomar o RAG em conversa nova, partindo deste arquivo.
+3. Para publicar qualquer coisa: guardar só acordes e progressões extraídas, nunca a letra nem a cifra completa.
+
