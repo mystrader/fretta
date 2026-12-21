@@ -12557,8 +12557,8 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   #panel-cad { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr); gap: 16px 20px; align-items: start; }
   #panel-cad > .cad-stage { grid-column: 1 / -1; order: 0; }
   .cad-sheet, .cad-sh-body { display: contents; }
-  .cad-ed { grid-column: 1; margin: 0; }
-  .cad-set { grid-column: 2; }
+  .cad-ed { grid-column: 1; margin: 0; align-self: stretch; }
+  .cad-set { grid-column: 2; align-self: stretch; }
   .cad-fold { grid-column: 1 / -1; }
   .cad-hint { margin-top: 2px; }
 }
