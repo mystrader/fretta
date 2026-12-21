@@ -3316,7 +3316,7 @@ html[data-theme="dark"] { --sep: rgba(255, 255, 255, .09); }
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.14.3 · 21/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.14.4 · 21/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -8580,10 +8580,10 @@ if (typeof module !== 'undefined') {
   });
   function cadHalt() { if (Cad.isOn()) Cad.stop(); }
   /* ---------- saída MIDI (Web MIDI): manda acordes e bateria para um sintetizador externo, como o M-VAVE FM-1 ---------- */
-  var MIDI_GM = { k: 36, s: 38, r: 37, h: 42, a: 46, t1: 50, t2: 47, t3: 43, c: 49 };
-  var MIDI_WK = { k: 36, s: 38, h: 40, a: 41, r: 43, t1: 45, t2: 47, t3: 48, c: 50 };
-  var MIDI_NAMES = [['k', 'Bumbo'], ['s', 'Caixa'], ['r', 'Aro'], ['h', 'Chimbal'], ['a', 'Chimbal aberto'], ['t1', 'Tom agudo'], ['t2', 'Tom médio'], ['t3', 'Tom grave'], ['c', 'Prato']];
-  var MIDI = { out: 'site', acc: null, dev: null, port: '', ch: 0, dch: 9, bch: 1, lat: 0, q: [], on: {}, rec: {}, pend: false, mapSet: false, map: JSON.parse(JSON.stringify(MIDI_WK)) };
+  var MIDI_GM = { k: 36, s: 38, r: 37, h: 42, a: 46, t1: 50, t2: 47, t3: 43, c: 49, rd: 51, p: 44 };
+  var MIDI_WK = { k: 36, s: 38, h: 40, a: 41, r: 43, t1: 45, t2: 47, t3: 48, c: 50, rd: 52, p: 53 };
+  var MIDI_NAMES = [['k', 'Bumbo'], ['s', 'Caixa'], ['r', 'Aro'], ['h', 'Chimbal'], ['a', 'Chimbal aberto'], ['t1', 'Tom agudo'], ['t2', 'Tom médio'], ['t3', 'Tom grave'], ['c', 'Prato de ataque'], ['rd', 'Condução'], ['p', 'Pedal do chimbal']];
+  var MIDI = { out: 'site', acc: null, dev: null, port: '', ch: 0, dch: 9, bch: 1, lat: 0, q: [], on: {}, rec: {}, pend: false, mapSet: false, map: JSON.parse(JSON.stringify(MIDI_GM)) };
   try {
     var mv = JSON.parse(localStorage.getItem('fretta_midi') || 'null');
     if (mv) {
@@ -8758,7 +8758,7 @@ if (typeof module !== 'undefined') {
     });
     lb.appendChild(bt); lb.appendChild(inp); $('cm-grid').appendChild(lb);
   });
-  [['Teclas brancas, a partir do Dó (padrão)', MIDI_WK], ['GM', MIDI_GM]].forEach(function (pr) {
+  [['GM: SLOOP Dub no FM-1 e a maioria dos sintetizadores (padrão)', MIDI_GM], ['Teclas brancas, a partir do Dó', MIDI_WK]].forEach(function (pr) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'b'; b.textContent = pr[0];
     b.addEventListener('click', function () { MIDI.map = JSON.parse(JSON.stringify(pr[1])); MIDI.mapSet = true; midiSave(); midiUI(); });
     $('cm-pre').appendChild(b);
@@ -10540,7 +10540,7 @@ if (typeof module !== 'undefined') {
     try { dOpen.g.gain.setTargetAtTime(0, t, 0.015); dOpen.src.stop(t + 0.12); } catch (e) { /* ok */ }
     dOpen = null;
   }
-  var DRMIDI = { c: 'c', rd: 'c', rb: 'c', h: 'h', hm: 'a', a: 'a', p: 'h', t: 't1', u: 't3', s: 's', fl: 's', ru: 's', x: 'r', k: 'k' };
+  var DRMIDI = { c: 'c', rd: 'rd', rb: 'rd', h: 'h', hm: 'a', a: 'a', p: 'p', t: 't1', u: 't3', s: 's', fl: 's', ru: 's', x: 'r', k: 'k' };
   /* cauda de sala para o prato longo */
   function auCymVerb() {
     if (Au.cv && Au.cvC === actx) return Au.cv;
