@@ -3301,7 +3301,7 @@ html[data-theme="dark"] { --sep: rgba(255, 255, 255, .09); }
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.14.1 · 21/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.14.2 · 21/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -10479,7 +10479,7 @@ if (typeof module !== 'undefined') {
       }
     }
   } catch (e) { /* ok */ }
-  function drVol(id) { var v = S.dr.vol[id]; return v === undefined ? 0.8 : v; }
+  function drVol(id) { var v = S.dr.vol[id]; return v === undefined ? (id === 'rd' ? 0.2 : 0.8) : v; }
   function drAudible(id) {
     var any = DRL.some(function (L) { return S.dr.solo[L.id]; }) || !!S.dr.solo.ch || !!S.dr.solo.bs;
     return any ? !!S.dr.solo[id] : !S.dr.mute[id];
