@@ -3027,6 +3027,8 @@ html[data-theme="dark"] { --sep: rgba(255, 255, 255, .09); }
       <div class="row"><span class="lbl">Pratos</span><div class="seg ink" role="group" aria-label="Quanto os pratos soam" id="g-dring"></div></div>
       <div class="row"><span class="lbl">Reverb</span><div class="seg ink" role="group" aria-label="Tipo de reverb da bateria" id="g-droom"></div></div>
       <div class="row"><span class="lbl">Nível</span><div class="rvl"><input type="range" class="rng" id="g-drv" min="0" max="100" step="1" aria-label="Quantidade de reverb"><output id="g-drvv"></output></div></div>
+      <div class="row"><span class="lbl">Reverb acordes</span><div class="rvl"><input type="range" class="rng" id="g-drc" min="0" max="100" step="1" aria-label="Reverb dos acordes, piano e guitarra"><output id="g-drcv"></output></div></div>
+      <div class="row"><span class="lbl">Reverb baixo</span><div class="rvl"><input type="range" class="rng" id="g-drb" min="0" max="100" step="1" aria-label="Reverb do baixo"><output id="g-drbv"></output></div></div>
       <div class="row"><span class="lbl">Humanizar</span><div class="seg ink" role="group" aria-label="Variação de força e de tempo" id="g-dhum"></div></div>
       <div class="row"><span class="lbl">Opções</span><div class="seg" role="group" aria-label="Opções" id="g-dopt"></div></div>
       <div class="row"><span class="lbl">Padrão</span><div class="seg"><button type="button" class="b" id="d-reset">Restaurar estilo</button><button type="button" class="b" id="d-clear">Limpar</button><button type="button" class="b" id="d-midi" title="Exportar o padrão como arquivo MIDI">Exportar .mid</button></div></div>
@@ -5499,7 +5501,8 @@ if (typeof module !== 'undefined') {
     { id: 'bassp', text: 'Elétrico, com palheta', short: 'Palheta' },
     { id: 'bassu', text: 'Contrabaixo acústico', short: 'Contrabaixo' },
     { id: 'bassf', text: 'Fretless', short: 'Fretless' },
-    { id: 'bassl', text: 'Slap', short: 'Slap' }
+    { id: 'bassl', text: 'Slap', short: 'Slap' },
+    { id: 'bassv', text: 'Contrabaixo pizzicato (estúdio)', short: 'Pizzicato' }
   ], BS_BY = {};
   BS_INSTS.forEach(function (I) { BS_BY[I.id] = I; });
   function bsInst(id) { return BS_BY[id] || BS_INSTS[0]; }
@@ -7836,11 +7839,22 @@ if (typeof module !== 'undefined') {
       }
       var cv = actx.createConvolver(); cv.buffer = Au.ir;
       var wl = actx.createBiquadFilter(); wl.type = 'lowpass'; wl.frequency.value = 5200;
-      var wg = actx.createGain(); wg.gain.value = 0.2; m.connect(cv); cv.connect(wl); wl.connect(wg); wg.connect(out);
+      var wg = actx.createGain(); wg.gain.value = 1; cv.connect(wl); wl.connect(wg); wg.connect(out);
+      var wc = actx.createGain(); wc.gain.value = drMusWet(S.dr.rc); m.connect(wc); wc.connect(cv); Au.cv = cv; Au.wc = wc;
     } catch (e) { /* sem reverb */ }
-    Au.mus = m; Au.musOut = out; Au.gb = null;
+    Au.mus = m; Au.musOut = out; Au.gb = null; Au.mb = null;
     return m;
   }
+  /* reverb dos instrumentos: acordes (piano, guitarra, pad...) e baixo têm nível próprio, de 0 a 100 */
+  function drMusWet(v) { return (typeof v === 'number' ? v : 0.4) * 0.5; }
+  function auMusBs() {
+    var m = auMus();
+    if (Au.mb && Au.mbM === m) return Au.mb;
+    var b = actx.createGain(); b.connect(auOut());
+    try { var wb = actx.createGain(); wb.gain.value = drMusWet(S.dr.rb); b.connect(wb); wb.connect(Au.cv); Au.wb = wb; } catch (e) { /* sem reverb */ }
+    Au.mb = b; Au.mbM = m; return b;
+  }
+  function drMusRv() { try { if (Au.wc) Au.wc.gain.value = drMusWet(S.dr.rc); if (Au.wb) Au.wb.gain.value = drMusWet(S.dr.rb); } catch (e) { /* ok */ } }
   function auGuitarBus() {
     var mus = auMus();
     if (Au.gb && Au.gbMus === mus) return Au.gb;
@@ -7902,6 +7916,31 @@ if (typeof module !== 'undefined') {
     sendMidi(m, t, vel, dur);
   }
   /* instrumentos com samples reais (smplr): carregam da rede; enquanto não carregam, vale o som sintetizado */
+  /* contrabaixo pizzicato do estúdio (Versilian Studios, CC0): 4 notas locais, as outras mudam a altura da mais próxima */
+  var BSV = [[28, 'e1'], [35, 'b1'], [42, 'fs2'], [49, 'cs3']];
+  function bsVsco(c, d) {
+    var bufs = [], live = [];
+    var ready = Promise.all(BSV.map(function (b, i) {
+      if (!/^https?:$/.test(location.protocol)) return Promise.reject(new Error('x'));
+      return fetch('sounds/bass/' + b[1] + '.mp3').then(function (x) { if (!x.ok) throw new Error('x'); return x.arrayBuffer(); })
+        .then(function (ab) { return new Promise(function (ok, no) { var p = c.decodeAudioData(ab, ok, no); if (p && p.then) p.then(ok, no); }); })
+        .then(function (buf) { bufs[i] = buf; });
+    }));
+    return {
+      ready: ready,
+      start: function (o) {
+        var n = o.note, k = 0, i, t = o.time || c.currentTime, end = t + Math.max(0.2, o.duration || 0.5), src, g, v;
+        for (i = 1; i < BSV.length; i++) if (Math.abs(BSV[i][0] - n) < Math.abs(BSV[k][0] - n)) k = i;
+        src = c.createBufferSource(); g = c.createGain();
+        src.buffer = bufs[k]; src.playbackRate.value = Math.pow(2, (n - BSV[k][0]) / 12);
+        v = Math.max(0.05, (o.velocity || 90) / 127) * 1.1;
+        g.gain.setValueAtTime(v, t); g.gain.setValueAtTime(v, end); g.gain.linearRampToValueAtTime(0.0001, end + 0.12);
+        src.connect(g); g.connect(d); src.start(t); src.stop(end + 0.15); live.push(src);
+        src.onended = function () { live = live.filter(function (x) { return x !== src; }); };
+      },
+      stop: function () { live.forEach(function (x) { try { x.stop(); } catch (e) { /* ok */ } }); live = []; }
+    };
+  }
   var SAMP = {
     piano: { mk: function (c, d) { return SMPLR.SplendidGrandPiano(c, { destination: d, volume: 105 }); } },
     nylon: { mk: function (c, d) { return SMPLR.Soundfont(c, { instrument: 'acoustic_guitar_nylon', soundfont: 'MusyngKite', destination: d, volume: 100 }); } },
@@ -7910,6 +7949,7 @@ if (typeof module !== 'undefined') {
     bassu: { mk: function (c, d) { return SMPLR.Soundfont(c, { instrument: 'acoustic_bass', soundfont: 'MusyngKite', destination: d, volume: 110 }); } },
     bassf: { mk: function (c, d) { return SMPLR.Soundfont(c, { instrument: 'fretless_bass', soundfont: 'MusyngKite', destination: d, volume: 105 }); } },
     bassl: { mk: function (c, d) { return SMPLR.Soundfont(c, { instrument: 'slap_bass_1', soundfont: 'MusyngKite', destination: d, volume: 100 }); } },
+    bassv: { mk: function (c, d) { return bsVsco(c, d); } },
     rhodes: { mk: function (c, d) { return SMPLR.Soundfont(c, { instrument: 'electric_piano_1', soundfont: 'MusyngKite', destination: d, volume: 100 }); } }
   };
   function sampGet(id) {
@@ -7922,7 +7962,7 @@ if (typeof module !== 'undefined') {
       } catch (e) { S.fail = 1; S.ld = 0; S.inst = null; sampPaint(); }
     }
     if (!S.ok) return null;
-    var mus = auMus(); if (S.to !== mus) { try { S.g.disconnect(); } catch (e) { /* ok */ } S.g.connect(mus); S.to = mus; }
+    var mus = BS_BY[id] ? auMusBs() : auMus(); if (S.to !== mus) { try { S.g.disconnect(); } catch (e) { /* ok */ } S.g.connect(mus); S.to = mus; }
     return S.inst;
   }
   function sampWarm(id) { try { id = typeof id === 'string' ? id : Au.inst; if (SAMP[id]) { ctxOk(); sampGet(id); } } catch (e) { /* ok */ } }
@@ -7949,7 +7989,7 @@ if (typeof module !== 'undefined') {
       var lenB = Math.min(dur + 0.25, 2.5), pk = 0.34 * vel;
       g = actx.createGain(); f = actx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(Math.min(1800, hz * 9), t); f.frequency.exponentialRampToValueAtTime(Math.max(220, hz * 2.4), t + 0.25);
       g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(pk, t + 0.01); g.gain.exponentialRampToValueAtTime(pk * 0.5, t + 0.3); g.gain.exponentialRampToValueAtTime(0.0001, t + lenB);
-      f.connect(g); g.connect(out);
+      f.connect(g); g.connect(auMusBs());
       o = actx.createOscillator(); o2 = actx.createOscillator(); var og = actx.createGain();
       o.type = 'triangle'; o.frequency.value = hz; o2.type = 'sine'; o2.frequency.value = hz * 2; og.gain.value = 0.18;
       o.connect(f); o2.connect(og); og.connect(f); o.start(t); o2.start(t); o.stop(t + lenB + 0.05); o2.stop(t + lenB + 0.05);
@@ -8622,19 +8662,20 @@ if (typeof module !== 'undefined') {
   function cadNote(m, t, vel, dur, len) { vel *= cadHv; if (cadSiteOn()) pluckSite(m, t, vel, dur); if (cadMidiOn()) midiNote(m, t, vel, len || dur); }
   /* bateria das Cadências: usa os mesmos sons gravados da aba Bateria; enquanto não carregam (ou se falharem), vale o som sintetizado */
   var CAD_SMP = { k: ['kick', 'k'], s: ['snare', 's'], r: ['sidestick', 'x'], h: ['hat-closed', 'h'], a: ['hat-open', 'a'], t1: ['tom-high', 't'], t2: ['tom-high', 't'], t3: ['tom-low', 'u'], c: ['crash', 'c'] };
+  function cadKey(m, soft) { return S.dr.kit === 'es' && DRSTU[m[1]] ? '@' + DRSTU[m[1]] : m[0] + (soft ? '-s' : '-h'); }
   function cadWarm() {
     if (S.cad.bass !== 'off') sampWarm(S.dr.bi);
     var G = CAD_DR.filter(function (g) { return g.id === S.cad.dr; })[0]; if (!G) return;
-    Object.keys(G.r).concat(['c', 's', 't2', 't3']).forEach(function (k) { var m = CAD_SMP[k]; if (m) ['-h', '-s'].forEach(function (x) { drFetch(m[0] + x); }); });
+    Object.keys(G.r).concat(['c', 's', 't2', 't3']).forEach(function (k) { var m = CAD_SMP[k]; if (m) [false, true].forEach(function (sf) { drFetch(cadKey(m, sf)); }); });
   }
   function cadHit(key, t, v) {
     v *= cadHv;
     if (cadSiteOn()) {
-      var m = CAD_SMP[key], soft = v < 0.5, sk = m && m[0] + (soft ? '-s' : '-h'), buf = sk && DRB[sk];
+      var m = CAD_SMP[key], soft = v < 0.5, sk = m && cadKey(m, soft), buf = sk && DRB[sk];
       if (buf) {
         if (key === 'h') drChoke(t);
         var src = actx.createBufferSource(), g = actx.createGain();
-        src.buffer = buf; g.gain.value = (soft ? 0.95 : v) * DRTRIM[m[1]] * 0.96;
+        src.buffer = buf; g.gain.value = (sk.charAt(0) === '@' ? v : soft ? 0.95 : v) * DRTRIM[m[1]] * 0.96;
         if (S.dr.hl) src.playbackRate.value = 1 + (Math.random() - 0.5) * 2 * DRRV[S.dr.hl | 0];
         src.connect(g); g.connect(auDrums()); drRoomSend(g, DROOMK[key]); src.start(t);
         if (key === 'a') dOpen = { g: g, src: src };
@@ -10072,7 +10113,7 @@ if (typeof module !== 'undefined') {
   var DUSR = drLoadList(DUSR_KEY).filter(function (p) { return p && typeof p.id === 'string' && typeof p.n === 'string' && typeof p.m === 'string' && p.raw; });
   DUSR.forEach(function (p) { DPRE.push(p); DPRE_BY[p.id] = p; });
   var DFAV = drLoadList(DFAV_KEY).filter(function (x) { return typeof x === 'string' && (DPRE_BY[x] !== undefined); });
-  S.dr = { pre: 'rock8', gtab: 'Rock', m: '44', bars: 1, kit: 'st', sw: 0, hum: true, hl: 1, ring: 'n', bi: 'bass', room: 'room', rv: 0.5, click: false, all: false, rows: {}, vol: {}, mute: {}, solo: {}, chords: {}, bass: {}, sub: {}, cv: {}, bv: {}, ci: 'piano', c2: '' };
+  S.dr = { pre: 'rock8', gtab: 'Rock', m: '44', bars: 1, kit: 'es', rc: 0.4, rb: 0.4, sw: 0, hum: true, hl: 1, ring: 'n', bi: 'bass', room: 'room', rv: 0.5, click: false, all: false, rows: {}, vol: {}, mute: {}, solo: {}, chords: {}, bass: {}, sub: {}, cv: {}, bv: {}, ci: 'piano', c2: '' };
   var dCols = [], dHead = [];
   function drPage() {
     var D = S.dr, n = DM[D.m].n, p = Math.min(Math.max(0, D.page || 0), D.bars - 1), k, tot = drTot();
@@ -10393,12 +10434,12 @@ if (typeof module !== 'undefined') {
   }
   function drApplyRaw(p) {
     var D = S.dr, cp = function (o) { return JSON.parse(JSON.stringify(o || {})); };
-    D.m = p.m; D.bars = p.bars || 1; D.kit = p.kit || 'st'; D.sw = p.sw || 0; D.pre = p.id; D.gtab = p.g;
+    D.m = p.m; D.bars = p.bars || 1; D.kit = p.kit || 'es'; D.sw = p.sw || 0; D.pre = p.id; D.gtab = p.g;
     D.rows = cp(p.rows); D.chords = cp(p.chords); D.bass = cp(p.bass); D.sub = cp(p.sub); D.cv = cp(p.cv); D.bv = cp(p.bv);
   }
   function drApply(p) {
     if (p.raw) { drApplyRaw(p); return; }
-    var D = S.dr, n = DM[p.m].n; D.m = p.m; D.bars = p.bars || 1; D.kit = p.kit || 'st'; D.sw = p.sw || 0; D.pre = p.id; D.gtab = p.g; D.rows = {}; D.sub = {};
+    var D = S.dr, n = DM[p.m].n; D.m = p.m; D.bars = p.bars || 1; D.kit = p.kit || 'es'; D.sw = p.sw || 0; D.pre = p.id; D.gtab = p.g; D.rows = {}; D.sub = {};
     DRL.forEach(function (L) {
       var v = p.r[L.id]; if (!v) return;
       var s = Array.isArray(v) ? v.join('') : new Array(D.bars + 1).join(v);
@@ -10407,7 +10448,7 @@ if (typeof module !== 'undefined') {
   }
   function drSave() {
     var D = S.dr;
-    try { localStorage.setItem('fretta_dru', JSON.stringify({ pre: D.pre, gtab: D.gtab, m: D.m, bars: D.bars, kit: D.kit, sw: D.sw, hum: D.hl > 0, hl: D.hl, ring: D.ring, bi: D.bi, room: D.room, rv: D.rv, click: D.click, all: D.all, rows: D.rows, vol: D.vol, mute: D.mute, chords: D.chords, bass: D.bass, sub: D.sub, cv: D.cv, bv: D.bv, ci: D.ci, c2: D.c2 })); } catch (e) { /* ok */ }
+    try { localStorage.setItem('fretta_dru', JSON.stringify({ pre: D.pre, gtab: D.gtab, m: D.m, bars: D.bars, kit: D.kit, kv: 1, rc: D.rc, rb: D.rb, sw: D.sw, hum: D.hl > 0, hl: D.hl, ring: D.ring, bi: D.bi, room: D.room, rv: D.rv, click: D.click, all: D.all, rows: D.rows, vol: D.vol, mute: D.mute, chords: D.chords, bass: D.bass, sub: D.sub, cv: D.cv, bv: D.bv, ci: D.ci, c2: D.c2 })); } catch (e) { /* ok */ }
   }
   drApply(DPRE_BY.rock8);
   try {
@@ -10416,8 +10457,8 @@ if (typeof module !== 'undefined') {
       var dn = DM[dsv.m].n * dsv.bars;
       var dok = DRL.every(function (L) { var r = dsv.rows[L.id]; return r === undefined || (typeof r === 'string' && r.length === dn && /^[.xXo]+$/.test(r)); });
       if (dok) {
-        S.dr.m = dsv.m; S.dr.bars = dsv.bars; S.dr.rows = dsv.rows; S.dr.kit = ['br', 'es'].indexOf(dsv.kit) >= 0 ? dsv.kit : 'st'; S.dr.sw = [0, 1, 2, 3].indexOf(dsv.sw) >= 0 ? dsv.sw : 0;
-        S.dr.hl = [0, 1, 2, 3].indexOf(dsv.hl) >= 0 ? dsv.hl : (dsv.hum === false ? 0 : 1); S.dr.hum = S.dr.hl > 0; S.dr.ring = ['s', 'n', 'l'].indexOf(dsv.ring) >= 0 ? dsv.ring : 'n'; S.dr.bi = BS_BY[dsv.bi] ? dsv.bi : 'bass'; S.dr.rv = typeof dsv.rv === 'number' && dsv.rv >= 0 && dsv.rv <= 1 ? dsv.rv : 0.5; S.dr.room = { n: 'n', p: 'room', g: 'hall', room: 'room', hall: 'hall', plate: 'plate', spring: 'spring' }[dsv.room] || 'room'; S.dr.click = !!dsv.click; S.dr.all = !!dsv.all;
+        S.dr.m = dsv.m; S.dr.bars = dsv.bars; S.dr.rows = dsv.rows; S.dr.kit = dsv.kit === 'br' || dsv.kit === 'es' ? dsv.kit : (dsv.kv ? 'st' : 'es'); S.dr.sw = [0, 1, 2, 3].indexOf(dsv.sw) >= 0 ? dsv.sw : 0;
+        S.dr.hl = [0, 1, 2, 3].indexOf(dsv.hl) >= 0 ? dsv.hl : (dsv.hum === false ? 0 : 1); S.dr.hum = S.dr.hl > 0; S.dr.ring = ['s', 'n', 'l'].indexOf(dsv.ring) >= 0 ? dsv.ring : 'n'; S.dr.bi = BS_BY[dsv.bi] ? dsv.bi : 'bass'; S.dr.rv = typeof dsv.rv === 'number' && dsv.rv >= 0 && dsv.rv <= 1 ? dsv.rv : 0.5; S.dr.room = { n: 'n', p: 'room', g: 'hall', room: 'room', hall: 'hall', plate: 'plate', spring: 'spring' }[dsv.room] || 'room'; S.dr.click = !!dsv.click; S.dr.all = !!dsv.all; S.dr.rc = typeof dsv.rc === 'number' && dsv.rc >= 0 && dsv.rc <= 1 ? dsv.rc : 0.4; S.dr.rb = typeof dsv.rb === 'number' && dsv.rb >= 0 && dsv.rb <= 1 ? dsv.rb : 0.4;
         S.dr.pre = DPRE_BY[dsv.pre] ? dsv.pre : '';
         S.dr.gtab = DPRE_BY[dsv.pre] ? DPRE_BY[dsv.pre].g : (['Jazz', 'Rock', 'Fusão', 'Bossa nova', 'Brasil', 'Balada', 'Outros'].indexOf(dsv.gtab) >= 0 ? dsv.gtab : 'Rock');
         if (dsv.chords && typeof dsv.chords === 'object') Object.keys(dsv.chords).forEach(function (k) { var v = dsv.chords[k]; if (/^\d+$/.test(k) && +k < dn && drChordOk(v)) S.dr.chords[k] = v; });
@@ -10541,6 +10582,7 @@ if (typeof module !== 'undefined') {
     if (buf) {
       var src = actx.createBufferSource(), g = actx.createGain();
       var g0 = v * DRTRIM[L.id] * vol * gain * 1.2;
+      if (key.charAt(0) === '@' && soft) g0 *= 0.45;
       src.buffer = buf; g.gain.value = g0;
       if (!DRING[L.id] && S.dr.hl) src.playbackRate.value = 1 + (Math.random() - 0.5) * 2 * DRRV[S.dr.hl | 0];
       src.connect(g); g.connect(auDrums()); drRoomSend(g, DROOM[L.id]); src.start(t);
@@ -11300,7 +11342,7 @@ if (typeof module !== 'undefined') {
   function drSync() {
     var D = S.dr, p = DPRE_BY[D.pre], M = DM[D.m];
     mark('g-dkit', D.kit); mark('g-dsw', D.sw); mark('g-dmeter', D.m); 
-    markTgl('g-dopt', { click: D.click, all: D.all }); mark('g-dring', D.ring); mark('g-droom', D.room); (function () { var r = $('g-drv'); if (r) { r.value = String(Math.round(D.rv * 100)); r.disabled = D.room === 'n'; $('g-drvv').textContent = Math.round(D.rv * 100) + '%'; } })(); mark('g-dhum', D.hl);
+    markTgl('g-dopt', { click: D.click, all: D.all }); mark('g-dring', D.ring); mark('g-droom', D.room); (function () { var r = $('g-drv'); if (r) { r.value = String(Math.round(D.rv * 100)); r.disabled = D.room === 'n'; $('g-drvv').textContent = Math.round(D.rv * 100) + '%'; } })(); mark('g-dhum', D.hl); ['c', 'b'].forEach(function (k) { var rg = $('g-dr' + k), ou = $('g-dr' + k + 'v'), pc = Math.round((k === 'c' ? D.rc : D.rb) * 100); if (rg) { rg.value = String(pc); if (ou) ou.textContent = pc + '%'; } });
     var sw = $('g-dsw').querySelectorAll('button');
     for (var i = 0; i < sw.length; i++) sw[i].disabled = M.sp !== 4;
     $('d-name').textContent = p ? p.n : 'Padrão livre';
@@ -11738,6 +11780,11 @@ if (typeof module !== 'undefined') {
     r.addEventListener('input', function () { S.dr.rv = +r.value / 100; o.textContent = r.value + '%'; });
     r.addEventListener('change', function () { drSave(); if (!Dru.isOn()) drAudition(DRL.filter(function (L) { return L.id === 's'; })[0]); });
   })();
+  ['c', 'b'].forEach(function (k) {
+    var rg = $('g-dr' + k), ou = $('g-dr' + k + 'v'); if (!rg) return;
+    rg.addEventListener('input', function () { S.dr[k === 'c' ? 'rc' : 'rb'] = +rg.value / 100; ou.textContent = rg.value + '%'; drMusRv(); });
+    rg.addEventListener('change', function () { drSave(); });
+  });
   buildSeg('g-droom', [{ id: 'n', text: 'Seca' }, { id: 'room', text: 'Room' }, { id: 'plate', text: 'Plate' }, { id: 'hall', text: 'Hall' }, { id: 'spring', text: 'Spring' }], function (id) { S.dr.room = id; drSync(); drSave(); if (!Dru.isOn()) drAudition(DRL.filter(function (L) { return L.id === 's'; })[0]); });
   buildSeg('g-dhum', [{ id: 0, text: 'Desligado' }, { id: 1, text: 'Leve' }, { id: 2, text: 'Média' }, { id: 3, text: 'Solta' }], function (id) { S.dr.hl = +id; S.dr.hum = S.dr.hl > 0; drSync(); drSave(); });
   buildSeg('g-dopt', [{ id: 'click', text: 'Clique nos tempos' }, { id: 'all', text: 'Todas as peças' }], function (id) {
