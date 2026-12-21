@@ -2088,7 +2088,7 @@ html[data-theme="dark"] .cif-err { color: oklch(0.8 0.14 25); }
 .cad-tp { display: block; padding: 18px 0 6px; }
 
 /* controles de Cadências em cartões */
-.ctp { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-areas: 'rit rit rit rit rit bat bat bat bat bat bat bat' 'som som som som rep rep rep rep bai bai bai bai'; gap: 10px; width: 100%; }
+.ctp { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-areas: 'rit rit rit rit rit bat bat bat bat bat bat bat' 'som som som rep rep rep rep rep bai bai bai bai'; gap: 10px; width: 100%; }
 .cc-rit { grid-area: rit; } .cc-som { grid-area: som; } .cc-rep { grid-area: rep; } .cc-bat { grid-area: bat; } .cc-bai { grid-area: bai; }
 .cc { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px 14px; border-radius: 16px; background: rgba(var(--ov), .045); min-width: 0; }
 .cc h3 { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 14.5px; font-weight: 600; letter-spacing: 0; }
@@ -2099,7 +2099,7 @@ html[data-theme="dark"] .cif-err { color: oklch(0.8 0.14 25); }
 .cc .ccw.off { opacity: .4; pointer-events: none; }
 .cc .ccr.nolab { flex-wrap: nowrap; }
 .cc-som .ccr { gap: 8px; }
-@media (min-width: 641px) { .cc-rep .seg { flex-wrap: nowrap; } .cc-rep .seg .b { white-space: nowrap; } }
+@media (min-width: 641px) { .cc.cc-rep .seg { flex-wrap: nowrap; gap: 6px; } .cc.cc-rep .seg .b { white-space: nowrap; padding-left: 10px; padding-right: 12px; } }
 .cc .ccl { flex: 0 0 72px; font-size: 12.5px; font-weight: 500; color: var(--muted); }
 .cc .seg { gap: 6px; flex-wrap: wrap; }
 .cc .cbo-b { min-width: 0; }
@@ -2111,7 +2111,7 @@ html[data-theme="dark"] #cad-lib svg { color: oklch(0.82 0.14 85); }
 .cc button.b.tgl[aria-pressed="true"] { background: var(--q); border-color: var(--q); color: #fff; font-weight: 500; box-shadow: 0 3px 10px color-mix(in oklab, var(--q) 38%, transparent); }
 .cc button.b.tgl[aria-pressed="true"] svg { color: #fff; opacity: 1; }
 .cc button.b.tgl:not([aria-pressed="true"]) { background: var(--surf); }
-@media (max-width: 1180px) { .ctp { grid-template-areas: 'rit rit rit rit rit rit rit rit rit rit rit rit' 'bat bat bat bat bat bat bat bat bat bat bat bat' 'som som som som rep rep rep rep bai bai bai bai'; } }
+@media (max-width: 1180px) { .ctp { grid-template-areas: 'rit rit rit rit rit rit rit rit rit rit rit rit' 'bat bat bat bat bat bat bat bat bat bat bat bat' 'som som som rep rep rep rep rep bai bai bai bai'; } }
 @media (max-width: 980px) { .ctp { grid-template-areas: 'rit rit rit rit rit rit rit rit rit rit rit rit' 'bat bat bat bat bat bat bat bat bat bat bat bat' 'som som som som som som rep rep rep rep rep rep' 'bai bai bai bai bai bai bai bai bai bai bai bai'; } }
 @media (max-width: 640px) { .ctp { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'rit' 'bat' 'som' 'rep' 'bai'; } }
 @media (max-width: 640px) { .cc .ccl { flex-basis: 100%; } }
