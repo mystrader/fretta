@@ -17,6 +17,7 @@ O servidor fica em `mcp/server.mjs` no repositório do Fretta. Ele fala com o Cl
    - **Claude Code:** `claude mcp add fretta -- node /caminho/absoluto/para/fretta/mcp/server.mjs`
 4. Fechar o Claude Desktop por completo (Cmd+Q) e abrir de novo. Reiniciar só a janela não basta.
 5. Abrir o Fretta com `?mcp` no endereço, por exemplo `https://mystrader.github.io/fretta/app/?mcp`, em Chrome ou Firefox. Safari bloqueia WebSocket local em página https.
+   Pareamento (uma vez por navegador): rode `node mcp/server.mjs --codigo` e abra o endereço que ele mostrar (`?mcp&codigo=…`). O código fica em `~/.fretta-mcp/codigo`; não o publique. Depois de atualizar o servidor, reinicie os clientes MCP.
 6. Confirmar o selo "MCP conectado" no canto da página.
 7. Testar com `gridState` (deve devolver as linhas da Bateria).
 

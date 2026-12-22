@@ -21,6 +21,8 @@ O servidor só aceita conexões da própria máquina e de origens conhecidas (Gi
    - Claude Code: `claude mcp add fretta -- node /caminho/para/fretta/mcp/server.mjs`
    - Claude Desktop: em `claude_desktop_config.json`, `"mcpServers": { "fretta": { "command": "node", "args": ["/caminho/para/fretta/mcp/server.mjs"] } }`
 
+Pareamento (uma vez por navegador): rode `node mcp/server.mjs --codigo` e abra o endereço que ele mostrar (`?mcp&codigo=…`). O código fica em `~/.fretta-mcp/codigo`; não o publique. Depois de atualizar o servidor, reinicie os clientes MCP.
+
 Porta diferente: `FRETTA_PORT=9000` no servidor e `?mcp=ws://127.0.0.1:9000` na página.
 
 ## Ferramentas

@@ -22,8 +22,7 @@
 
 ## Segurança, antes de publicar
 
-- A ponte aceita conexões sem origem (qualquer programa local) e com origem `null`, que uma página em iframe isolado também envia. Um site malicioso poderia controlar o app. Trocar por um código de pareamento.
-- Qualquer conexão local pode enviar comandos como relé. O mesmo código de pareamento resolve.
+- Feito na 0.14.6: a ponte local exige código de pareamento da página e dos relés.
 - Com servidor remoto: autenticação por usuário e plano validado no servidor.
 
 ## Conteúdo e licenças
@@ -35,7 +34,6 @@
 ## Roteiro do pacote local, se for esse o caminho
 
 1. Tirar `private` e revisar `name`, `version`, `files` e `license` em `mcp/package.json`.
-2. Adicionar o código de pareamento.
-3. Testar a instalação em uma máquina limpa.
-4. Publicar no npm e atualizar `mcp/README.md`.
-5. Testar todas as ferramentas pelo MCP Inspector.
+2. Testar a instalação em uma máquina limpa.
+3. Publicar no npm e atualizar `mcp/README.md`.
+4. Testar todas as ferramentas pelo MCP Inspector.

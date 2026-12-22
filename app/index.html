@@ -3320,7 +3320,7 @@ html[data-theme="dark"] { --sep: rgba(255, 255, 255, .09); }
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.14.5 · 21/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.14.6 · 21/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -11685,18 +11685,19 @@ if (typeof module !== 'undefined') {
   /* ponte MCP (opcional): ?mcp liga a página a um servidor local (ws://127.0.0.1:8787); ?mcp=off desliga.
      O servidor manda {id, name, args}; a página chama FrettaAPI[name] e devolve {id, ok, result|error}. */
   (function () {
-    var KEY = 'fretta_mcp', url = null, ws = null, tries = 0, timer = null, pill = null, state = 'off';
+    var KEY = 'fretta_mcp', CK = 'fretta_mcp_codigo', code = '', url = null, ws = null, tries = 0, timer = null, pill = null, state = 'off';
     try {
-      var q = new URLSearchParams(location.search).get('mcp');
-      if (q === 'off') localStorage.removeItem(KEY);
+      var sp = new URLSearchParams(location.search), q = sp.get('mcp'), cq = sp.get('codigo');
+      if (cq) { localStorage.setItem(CK, cq.trim()); sp.delete('codigo'); history.replaceState(null, '', location.pathname + '?' + sp + location.hash); }   /* o código não fica no endereço */
+      if (q === 'off') { localStorage.removeItem(KEY); localStorage.removeItem(CK); }
       else if (q !== null) localStorage.setItem(KEY, q === '' || q === 'on' ? 'ws://127.0.0.1:8787' : q);
-      url = localStorage.getItem(KEY);
+      url = localStorage.getItem(KEY); code = localStorage.getItem(CK) || '';
     } catch (e) { }
     if (!url || !/^wss?:\/\/(127\.0\.0\.1|localhost|\[::1\])(:\d+)?(\/|$)/.test(url)) return;   /* só aceita servidor na própria máquina */
     function ui(st) {
       state = st;
       if (!pill) { pill = document.createElement('div'); pill.className = 'mcp-pill'; pill.setAttribute('role', 'status'); document.body.appendChild(pill); }
-      pill.dataset.s = st; pill.textContent = st === 'on' ? 'MCP conectado' : 'MCP aguardando servidor';
+      pill.dataset.s = st; pill.textContent = st === 'on' ? 'MCP conectado' : st === 'code' ? 'MCP: falta o código de pareamento' : 'MCP aguardando servidor';
     }
     function args(name, a) {
       var d = window.FrettaAPI.describe(name)[0]; if (!d) throw new Error('função desconhecida: ' + name);
@@ -11705,9 +11706,10 @@ if (typeof module !== 'undefined') {
     function open() {
       clearTimeout(timer);
       try { ws = new WebSocket(url); } catch (e) { return retry(); }
-      ws.onopen = function () { tries = 0; ui('on'); ws.send(JSON.stringify({ hello: 'fretta', version: (window.FrettaAPI.describe().length) })); };
+      ws.onopen = function () { tries = 0; ws.send(JSON.stringify({ hello: 'fretta', code: code, version: (window.FrettaAPI.describe().length) })); };
       ws.onmessage = function (ev) {
         var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+        if (m && m.hello === 'ok') return ui('on');
         if (!m || m.id == null || typeof m.name !== 'string') return;
         var out;
         try {
@@ -11718,7 +11720,7 @@ if (typeof module !== 'undefined') {
         } catch (e) { out = { id: m.id, ok: false, error: String(e && e.message || e) }; }
         try { ws.send(JSON.stringify(out)); } catch (e) { }
       };
-      ws.onclose = function () { ws = null; ui('wait'); retry(); };
+      ws.onclose = function (ev) { ws = null; if (ev.code === 4001) return ui('code'); ui('wait'); retry(); };   /* código errado: não insiste */
       ws.onerror = function () { try { ws.close(); } catch (e) { } };
     }
     function retry() { tries++; timer = setTimeout(open, Math.min(8000, 800 * tries)); }

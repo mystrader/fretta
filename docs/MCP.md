@@ -10,7 +10,7 @@ cliente MCP ──stdio──▶ mcp/server.mjs ──WebSocket 127.0.0.1:8787�
 
 - A primeira cópia do servidor vira o **hub**; as outras viram **relés** e repassam as chamadas.
 - A página precisa estar aberta. Cada chamada espera até 8 segundos pela resposta.
-- Hoje funciona **só na própria máquina**. Não há login.
+- Hoje funciona **só na própria máquina**. Não há login, mas a ponte exige um código de pareamento.
 
 ## Ligar
 
@@ -20,6 +20,8 @@ claude mcp add fretta -- node /caminho/absoluto/fretta/mcp/server.mjs
 ```
 
 Depois, abrir `https://mystrader.github.io/fretta/app/?mcp` no Chrome ou Firefox. `?mcp=off` desliga. `npm run inspect` abre o MCP Inspector.
+
+Pareamento (uma vez por navegador): rode `node mcp/server.mjs --codigo` e abra o endereço que ele mostrar (`?mcp&codigo=…`). O código fica em `~/.fretta-mcp/codigo`; não o publique. Depois de atualizar o servidor, reinicie os clientes MCP.
 
 ## Comandos
 
