@@ -1,0 +1,87 @@
+# MCP do Fretta: comandos
+
+Referência das 23 ferramentas que uma IA usa para controlar o Fretta aberto no navegador. Fonte: `mcp/server.mjs` e `mcp/tools.json`. Instalação e erros comuns: `mcp/README.md` e `.claude/skills/fretta-mcp-local/SKILL.md`.
+
+## Como funciona
+
+```
+cliente MCP ──stdio──▶ mcp/server.mjs ──WebSocket 127.0.0.1:8787──▶ página do Fretta (?mcp)
+```
+
+- A primeira cópia do servidor vira o **hub**; as outras viram **relés** e repassam as chamadas.
+- A página precisa estar aberta. Cada chamada espera até 8 segundos pela resposta.
+- Hoje funciona **só na própria máquina**. Não há login.
+
+## Ligar
+
+```bash
+cd mcp && npm install
+claude mcp add fretta -- node /caminho/absoluto/fretta/mcp/server.mjs
+```
+
+Depois, abrir `https://mystrader.github.io/fretta/app/?mcp` no Chrome ou Firefox. `?mcp=off` desliga. `npm run inspect` abre o MCP Inspector.
+
+## Comandos
+
+`*` marca parâmetro obrigatório. Os pedidos são exemplos do que dizer à IA.
+
+### Atalhos
+
+| Ferramenta | O que faz | Parâmetros | Pedido | Argumentos |
+|---|---|---|---|---|
+| `tocar_ritmo` | Escolhe o padrão, ajusta o andamento e toca. | `style`*, `bpm` | “Toca uma bossa a 120” | `{"style":"bossa","bpm":120}` |
+| `acompanhar` | Monta a progressão nas Cadências e toca. | `chords`*, `bpm`, `meter`, `style`, `bass`, `drums`, `loop` | “Toca um dois-cinco-um em Dó com baixo” | `{"chords":"Dm7:2 G7:2 Cmaj7:4","bpm":90,"bass":"rf"}` |
+
+### Bateria: transporte e estilo
+
+| Ferramenta | O que faz | Parâmetros | Pedido | Argumentos |
+|---|---|---|---|---|
+| `styles` | Lista os padrões de bateria. | nenhum | “Quais ritmos existem?” | `{}` |
+| `setStyle` | Escolhe o padrão da Bateria (id ou nome, com ou sem acento). Se estiver parada, ajusta o andamento do padrão. | `style`* | “Muda para samba” | `{"style":"samba"}` |
+| `setBpm` | Andamento da Bateria. | `bpm`* | “Põe em 100” | `{"bpm":100}` |
+| `play` | Abre a aba Bateria e toca. | nenhum | “Toca a bateria” | `{}` |
+| `stop` | Para a Bateria. | nenhum | “Para a bateria” | `{}` |
+| `state` | Estado atual da Bateria. | nenhum | “Como está a bateria?” | `{}` |
+
+### Bateria: edição da grade e som
+
+| Ferramenta | O que faz | Parâmetros | Pedido | Argumentos |
+|---|---|---|---|---|
+| `gridState` | Grade da Bateria: peças com batidas, subdivisões (tercina, sextina...), acordes (com ghost), baixo e o som atual. Use para ler antes de editar. | nenhum | “Lê a grade antes de editar” | `{}` |
+| `setRow` | Padrão inteiro de uma peça da Bateria: . pausa, x normal, X acento, o fantasma. Informe as casas de um compasso (repete nos demais) ou de todos. Também ajusta volume, mudo e solo da peça. | `piece`*, `pattern`, `volume`, `mute`, `solo` | “Bumbo nos tempos 1 e 3, volume 80” | `{"piece":"k","pattern":"X...x...","volume":80}` |
+| `setDivision` | Divisão rítmica de um tempo de uma peça: semínima (1), colcheias (2), tercina (3), semicolcheias (4), quintina (5) ou sextina (6). Opcionalmente já define a força de cada nota com pattern (. pausa, x normal, X acento, o fantasma). | `piece`*, `bar`, `beat`*, `figure`*, `pattern` | “Tercina no chimbal no tempo 4” | `{"piece":"h","beat":4,"figure":"tercina","pattern":"xxX"}` |
+| `setBatChord` | Acorde numa casa da linha de acordes da Bateria (chord vazio apaga). Com ghost: true o acorde fica só como guia: o baixo o segue, mas ele não toca. | `bar`, `step`*, `chord`, `ghost`, `force` | “Sol com sétima só como guia no tempo 3” | `{"bar":1,"step":9,"chord":"G7","ghost":true}` |
+| `setBatBass` | Notas do baixo numa casa da Bateria, relativas ao acorde vigente: R tônica, 3, 5, 7 e 8 oitava, juntas (ex.: 'R5'). Vazio apaga. | `bar`, `step`*, `notes`, `force` | “Baixo forte com tônica e quinta no tempo 1” | `{"step":1,"notes":"R5","force":"forte"}` |
+| `batChords` | Acordes e baixo espelhados na grade da Bateria. | nenhum | “Mostra acordes e baixo da grade” | `{}` |
+| `setSound` | Som da Bateria, todos os campos opcionais: reverb (seca, room, plate, hall, spring), nível do reverb de 0 a 100, timbre do baixo, humanização (desligado, leve, media, solta) e quanto os pratos soam (curto, normal, longo). | `reverb`, `reverbLevel`, `bassTimbre`, `humanize`, `ring` | “Reverb plate, pouco, com humanização leve” | `{"reverb":"plate","reverbLevel":35,"humanize":"leve"}` |
+
+### Cadências
+
+| Ferramenta | O que faz | Parâmetros | Pedido | Argumentos |
+|---|---|---|---|---|
+| `setChords` | Define a progressão nas Cadências e espelha acordes e baixo na Bateria. | `chords`*, `options` | “Monta Lá menor, Fá, Dó e Sol com sétima” | `{"chords":"Am F C G7","options":{"bpm":80,"loop":true}}` |
+| `setChordsBpm` | Andamento das Cadências. | `bpm`* | “Deixa as cadências em 70” | `{"bpm":70}` |
+| `playChords` | Abre a aba Cadências e toca. | nenhum | “Toca os acordes” | `{}` |
+| `stopChords` | Para as Cadências. | nenhum | “Para os acordes” | `{}` |
+| `chordsState` | Estado atual das Cadências. | nenhum | “Que progressão está carregada?” | `{}` |
+| `chordDrums` | Bateria de acompanhamento disponível no compasso atual das Cadências. | nenhum | “Que baterias de acompanhamento posso usar?” | `{}` |
+
+### Harmonia
+
+| Ferramenta | O que faz | Parâmetros | Pedido | Argumentos |
+|---|---|---|---|---|
+| `suggestNext` | Acordes que costumam vir depois de um acorde da sequência, em grupos (diatônico, dominantes secundários, menor harmônica, menor melódica, empréstimo modal), com a resolução de cada um. | `index` | “O que pode vir depois do segundo acorde?” | `{"index":1}` |
+| `suggestScale` | Qual escala tocar sobre cada acorde da progressão, escolhida pelo papel do acorde (ii de um ii-V, V que resolve em menor, IV, tônica...). Traz as notas, as notas-guia (3ª e 7ª), as tensões, as notas a evitar, o porquê e escalas alternativas. O tom vem do setChords (key, padrão 0 = Dó); informe key para analisar em outro tom. | `index`, `key` | “Que escala toco em cada acorde?” | `{"key":0}` |
+
+## Notação
+
+- **Peças:** `k` bumbo, `s` caixa, `h` chimbal, `hm` chimbal meio aberto, `a` chimbal aberto, `p` pedal, `rd` condução, `rb` sino da condução, `c` prato de ataque, `t` e `u` toms, `fl` flam, `ru` rufo, `x` aro. Confirmar com `gridState`.
+- **Padrão de linha:** `.` pausa, `x` normal, `X` acento, `o` fantasma.
+- **Acordes:** `"Dm7 G7 Cmaj7"`; `Dm7:2` dura 2 tempos; até 64 acordes.
+- **Baixo:** `R` tônica, `3`, `5`, `7`, `8` oitava; juntas, como `R5`. Vazio apaga.
+- **Força:** `leve`, `normal`, `forte`.
+- **Tom:** `key` de 0 (Dó) a 11 (Si).
+
+## Limitação conhecida
+
+`setSound` não lista `pizzicato` em `bassTimbre`. O app reconhece o nome, mas um cliente que valida a lista pode recusar. Corrigir na `FrettaAPI` e regenerar `mcp/tools.json` com `FrettaAPI.describe()`.
