@@ -1,3 +1,5 @@
 node_modules/
 # acervo de cifras (material do RAG), não publicar
 assets/MATERIAL/
+rag/saida/
+__pycache__/

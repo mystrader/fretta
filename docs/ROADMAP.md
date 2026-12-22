@@ -66,3 +66,7 @@ Primeiro passo quando retomar: parser em Python (detectar encoding, achar linhas
 1. **Decidir como o MCP será publicado** (hoje roda só local) e a **separação dos arquivos** do projeto (código, dados, acervo). Ainda não analisado.
 2. Retomar o RAG em conversa nova, partindo deste arquivo.
 3. Para publicar qualquer coisa: guardar só acordes e progressões extraídas, nunca a letra nem a cifra completa.
+
+## RAG: parser (21/12)
+
+`rag/cifra_parser.py` extrai acordes com posição, letra, tom, funções e categorias (dificuldade, progressões); `python3 rag/run.py` mede numa amostra (`-n 0` para tudo). Saída em `rag/saida/`, fora do git. Falta: conferir a precisão à mão e a ingestão no Postgres.
