@@ -5,8 +5,9 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 ## Estado atual
 
 - App em um único arquivo: `app/index.html` (~1,2 MB, com CSS, JavaScript e a biblioteca SMPLR minificada na linha 3273).
-- Service worker: `app/sw.js`, com `VERSION` e a lista `SHELL` de arquivos em cache. Versão atual: `fretta-v127`.
+- Service worker: `app/sw.js`, com `VERSION` e a lista `SHELL` de arquivos em cache. Versão atual: `fretta-v136`.
 - Versão exibida: 0.14.5 (rodapé e `CHANGELOG.md`). Subir a versão a cada rodada de mudanças.
+- Passagem da última sessão: `docs/PASSAGEM-2026-12-21.md`.
 - Publicação: GitHub Pages em `mystrader.github.io/fretta/`, com o app em `/app/`.
 - MCP: servidor local em `mcp/`, conectado ao Claude Desktop pela página com `?mcp`.
 
