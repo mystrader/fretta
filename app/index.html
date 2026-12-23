@@ -2988,6 +2988,10 @@ html body .tempo.sm button.b.rnd { flex: none; width: 40px !important; min-width
 .dr-box [data-tip]:hover::after, .dr-box [data-tip]:focus-visible::after { opacity: 1; }
 html[data-theme="dark"] .dr-box [data-tip]::after { background: #2b519a; }
 @media (hover: none) { .dr-box [data-tip]::after { display: none; } }
+/* lixeira sempre em vermelho */
+html body #cad-clear, html body #cad-clear svg { color: #d0343c; }
+html body #cad-clear:hover { background: color-mix(in oklab, #d0343c 10%, var(--surf)); }
+html[data-theme="dark"] body #cad-clear, html[data-theme="dark"] body #cad-clear svg { color: #ff8a8f; }
 /* celular: os botões da barra descem para uma segunda linha em vez de alargar a página */
 @media (max-width: 720px) {
   html body .dr-bar { height: auto; flex-wrap: wrap; row-gap: 6px; }
@@ -3492,7 +3496,7 @@ html[data-theme="dark"] .dr-box [data-tip]::after { background: #2b519a; }
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.16.6 · 23/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.16.7 · 23/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
