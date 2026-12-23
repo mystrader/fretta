@@ -2244,13 +2244,32 @@ html[data-theme="dark"] .cm-st.err { color: oklch(0.78 0.12 25); }
 .fn-key i { width: 10px; height: 10px; border-radius: 50%; background: oklch(0.66 0.13 var(--fh)); margin-left: 6px; }
 .fn-key i:first-child { margin-left: 0; }
 .cad-ctx { --fn: oklch(0.6 0.15 65); position: fixed; z-index: 60; min-width: 250px; padding: 6px; border-radius: 16px; background: var(--surf); box-shadow: 0 14px 40px -10px rgba(0,0,0,.32), 0 2px 8px rgba(0,0,0,.08); display: flex; flex-direction: column; }
-.cx-h { padding: 8px 10px 4px; font-size: 12px; color: var(--muted); }
-.cad-ctx { max-height: min(76vh, 560px); overflow-y: auto; overscroll-behavior: contain; }
-.cx-i { display: grid; grid-template-columns: 62px 34px 1fr; align-items: center; gap: 4px; padding: 8px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
-.cx-i b { font-size: 16px; font-weight: 500; }
-.cx-i i { font-style: normal; font-size: 12px; font-weight: 500; color: var(--fn); }
-.cx-i em { font-style: normal; font-size: 12px; color: var(--muted); white-space: nowrap; }
-.cx-i:hover, .cx-i:focus-visible { background: color-mix(in oklab, var(--q) 14%, var(--surf)); outline: none; }
+.cad-ctx { width: min(348px, calc(100vw - 16px)); max-height: min(76vh, 560px); overflow-y: auto; overscroll-behavior: contain; padding: 0 6px 6px; }
+.cad-ctx > * { flex: none; }
+.cx-top { position: sticky; top: 0; z-index: 2; margin: 0 -6px; padding: 12px 14px 9px; background: var(--surf); border-bottom: 1px solid rgba(var(--shd), .1); }
+.cx-top p { margin: 0 2px 8px; font-size: 13px; color: var(--muted); }
+.cx-top p b { color: var(--ink); font-weight: 600; }
+.cx-fila { display: flex; align-items: stretch; gap: 0; }
+.cx-fila s { flex: none; align-self: center; position: relative; width: 20px; height: 1.5px; background: rgba(var(--ov), .28); }
+.cx-fila s::after { content: ""; position: absolute; right: 2px; top: -2.5px; width: 5px; height: 5px; border-top: 1.5px solid rgba(var(--ov), .45); border-right: 1.5px solid rgba(var(--ov), .45); transform: rotate(45deg); }
+.cx-t { flex: 1 1 0; min-width: 0; display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 52px; padding: 5px 4px; border-radius: 12px; border: 1.5px solid transparent; background: color-mix(in oklab, oklch(0.66 0.13 var(--fh)) 18%, var(--surf)); text-align: center; }
+.cx-t b { font-size: 16px; font-weight: 600; line-height: 1.1; }
+.cx-t small { max-width: 100%; font-size: 10.5px; line-height: 1.15; color: var(--muted); }
+.cx-t.de { border-color: oklch(0.6 0.13 var(--fh)); }
+.cx-t.dep { opacity: .6; }
+.cx-t.fim { background: rgba(var(--ov), .05); }
+.cx-t.vaga, .cx-t.nv { border: 1.5px dashed oklch(0.6 0.13 var(--fh)); }
+.cx-t.vaga.vz { border-color: rgba(var(--ov), .32); background: transparent; color: var(--muted); }
+.cx-key { display: flex; justify-content: space-between; gap: 8px; padding: 10px 2px 0; font-size: 11.5px; color: var(--muted); }
+.cx-key span::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: oklch(0.66 0.13 var(--fh)); }
+.cx-h { padding: 14px 10px 6px; font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.cx-i { display: grid; grid-template-columns: 74px 56px 1fr; align-items: center; gap: 10px; min-height: 44px; padding: 5px 10px; border: 0; border-radius: 12px; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.cx-i b { font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.cx-i i { justify-self: stretch; padding: 4px 2px; border-radius: 8px; text-align: center; font-style: normal; font-size: 11.5px; font-weight: 600; background: color-mix(in oklab, oklch(0.66 0.13 var(--fh)) 20%, var(--surf)); color: oklch(0.4 0.1 var(--fh)); }
+html[data-theme="dark"] .cx-i i { background: color-mix(in oklab, oklch(0.66 0.13 var(--fh)) 28%, var(--surf)); color: oklch(0.88 0.08 var(--fh)); }
+.cx-i em { font-style: normal; font-size: 12.5px; line-height: 1.3; color: var(--muted); }
+.cx-i:hover, .cx-i:focus-visible { background: color-mix(in oklab, oklch(0.66 0.13 var(--fh)) 12%, var(--surf)); outline: none; }
+.cx-i:focus-visible { box-shadow: inset 0 0 0 1.5px oklch(0.58 0.13 var(--fh)); }
 .cad-sug { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; margin-top: 12px; padding: 10px 14px; border-radius: 14px; background: rgba(var(--ov), .045); }
 .cad-sug[hidden] { display: none; }
 .sg-t { font-size: 13px; color: var(--muted); }
@@ -2863,6 +2882,13 @@ button.b.usr-go, .usr-dact .b.usr-go { background: oklch(0.56 0.2 25); color: #f
 button.b.usr-go:hover:not(:disabled) { background: oklch(0.5 0.2 25); border-color: oklch(0.5 0.2 25); }
 .usr-dconf strong { display: block; font-size: 14px; color: oklch(0.5 0.2 25); }
 .usr-dact { display: flex; gap: 8px; flex-wrap: wrap; }
+.usr-bkp { margin-top: 16px; padding: 14px 16px; border-radius: 16px; background: rgba(var(--ov), .05); }
+.usr-bkp > b { display: block; font-size: 13.5px; font-weight: 600; }
+.usr-bkp p { margin: 4px 0 10px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.usr-bkp .b { display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: 1 1 140px; min-height: 40px; }
+.usr-bkp .b svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.usr-iconf { margin-top: 12px; }
+.usr-bkp .usr-msg { margin: 10px 0 0; }
 html[data-theme="dark"] .usr-danger > b, html[data-theme="dark"] .usr-dbtn, html[data-theme="dark"] .usr-dconf strong { color: oklch(0.8 0.14 25); }
 html[data-theme="dark"] .usr-dbtn { border-color: oklch(0.7 0.16 25 / .7); }
 .usr-card { width: min(420px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; padding: 22px; border-radius: 24px; background: var(--surf); color: var(--ink); box-shadow: 0 24px 60px rgba(var(--shd), .28); transform: translateY(8px); transition: transform .2s cubic-bezier(.16, 1, .3, 1); }
@@ -3463,7 +3489,7 @@ html[data-theme="dark"] .dr-box [data-tip]::after { background: #2b519a; }
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.16.4 · 23/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.16.5 · 23/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -4591,7 +4617,7 @@ if (typeof module !== 'undefined') {
     au.addEventListener('playing', function () { el.play.classList.remove('load'); au.playbackRate = SPEEDS[sp]; });
     au.addEventListener('error', function () { el.play.classList.remove('load'); if (au.getAttribute('src')) hint('Não consegui carregar esta faixa. Tente de novo ou escolha outra.'); });
     pickTrack(TRACKS[0], false);
-    return { stop: stop, sync: sync, pause: stop };
+    return { stop: stop, sync: sync, pause: stop, isOn: function () { return !au.paused; } };
   })();
 
   /* Afinador: microfone + detecção de altura (YIN) */
@@ -9479,16 +9505,41 @@ if (typeof module !== 'undefined') {
   function ctxOpen(x, y, i, base, onPick) {
     ctxClose();
     var m = document.createElement('div'); m.className = 'cad-ctx'; m.setAttribute('role', 'menu'); m.setAttribute('aria-label', 'Acordes que combinam');
+    /* cabeçalho: de onde se parte e onde o novo acorde entra (a vaga se preenche ao passar sobre uma opção) */
+    var top = document.createElement('div'); top.className = 'cx-top';
+    function tile(cls, c, leg) {
+      var t = document.createElement('div'); t.className = 'cx-t ' + cls;
+      function put(x, l) { if (x) { var f = /^V7\//.test(x.rn || '') ? 'D' : cadFunc(x); t.style.setProperty('--fh', CAD_FH[f]); } t.classList.toggle('vz', !x); t.innerHTML = '<b>' + (x ? cadSym(x) : '+') + '</b><small>' + l + '</small>'; }
+      put(c, leg); t.put = put; return t;
+    }
+    var nx = S.cad.chords[i + 1], de = tile('de', base, cadRoman(base)), vaga = tile('vaga', null, 'entra aqui'), dep = tile('dep' + (nx ? '' : ' fim'), nx, nx ? cadRoman(nx) : 'fim');
+    if (!nx) dep.querySelector('b').textContent = '‖';
+    var tit = document.createElement('p'); tit.innerHTML = 'Depois de <b>' + cadSym(base) + '</b>'; top.appendChild(tit);
+    var fila = document.createElement('div'); fila.className = 'cx-fila'; fila.setAttribute('aria-hidden', 'true');
+    [de, vaga, dep].forEach(function (t, k) { if (k) fila.appendChild(document.createElement('s')); fila.appendChild(t); });
+    top.appendChild(fila);
+    var key = document.createElement('div'); key.className = 'cx-key'; key.setAttribute('aria-hidden', 'true');
+    [['Tônica', 150], ['Subdominante', 250], ['Dominante', 50]].forEach(function (x) { var k = document.createElement('span'); k.textContent = x[0]; k.style.setProperty('--fh', x[1]); key.appendChild(k); });
+    top.appendChild(key); m.appendChild(top);
+    function prever(n, troca) {
+      de.put(troca && n ? n : base, troca && n ? 'no lugar de ' + cadSym(base) : cadRoman(base)); de.classList.toggle('nv', !!(troca && n));
+      vaga.put(!troca ? n : null, !troca && n ? (n.rn || cadRoman(n)) : 'entra aqui');
+    }
     function sec(t, list, fn) {
       if (!list.length) return;
       var h = document.createElement('div'); h.className = 'cx-h'; h.textContent = t; m.appendChild(h);
       list.forEach(function (n) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'cx-i'; b.setAttribute('role', 'menuitem');
-        b.innerHTML = '<b>' + cadSym(n) + '</b><i>' + (n.rn || cadRoman(n)) + '</i><em>' + cadWhy(n) + '</em>';
+        /* cor pela função harmônica; a descrição não repete o grau que já está no selo */
+        var rn = n.rn || cadRoman(n), f = /^V7\//.test(rn) ? 'D' : cadFunc(n), why = cadWhy(n), head = why.split(', ')[0];
+        if (head === rn || /^[b#]?[ivIV]+7?$/.test(head)) why = { T: 'tônica', S: 'subdominante', D: 'dominante', X: 'cor de fora do tom' }[f] + why.slice(head.length);
+        b.style.setProperty('--fh', CAD_FH[f]);
+        b.innerHTML = '<b>' + cadSym(n) + '</b><i>' + rn + '</i><em>' + why.charAt(0).toUpperCase() + why.slice(1) + '</em>';
         b.addEventListener('click', function () { ctxClose(); fn(n); }); m.appendChild(b);
+        ['pointerenter', 'focus'].forEach(function (ev) { b.addEventListener(ev, function () { prever(n, t === 'Trocar por'); }); });
       });
     }
-    cadNextGroups(base).forEach(function (g) { sec(g.cap === 'Diatônico' ? 'Inserir depois' : g.cap, g.items, function (n) { onPick.add(n); }); });
+    cadNextGroups(base).forEach(function (g) { sec(g.cap === 'Diatônico' ? 'Do próprio tom' : g.cap, g.items, function (n) { onPick.add(n); }); });
     if (onPick.rep) sec('Trocar por', cadSubs(base), function (n) { onPick.rep(n); });
     document.body.appendChild(m); CTX.el = m;
     var r = m.getBoundingClientRect();
@@ -10299,6 +10350,18 @@ if (typeof module !== 'undefined') {
     { id: 'reggae', g: 'Outros', n: 'Reggae', m: '44', bpm: 76, tip: 'Uma batida só: bumbo e aro juntos no 3, com o chimbal em colcheias.', r: { h: 'x.x.x.x.x.x.x.x.', x: '........X.......', k: '........X.......' } }
   ];
   var DPRE_BY = {}; DPRE.forEach(function (p) { DPRE_BY[p.id] = p; });
+  /* tela acesa enquanto algo está tocando (o celular não apaga no meio do estudo) */
+  (function () {
+    if (!navigator.wakeLock) return;
+    var trava = null, pedindo = false;
+    function tocando() { try { return Met.isOn() || Rit.isOn() || Cad.isOn() || Dru.isOn() || !!hear.mode || !!(BT && BT.isOn && BT.isOn()); } catch (e) { return false; } }
+    function tela() {
+      var quer = !document.hidden && tocando();
+      if (quer && !trava && !pedindo) { pedindo = true; navigator.wakeLock.request('screen').then(function (l) { trava = l; pedindo = false; l.addEventListener('release', function () { if (trava === l) trava = null; }); }, function () { pedindo = false; }); }
+      else if (!quer && trava) { var l = trava; trava = null; l.release().catch(function () {}); }
+    }
+    setInterval(tela, 1000); document.addEventListener('visibilitychange', tela);
+  })();
   var DUSR_KEY = 'fretta.dru.user', DFAV_KEY = 'fretta.dru.fav', dStar = null;
   function drLoadList(key) { try { var a = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function drStore(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { /* ok */ } }
@@ -13623,6 +13686,14 @@ Promise.all(an).then(function(){setTimeout(go,300)});setTimeout(go,6500)})();</s
     <div class="usr-bdg"><div class="t"><span>Badge</span><b>Bronze</b></div><div class="usr-md"><div class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.7 13.2 7 21l5-2.8 5 2.8-1.7-7.8"/></svg><span>Bronze</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.7 13.2 7 21l5-2.8 5 2.8-1.7-7.8"/></svg><span>Prata</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.7 13.2 7 21l5-2.8 5 2.8-1.7-7.8"/></svg><span>Ouro</span></div></div></div>
     <dl class="usr-dl"><dt>Instrumento</dt><dd>Guitarra</dd><dt>Cadastro</dt><dd>Conta gratuita</dd><dt>E-mail</dt><dd>ludwig.beethoven@exemplo.com</dd><dt>Membro desde</dt><dd>16/12/2026</dd></dl>
     <p class="usr-note">Perfil fictício, só para demonstração. Seu progresso real fica salvo neste navegador.</p>
+    <div class="usr-bkp">
+      <b>Seus dados</b>
+      <p>Progressões, padrões da Bateria, plano, anotações e favoritos ficam só neste navegador.</p>
+      <div class="usr-dact"><button type="button" class="b" id="usr-exp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M5 7.2 8 10.2l3-3M3 13.5h10"/></svg>Salvar backup</button><button type="button" class="b" id="usr-imp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V2.500M5 5.300 8 2.300l3 3M3 13.500h10"/></svg>Restaurar</button></div>
+      <input type="file" id="usr-file" accept=".json,application/json" hidden>
+      <div class="usr-iconf" id="usr-iconf" hidden><p id="usr-iq"></p><div class="usr-dact"><button type="button" class="b" id="usr-ino">Cancelar</button><button type="button" class="b prim" id="usr-iyes">Restaurar agora</button></div></div>
+      <p class="usr-msg" id="usr-msg" role="status" hidden></p>
+    </div>
     <div class="usr-danger" id="usr-dz">
       <b>Zona de perigo</b>
       <p>Apaga todos os planos, etapas feitas, sequência de dias e conquistas deste navegador.</p>
@@ -13653,6 +13724,43 @@ Promise.all(an).then(function(){setTimeout(go,300)});setTimeout(go,6500)})();</s
     document.getElementById('usr-no').addEventListener('click', function () { cf.hidden = true; rs.hidden = false; rs.focus(); });
     document.getElementById('usr-yes').addEventListener('click', function () { try { localStorage.removeItem('fretta.plan'); } catch (e) { /* ok */ } location.reload(); });
   }
+  /* backup: tudo que o Fretta guarda, menos o que só vale neste aparelho (ponte MCP, placa de som, MIDI) */
+  (function () {
+    var $ = function (id) { return document.getElementById(id); }, msg = $('usr-msg'), conf = $('usr-iconf'), file = $('usr-file'), pend = null;
+    function vale(k) { return /^(fretta|caged)/.test(k) && !/^(fretta_mcp|fretta_ao|fretta_midi|fretta_tab|fretta-bt)/.test(k); }
+    function say(t) { msg.textContent = t; msg.hidden = !t; }
+    $('usr-exp').addEventListener('click', function () {
+      try {
+        var d = {}; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (vale(k)) d[k] = localStorage.getItem(k); }
+        if (!Object.keys(d).length) { say('Ainda não há nada para salvar.'); return; }
+        var nome = 'fretta-backup-' + new Date().toISOString().slice(0, 10) + '.json', txt = JSON.stringify({ fretta_backup: 1, data: d });
+        var f = window.File ? new File([txt], nome, { type: 'application/json' }) : null;
+        if (f && matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f] }).catch(function () {}); say(''); return; }
+        var u = URL.createObjectURL(new Blob([txt], { type: 'application/json' })), a = document.createElement('a');
+        a.href = u; a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+        say('Backup salvo: ' + nome);
+      } catch (e) { say('Não foi possível gerar o backup aqui.'); }
+    });
+    $('usr-imp').addEventListener('click', function () { say(''); file.click(); });
+    file.addEventListener('change', function () {
+      var f = file.files && file.files[0]; if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function () {
+        try {
+          var o = JSON.parse(String(rd.result)), d = o && o.fretta_backup === 1 && o.data; if (!d) throw new Error('x');
+          pend = Object.keys(d).filter(function (k) { return vale(k) && typeof d[k] === 'string'; }).map(function (k) { return [k, d[k]]; });
+          if (!pend.length) throw new Error('x');
+          $('usr-iq').textContent = 'O que está no arquivo substitui o que está neste navegador.'; conf.hidden = false; $('usr-ino').focus();
+        } catch (e) { say('Esse arquivo não é um backup do Fretta.'); }
+        file.value = '';
+      };
+      rd.readAsText(f);
+    });
+    $('usr-ino').addEventListener('click', function () { conf.hidden = true; pend = null; });
+    $('usr-iyes').addEventListener('click', function () {
+      try { pend.forEach(function (p) { localStorage.setItem(p[0], p[1]); }); location.reload(); } catch (e) { say('Não foi possível restaurar: sem espaço no navegador.'); }
+    });
+  })();
   btn.addEventListener('click', open); x.addEventListener('click', close);
   lb.addEventListener('pointerdown', function (e) { if (e.target === lb) close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) close(); });
