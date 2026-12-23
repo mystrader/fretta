@@ -10,6 +10,7 @@ Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem d
 - **Bateria (#243–#295):** grade editável, 17 estilos, mixer, MIDI, paginação de compassos, acordes e baixo na linha, força e segundo instrumento, compassos 6/8 e 5/4.
 - **Acorde x escala e Dicionário:** desenho de acorde estilo cifra, play sustentado, sugestões de próximo acorde, achador de acordes pelas notas.
 - **0.13.0 (20/12/2026):** Capotraste com mini diagramas, bateria com pratos, humanização, reverb por tipo, acorde só guia e força por subdivisão, timbres de baixo, Cadências com abas de sugestão e cifra editável, MCP para o Claude, interruptores azul-escuro/verde, combos e cor primária azul-escuro.
+- **0.16.1 (23/12/2026):** dica visível nos botões Duplicar e Excluir do compasso.
 - **0.16.0 (23/12/2026):** Bateria: desfazer e refazer (Ctrl+Z) e contagem de um compasso antes de tocar.
 - **0.15.1 (23/12/2026):** mixer sem rolagem lateral no desktop; Acordes e Baixo com fundo pastel.
 - **0.15.0 (23/12/2026):** Plano: anotação pessoal em cada etapa e botão Compartilhar (para mandar ao professor).
