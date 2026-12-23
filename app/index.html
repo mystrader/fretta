@@ -1106,6 +1106,25 @@ html[data-theme="dark"] .dr-star.on svg { fill: oklch(0.84 0.16 85); stroke: okl
 .dr-box .b.sg { display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 64px; padding-top: 7px; padding-bottom: 6px; }
 .dr-box .b.sg .sy { font-size: 15px; font-weight: 600; }
 .dr-box .b.sg .rm { font-size: 10.5px; opacity: .7; }
+/* editor de acorde: enxuto, tom sobre tom, sugestões coloridas pela função */
+.dr-box.crd .sg { margin-bottom: 12px; border: 0; padding: 0; }
+.dr-box.crd .sg-h { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dr-box.crd .sg-h select { min-width: 0; height: 36px; border: 0; border-radius: 10px; padding: 0 10px; font: inherit; font-size: 13px; color: var(--ink); background-color: color-mix(in oklab, var(--ink) 6%, var(--surf)); }
+.dr-box.crd .sg-i { margin: 8px 0 6px; }
+.dr-box.crd .sg-c { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin: 0; }
+.dr-box.crd .b.sg { min-width: 0; min-height: 46px; padding: 6px 0; border: 0; border-radius: 10px; box-shadow: none; background: color-mix(in oklab, oklch(0.66 0.13 var(--fh)) 18%, var(--surf)); color: var(--ink); }
+.dr-box.crd .b.sg .sy { font-size: 13.5px; }
+.dr-box.crd .b.sg[aria-pressed="true"] { background: color-mix(in oklab, oklch(0.66 0.13 var(--fh)) 42%, var(--surf)); box-shadow: inset 0 0 0 2px oklch(0.55 0.14 var(--fh)); }
+.dr-box.crd .sg-k { display: flex; gap: 12px; margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+.dr-box.crd .sg-k span::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 50%; background: oklch(0.66 0.13 var(--fh)); }
+.dr-box.crd > .dr-pick.pr, .dr-box.crd > .dr-pick.pq { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin-bottom: 8px; }
+.dr-box.crd > .dr-pick .b { min-height: 38px; font-size: 13.5px; border: 0; border-radius: 10px; box-shadow: none; background: color-mix(in oklab, var(--ink) 5%, var(--surf)); }
+.dr-box.crd > .dr-pick.pq .b { font-size: 12.5px; }
+.dr-box.crd > .dr-pick .b[aria-pressed="true"] { background: #1f3a68; color: #fff; }
+.dr-box.crd > .dr-pick.dr-vel:not(.pr):not(.pq) { grid-template-columns: 56px repeat(3, minmax(0, 1fr)); margin: 6px 0 0; }
+.dr-box.crd > .dr-pick.dr-vel.gh:not(.pr):not(.pq) { grid-template-columns: 56px repeat(2, minmax(0, 1fr)); margin-top: 6px; }
+.dr-box.crd > .dr-pick.dr-vel .b { min-height: 34px; }
+.dr-box.crd > p.sub { margin: 6px 0 0; }
 .dr-bl { position: sticky; left: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; min-height: 44px; padding-right: 8px; background: var(--surf); }
 .dr-bl .n { font-size: 13px; color: var(--ink); line-height: 1.2; }
 .dr-bl .v { font-size: 11px; color: oklch(0.45 0.1 195); line-height: 1.2; }
@@ -3338,7 +3357,7 @@ html[data-theme="dark"] { --sep: rgba(255, 255, 255, .09); }
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.14.7 · 21/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.14.8 · 23/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -11080,30 +11099,39 @@ if (typeof module !== 'undefined') {
     function sgPaint() {
       var box = sgBox, R = drSuggest(k), nm = ROOTS[R.key.T].sym + ({ maj: ' maior', min: ' menor', hmin: ' menor harmônico', mmin: ' menor melódico' })[R.key.mode];
       box.chips.textContent = '';
-      box.info.textContent = R.none ? 'Marque outros acordes e eu sugiro o que combina. Por enquanto, em ' + nm + '.' :
+      box.info.textContent = R.none ? 'Em ' + nm + '. Marque outros acordes para sugestões melhores.' :
         'Tom provável: ' + nm + (R.prev ? ' · depois de ' + ROOTS[R.prev.pc].sym + QUALITY_BY_ID[R.prev.q].sfx : '') + (R.next ? ' · antes de ' + ROOTS[R.next.pc].sym + QUALITY_BY_ID[R.next.q].sfx : '');
       R.items.forEach(function (c) {
         var b = hx('button', 'b sg', ''); b.type = 'button';
         b.appendChild(hx('span', 'sy', ROOTS[c.pc].sym + QUALITY_BY_ID[c.q].sfx)); b.appendChild(hx('span', 'rm', c.rom + (c.extra ? ' · ' + c.extra : '')));
         b.setAttribute('aria-pressed', String(c.pc === rt && c.q === ql));
+        /* função pelo grau em relação ao tom: tônica, subdominante ou dominante */
+        var iv = (c.pc - R.key.T + 12) % 12, mn = R.key.mode !== 'maj';
+        var fn = dSg.t === 'sec' || iv === 7 || iv === 11 ? 50 : iv === 0 || iv === 4 || iv === 9 && !mn || iv === 3 ? 150 : 250;
+        b.style.setProperty('--fh', fn);
         b.addEventListener('click', function () { rt = c.pc; ql = c.q; mark(); pv(); sgPaint(); });
         box.chips.appendChild(b);
       });
-      box.tg.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.t === dSg.t)); });
-      box.kg.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.k === dSg.k)); });
+      box.tg.value = dSg.t;
+      box.kg.value = dSg.k;
     }
     var sgBox = null;
     function applyC() { D.chords[k] = rt + ':' + ql; if (cvl) D.cv[k] = cvl; else delete D.cv[k]; drChordPaint(); drSave(); }
     drBox('Acorde', 'Tempo ' + drCount(j, M) + (D.bars > 1 ? ' · compasso ' + (Math.floor(k / M.n) + 1) : ''), function (bx) {
-      bx.classList.add('wide');
-      sgBox = { info: hx('p', 'sg-i', ''), chips: hx('div', 'sg-c'), tg: hx('div', 'dr-pick sg-s'), kg: hx('div', 'dr-pick sg-s') };
-      [['dia', 'Diatônicos'], ['sec', 'Dominante secundário'], ['emp', 'Empréstimo modal']].forEach(function (x) {
-        var b = hx('button', 'b', x[1]); b.type = 'button'; b.dataset.t = x[0]; b.addEventListener('click', function () { dSg.t = x[0]; sgPaint(); }); sgBox.tg.appendChild(b);
-      });
-      [['auto', 'Tom: auto'], ['maj', 'Maior'], ['min', 'Menor'], ['hmin', 'Menor harmônico'], ['mmin', 'Menor melódico']].forEach(function (x) {
-        var b = hx('button', 'b', x[1]); b.type = 'button'; b.dataset.k = x[0]; b.addEventListener('click', function () { dSg.k = x[0]; sgPaint(); }); sgBox.kg.appendChild(b);
-      });
-      var sw = hx('div', 'sg'); sw.appendChild(hx('h4', '', 'Sugestões')); sw.appendChild(sgBox.info); sw.appendChild(sgBox.tg); sw.appendChild(sgBox.kg); sw.appendChild(sgBox.chips);
+      bx.classList.add('wide', 'crd');
+      var sel = function (label, key, list) {
+        var s = hx('select'); s.setAttribute('aria-label', label);
+        list.forEach(function (x) { var o = hx('option', '', x[1]); o.value = x[0]; s.appendChild(o); });
+        s.addEventListener('change', function () { dSg[key] = s.value; sgPaint(); });
+        return s;
+      };
+      sgBox = { info: hx('p', 'sg-i', ''), chips: hx('div', 'sg-c'),
+        tg: sel('Tipo de sugestão', 't', [['dia', 'Diatônicos'], ['sec', 'Dominante secundário'], ['emp', 'Empréstimo modal']]),
+        kg: sel('Tom das sugestões', 'k', [['auto', 'Tom: automático'], ['maj', 'Tom maior'], ['min', 'Tom menor'], ['hmin', 'Menor harmônico'], ['mmin', 'Menor melódico']]) };
+      var sw = hx('div', 'sg'), hd = hx('div', 'sg-h'), leg = hx('div', 'sg-k');
+      hd.appendChild(sgBox.tg); hd.appendChild(sgBox.kg);
+      [['Tônica', 150], ['Subdominante', 250], ['Dominante', 50]].forEach(function (x) { var e = hx('span', '', x[0]); e.style.setProperty('--fh', x[1]); leg.appendChild(e); });
+      sw.appendChild(hd); sw.appendChild(sgBox.info); sw.appendChild(sgBox.chips); sw.appendChild(leg);
       bx.appendChild(sw);
       gr = hx('div', 'dr-pick pr');
       ROOTS.forEach(function (R, i) {
@@ -11128,8 +11156,10 @@ if (typeof module !== 'undefined') {
         gh.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.v === 'g') === (cvl === 'g'))); });
         vr.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(cvl !== 'g' && b.dataset.v === cvl)); });
       }
-      bx.appendChild(gh); bx.appendChild(vr); syncGh();
-      bx.appendChild(hx('p', 'sub', 'Só guia: o acorde fica marcado para o baixo seguir, mas não toca.'));
+      var ghn = hx('p', 'sub', 'Só guia: o baixo segue o acorde, mas ele não toca.');
+      bx.appendChild(gh); bx.appendChild(vr); bx.appendChild(ghn);
+      gh.addEventListener('click', function () { ghn.hidden = cvl !== 'g'; });
+      syncGh(); ghn.hidden = cvl !== 'g';
       mark(); sgPaint();
     }, function (row) {
       var clr = hx('button', 'b', 'Limpar'), ok = hx('button', 'b prim', 'Aplicar');
