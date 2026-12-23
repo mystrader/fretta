@@ -2485,11 +2485,15 @@ html[data-theme="dark"] .pl-step.done .n { background: oklch(0.38 0.09 155); col
 .pl-step .n svg { stroke-width: 2; }
 .pl-step h3 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -.01em; padding-top: 5px; }
 .pl-step.done h3 { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(var(--ov), .3); }
-.pl-note { margin-top: 6px; }
-.pl-note-t { display: inline-flex; align-items: center; gap: 7px; min-height: 30px; max-width: 100%; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; color: var(--muted); cursor: pointer; text-align: left; }
-.pl-note-t svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.pl-note-t span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pl-note-t:hover, .pl-note-t.has { color: var(--ink); }
+.pl-note { margin-top: 10px; }
+.pl-note-t { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; max-width: 100%; padding: 0; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer; text-align: left; }
+.pl-note-t .act { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 13px; border-radius: 10px; border: 1.5px solid color-mix(in oklab, #1f3a68 35%, transparent); background: var(--surf); color: #1f3a68; font-size: 13px; font-weight: 600; }
+html[data-theme="dark"] .pl-note-t .act { color: #a9c2f5; border-color: color-mix(in oklab, #a9c2f5 45%, transparent); }
+.pl-note-t:hover .act { background: color-mix(in oklab, #1f3a68 8%, var(--surf)); }
+.pl-note-t:focus-visible { outline: 2px solid #1f3a68; outline-offset: 3px; border-radius: 10px; }
+.pl-note-t svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pl-note-t.has { display: flex; justify-content: space-between; padding: 8px 8px 8px 14px; border-radius: 12px; background: color-mix(in oklab, oklch(0.85 0.12 90) 28%, var(--surf)); }
+.pl-note-t .tx { flex: 1 1 180px; min-width: 0; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .pl-note-e[hidden] { display: none; }
 .pl-note-e { margin-top: 6px; max-width: 520px; }
 .pl-note-e textarea { box-sizing: border-box; width: 100%; resize: vertical; padding: 10px 12px; border-radius: 12px; border: 0; font: inherit; font-size: 14.5px; line-height: 1.5; color: var(--ink); background: color-mix(in oklab, var(--ink) 5%, transparent); }
@@ -3448,7 +3452,7 @@ html[data-theme="dark"] .dr-box .dr-opts .rng { accent-color: #8fb0ee; }
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.16.2 · 23/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.16.3 · 23/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -5373,7 +5377,7 @@ if (typeof module !== 'undefined') {
         mc.appendChild(h('span', 'd', st.mine.ids.map(function (id) { var q = byPL(id); return q ? q.t : ''; }).join(' · ')));
         var dl0 = dayList(mp.steps, st.mine.min), nd0 = dl0.length ? dl0[dl0.length - 1] : 0, n0 = done(mp).length, mt1 = h('div', 'mt');
         mt1.appendChild(mspan(CLK, minutes(mp) + ' min')); mt1.appendChild(mspan(STP, plural(mp.steps.length, 'etapa', 'etapas'))); mt1.appendChild(mspan(DAY, plural(nd0, 'dia', 'dias')));
-        if (n0) mt1.appendChild(mspan(CHK, plural(n0, 'feita', 'feitas'))); mc.appendChild(mt1); if (n0) mc.appendChild(meter(n0, mp.steps.length));
+        if (n0) mt1.appendChild(mspan(CHK, plural(n0, 'feita', 'feitas'))); if (noteN(mp)) mt1.appendChild(mspan(PIC.pencil, plural(noteN(mp), 'anotação', 'anotações'))); mc.appendChild(mt1); if (n0) mc.appendChild(meter(n0, mp.steps.length));
         var gb0 = h('span', 'go'); gb0.appendChild(svgI(PIC.go, 16)); mc.appendChild(gb0);
         mc.addEventListener('click', function () { st.id = MID; save(); view = 'road'; show(); });
         mgrid.appendChild(mc); cards.appendChild(mb);
@@ -5387,7 +5391,7 @@ if (typeof module !== 'undefined') {
         var c = h('button', 'pl-card'); c.type = 'button'; c.style.setProperty('--h', q.h);
         c.appendChild(ico(q.ic, 22)); c.appendChild(h('b', '', q.t)); c.appendChild(emph(h('span', 'd'), q.d));
         var n = done(q).length, mt = h('div', 'mt'); if (q.cat) mt.appendChild(h('span', 'cat', q.cat)); mt.appendChild(mspan(CLK, minutes(q) + ' min')); mt.appendChild(mspan(STP, plural(q.steps.length, 'etapa', 'etapas')));
-        if (n) mt.appendChild(mspan(CHK, plural(n, 'feita', 'feitas'))); c.appendChild(mt);
+        if (n) mt.appendChild(mspan(CHK, plural(n, 'feita', 'feitas'))); if (noteN(q)) mt.appendChild(mspan(PIC.pencil, plural(noteN(q), 'anotação', 'anotações'))); c.appendChild(mt);
         if (n) c.appendChild(meter(n, q.steps.length));
         var gb = h('span', 'go'); gb.appendChild(svgI(PIC.go, 16)); c.appendChild(gb);
         c.addEventListener('click', function () { st.id = q.id; if (st.cur[q.id] == null) st.cur[q.id] = 0; save(); view = 'road'; show(); });
@@ -5396,6 +5400,7 @@ if (typeof module !== 'undefined') {
       });
     }
     /* anotação pessoal por etapa, guardada no aparelho; a chave vem do título para valer também no "meu plano" */
+    function noteN(p) { return p.steps.filter(function (s) { return st.notes[(s.from || p.t) + '|' + s.t]; }).length; }
     function noteShare(p, s, i, text) {
       var msg = 'Fretta · ' + (s.from || p.t) + '\nEtapa ' + (i + 1) + ': ' + s.t + ' (' + s.min + ' min)' + (S.m && S.m.bpm ? '\nMetrônomo: ' + S.m.bpm + ' bpm' : '') + (text ? '\nAnotação: ' + text : '');
       var wa = function () { window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener'); };
@@ -5408,9 +5413,11 @@ if (typeof module !== 'undefined') {
       var ed = h('div', 'pl-note-e'); ed.hidden = true;
       var ta = document.createElement('textarea'); ta.rows = 3; ta.maxLength = 500; ta.placeholder = 'Ex.: travei na troca para Fá, voltar a 60 bpm'; ta.setAttribute('aria-label', 'Minha anotação: ' + s.t);
       function paint() {
-        var v = st.notes[key] || '';
-        tog.textContent = ''; tog.appendChild(svgI(PIC.pencil, 14)); tog.appendChild(h('span', null, v && ed.hidden ? v : cur || !ed.hidden ? 'Minha anotação' : ''));
-        tog.classList.toggle('has', !!v); tog.setAttribute('aria-expanded', String(!ed.hidden)); tog.setAttribute('aria-label', (v ? 'Editar anotação: ' : 'Anotar: ') + s.t); tog.title = v ? 'Editar anotação' : 'Anotar';
+        var v = st.notes[key] || '', open = !ed.hidden;
+        tog.textContent = '';
+        if (v && !open) tog.appendChild(h('span', 'tx', v));
+        var act = h('span', 'act'); act.appendChild(svgI(PIC.pencil, 15)); act.appendChild(h('span', null, open ? 'Fechar anotação' : v ? 'Editar' : 'Anotar')); tog.appendChild(act);
+        tog.classList.toggle('has', !!v && !open); tog.setAttribute('aria-expanded', String(open)); tog.setAttribute('aria-label', (open ? 'Fechar anotação: ' : v ? 'Editar anotação: ' : 'Anotar: ') + s.t);
       }
       ta.value = st.notes[key] || '';
       ta.addEventListener('input', function () { var v = ta.value.trim(); if (v) st.notes[key] = ta.value; else delete st.notes[key]; save(); });
