@@ -2472,6 +2472,18 @@ html[data-theme="dark"] .pl-step.done .n { background: oklch(0.38 0.09 155); col
 .pl-step .n svg { stroke-width: 2; }
 .pl-step h3 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -.01em; padding-top: 5px; }
 .pl-step.done h3 { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(var(--ov), .3); }
+.pl-note { margin-top: 6px; }
+.pl-note-t { display: inline-flex; align-items: center; gap: 7px; min-height: 30px; max-width: 100%; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; color: var(--muted); cursor: pointer; text-align: left; }
+.pl-note-t svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.pl-note-t span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-note-t:hover, .pl-note-t.has { color: var(--ink); }
+.pl-note-e[hidden] { display: none; }
+.pl-note-e { margin-top: 6px; max-width: 520px; }
+.pl-note-e textarea { box-sizing: border-box; width: 100%; resize: vertical; padding: 10px 12px; border-radius: 12px; border: 0; font: inherit; font-size: 14.5px; line-height: 1.5; color: var(--ink); background: color-mix(in oklab, var(--ink) 5%, transparent); }
+.pl-note-e textarea:focus { outline: 2px solid #1f3a68; }
+html[data-theme="dark"] .pl-note-e textarea:focus { outline-color: #8fb0ee; }
+.pl-note-a { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 8px; }
+.pl-note-a small { color: var(--muted); font-size: 12.5px; }
 .pl-step p { margin: 6px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.55; max-width: 62ch; }
 .pl-step .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .pl-step .meta { font-size: 12.5px; color: var(--muted); white-space: nowrap; padding: 5px 11px 5px 9px; border-radius: 999px; background: color-mix(in oklab, oklch(.62 .15 var(--h)) 9%, transparent); }
@@ -3387,7 +3399,7 @@ html[data-theme="dark"] { --sep: rgba(255, 255, 255, .09); }
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.14.11 · 23/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.15.0 · 23/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -4991,7 +5003,7 @@ if (typeof module !== 'undefined') {
 
   /* ---------- Plano de estudo: caminhos guiados que levam às abas do Fretta ---------- */
   window.Plan = (function () {
-    var K = 'fretta.plan', st = { id: null, done: {}, cur: {}, mine: { ids: [], min: 20 }, g: { days: [], ach: {}, steps: 0, plans: 0 } }, view = 'home', note = '', MID = 'meu';
+    var K = 'fretta.plan', st = { id: null, done: {}, cur: {}, mine: { ids: [], min: 20 }, g: { days: [], ach: {}, steps: 0, plans: 0 }, notes: {} }, view = 'home', note = '', MID = 'meu';
     var PL = [
       { id: 'mel', lv: 3, cat: 'Escalas', h: 150, ic: '<path d="M3 15.5h3.5v-3H10v-3h3.5v-3H17"/>', t: 'Menor melódica', d: 'Ver, tocar e ouvir a escala sobre os acordes, até acertar.', steps: [
         { t: 'Ver a escala em um desenho', d: 'Abra Escalas na menor melódica de A e olhe o desenho no braço. Repare nas notas que mudam em relação à menor natural: a 6ª e a 7ª maiores.', tab: 'scales', min: 5, set: function () { S.s.root = 9; S.s.id = 'mel'; S.s.deg = 0; S.s.pos = 0; S.s.anchor = null; S.s.div = true; S.s.auto = true; } },
@@ -5125,7 +5137,7 @@ if (typeof module !== 'undefined') {
     var ORD = ['caged', 'acm', 'pent', 'bat', 'ouv', 'har', 'nt', 'inv', 'mod', 'arp', 'prg', 'hrm', 'cad', 'mel', 'mha', 'iivi', 'drop', 'swing'];
     PL.sort(function (a, b) { return ORD.indexOf(a.id) - ORD.indexOf(b.id); });
     var TABN = { scales: 'Escalas', cs: 'Acorde × escala', cad: 'Cadências', fun: 'Harmonia', ear: 'Intervalos', nt: 'Partitura', chords: 'Acordes', inv: 'Inversões', prog: 'Progressões', arp: 'Arpejos', dic: 'Dicionário', rit: 'Ritmos', dru: 'Bateria', met: 'Metrônomo', idf: 'Montador' };
-    try { var sv = JSON.parse(localStorage.getItem(K) || 'null'); if (sv && typeof sv === 'object') { st.id = sv.id || null; st.done = sv.done || {}; st.cur = sv.cur || {}; if (sv.g && Array.isArray(sv.g.days)) st.g = { days: sv.g.days.slice(-90), ach: sv.g.ach || {}, steps: sv.g.steps | 0, plans: sv.g.plans | 0 }; if (sv.mine && Array.isArray(sv.mine.ids)) st.mine = { ids: sv.mine.ids, min: [10, 20, 30].indexOf(sv.mine.min) >= 0 ? sv.mine.min : 20 }; } } catch (e) { /* ok */ }
+    try { var sv = JSON.parse(localStorage.getItem(K) || 'null'); if (sv && typeof sv === 'object') { st.id = sv.id || null; if (sv.notes && typeof sv.notes === 'object') st.notes = sv.notes; st.done = sv.done || {}; st.cur = sv.cur || {}; if (sv.g && Array.isArray(sv.g.days)) st.g = { days: sv.g.days.slice(-90), ach: sv.g.ach || {}, steps: sv.g.steps | 0, plans: sv.g.plans | 0 }; if (sv.mine && Array.isArray(sv.mine.ids)) st.mine = { ids: sv.mine.ids, min: [10, 20, 30].indexOf(sv.mine.min) >= 0 ? sv.mine.min : 20 }; } } catch (e) { /* ok */ }
     function save() { try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) { /* ok */ } }
     function byPL(id) { for (var i = 0; i < PL.length; i++) if (PL[i].id === id) return PL[i]; return null; }
     function buildMine() {
@@ -5334,6 +5346,32 @@ if (typeof module !== 'undefined') {
       });
       });
     }
+    /* anotação pessoal por etapa, guardada no aparelho; a chave vem do título para valer também no "meu plano" */
+    function noteShare(p, s, i, text) {
+      var msg = 'Fretta · ' + (s.from || p.t) + '\nEtapa ' + (i + 1) + ': ' + s.t + ' (' + s.min + ' min)' + (S.m && S.m.bpm ? '\nMetrônomo: ' + S.m.bpm + ' bpm' : '') + (text ? '\nAnotação: ' + text : '');
+      var wa = function () { window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener'); };
+      if (navigator.share) navigator.share({ text: msg }).catch(function (e) { if (!e || e.name !== 'AbortError') wa(); });
+      else wa();
+    }
+    function noteBox(p, s, i, cur) {
+      var key = (s.from || p.t) + '|' + s.t, w = h('div', 'pl-note');
+      var tog = h('button', 'pl-note-t'); tog.type = 'button';
+      var ed = h('div', 'pl-note-e'); ed.hidden = true;
+      var ta = document.createElement('textarea'); ta.rows = 3; ta.maxLength = 500; ta.placeholder = 'Ex.: travei na troca para Fá, voltar a 60 bpm'; ta.setAttribute('aria-label', 'Minha anotação: ' + s.t);
+      function paint() {
+        var v = st.notes[key] || '';
+        tog.textContent = ''; tog.appendChild(svgI(PIC.pencil, 14)); tog.appendChild(h('span', null, v && ed.hidden ? v : cur || !ed.hidden ? 'Minha anotação' : ''));
+        tog.classList.toggle('has', !!v); tog.setAttribute('aria-expanded', String(!ed.hidden)); tog.setAttribute('aria-label', (v ? 'Editar anotação: ' : 'Anotar: ') + s.t); tog.title = v ? 'Editar anotação' : 'Anotar';
+      }
+      ta.value = st.notes[key] || '';
+      ta.addEventListener('input', function () { var v = ta.value.trim(); if (v) st.notes[key] = ta.value; else delete st.notes[key]; save(); });
+      ta.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Escape') { ed.hidden = true; paint(); tog.focus(); } });
+      tog.addEventListener('click', function () { ed.hidden = !ed.hidden; paint(); if (!ed.hidden) ta.focus(); });
+      var row = h('div', 'pl-note-a');
+      row.appendChild(btn('Compartilhar', 'b prim', function () { noteShare(p, s, i, ta.value.trim()); }));
+      row.appendChild(h('small', '', 'Salva sozinho, só neste aparelho.'));
+      ed.appendChild(ta); ed.appendChild(row); w.appendChild(tog); w.appendChild(ed); paint(); return w;
+    }
     function renderRoad() {
       var box = $('pl-road'), p = byId(st.id); box.textContent = '';
       if (!p) { view = 'home'; show(); return; }
@@ -5365,7 +5403,7 @@ if (typeof module !== 'undefined') {
         }
         var mc = h('span', 'meta'), ts = document.querySelector('#tab-' + s.tab + ' svg'), mi;
         if (ts) { mi = ts.cloneNode(true); mi.removeAttribute('id'); mi.setAttribute('width', '14'); mi.setAttribute('height', '14'); mi.setAttribute('aria-hidden', 'true'); mc.appendChild(mi); } else mc.appendChild(svgI(CLK, 14));
-        mc.appendChild(document.createTextNode(TABN[s.tab] + ' · ' + s.min + ' min')); li.appendChild(body); li.appendChild(mc); ol.appendChild(li);
+        mc.appendChild(document.createTextNode(TABN[s.tab] + ' · ' + s.min + ' min')); body.appendChild(noteBox(p, s, i, cur)); li.appendChild(body); li.appendChild(mc); ol.appendChild(li);
       });
       box.appendChild(ol);
       if (ci < 0) {
