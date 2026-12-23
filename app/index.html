@@ -2919,8 +2919,41 @@ html[data-theme="dark"] { --sep: rgba(255, 255, 255, .09); }
 #panel-rit > .row, #panel-dru > .row, .dr-opts > .row { position: relative; border-top: 0 !important; padding-top: 16px !important; padding-bottom: 16px !important; }
 #panel-rit > .row + .row::before, #panel-dru > .row + .row::before, .dr-opts > .row:not(:first-child)::before { content: ""; position: absolute; top: 0; left: calc(-1 * var(--bx)); right: calc(-1 * var(--bx)); height: 1px; background: var(--sep); pointer-events: none; }
 .dr-opts > .row:first-child { padding-top: 0 !important; }
+/* opções do padrão: select ocupa a coluna (a seta fica dentro dele), ícones que faltavam e duas colunas no computador */
+.dr-box .dr-opts .seg-selw { display: flex; width: 100%; max-width: 280px; }
+.dr-box .dr-opts .seg-sel { width: 100%; }
+.dr-box .dr-opts .rng { accent-color: #1f3a68; }
+html[data-theme="dark"] .dr-box .dr-opts .rng { accent-color: #8fb0ee; }
+.dr-opts .row:nth-child(7) .lbl::before { -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M9%2018V5l11-2v13%27/%3E%3Ccircle%20cx%3D%276%27%20cy%3D%2718%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%2717%27%20cy%3D%2716%27%20r%3D%273%27/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M9%2018V5l11-2v13%27/%3E%3Ccircle%20cx%3D%276%27%20cy%3D%2718%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%2717%27%20cy%3D%2716%27%20r%3D%273%27/%3E%3C/svg%3E") center / contain no-repeat; }
+.dr-opts .row:nth-child(8) .lbl::before { -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M11%205%206%209H3v6h3l5%204z%27/%3E%3Cpath%20d%3D%27M15%209a4%204%200%200%201%200%206M18%206a8%208%200%200%201%200%2012%27/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M11%205%206%209H3v6h3l5%204z%27/%3E%3Cpath%20d%3D%27M15%209a4%204%200%200%201%200%206M18%206a8%208%200%200%201%200%2012%27/%3E%3C/svg%3E") center / contain no-repeat; }
+.dr-opts .row:nth-child(10) .lbl::before { -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%272%27%20y%3D%277%27%20width%3D%2720%27%20height%3D%2710%27%20rx%3D%275%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2712%27%20r%3D%272%27/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%272%27%20y%3D%277%27%20width%3D%2720%27%20height%3D%2710%27%20rx%3D%275%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2712%27%20r%3D%272%27/%3E%3C/svg%3E") center / contain no-repeat; }
+.dr-opts .row:nth-child(11) .lbl::before { -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203%203%208l9%205%209-5zM3%2013l9%205%209-5%27/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203%203%208l9%205%209-5zM3%2013l9%205%209-5%27/%3E%3C/svg%3E") center / contain no-repeat; }
+@media (min-width: 900px) {
+  .dr-box.opts { width: min(1000px, calc(100vw - 48px)); }
+  .dr-box .dr-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+  .dr-box .dr-opts > .row:nth-child(-n+4) { grid-column: 1; }
+  .dr-box .dr-opts > .row:nth-child(1) { grid-row: 1; } .dr-box .dr-opts > .row:nth-child(2) { grid-row: 2; }
+  .dr-box .dr-opts > .row:nth-child(3) { grid-row: 3; } .dr-box .dr-opts > .row:nth-child(4) { grid-row: 4; }
+  .dr-box .dr-opts > .row:nth-child(9) { grid-column: 1; grid-row: 5; }
+  .dr-box .dr-opts > .row:nth-child(5) { grid-column: 2; grid-row: 1; padding-top: 0 !important; }
+  .dr-box .dr-opts > .row:nth-child(6) { grid-column: 2; grid-row: 2; } .dr-box .dr-opts > .row:nth-child(7) { grid-column: 2; grid-row: 3; }
+  .dr-box .dr-opts > .row:nth-child(8) { grid-column: 2; grid-row: 4; } .dr-box .dr-opts > .row:nth-child(10) { grid-column: 2; grid-row: 5; }
+  .dr-box .dr-opts > .row:nth-child(11) { grid-column: 1 / -1; grid-row: 6; }
+  .dr-box .dr-opts > .row:nth-child(n)::before { left: 0; right: 0; }
+  .dr-box .dr-opts > .row:nth-child(5)::before { content: none; }
+}
 /* cadências: sem a linha de cima */
 #panel-cad .cad-stage { border-top: 0; padding-top: 0; }
+/* celular: os botões da barra descem para uma segunda linha em vez de alargar a página */
+@media (max-width: 720px) {
+  html body .dr-bar { height: auto; flex-wrap: wrap; row-gap: 6px; }
+  html body .dr-bar .dr-tools { flex: 1 1 100%; justify-content: flex-end; gap: 6px; }
+}
+@media (max-width: 600px) {
+  .dr-box .dr-opts .row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .dr-box .dr-opts .lbl { padding-top: 0; }
+  .dr-box .dr-opts .seg-selw { max-width: none; }
+}
 </style>
 <style id="fx-mais">
 /* menu Mais: itens entram em sequência e o selo aparece por último */
@@ -3415,7 +3448,7 @@ html[data-theme="dark"] { --sep: rgba(255, 255, 255, .09); }
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.16.1 · 23/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.16.2 · 23/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
