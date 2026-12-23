@@ -1979,6 +1979,16 @@ html[data-theme="dark"] .ptitle .pico { color: var(--tb, var(--q)); }
 .dfs:active { transform: scale(.97); }
 .dfs.on { background: oklch(0.95 0.07 92); box-shadow: 0 0 0 1px oklch(0.8 0.15 88), 0 1px 2px rgba(var(--shd),.08); }
 .dfs.on:hover { background: oklch(0.92 0.09 92); }
+/* Favoritar no cabeçalho do acorde: mesmo amarelo com borda da estrela da Bateria */
+.dhead .dfs { margin-left: auto; align-self: flex-start; min-height: 40px; border-radius: 12px; border: 1.5px solid oklch(0.8 0.1 85 / .7); box-shadow: none; background: var(--surf); color: var(--ink); }
+.dhead .dfs svg { width: 20px; height: 20px; stroke: oklch(0.7 0.16 80); stroke-width: 1.3; }
+.dhead .dfs:hover { background: color-mix(in oklab, oklch(0.8 0.15 85) 14%, var(--surf)); }
+.dhead .dfs.on { background: color-mix(in oklab, oklch(0.8 0.15 85) 22%, var(--surf)); border-color: oklch(0.72 0.15 82); }
+.dhead .dfs.on svg { fill: oklch(0.76 0.16 82); stroke: oklch(0.58 0.14 70); }
+html[data-theme="dark"] .dhead .dfs { border-color: oklch(0.78 0.14 85 / .6); }
+html[data-theme="dark"] .dhead .dfs svg { stroke: oklch(0.84 0.15 85); }
+html[data-theme="dark"] .dhead .dfs.on { border-color: oklch(0.82 0.15 85); }
+html[data-theme="dark"] .dhead .dfs.on svg { fill: oklch(0.84 0.16 85); }
 .dict .dfc > .dfx, .dict.compact .dfc > .dfx { padding: 8px 14px; min-width: 44px; text-align: center; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
 .dfx .dfr { margin-left: 1px; padding: 0 2px; font-size: 15px; line-height: 1; color: var(--muted); border-radius: 50%; }
 .dfx .dfr:hover { color: var(--ink); }
@@ -3377,7 +3387,7 @@ html[data-theme="dark"] { --sep: rgba(255, 255, 255, .09); }
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.14.10 · 23/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.14.11 · 23/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -6177,7 +6187,7 @@ if (typeof module !== 'undefined') {
     var vnote = hx('p', 'dvn'); vbox.appendChild(vnote);
     host.appendChild(vbox);
     var fbox = hx('div', 'dfav'), fstar = hx('button', 'dfs'); fstar.type = 'button'; fstar.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.600 4.200 13.600l.7-4.300-3.100-3 4.300-.6z"/></svg><span></span>';
-    var fchips = hx('div', 'dfc'); fbox.appendChild(fstar); fbox.appendChild(fchips); host.appendChild(fbox);
+    var fchips = hx('div', 'dfc'); head.appendChild(fstar); fbox.appendChild(fchips); host.appendChild(fbox);
     fstar.addEventListener('click', function () { FavSt.toggle(S.d.root, S.d.q); dictRefresh(); });
     var grid = hx('div', 'dgrid'); host.appendChild(grid);
     grid.addEventListener('click', function (e) { if (e.target.closest('.dcard')) artPlay(); });
