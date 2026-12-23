@@ -2262,7 +2262,10 @@ html[data-theme="dark"] .cm-st.err { color: oklch(0.78 0.12 25); }
 .cx-t.vaga.vz { border-color: rgba(var(--ov), .32); background: transparent; color: var(--muted); }
 .cx-key { display: flex; justify-content: space-between; gap: 8px; padding: 10px 2px 0; font-size: 11.5px; color: var(--muted); }
 .cx-key span::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: oklch(0.66 0.13 var(--fh)); }
-.cx-h { padding: 14px 10px 6px; font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.cx-h { margin: 10px -6px 4px; padding: 10px 16px 9px; background: rgba(31,58,104,.07); font-size: 14px; font-weight: 700; letter-spacing: -.01em; color: #1f3a68; }
+.cx-h small { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 400; letter-spacing: 0; line-height: 1.35; color: var(--muted); }
+.cx-top + .cx-h { margin-top: 0; }
+html[data-theme="dark"] .cx-h { background: rgba(143,176,238,.12); color: #a9c2f5; }
 .cx-i { display: grid; grid-template-columns: 74px 56px 1fr; align-items: center; gap: 10px; min-height: 44px; padding: 5px 10px; border: 0; border-radius: 12px; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 .cx-i b { font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
 .cx-i i { justify-self: stretch; padding: 4px 2px; border-radius: 8px; text-align: center; font-style: normal; font-size: 11.5px; font-weight: 600; background: color-mix(in oklab, oklch(0.66 0.13 var(--fh)) 20%, var(--surf)); color: oklch(0.4 0.1 var(--fh)); }
@@ -3489,7 +3492,7 @@ html[data-theme="dark"] .dr-box [data-tip]::after { background: #2b519a; }
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.16.5 · 23/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.16.6 · 23/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -9527,7 +9530,10 @@ if (typeof module !== 'undefined') {
     }
     function sec(t, list, fn) {
       if (!list.length) return;
-      var h = document.createElement('div'); h.className = 'cx-h'; h.textContent = t; m.appendChild(h);
+      var h = document.createElement('div'); h.className = 'cx-h'; h.textContent = t;
+      var d = t === 'Do próprio tom' ? CAD_SG_D['Diatônico'] : t === 'Trocar por' ? 'Entram no lugar de ' + cadSym(base) + '.' : CAD_SG_D[t];
+      if (d) { var sm = document.createElement('small'); sm.textContent = d; h.appendChild(sm); }
+      m.appendChild(h);
       list.forEach(function (n) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'cx-i'; b.setAttribute('role', 'menuitem');
         /* cor pela função harmônica; a descrição não repete o grau que já está no selo */
