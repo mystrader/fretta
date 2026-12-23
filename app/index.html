@@ -1051,19 +1051,19 @@ html[data-theme="dark"] .dr-star.on svg { fill: oklch(0.84 0.16 85); stroke: okl
 .dr-sc, .dr-vv { display: none; }
 /* desktop: o mixer vira uma mesa horizontal, um canal por instrumento (fader vertical, M, S, ouvir e nome embaixo) */
 @media (min-width: 900px) {
-  .dr-box.mix { width: min(1200px, calc(100vw - 48px)); }
+  .dr-box.mix { width: min(1340px, calc(100vw - 24px)); }
   .dr-box.mix #d-mix { display: flex; gap: 4px; overflow-x: auto; padding: 6px 0 10px; }
-  .dr-box.mix #d-mix .dr-mr { flex: 0 0 72px; display: flex; flex-direction: column; align-items: center; gap: 8px; min-height: 0; padding: 12px 0 10px; border-radius: 14px; background: rgba(var(--ov), .04); }
+  .dr-box.mix #d-mix .dr-mr { flex: 1 1 0; min-width: 56px; display: flex; flex-direction: column; align-items: center; gap: 8px; min-height: 0; padding: 12px 0 10px; border-radius: 14px; background: rgba(var(--ov), .04); }
   .dr-box.mix #d-mix .dr-mn { order: 5; flex-direction: column; gap: 6px; width: 100%; padding: 0 4px; text-align: center; font-size: 11px; line-height: 1.2; color: var(--muted); }
   .dr-box.mix #d-mix .dr-mt { min-height: 3.6em; display: flex; align-items: flex-start; justify-content: center; overflow-wrap: anywhere; }
-  .dr-box.mix #d-mix .dr-fd, .dr-box.mix #d-mix .dr-mr.nov .dr-nv { order: 1; display: block; position: relative; width: 60px; height: 180px; flex: none; }
+  .dr-box.mix #d-mix .dr-fd, .dr-box.mix #d-mix .dr-mr.nov .dr-nv { order: 1; display: block; position: relative; width: 56px; height: 180px; flex: none; }
   /* fader de mesa digital: trilho fino, cabeça retangular com marca, escala de 0 a 100 */
   .dr-box.mix { --fd: #1f3a68; }
   html[data-theme="dark"] .dr-box.mix { --fd: #8fb0ee; }
-  .dr-box.mix #d-mix .dr-sc { display: block; position: absolute; left: 0; top: 0; width: 22px; height: 100%; pointer-events: none; }
+  .dr-box.mix #d-mix .dr-sc { display: block; position: absolute; left: 0; top: 0; width: 20px; height: 100%; pointer-events: none; }
   .dr-sc i { position: absolute; right: 0; width: 100%; padding-right: 6px; text-align: right; font-style: normal; font-size: 9px; font-weight: 400; line-height: 10px; margin-top: -5px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .dr-sc i::after { content: ''; position: absolute; right: 0; top: 5px; width: 3px; height: 1px; background: currentColor; opacity: .6; }
-  .dr-box.mix #d-mix .dr-fd input.rng { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; position: absolute; left: 41px; top: 50%; width: 180px; height: 34px; margin: 0; transform: translate(-50%, -50%) rotate(-90deg); }
+  .dr-box.mix #d-mix .dr-fd input.rng { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; position: absolute; left: 38px; top: 50%; width: 180px; height: 34px; margin: 0; transform: translate(-50%, -50%) rotate(-90deg); }
   .dr-box.mix #d-mix .dr-fd input.rng::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--fd) var(--p), rgba(var(--ov), .14) var(--p)); }
   .dr-box.mix #d-mix .dr-fd input.rng::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 30px; margin-top: -13px; border-radius: 4px; border: 1px solid rgba(var(--ov), .2); background: linear-gradient(to right, var(--surf) 7px, var(--fd) 7px, var(--fd) 9px, var(--surf) 9px); box-shadow: 0 2px 5px rgba(0,0,0,.2); }
   .dr-box.mix #d-mix .dr-fd input.rng::-moz-range-track { height: 4px; border-radius: 2px; background: rgba(var(--ov), .14); }
@@ -1074,6 +1074,11 @@ html[data-theme="dark"] .dr-star.on svg { fill: oklch(0.84 0.16 85); stroke: okl
   .dr-box.mix #d-mix .dr-vv::-webkit-inner-spin-button { -webkit-appearance: none; }
   .dr-box.mix #d-mix .dr-vv:focus { outline: 2px solid var(--fd); }
   .dr-box.mix #d-mix span.dr-vv { line-height: 28px; color: var(--muted); background: transparent; }
+  /* Acordes e Baixo (harmonia) em pastel, nas mesmas cores das linhas da grade */
+  .dr-box.mix #d-mix .dr-mr[data-id="ch"] { background: oklch(0.93 0.04 290); }
+  .dr-box.mix #d-mix .dr-mr[data-id="bs"] { background: oklch(0.93 0.05 185); }
+  html[data-theme="dark"] .dr-box.mix #d-mix .dr-mr[data-id="ch"] { background: oklch(0.33 0.06 290); }
+  html[data-theme="dark"] .dr-box.mix #d-mix .dr-mr[data-id="bs"] { background: oklch(0.33 0.05 185); }
   .dr-box.mix #d-mix .dr-mr > .dr-mb { width: 40px; height: 34px; min-width: 0; min-height: 0; }
   .dr-box.mix #d-mix .dr-mr > .dr-mb:nth-of-type(1) { order: 2; }
   .dr-box.mix #d-mix .dr-mr > .dr-mb:nth-of-type(2) { order: 3; }
@@ -3399,7 +3404,7 @@ html[data-theme="dark"] { --sep: rgba(255, 255, 255, .09); }
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.15.0 · 23/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.15.1 · 23/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -11277,7 +11282,7 @@ if (typeof module !== 'undefined') {
       { id: 'bs', n: 'Baixo', ic: 'bs', vol: false, play: function () { try { ctxOk(); drBassHit(drBassNotes(0, 'R35'), actx.currentTime + 0.02, 1, 0.8); } catch (e) { /* ok */ } } }
     ].concat(DRL.map(function (L) { return { id: L.id, n: L.n, vol: !L.fx, play: function () { drAudition(L); } }; }));
     rows.forEach(function (it) {
-      var r = hx('div', 'dr-mr' + (it.vol ? '' : ' nov')), nm = hx('span', 'dr-mn', ''), tx = hx('span', 'dr-mt', it.n), m = hx('button', 'b dr-mb', 'M'), so = hx('button', 'b dr-mb', 'S'), ou = hx('button', 'b dr-mb dr-ou', '▶');
+      var r = hx('div', 'dr-mr' + (it.vol ? '' : ' nov')); r.dataset.id = it.id; var nm = hx('span', 'dr-mn', ''), tx = hx('span', 'dr-mt', it.n), m = hx('button', 'b dr-mb', 'M'), so = hx('button', 'b dr-mb', 'S'), ou = hx('button', 'b dr-mb dr-ou', '▶');
       m.type = 'button'; m.title = 'Silenciar'; m.setAttribute('aria-label', 'Silenciar ' + it.n); m.setAttribute('aria-pressed', String(!!S.dr.mute[it.id]));
       so.type = 'button'; so.title = 'Tocar só esta'; so.setAttribute('aria-label', 'Tocar só ' + it.n); so.setAttribute('aria-pressed', String(!!S.dr.solo[it.id]));
       ou.type = 'button'; ou.title = 'Ouvir'; ou.setAttribute('aria-label', 'Ouvir ' + it.n);
