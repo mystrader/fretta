@@ -795,7 +795,8 @@ button.b.rnd { width: 44px; min-width: 0; height: 44px; padding: 0; border-radiu
 .mslide { display: grid; gap: 4px; min-width: 0; }
 .rvl { display: flex; align-items: center; gap: 10px; }
 .rvl output { min-width: 38px; text-align: right; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.rng { width: 100%; height: 28px; accent-color: var(--ink); }
+.rng { width: 100%; height: 28px; accent-color: #1f3a68; }
+html[data-theme="dark"] .rng { accent-color: #8fb0ee; }
 .tname { margin: 0; font-size: 15px; font-weight: 500; color: var(--muted); }
 .mbtns { display: flex; gap: 8px; }
 .mdots { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; padding: 8px 0 22px; border-bottom: 1px solid rgba(var(--ov),.07); min-height: 52px; }
@@ -1926,10 +1927,11 @@ body[data-tab="idf"] .stage, body[data-tab="idf"] .legend, body[data-tab="idf"] 
 .idf-res .fh { font-size: clamp(40px, 6vw, 60px); font-weight: 300; letter-spacing: -.02em; line-height: 1.05; margin: 0 0 6px; }
 
 /* gota com o valor ao mover o volume */
-.bub { position: fixed; left: 0; top: 0; z-index: 60; width: 36px; height: 36px; pointer-events: none; opacity: 0; transform: scale(.3); transform-origin: 50% 140%; transition: opacity .14s ease, transform .2s cubic-bezier(.3, 1.5, .5, 1); }
+.bub { position: fixed; left: 0; top: 0; z-index: 200; width: 36px; height: 36px; pointer-events: none; opacity: 0; transform: scale(.3); transform-origin: 50% 140%; transition: opacity .14s ease, transform .2s cubic-bezier(.3, 1.5, .5, 1); }
 .bub.on { opacity: 1; transform: scale(1); }
-.bub i { display: block; width: 100%; height: 100%; background: var(--ink); border-radius: 50% 50% 0 50%; transform: rotate(45deg); box-shadow: 0 4px 10px rgba(0, 0, 0, .22); }
-.bub b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--bg); font-variant-numeric: tabular-nums; }
+.bub i { display: block; width: 100%; height: 100%; background: #1f3a68; border-radius: 50% 50% 0 50%; transform: rotate(45deg); box-shadow: 0 4px 10px rgba(0, 0, 0, .22); }
+.bub b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; }
+html[data-theme="dark"] .bub i { background: #2b519a; }
 @media (prefers-reduced-motion: reduce) { .bub { transition: opacity .1s; transform: none; } .bub.on { transform: none; } }
 
 /* painel da escala com cor própria */
@@ -2948,6 +2950,15 @@ html[data-theme="dark"] .dr-box .dr-opts .rng { accent-color: #8fb0ee; }
 }
 /* cadências: sem a linha de cima */
 #panel-cad .cad-stage { border-top: 0; padding-top: 0; }
+/* − e + do andamento sempre redondos no computador */
+html body .tempo.sm button.b.rnd { flex: none; width: 40px !important; min-width: 40px !important; height: 40px !important; min-height: 40px !important; padding: 0; border-radius: 50%; }
+@media (max-width: 720px) { html body .dr-bar .tempo.sm button.b.rnd { width: 36px !important; min-width: 36px !important; height: 36px !important; min-height: 36px !important; } }
+/* dica do "Só guia": acima do botão, alinhada à direita para não sair da janela */
+.dr-box [data-tip] { position: relative; }
+.dr-box [data-tip]::after { content: attr(data-tip); position: absolute; right: 0; bottom: calc(100% + 8px); width: 230px; padding: 8px 11px; border-radius: 10px; background: #1f3a68; color: #fff; font-size: 12px; font-weight: 400; line-height: 1.4; text-align: left; white-space: normal; box-shadow: 0 6px 18px rgba(0,0,0,.22); opacity: 0; pointer-events: none; transition: opacity .12s ease .1s; z-index: 5; }
+.dr-box [data-tip]:hover::after, .dr-box [data-tip]:focus-visible::after { opacity: 1; }
+html[data-theme="dark"] .dr-box [data-tip]::after { background: #2b519a; }
+@media (hover: none) { .dr-box [data-tip]::after { display: none; } }
 /* celular: os botões da barra descem para uma segunda linha em vez de alargar a página */
 @media (max-width: 720px) {
   html body .dr-bar { height: auto; flex-wrap: wrap; row-gap: 6px; }
@@ -3452,7 +3463,7 @@ html[data-theme="dark"] .dr-box .dr-opts .rng { accent-color: #8fb0ee; }
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.16.3 · 23/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.16.4 · 23/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -4970,11 +4981,12 @@ if (typeof module !== 'undefined') {
     }
     function show(r) { clearTimeout(timer); place(r); bub.classList.add('on'); }
     function hide(d) { clearTimeout(timer); timer = setTimeout(function () { bub.classList.remove('on'); }, d || 0); }
-    var r = $('bt-vol');
-    r.addEventListener('pointerdown', function () { held = true; show(r); });
-    r.addEventListener('input', function () { show(r); if (!held) hide(900); });
+    /* vale para todo controle deslizante horizontal (os faders do mixer já mostram o número embaixo) */
+    function alvo(e) { var t = e.target; return t && t.matches && t.matches('input[type=range]') && !t.closest('#d-mix') ? t : null; }
+    document.addEventListener('pointerdown', function (e) { var r = alvo(e); if (r && !r.disabled) { held = true; show(r); } });
+    document.addEventListener('input', function (e) { var r = alvo(e); if (r) { show(r); if (!held) hide(900); } });
     ['pointerup', 'pointercancel'].forEach(function (ev) { window.addEventListener(ev, function () { if (held) { held = false; hide(350); } }); });
-    r.addEventListener('blur', function () { held = false; hide(0); });
+    document.addEventListener('focusout', function (e) { if (alvo(e)) { held = false; hide(0); } });
   })();
 
   /* ajuda: botão ? e painel de dúvidas (conteúdo entra na lista hlp-list) */
@@ -11301,7 +11313,7 @@ if (typeof module !== 'undefined') {
       gh.appendChild(hx('span', 'vl', 'Acorde'));
       [['', 'Tocar'], ['g', 'Só guia']].forEach(function (x) {
         var b = hx('button', 'b', x[1]); b.type = 'button'; b.dataset.v = x[0];
-        if (x[0] === 'g') b.title = 'O acorde não toca; o baixo continua seguindo ele';
+        if (x[0] === 'g') { b.dataset.tip = 'Guia: o acorde não soa. Ele só orienta o baixo, que continua seguindo as notas dele.'; b.setAttribute('aria-description', b.dataset.tip); }
         b.addEventListener('click', function () { cvl = x[0] === 'g' ? 'g' : (cvl === 'g' ? '' : cvl); if (dLive) applyC(); syncGh(); pv(); });
         gh.appendChild(b);
       });
