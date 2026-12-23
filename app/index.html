@@ -1228,6 +1228,9 @@ html[data-theme="dark"] .dr-star.on svg { fill: oklch(0.84 0.16 85); stroke: okl
 .dr-box input[type="text"]:focus-visible { outline: 2px solid var(--q); outline-offset: 1px; }
 .dr-box .acts { display: flex; gap: 8px; justify-content: flex-end; margin-top: 18px; }
 .dr-box .acts .b { min-height: 44px; }
+html body button.b.prim.ok { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #1b7443; border-color: #1b7443; color: #fff; }
+html body button.b.prim.ok:hover:not(:disabled) { background: #155c35; border-color: #155c35; }
+button.b.prim.ok svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 @keyframes drIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes drPop { from { opacity: 0; transform: translate(-50%, -46%); } to { opacity: 1; transform: translate(-50%, -50%); } }
 @media (prefers-reduced-motion: reduce) { .dr-bg, .dr-box { animation: none; } }
@@ -3374,7 +3377,7 @@ html[data-theme="dark"] { --sep: rgba(255, 255, 255, .09); }
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.14.9 · 23/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.14.10 · 23/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -10963,6 +10966,11 @@ if (typeof module !== 'undefined') {
     if (dBxFrom && dBxFrom.focus) { try { dBxFrom.focus(); } catch (x) { /* ok */ } }
     dBxFrom = null;
   }
+  function drOkBtn() {
+    var d = hx('button', 'b prim ok', ''); d.type = 'button';
+    d.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Pronto</span>';
+    return d;
+  }
   function drBox(title, sub, body, acts, out) {
     drBoxClose();
     dBxFrom = document.activeElement;
@@ -11012,7 +11020,7 @@ if (typeof module !== 'undefined') {
         g.appendChild(b);
       });
       bx.appendChild(g); bx.appendChild(h2); bx.appendChild(n2); bx.appendChild(g2); mk();
-    }, function (row) { var d = hx('button', 'b prim', 'Pronto'); d.type = 'button'; d.addEventListener('click', drBoxClose); row.appendChild(d); });
+    }, function (row) { var d = drOkBtn(); d.addEventListener('click', drBoxClose); row.appendChild(d); });
   }
   /* sugestões: acha o tom pelo que já foi marcado e propõe o acorde da casa */
   var dSg = { t: 'dia', k: 'auto' };
@@ -11276,7 +11284,7 @@ if (typeof module !== 'undefined') {
         var o = document.querySelector('.dr-opts'); if (o) bx.appendChild(o);
         dOptOn = true; b.setAttribute('aria-expanded', 'true');
       }, function (row) {
-        var d = hx('button', 'b prim', 'Pronto'); d.type = 'button'; d.addEventListener('click', drBoxClose); row.appendChild(d);
+        var d = drOkBtn(); d.addEventListener('click', drBoxClose); row.appendChild(d);
       });
     });
   })();
@@ -11332,7 +11340,7 @@ if (typeof module !== 'undefined') {
         var m = $('d-mix'); if (m) bx.appendChild(m);
         dMixOn = true; b.setAttribute('aria-expanded', 'true');
       }, function (row) {
-        var d = hx('button', 'b prim', 'Pronto'); d.type = 'button'; d.addEventListener('click', drBoxClose); row.appendChild(d);
+        var d = drOkBtn(); d.addEventListener('click', drBoxClose); row.appendChild(d);
       });
     });
   })();
@@ -11430,7 +11438,7 @@ if (typeof module !== 'undefined') {
       var pb = hx('button', 'dr-tab', ''); pb.type = 'button'; pb.setAttribute('role', 'tab'); pb.appendChild(hx('span', 'tn', 'Penta')); pb.appendChild(hx('span', 'tc', I.pen.length ? I.pen[0].ok + ' de ' + I.n : '—'));
       pb.addEventListener('click', function () { show('pen'); }); tabs.appendChild(pb); tb.pen = pb;
       bx.appendChild(tabs); bx.appendChild(host); show(dscTab && tb[dscTab] ? dscTab : first);
-    }, function (row) { var d = hx('button', 'b prim', 'Pronto'); d.type = 'button'; d.addEventListener('click', drBoxClose); row.appendChild(d); });
+    }, function (row) { var d = drOkBtn(); d.addEventListener('click', drBoxClose); row.appendChild(d); });
   }
   (function () {
     var b = $('d-wandbtn'); if (b) b.addEventListener('click', drScaleBox);
@@ -11466,7 +11474,7 @@ if (typeof module !== 'undefined') {
       if (dc) dc.textContent = 'Usar no Dicionário';
       setTimeout(function () { if (window.Idf && idfHome) window.Idf.set([-1, -1, -1, -1, -1, -1]); }, 0);
     }, function (row) {
-      var d = hx('button', 'b prim', 'Pronto'); d.type = 'button'; d.addEventListener('click', drBoxClose); row.appendChild(d);
+      var d = drOkBtn(); d.addEventListener('click', drBoxClose); row.appendChild(d);
     });
   }
   (function () {
