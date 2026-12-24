@@ -2,6 +2,15 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.27.0 (24/12/2026)
+
+- Guitarra com gravações reais em todas as abas: Encorpada (padrão) e Cristalina, com toque leve e forte e gravações alternadas. A Sintetizada continua como opção e como reserva sem internet.
+- Amplificador: Limpo, Crunch e Drive, guardado por guitarra e com volume igualado. Escolha na engrenagem, em Acordes, em Cadências e na Bateria.
+- A nota nova apaga a anterior quando cai na mesma corda.
+- Acordes: "Tocar acorde" tocava sempre a forma maior; agora toca o acorde da tela.
+- Celular: a lista de sons de Acordes abre como gaveta, sem corte na lateral.
+- Os sons ficam guardados no aparelho entre uma versão e outra.
+
 ## 0.26.1 (24/12/2026)
 
 - Bossa nova: clave corrigida (a última batida cai no "e" do 3) na Bateria, em Cadências e em Ritmos, também na forma invertida.

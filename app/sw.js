@@ -2,7 +2,7 @@
    - página: tenta a rede primeiro (3 s) e cai no cache; assim o app abre offline e se atualiza sozinho quando há internet
    - arquivos do próprio app: cache primeiro
    - sons (outras origens, só GET com resposta válida): guardados na primeira vez, para tocar offline depois */
-const VERSION = 'fretta-v184';
+const VERSION = 'fretta-v185';
 const SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'splash.jpg', 'changelog.html'];
 const AUDIO = 'fretta-audio-v1';
 
@@ -36,6 +36,14 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (req.mode === 'navigate') { e.respondWith(networkFirst(req, 3000)); return; }
+  /* sons do próprio app: guardados à parte, para não baixar de novo a cada versão */
+  if (url.origin === self.location.origin && url.pathname.includes('/sounds/')) {
+    e.respondWith(caches.open(AUDIO).then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => {
+      if (res.status === 200) c.put(req, res.clone());
+      return res;
+    }))));
+    return;
+  }
   if (url.origin === self.location.origin) {
     e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => {
       if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }
