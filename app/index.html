@@ -500,6 +500,13 @@ body[data-tab="scales"]:has(#mode-bar:not([hidden])) #pl-bar .pl-base { display:
 .mbar-key i { width: 11px; height: 11px; border-radius: 50%; border: 3px solid oklch(0.74 0.16 70); }
 .mbar-key i.k-ev { border: 2px dashed currentColor; opacity: .55; }
 .mbar-dif { opacity: .75; }
+.mbar-ttl { flex: 1 0 100%; margin: 0; font-weight: 600; font-size: .95rem; }
+.mbar-passos { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; padding: 0; list-style: none; counter-reset: passo; font-size: .9rem; }
+.mbar-passos li { counter-increment: passo; line-height: 22px; }
+.mbar-passos li::before { content: counter(passo); margin-right: 8px; vertical-align: top; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(31,58,104,.1); color: #1f3a68; font-size: 12px; font-weight: 600; }
+.mbar-passos b { font-weight: 600; }
+html[data-theme="dark"] .mbar-passos li::before { background: rgba(169,194,245,.16); color: #a9c2f5; }
+@media (max-width: 560px) { .mbar-passos { flex: 1 0 100%; flex-direction: column; } }
 .pl-search { max-width: 640px; margin: 18px auto 22px; display: grid; gap: 10px; }
 .pl-sbox { position: relative; }
 .pl-sbox svg { position: absolute; left: 18px; top: 50%; width: 20px; height: 20px; margin-top: -10px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; opacity: .5; pointer-events: none; }
@@ -2603,7 +2610,9 @@ html[data-theme="dark"] .pl-note-a .pl-note-del { color: oklch(0.75 0.15 25); bo
 button.pl-base::before { content: ''; display: inline-block; margin-right: 8px; border-left: 8px solid currentColor; border-block: 5px solid transparent; }
 button.pl-base.on::before { width: 9px; height: 10px; border: 0; background: currentColor; border-radius: 2px; }
 button.pl-base.on { background: #1f3a68; border-color: #1f3a68; color: #fff; }
-button.pl-base .bn { display: inline-block; margin-left: 10px; padding: 1px 9px; min-width: 1.6em; border-radius: 999px; background: #fbe5b6; color: #6b4300; font-weight: 600; font-size: .92em; }
+button.pl-base .bns { display: inline-flex; flex-wrap: wrap; gap: 5px; margin-left: 10px; vertical-align: middle; }
+button.pl-base .bn.agora { box-shadow: 0 0 0 2px #2fa35f; }
+button.pl-base .bn { display: inline-block; padding: 1px 9px; min-width: 1.6em; border-radius: 999px; background: #fbe5b6; color: #6b4300; font-weight: 600; font-size: .92em; }
 html[data-theme="dark"] button.pl-base .bn { background: rgba(240, 180, 70, .2); color: #ffd583; }
 html[data-theme="dark"] button.pl-base.on .bn { background: #fbe5b6; color: #6b4300; }
 @media (max-width: 560px) { #pl-bar:has(.pl-base) { flex-wrap: wrap; row-gap: 10px; } #pl-bar:has(.pl-base) .plt { flex: 1 0 100%; } #pl-bar:has(.pl-base) .pla { width: 100%; } #pl-bar:has(.pl-base) .pla .pl-base { flex: 1; justify-content: center; } }
@@ -3624,7 +3633,7 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.18.8 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.18.9 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -5844,6 +5853,15 @@ if (typeof module !== 'undefined') {
       mel: [[3, 7, 11, 14], [5, 9, 12, 15]], dorb2: [[3, 7, 10, 13], [5, 9, 13, 15]], lydaug: [[4, 8, 11, 14], [2, 6, 9, 16]], lyddom: [[4, 10, 14, 18], [2, 6, 9, 14]], mixb6: [[4, 10, 14, 20], [5, 8, 12, 14]], locn2: [[3, 6, 10, 14], [5, 8, 12, 15]], alt: [[4, 10, 15, 20], [4, 10, 13, 18]],
       pmin: [[3, 7, 10, 15], [5, 10, 15, 19]], pmaj: [[4, 7, 9, 14], [2, 7, 9, 16]], pm6: [[3, 7, 9, 12], [5, 9, 12, 15]], pdom: [[4, 10, 14, 19], [4, 7, 10, 12]], blues: [[3, 7, 10, 15], [5, 10, 15, 19]], bluesmaj: [[4, 7, 9, 14], [4, 9, 12, 16]] };
     Object.keys(GEN).forEach(function (id) { if (GEN[id]) BASES[id] = { bass: 40, c: GEN[id].map(function (ch) { return ch.map(function (o) { return 52 + o; }); }), txt: 'Dois acordes em loop com a tônica no baixo.' }; });
+    /* cifra dos dois acordes de cada base: [semitons acima da nota do baixo, tipo] */
+    var BASE_CH = { ion: [[0, '7M'], [5, '7M']], aeo: [[0, 'm7'], [8, '7M']], dor: [[0, 'm7'], [5, '7']], mix: [[0, '7'], [10, '']], lyd: [[0, '7M'], [2, '']], phr: [[0, 'm'], [1, '7M']], loc: [[0, 'm7(b5)'], [0, 'm7(b5)']], phrdom: [[0, '7(b9)'], [1, '']],
+      harm: [[0, 'm(7M,9)'], [7, '7']], locn6: [[0, 'm7(b5)'], [5, '7(#5)']], ion5: [[0, '7M(#5)'], [5, '7M']], dor4: [[0, 'm7(9)'], [2, '7']], lyd2: [[0, '7M(#11)'], [11, '(add11)']], superloc: [[0, '°7'], [1, 'm(add9)']],
+      mel: [[0, 'm(7M,9)'], [5, '7']], dorb2: [[0, 'm7(b9)'], [5, '7(#5)']], lydaug: [[0, '7M(#5,9)'], [2, '(add9)']], lyddom: [[0, '7(9,#11)'], [2, '']], mixb6: [[0, '7(9,b13)'], [5, 'm6']], locn2: [[0, 'm7(b5,9)'], [5, 'm7']], alt: [[0, '7(#9,b13)'], [0, '7(b9,b5)']],
+      pmin: [[0, 'm7'], [0, 'm7(11)']], pmaj: [[0, '6(9)'], [0, '6(9)']], pm6: [[0, 'm6'], [5, '7']], pdom: [[0, '7(9)'], [0, '7']], blues: [[0, 'm7'], [0, 'm7(11)']], bluesmaj: [[0, '6(9)'], [0, '6']] };
+    function baseChords(key) {
+      var kk = key.split(':'), root = BASES[kk[0]].bass + (+kk[1] || 0), l = (BASE_CH[kk[0]] || []).map(function (c) { return ROOT_BY_PC[(root + c[0]) % 12].sym + c[1]; });
+      return l[0] === l[1] ? [l[0]] : l;
+    }
     var baseKey = null, baseTm = null, baseAt = 0, baseBar = 0, baseWait = 0;
     function baseReady() {
       return ['piano', 'bassu'].every(function (id) { sampGet(id); return typeof SMPLR === 'undefined' || SAMP[id].ok || SAMP[id].fail; });
@@ -5855,7 +5873,13 @@ if (typeof module !== 'undefined') {
         b.querySelector('.bl').textContent = baseLabel(on);
       });
     }
-    function baseStop() { if (!baseKey) return; clearInterval(baseTm); baseKey = null; baseWait = 0; auKill(); basePaint(); }
+    function baseMark(n) {
+      [].forEach.call(document.querySelectorAll('button.pl-base'), function (b) {
+        var pl = b.querySelectorAll('.bn');
+        [].forEach.call(pl, function (x, i) { x.classList.toggle('agora', baseKey === b.dataset.base && (pl.length < 2 || i === n)); });
+      });
+    }
+    function baseStop() { if (!baseKey) return; clearInterval(baseTm); baseKey = null; baseWait = 0; auKill(); basePaint(); baseMark(-1); }
     function baseTick() {
       if (['plan', 'scales', 'cs', 'chords', 'dic'].indexOf(S.tab) < 0) { baseStop(); return; }
       if (baseWait) { if (!baseReady() && Date.now() < baseWait) return; baseWait = 0; baseAt = 0; basePaint(); }
@@ -5871,6 +5895,8 @@ if (typeof module !== 'undefined') {
         var root = B.bass + sh;
         pluck(root, at(0), v(0.5), beat * 2); pluck(root + (baseBar % 2 ? 7 : 0), at(2), v(0.36), beat * 1.8);
       } finally { Au.inst = keep; }
+      /* acende o acorde que está soando */
+      var k0 = baseKey, bar = baseBar; setTimeout(function () { if (baseKey === k0) baseMark(bar % 2); }, Math.max(0, (t - actx.currentTime) * 1000));
       baseAt = t + 4 * beat; baseBar++;
     }
     function baseToggle(key) {
@@ -5881,9 +5907,11 @@ if (typeof module !== 'undefined') {
     function baseBtn(key) {
       var b = h('button', 'b pl-base'); b.type = 'button'; b.dataset.base = key; var on = baseKey === key;
       b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.appendChild(h('span', 'bl', baseLabel(on)));
-      /* a nota que o baixo está tocando */
-      var kk = key.split(':'), nt = ptName(ROOT_BY_PC[(BASES[kk[0]].bass + (+kk[1] || 0)) % 12].sym), tag = h('span', 'bn', nt); tag.title = 'Nota do baixo: ' + nt; b.appendChild(tag);
-      b.title = key.indexOf(':') < 0 ? BASES[key].txt : 'Dois acordes em loop com a tônica no baixo.'; b.addEventListener('click', function () { baseToggle(key); });
+      /* os acordes que a base toca, na cifra do tom escolhido */
+      var cs = baseChords(key), box = h('span', 'bns');
+      cs.forEach(function (c) { box.appendChild(h('span', 'bn', c)); });
+      b.appendChild(box);
+      b.title = 'Toca em loop: ' + cs.join(' e ') + (cs.length > 1 ? ', um compasso cada' : ''); b.addEventListener('click', function () { baseToggle(key); });
       return b;
     }
     function go(i) {
@@ -6804,8 +6832,13 @@ if (typeof module !== 'undefined') {
     box.appendChild(mk('span', 'lbl', 'Estudo'));
     var body = mk('div', 'mbar');
     if (window.PlanBase) { PlanBase.swap(m.b, sh); body.appendChild(PlanBase.btn(m.b, sh)); }
+    /* o caminho para ouvir o modo: base, escala por cima, repouso na tônica */
+    var tonica = ptName(root), passos = mk('ol', 'mbar-passos');
+    passos.setAttribute('aria-label', 'Como ouvir o som ' + m.n);
+    [['Ligue a base', ''], ['Solo com esta escala', ''], ['Descanse no ', tonica]].forEach(function (x) { var li = mk('li', '', x[0]); if (x[1]) li.appendChild(mk('b', '', x[1])); passos.appendChild(li); });
+    body.appendChild(mk('p', 'mbar-ttl', 'Para ouvir o som ' + m.n)); body.insertBefore(body.lastChild, body.firstChild); body.appendChild(passos);
     var key = mk('div', 'mbar-key');
-    if (m.c != null) { var k1 = mk('span'); k1.appendChild(mk('i', 'k-car')); k1.appendChild(document.createTextNode('Nota que dá a cor: ' + named(m.c))); key.appendChild(k1); }
+    if (m.c != null) { var k1 = mk('span'); k1.appendChild(mk('i', 'k-car')); k1.appendChild(document.createTextNode('A cor vem do ' + named(m.c) + ': toque e volte ao ' + tonica)); key.appendChild(k1); }
     if (m.a != null) { var k2 = mk('span'); k2.appendChild(mk('i', 'k-ev')); k2.appendChild(document.createTextNode('Passe sem parar: ' + named(m.a))); key.appendChild(k2); }
     if (modePrev && modePrev.root === rootPc && modePrev.id !== sc.id && fam.ids.indexOf(modePrev.id) >= 0 && fam.n !== 'Pentatônicas') {
       var old = SCALE_BY_ID[modePrev.id], on = scaleNotes(old, root), dif = [];

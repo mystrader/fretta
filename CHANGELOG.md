@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.18.9 (24/12/2026)
+
+- O botão da base mostra os acordes que ela toca, no tom escolhido, e destaca o que está soando.
+- Escalas: passo a passo para ouvir o som do modo (base, solo, repouso na tônica).
+
 ## 0.18.8 (24/12/2026)
 
 - Teoria das sugestões: acordes de fora do tom saíram de "Do próprio tom"; substituto de trítono e cadência de engano em menor reconhecidos; rótulos errados em "Trocar por" corrigidos.
