@@ -3548,6 +3548,7 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
     <div class="row"><span class="lbl" id="l-aroot">Tônica</span><div class="seg ink" role="group" aria-labelledby="l-aroot" id="g-aroot"></div></div>
     <div class="row"><span class="lbl" id="l-aq">Acorde</span><div class="seg" role="group" aria-labelledby="l-aq" id="g-aq"></div></div>
     <div class="row"><span class="lbl" id="l-aov">Sobrepor</span><div class="seg" role="group" aria-labelledby="l-aov" id="g-aov"></div></div>
+    <div class="row" id="row-amod"><span class="lbl" id="l-amod">Desenho</span><div class="seg" role="group" aria-labelledby="l-amod" id="g-amod"></div></div>
     <div class="row"><span class="lbl" id="l-aview">Exibir</span><div class="seg" role="group" aria-labelledby="l-aview" id="g-aview"></div></div>
     <div class="row" id="row-reg2"><span class="lbl" id="l-reg2">Região <small>(casas)</small></span><div class="seg" role="group" aria-labelledby="l-reg2" id="g-reg2"></div></div>
     <div class="row" id="row-apos"><span class="lbl" id="l-apos">Posição</span><div class="seg" role="group" aria-labelledby="l-apos" id="g-apos"></div></div>
@@ -3636,7 +3637,7 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.22.3 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.23.0 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -4269,7 +4270,7 @@ if (typeof module !== 'undefined') {
     tab: 'chords', label: 'iv', font: 'manrope', fing: '3nps',
     c: { root: 0, q: 'maj', shape: 'E', all: false, ghost: true, bars: true },
     i: { root: 0, q: 'maj', inv: 0, set: 0, all: true, fing: false, focus: null },
-    a: { root: 0, q: 'maj7', ov: 0, base: true, div: true, pos: 0 },
+    a: { root: 0, q: 'maj7', ov: -1, base: true, div: true, pos: 0, mod: 'caged', fing: true },
     k: { root: 0, q: 'maj7', si: 0, info: 'why', view: 'bloco', pos: 0, qtab: 'Maiores' },
     p: { root: 0, grp: 'jazz', bass: 0, rhythm: 'block', click: false, id: 'maj251', step: 0, playing: false, speed: 1800, guia: true, lig: true, sound: true, info: 'como', vs: 'auto' },
     s: { root: 0, id: 'dorb2', stack: 4, deg: 0, div: true, pos: 0, others: false, overlay: true, anchor: null, blue: true, auto: true, bghost: false, vi: 0, tp: false, dq: null }
@@ -7441,11 +7442,61 @@ if (typeof module !== 'undefined') {
 
   /* ---------- arpejos e sobreposições ---------- */
   var ARP_Q = ['maj', 'min', 'maj7', '7', 'm7', 'm7b5', 'dim7', 'mMaj7'];
-  buildSeg('g-aroot', rootItems, function (id) { S.a.root = +id; S.a.ov = 0; S.a.pos = 0; render(true); });
-  buildSeg('g-aq', ARP_Q.map(function (id) { var x = QUALITY_BY_ID[id]; return { id: id, text: x.label, h: x.h }; }), function (id) { S.a.q = id; S.a.ov = 0; S.a.pos = 0; render(true); });
-  buildSeg('g-aview', [{ id: 'div', text: 'Dividir em posições' }, { id: 'base', text: 'Mostrar o acorde base' }], function (id) { S.a[id] = !S.a[id]; if (id === 'div') { S.a.pos = 0; S.reg = 0; } render(true); }, 'tgl');
+  buildSeg('g-aroot', rootItems, function (id) { S.a.root = +id; S.a.ov = -1; S.a.pos = 0; render(true); });
+  buildSeg('g-aq', ARP_Q.map(function (id) { var x = QUALITY_BY_ID[id]; return { id: id, text: x.label, h: x.h }; }), function (id) { S.a.q = id; S.a.ov = -1; S.a.pos = 0; render(true); });
+  buildSeg('g-aview', [{ id: 'div', text: 'Dividir em posições' }, { id: 'base', text: 'Mostrar o acorde base' }, { id: 'fing', text: 'Mostrar dedos' }], function (id) { S.a[id] = !S.a[id]; if (id === 'div') { S.a.pos = 0; S.reg = 0; } render(true); }, 'tgl');
 
   function relLabel(q, semis) { return funcLabel(q, ((semis % 12) + 12) % 12); }
+  buildSeg('g-amod', [{ id: 'caged', text: '5 desenhos (CAGED)' }, { id: 'root', text: 'A partir da tônica' }], function (id) { S.a.mod = id; S.a.pos = 0; S.a.div = true; S.reg = 0; render(true); });
+
+  /* os 5 desenhos do método CAGED: cada um usa as 6 cordas numa janela de 4 ou 5 casas, ancorada na tônica */
+  var ASHAPE = [{ n: 'C', s: 5, d: -3 }, { n: 'A', s: 5, d: -1 }, { n: 'G', s: 6, d: -3 }, { n: 'E', s: 6, d: -1 }, { n: 'D', s: 4, d: 0 }];
+  function cagedArp(rootPc, basePcs, pcs) {
+    var OPEN = { 6: 40, 5: 45, 4: 50, 3: 55, 2: 59, 1: 64 };
+    function notesIn(lo, hi, set) {
+      var out = [];
+      for (var s = 6; s >= 1; s--) for (var f = lo; f <= hi; f++) if (set.indexOf(pcAt(s, f)) >= 0) out.push({ s: s, f: f, m: OPEN[s] + f });
+      return out;
+    }
+    return ASHAPE.map(function (sh) {
+      var r = 0; while (pcAt(sh.s, r) !== rootPc) r++;
+      if (r + sh.d < 0) r += 12;
+      if (r + sh.d + 3 > MAX_FRET && r - 12 >= 0) r -= 12;
+      var best = null;
+      [0, -1, 1].forEach(function (shift) {
+        [3, 4].forEach(function (w) {
+          var lo = r + sh.d + shift, hi = lo + w;
+          if (lo < 0 || hi > MAX_FRET || r < lo || r > hi) return;
+          var ns = notesIn(lo, hi, basePcs), got = {}, str = {};
+          ns.forEach(function (x) { got[pcAt(x.s, x.f)] = 1; str[x.s] = 1; });
+          var score = (basePcs.length - Object.keys(got).length) * 1000 + (6 - Object.keys(str).length) * 100 + (w - 3) * 10 + Math.abs(shift);
+          if (!best || score < best.score) best = { score: score, lo: lo, hi: hi };
+        });
+      });
+      if (!best) return null;
+      var ns = notesIn(best.lo, best.hi, pcs), perStr = {};
+      ns.forEach(function (x) { perStr[x.s] = (perStr[x.s] || 0) + 1; });
+      /* mesma altura em duas cordas: fica só uma (a da corda mais aguda, sem esvaziar a outra) */
+      ns.slice().forEach(function (x) {
+        var tw = ns.filter(function (y) { return y !== x && y.m === x.m && y.s < x.s; })[0];
+        if (!tw || ns.indexOf(x) < 0) return;
+        var drop = perStr[x.s] > 1 ? x : tw;
+        perStr[drop.s]--; ns.splice(ns.indexOf(drop), 1);
+      });
+      /* um dedo por casa; em 5 casas, o indicador ou o mínimo abre */
+      var fr = ns.map(function (x) { return x.f; }), lo = Math.min.apply(null, fr), hi = Math.max.apply(null, fr), fing = {}, keys = {};
+      var nLo = fr.filter(function (f) { return f === lo; }).length, nHi = fr.filter(function (f) { return f === hi; }).length;
+      ns.forEach(function (x) {
+        var fg;
+        if (x.f === 0) fg = 0;
+        else if (lo === 0) fg = Math.min(4, x.f);
+        else if (hi - lo <= 3) fg = x.f - lo + 1;
+        else fg = nLo <= nHi ? Math.max(1, x.f - lo) : Math.min(4, x.f - lo + 1);
+        keys[x.s + '-' + x.f] = true; fing[x.s + '-' + x.f] = String(fg);
+      });
+      return { shape: sh.n, lo: lo, hi: hi, keys: keys, fing: fing };
+    }).filter(Boolean).sort(function (a, b) { return a.lo - b.lo || a.hi - b.hi; });
+  }
 
   function renderArp(animate) {
     var A = S.a, q = QUALITY_BY_ID[A.q], root = ROOT_BY_PC[A.root];
@@ -7460,8 +7511,8 @@ if (typeof module !== 'undefined') {
       ovBtn.appendChild(mkBtn({ id: i, text: nm + ' · da ' + x.at, aria: nm + ' sobre ' + root.sym + q.sfx + ', a partir da ' + x.at }, '', function (v) { A.ov = +v; A.pos = 0; render(true); }));
     });
     if (A.ov === -1) o = null;
-    mark('g-aroot', A.root); mark('g-aq', A.q); mark('g-aov', A.ov);
-    var av = $('g-aview').querySelectorAll('button'); av[0].setAttribute('aria-pressed', String(!!A.div)); av[1].setAttribute('aria-pressed', String(!!A.base));
+    mark('g-aroot', A.root); mark('g-aq', A.q); mark('g-aov', A.ov); mark('g-amod', A.mod);
+    var av = $('g-aview').querySelectorAll('button'); av[0].setAttribute('aria-pressed', String(!!A.div)); av[1].setAttribute('aria-pressed', String(!!A.base)); av[2].setAttribute('aria-pressed', String(!!A.fing)); av[2].hidden = !(A.div && A.mod === 'caged');
 
     var baseSet = {}; q.iv.forEach(function (iv) { baseSet[(A.root + iv) % 12] = iv; });
     var oq = o ? QUALITY_BY_ID[o.q] : q, oRoot = o ? (A.root + o.off) % 12 : A.root;
@@ -7488,22 +7539,33 @@ if (typeof module !== 'undefined') {
       });
       return out;
     }
-    wins = findWins(allPcs);
-    if (!wins.length) wins = findWins(basePcs);
-    wins.sort(function (a, b) { return a.rp - b.rp; });
+    var caged = A.mod === 'caged';
+    if (caged) wins = cagedArp(A.root, basePcs, o ? oq.iv.map(function (iv) { return (oRoot + iv) % 12; }) : basePcs);
+    else {
+      wins = findWins(allPcs);
+      if (!wins.length) wins = findWins(basePcs);
+      wins.sort(function (a, b) { return a.rp - b.rp; });
+    }
     if (A.pos >= wins.length) A.pos = 0;
     var win = A.div && wins.length ? wins[A.pos] : null;
     $('row-apos').hidden = !A.div;
     var gp = $('g-apos'); gp.textContent = '';
-    wins.forEach(function (w, k) { gp.appendChild(mkBtn({ id: k, num: k + 1, text: 'casa ' + w.f0, sub: 'tônica na corda ' + w.s0, aria: 'Posição ' + (k + 1) + ', tônica na corda ' + w.s0 + ', casa ' + w.f0 }, '', function (v) { A.pos = +v; render(true); })); });
+    wins.forEach(function (w, k) {
+      var sub = caged ? (w.lo ? 'casas ' + w.lo + '–' + w.hi : 'com cordas soltas') : 'tônica na corda ' + w.s0;
+      var txt = caged ? 'Forma de ' + w.shape : 'casa ' + w.f0;
+      gp.appendChild(mkBtn({ id: k, num: k + 1, text: txt, sub: sub, aria: 'Posição ' + (k + 1) + ', ' + txt + ', ' + sub }, '', function (v) { A.pos = +v; render(true); }));
+    });
     mark('g-apos', A.pos);
 
     Object.keys(pos).forEach(function (key) {
       var p = pos[key], pc = pcAt(p.s, p.f), d = ovInfo[pc];
-      if (win && (p.f < win.lo || p.f > win.hi || p.s > win.s0 || OPENM[p.s] + p.f < win.rp)) { setPos(key, 'pos', ''); return; }
+      if (win && (p.f < win.lo || p.f > win.hi)) { setPos(key, 'pos', ''); return; }
+      if (win && !caged && (p.s > win.s0 || OPENM[p.s] + p.f < win.rp)) { setPos(key, 'pos', ''); return; }
+      /* no desenho, uma nota do arpejo fora da digitação (altura repetida) não aparece */
+      if (win && caged && d && !win.keys[key]) { setPos(key, 'pos', ''); return; }
       if (d) {
         var cls = 'pos ' + (d.isBase ? 'sel' : 'ext') + (d.isRoot && o ? ' anchor' : '') + (!o && d.rel === 0 ? ' isroot' : '');
-        setPos(key, cls, S.label === 'iv' ? d.lab : nameOfPc(pc));
+        setPos(key, cls, win && caged && A.fing ? win.fing[key] : (S.label === 'iv' ? d.lab : nameOfPc(pc)));
       } else if (A.base && baseSet[pc] !== undefined) {
         setPos(key, 'pos tone' + (baseSet[pc] === 0 ? ' isroot' : ''), S.label === 'iv' ? labelOf(q, baseSet[pc]) : nameOfPc(pc));
       } else setPos(key, 'pos', '');

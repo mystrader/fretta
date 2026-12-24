@@ -2,6 +2,13 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.23.0 (24/12/2026)
+
+- Arpejos: 5 desenhos no modelo CAGED (formas C, A, G, E, D) usando as 6 cordas, como padrão.
+- Arpejos: número do dedo em cada nota ("Mostrar dedos", ligado por padrão).
+- Arpejos: a aba abre só com o arpejo do acorde; a sobreposição passou a ser escolha.
+- Arpejos: o modo anterior continua em "A partir da tônica".
+
 ## 0.22.3 (24/12/2026)
 
 - Removido o selo "atualizado" da aba Acorde × escala: a aba Treino deixa de ser cortada na barra.
