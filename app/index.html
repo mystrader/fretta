@@ -2300,6 +2300,17 @@ html[data-theme="dark"] .cx-tabs button[aria-pressed="true"] { background: #a9c2
 .cx-pg .cx-h { margin: 0 -6px 4px; background: none; padding: 10px 16px 4px; }
 .cx-pg .cx-h small { margin: 0; font-size: 12.5px; }
 #cad-board .cs, #cad-board [data-add] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.cx-fit { display: block; margin-top: 1px; font-size: 12px; }
+.cx-fit.ok { color: #1f7a45; font-weight: 600; }
+.cx-fit.ok::before { content: "✓ "; }
+.cx-fit.no { color: #8a5300; }
+html[data-theme="dark"] .cx-fit.ok { color: #7fd6a2; }
+html[data-theme="dark"] .cx-fit.no { color: #e8b86a; }
+.cx-tabs button.tem::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 7px; border-radius: 50%; background: #2fa35f; vertical-align: 1px; }
+.cx-fila s.ok { height: 2.5px; background: #2fa35f; }
+.cx-fila s.ok::after { border-color: #2fa35f; }
+.cx-fila s.no { height: 0; background: none; border-top: 1.5px dashed rgba(var(--ov), .45); }
+.sg-l .b.cabe { box-shadow: inset 0 0 0 2px #2fa35f; }
 .cad-tb .tb-sug { display: inline-grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 10px; background: none; color: inherit; cursor: pointer; }
 .cad-tb .tb-sug svg { width: 19px; height: 19px; }
 @media (max-width: 560px) { .cad-ctx { left: 0 !important; top: auto !important; bottom: 0; width: 100vw; max-height: 72vh; border-radius: 20px 20px 0 0; z-index: 2000; padding-bottom: calc(12px + env(safe-area-inset-bottom)); } .cad-ctx .cx-i { min-height: 48px; } }
@@ -3614,7 +3625,7 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.18.6 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.18.7 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -8839,6 +8850,15 @@ if (typeof module !== 'undefined') {
     return { pc: tp, q: tq || tbl[((tp - S.cad.key) % 12 + 12) % 12] || 'maj7' };
   }
   function cadWhy(n) { var r = /resolve/.test(n.why) ? null : cadResolve(n); return n.why + (r ? ', resolve em ' + cadSym(r) : ''); }
+  /* o acorde que entra combina com o que vem DEPOIS dele? null quando não há o que julgar */
+  function cadFit(n, nx) {
+    if (!nx || n.rn === 'IV7') return null;
+    var r = cadResolve(n); if (!r) return null;
+    var d = ((nx.pc - r.pc) % 12 + 12) % 12;
+    if (d === 0) return { ok: true, txt: 'Resolve no ' + cadSym(nx) + ' que vem depois' };
+    if (d === 9 && cadKind(nx.q) === 'min' && cadKind(n.q) === 'dom' && cadKind(r.q) !== 'min') return { ok: true, txt: 'Resolução deceptiva no ' + cadSym(nx) };
+    return { ok: false, txt: 'Pede ' + cadSym(r) + ', mas depois vem ' + cadSym(nx) };
+  }
   function cadNextGroups(c) {
     var K = S.cad.key, mode = cadMode(), seen = {}, groups = [];
     function it(rel, q, why, rn, rr, rq) { var n = { pc: (K + rel) % 12, q: q, why: why }; if (rn) n.rn = rn; if (rr !== undefined) n.res = { pc: (K + rr) % 12, q: rq }; return n; }
@@ -8872,7 +8892,7 @@ if (typeof module !== 'undefined') {
     var l = $('sg-l'); l.textContent = '';
     var gs = cadNextGroups(cur);
     function chip(n) {
-      var b = document.createElement('button'), why = cadWhy(n); b.type = 'button'; b.className = 'b'; b.title = why;
+      var b = document.createElement('button'), ft = cadFit(n, C.chords[C.sel + 1]), why = ft ? n.why.replace(/,? ?resolve.*$/, '') + '. ' + ft.txt : cadWhy(n); b.type = 'button'; b.className = 'b' + (ft && ft.ok ? ' cabe' : ''); b.title = why;
       b.innerHTML = cadSym(n) + '<em>' + (n.rn || cadRoman(n)) + '</em>';
       b.setAttribute('aria-label', 'Inserir ' + cadSym(n) + ', ' + why); b.style.setProperty('--ch', cadHue(n));
       b.addEventListener('click', function () {
@@ -9811,6 +9831,8 @@ if (typeof module !== 'undefined') {
     function prever(n, troca) {
       de.put(troca && n ? n : base, troca && n ? 'no lugar de ' + cadSym(base) : cadRoman(base)); de.classList.toggle('nv', !!(troca && n));
       vaga.put(!troca ? n : null, !troca && n ? (n.rn || cadRoman(n)) : 'entra aqui');
+      var ft = n && cadFit(n, nx), seta = fila.querySelectorAll('s')[1];
+      seta.className = ft ? (ft.ok ? 'ok' : 'no') : '';
     }
     function sec(t, list, fn) {
       if (!list.length) return;
@@ -9821,13 +9843,16 @@ if (typeof module !== 'undefined') {
       var d = t === 'Do próprio tom' ? CAD_SG_D['Diatônico'] : t === 'Trocar por' ? 'Entram no lugar de ' + cadSym(base) + '.' : CAD_SG_D[t];
       if (d) { var sm = document.createElement('small'); sm.textContent = d; h.appendChild(sm); }
       pg.appendChild(h);
+      var fits = function (n) { var f = cadFit(n, nx); return f && f.ok ? 1 : 0; };
+      list = list.slice().sort(function (a, b) { return fits(b) - fits(a); });
+      if (list.some(fits)) { tb.classList.add('tem'); tb.title = 'Tem acorde que resolve no próximo'; }
       list.forEach(function (n) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'cx-i'; b.setAttribute('role', 'menuitem');
         /* cor pela função harmônica; a descrição não repete o grau que já está no selo */
-        var rn = n.rn || cadRoman(n), f = /^V7\//.test(rn) ? 'D' : cadFunc(n), why = cadWhy(n), head = why.split(', ')[0];
+        var rn = n.rn || cadRoman(n), f = /^V7\//.test(rn) ? 'D' : cadFunc(n), ft = cadFit(n, nx), why = ft ? n.why.replace(/,? ?resolve.*$/, '') : cadWhy(n), head = why.split(', ')[0];
         if (head === rn || /^[b#]?[ivIV]+7?$/.test(head)) why = { T: 'tônica', S: 'subdominante', D: 'dominante', X: 'cor de fora do tom' }[f] + why.slice(head.length);
         b.style.setProperty('--fh', CAD_FH[f]);
-        b.innerHTML = '<b>' + cadSym(n) + '</b><i>' + rn + '</i><em>' + why.charAt(0).toUpperCase() + why.slice(1) + '</em>';
+        b.innerHTML = '<b>' + cadSym(n) + '</b><i>' + rn + '</i><em>' + (/^[b#]?(iv|v?i{1,3}|v)(?![a-zà-ú])/.test(why) ? why : why.charAt(0).toUpperCase() + why.slice(1)) + (ft ? '<span class="cx-fit ' + (ft.ok ? 'ok' : 'no') + '">' + ft.txt + '</span>' : '') + '</em>';
         b.addEventListener('click', function () { ctxClose(); fn(n); }); pg.appendChild(b);
         ['pointerenter', 'focus'].forEach(function (ev) { b.addEventListener(ev, function () { prever(n, t === 'Trocar por'); }); });
       });

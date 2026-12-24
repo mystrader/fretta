@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.18.7 (24/12/2026)
+
+- Sugestões de acordes consideram o acorde que vem depois: marcam e sobem os que resolvem nele, e avisam quando o acorde pede outro. Corrigido "Iv menor".
+
 ## 0.18.6 (24/12/2026)
 
 - Cadências: segurar um acorde (sem arrastar) ou o Novo acorde abre o menu de sugestões; as seções viraram um carrossel.
