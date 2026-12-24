@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.23.1 (24/12/2026)
+
+- "Novo acorde" e demais botões de adicionar: borda e sombra mais marcadas e texto mais legível.
+
 ## 0.23.0 (24/12/2026)
 
 - Arpejos: 5 desenhos no modelo CAGED (formas C, A, G, E, D) usando as 6 cordas, como padrão.
