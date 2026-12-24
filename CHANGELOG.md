@@ -2,6 +2,13 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.31.0 (24/12/2026)
+
+- Bateria: 32 padrões novos. No rock, frases de quatro compassos com variação de bumbo, notas fantasma, prato de ataque e virada no fim.
+- Grupos novos de estilo: Punk e metal, Pop e dança, Hip-hop e soul, Latino. Também entram Bebop, Shuffle de blues, Funk linear, Samba no prato, Ijexá, Ska, Reggae em quatro e Country.
+- Cada padrão novo tem a levada de acordes sugerida.
+- Grade: nome e botões M, S e ouvir do Baixo alinhados ao centro das casas; o triângulo de ouvir agora é ícone centralizado.
+
 ## 0.30.1 (24/12/2026)
 
 - Base de estudo ("Tocar a base"): toca com o instrumento e o baixo escolhidos. Antes era sempre piano e contrabaixo. O player mostra quem está tocando.
