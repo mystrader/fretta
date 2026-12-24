@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.18.3 (24/12/2026)
+
+- Plano: negrito do filtro marcado mais leve (600).
+
 ## 0.18.2 (24/12/2026)
 
 - Plano: filtro marcado em âmbar (complementar do azul) e negrito.
