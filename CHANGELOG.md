@@ -2,6 +2,14 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.24.0 (24/12/2026)
+
+- Cadências: mapa de escalas acima da sequência (só no computador). Linha do tempo por acorde, trecho ou música; a escala de cada acorde sai da análise de função; digitação 3 notas por corda com a tônica na 6ª corda; seta para o próximo acorde; "Outras digitações" fechado por padrão.
+- Cadências: legenda de cores por grau (tônica, terça, quinta, sétima, passagem) no mapa.
+- Cadências: no computador, as categorias do menu de acorde viram uma caixa de seleção.
+- Cadências: "Copiar cifra" ao lado da cifra.
+- Arpejos: "Mostrar dedos" virou a aba Dedos no seletor Intervalos / Notas (só no CAGED com divisão). Notas coloridas por grau.
+
 ## 0.23.1 (24/12/2026)
 
 - "Novo acorde" e demais botões de adicionar: borda e sombra mais marcadas e texto mais legível.
