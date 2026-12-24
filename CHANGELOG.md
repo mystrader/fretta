@@ -2,6 +2,14 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.17.0 (24/12/2026)
+
+- Plano: busca central na página inicial, que leva à etapa, ao roteiro ou à ferramenta.
+- Escalas (modos): nota característica com anel no braço e nota a evitar tracejada.
+- Escalas (modos): troca de modo na mesma tônica, do mais claro ao mais escuro, com a base em loop.
+- Roteiro Modos gregos: etapa nova para comparar Eólio e Dórico.
+- Correção: nota característica do Mixolídio é a sétima menor.
+
 ## 0.16.9 (24/12/2026)
 
 - Plano: as lições de modos (e de frígio dominante) ganharam **Tocar a base**, um loop de dois acordes com a tônica do modo no baixo. O botão aparece na etapa e na barra do plano, sobre a aba Escalas.

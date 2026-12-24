@@ -488,7 +488,48 @@ html[data-theme="dark"] .pos.sel.isroot .dot { fill: oklch(0.56 0.28 var(--h)); 
 .pos.blue .t { opacity: 1; fill: #fff; }
 .pos.diff .dot { opacity: 1; fill: oklch(0.6 0.15 155); fill-opacity: 1; stroke-opacity: 0; }
 .pos.diff .t { opacity: 1; fill: #fff; font-weight: 700; }
+.pos.carac .dot { opacity: 1; stroke: oklch(0.74 0.16 70); stroke-width: 3.6; stroke-opacity: 1; }
+.pos.evitar { opacity: .45; }
+.pos.evitar .dot { stroke-dasharray: 3 3; }
 .pos { pointer-events: none; }
+.mbar { display: grid; gap: 10px; margin-bottom: 16px; }
+.mbar[hidden] { display: none; }
+.mbar-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.mbar-top b { font-weight: 500; }
+.mbar-row { display: flex; gap: 4px; flex-wrap: wrap; }
+.mbar-row button { flex: 1 1 82px; min-height: 40px; border: 0; border-radius: 10px; font: inherit; cursor: pointer; color: inherit; background: rgba(31, 58, 104, .08); }
+.mbar-row button[aria-pressed="true"] { background: #1f3a68; color: #fff; }
+html[data-theme="dark"] .mbar-row button { background: rgba(169, 194, 245, .12); }
+html[data-theme="dark"] .mbar-row button[aria-pressed="true"] { background: #a9c2f5; color: #10213f; }
+@media (max-width: 560px) { .mbar-row { display: grid; grid-template-columns: repeat(4, 1fr); } }
+body[data-tab="scales"]:has(#mode-bar:not([hidden])) #pl-bar .pl-base { display: none; }
+.mbar-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .9rem; }
+.mbar-key span { display: inline-flex; align-items: center; gap: 7px; }
+.mbar-key i { width: 11px; height: 11px; border-radius: 50%; border: 3px solid oklch(0.74 0.16 70); }
+.mbar-key i.k-ev { border: 2px dashed currentColor; opacity: .55; }
+.mbar-dif { opacity: .75; }
+.pl-search { max-width: 640px; margin: 18px auto 22px; display: grid; gap: 10px; }
+.pl-sbox { position: relative; }
+.pl-sbox svg { position: absolute; left: 18px; top: 50%; width: 20px; height: 20px; margin-top: -10px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; opacity: .5; pointer-events: none; }
+#pl-q { width: 100%; box-sizing: border-box; height: 56px; padding: 0 18px 0 50px; border: 0; border-radius: 16px; font: inherit; font-size: 1.05rem; color: inherit; background: rgba(31, 58, 104, .07); }
+#pl-q:focus-visible { outline: 2px solid #1f3a68; outline-offset: 2px; }
+html[data-theme="dark"] #pl-q { background: rgba(169, 194, 245, .1); }
+html[data-theme="dark"] #pl-q:focus-visible { outline-color: #a9c2f5; }
+.pl-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.pl-tags button { border: 0; background: none; color: inherit; font: inherit; font-size: .9rem; opacity: .7; padding: 7px 11px; border-radius: 999px; cursor: pointer; }
+.pl-tags button:hover, .pl-tags button:focus-visible { opacity: 1; background: rgba(31, 58, 104, .08); }
+.pl-res { max-width: 640px; margin: 0 auto 24px; display: grid; gap: 4px; }
+.pl-res[hidden] { display: none; }
+.pl-hit { display: grid; grid-template-columns: 34px 1fr 18px; align-items: center; gap: 12px; text-align: left; padding: 11px 12px; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.pl-hit:hover, .pl-hit:focus-visible { background: oklch(0.62 0.13 var(--h) / .13); }
+.pl-hit > span:first-child { display: grid; place-items: center; color: oklch(0.52 0.15 var(--h)); }
+html[data-theme="dark"] .pl-hit > span:first-child { color: oklch(0.8 0.11 var(--h)); }
+.pl-hit .pl-ic svg { width: 20px; height: 20px; }
+.pl-hit b { display: block; font-weight: 500; }
+.pl-hit small { opacity: .65; }
+.pl-hit > svg { opacity: .45; }
+.pl-none { text-align: center; opacity: .7; }
+#pl-home.searching > #pl-cont, #pl-home.searching > .pl-act, #pl-home.searching > #pl-g, #pl-home.searching > #pl-cards { display: none !important; }
 body[data-tab="scales"] .pos.blue, body[data-tab="scales"] .pos.tone, body[data-tab="scales"] .pos.sel, body[data-tab="scales"] .pos.chordtone, body[data-tab="scales"] .pos.faint { pointer-events: all; cursor: pointer; }
 .pos.chordtone .dot { opacity: 1; fill-opacity: .5; stroke-opacity: .9; }
 .pos.chordtone .t { opacity: 1; fill: var(--qd); font-weight: 700; }
@@ -3386,6 +3427,11 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
     <div id="pl-home">
       <h2 class="pl-h"><b class="pl-user" id="pl-user">Ludwig van Beethoven</b>, o que você quer estudar hoje?</h2>
       <p class="pl-sub">Escolha um caminho. Cada etapa leva você a uma ferramenta do Fretta e dura poucos minutos. Seu progresso fica salvo neste navegador.</p>
+      <div class="pl-search" role="search">
+        <div class="pl-sbox"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4"/></svg><input type="search" id="pl-q" autocomplete="off" enterkeyhint="search" placeholder="O que você quer aprender?" aria-label="Buscar roteiro, modo ou ferramenta" aria-controls="pl-res"></div>
+        <div class="pl-tags" id="pl-tags"></div>
+      </div>
+      <div id="pl-res" class="pl-res" aria-live="polite" hidden></div>
       <div id="pl-cont" class="pl-cont" hidden></div>
       <div class="pl-act"><button type="button" class="b prim" id="pl-mine"><svg id="pl-mine-i" class="bi" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 6h8M4 10h6M4 14h4"/><path d="M15 5v6M12 8h6" /></svg><span id="pl-mine-t">Montar meu plano</span></button><button type="button" class="b" id="pl-free"><svg class="bi" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m12.8 7.2-1.6 4-4 1.6 1.6-4z"/></svg>Explorar sem plano</button></div>
       <div class="pl-g" id="pl-g"></div>
@@ -3404,6 +3450,7 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
   </section>
 
   <section class="controls" id="panel-scales" role="tabpanel" aria-labelledby="tab-scales" hidden>
+    <div id="mode-bar" class="mbar" hidden></div>
     <div class="row wide" id="row-bt"><button type="button" class="lbl bt-tg" id="bt-tg" aria-expanded="false" aria-controls="bt" data-tip="Mostrar ou ocultar as faixas para tocar junto"><span>Tocar junto</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg><i class="bt-dot" aria-hidden="true"></i></button>
       <div class="bt" id="bt">
         <div class="bt-main">
@@ -3543,7 +3590,7 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.16.9 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.17.0 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -5229,7 +5276,8 @@ if (typeof module !== 'undefined') {
         { t: 'Lídio: sobre 7M', base: 'lyd', d: 'Maior com 4ª aumentada, som aberto e sonhador. Toque F lídio sobre F7M.', tab: 'scales', min: 7, set: fS(5, 'lyd', 0) },
         { t: 'Frígio: sobre o menor', base: 'phr', d: 'Menor com 2ª bemol, som espanhol e tenso. Toque E frígio.', tab: 'scales', min: 7, set: fS(4, 'phr', 0) },
         { t: 'Lócrio: sobre m7(b5)', base: 'loc', d: 'O mais instável, com 2ª e 5ª bemol. Toque B lócrio sobre Bm7(b5).', tab: 'scales', min: 7, set: fS(11, 'loc', 0) },
-        { t: 'Ouvir cada modo no seu acorde', d: 'Em Acorde × escala, passe pelos acordes da tonalidade e ouça o modo certo sobre cada um.', tab: 'cs', min: 10, set: function () { S.k.root = 0; S.k.q = 'maj7'; } }
+        { t: 'Ouvir cada modo no seu acorde', d: 'Em Acorde × escala, passe pelos acordes da tonalidade e ouça o modo certo sobre cada um.', tab: 'cs', min: 10, set: function () { S.k.root = 0; S.k.q = 'maj7'; } },
+        { t: 'Comparar na mesma tônica', d: 'Em Escalas, fique no Ré e alterne entre Eólio e Dórico com a base ligada. Só uma nota muda: ouça a diferença.', tab: 'scales', min: 8, set: fS(2, 'nat', 0) }
       ] },
       { id: 'arp', lv: 2, cat: 'Arpejos', h: 190, ic: '<path d="M3 14l3-7 3 7 3-7 3 7"/>', t: 'Arpejos', d: 'As notas do acorde tocadas uma a uma, para solar mostrando a harmonia.', steps: [
         { t: 'Arpejo de 7M', d: 'Em Arpejos, veja o arpejo de C7M e toque subindo e descendo.', tab: 'arp', min: 7, set: function () { S.a.root = 0; S.a.q = 'maj7'; S.a.pos = 0; } },
@@ -5453,8 +5501,47 @@ if (typeof module !== 'undefined') {
       g.addEventListener('scroll', upd, { passive: true }); if (window.ResizeObserver) new ResizeObserver(upd).observe(g); requestAnimationFrame(upd);
       hd.appendChild(lvHead(lv, label)); hd.appendChild(trk); hd.appendChild(nav); b.appendChild(hd); b.appendChild(g); return b;
     }
+    /* busca da página inicial: leva direto à etapa, ao modo ou à ferramenta */
+    var TOOLS = [['chords', 'Acordes', 'formas caged dissonantes'], ['scales', 'Escalas', 'modos gregos pentatonica solo solar improvisar'], ['arp', 'Arpejos', 'solo'], ['cs', 'Acorde × escala', 'qual escala usar sobre o acorde improvisar'], ['prog', 'Progressões', 'sequencia de acordes'], ['inv', 'Inversões', 'baixo'], ['cad', 'Cadências', 'base tocar junto harmonia'], ['dic', 'Dicionário', 'nome do acorde'], ['met', 'Metrônomo', 'tempo bpm'], ['rit', 'Ritmos', 'batida levada'], ['dru', 'Bateria', 'base groove'], ['ear', 'Intervalos', 'ouvido percepcao treino'], ['nt', 'Partitura', 'leitura pauta'], ['tun', 'Afinador', 'afinar'], ['cap', 'Capotraste', 'capo tom']];
+    function fold(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+    function hit(text, words) { var f = fold(text); return words.every(function (w) { return f.indexOf(w) >= 0; }); }
+    function search(q) {
+      var words = fold(q).split(/\s+/).filter(function (w) { return w.length > 1 && ['de', 'no', 'na', 'em', 'um', 'como', 'o'].indexOf(w) < 0; }), out = [];
+      if (!words.length) return out;
+      PL.forEach(function (p) {
+        var head = p.t + ' ' + (p.cat || '');
+        if (hit(head + ' ' + p.d, words)) out.push({ w: hit(head, words) ? 0 : 2, ic: p.ic, hue: p.h, t: p.t, s: 'Roteiro com ' + p.steps.length + ' etapas', go: function () { st.id = p.id; if (st.cur[p.id] == null) st.cur[p.id] = 0; save(); view = 'road'; show(); } });
+        p.steps.forEach(function (x, i) {
+          if (hit(x.t + ' ' + x.d, words)) out.push({ w: hit(x.t, words) ? 1 : 3, ic: p.ic, hue: p.h, t: x.t, s: p.t + ', etapa ' + (i + 1) + ' de ' + p.steps.length, go: function () { st.id = p.id; view = 'road'; go(i); } });
+        });
+      });
+      TOOLS.forEach(function (x) {
+        var sv = $('tab-' + x[0]) && $('tab-' + x[0]).querySelector('svg');
+        if (hit(x[1] + ' ' + x[2], words)) out.push({ w: hit(x[1], words) ? 0.5 : 4, svg: sv, hue: 222, t: x[1], s: 'Ferramenta', go: function () { setTab(x[0]); window.scrollTo({ top: 0, behavior: 'auto' }); } });
+      });
+      return out.sort(function (a, b) { return a.w - b.w; }).slice(0, 8);
+    }
+    var found = [];
+    function paintSearch() {
+      var q = $('pl-q').value.trim(), box = $('pl-res'), on = q.length > 1;
+      $('pl-home').classList.toggle('searching', on); box.hidden = !on; box.textContent = ''; found = on ? search(q) : [];
+      if (!on) return;
+      if (!found.length) { box.appendChild(h('p', 'pl-none', 'Nada com “' + q + '”. Tente “modos”, “blues”, “ouvido” ou “acordes”.')); return; }
+      found.forEach(function (r) {
+        var b = h('button', 'pl-hit'); b.type = 'button'; b.style.setProperty('--h', r.hue);
+        var i = r.svg ? h('span', 'pl-ic') : ico(r.ic, 20); if (r.svg) i.appendChild(r.svg.cloneNode(true));
+        b.appendChild(i); var tx = h('span', 'tx'); tx.appendChild(h('b', '', r.t)); tx.appendChild(h('small', '', r.s)); b.appendChild(tx); b.appendChild(svgI(PIC.go, 16));
+        b.addEventListener('click', r.go); box.appendChild(b);
+      });
+    }
+    $('pl-q').addEventListener('input', paintSearch);
+    $('pl-q').addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter' && found[0]) { e.preventDefault(); this.blur(); found[0].go(); } if (e.key === 'Escape') { this.value = ''; paintSearch(); } });
+    ['Modos', 'Pentatônica', 'Improvisar', 'Acordes', 'Ouvido', 'Ritmo'].forEach(function (t) {
+      var b = h('button', '', t); b.type = 'button'; b.addEventListener('click', function () { $('pl-q').value = t; paintSearch(); }); $('pl-tags').appendChild(b);
+    });
+    window.PlanBase = { btn: function (k, sh) { return baseBtn(sh ? k + ':' + sh : k); }, playing: function () { return baseKey; }, swap: function (k, sh) { var n = sh ? k + ':' + sh : k; if (baseKey && baseKey !== n) baseToggle(n); } };
     function renderHome() {
-      var cont = $('pl-cont'), cards = $('pl-cards'); cards.textContent = ''; cont.textContent = ''; renderG();
+      var cont = $('pl-cont'), cards = $('pl-cards'); cards.textContent = ''; cont.textContent = ''; renderG(); paintSearch();
       var p = byId(st.id), i = p ? next(p, st.cur[p.id] || 0) : -1;
       cont.hidden = !(p && i >= 0);
       if (p && i >= 0) {
@@ -5715,11 +5802,11 @@ if (typeof module !== 'undefined') {
     function baseStop() { if (!baseKey) return; clearInterval(baseTm); baseKey = null; auKill(); basePaint(); }
     function baseTick() {
       if (['plan', 'scales', 'cs', 'chords', 'dic'].indexOf(S.tab) < 0) { baseStop(); return; }
-      var B = BASES[baseKey], beat = 60 / 72; if (actx.currentTime + 0.3 < baseAt) return;
+      var kk = baseKey.split(':'), B = BASES[kk[0]], sh = +kk[1] || 0, beat = 60 / 72; if (actx.currentTime + 0.3 < baseAt) return;
       var t = Math.max(baseAt, actx.currentTime + 0.03), ch = B.c[baseBar % 2], keep = Au.inst; Au.inst = 'guitar';
       [0, 2].forEach(function (k) {
-        pluck(B.bass, t + k * beat, k ? 0.5 : 0.62, beat * 1.9);
-        ch.forEach(function (m, i) { pluck(m, t + k * beat + i * 0.022, k ? 0.24 : 0.34, beat * 1.9); });
+        pluck(B.bass + sh, t + k * beat, k ? 0.5 : 0.62, beat * 1.9);
+        ch.forEach(function (m, i) { pluck(m + sh, t + k * beat + i * 0.022, k ? 0.24 : 0.34, beat * 1.9); });
       });
       Au.inst = keep; baseAt = t + 4 * beat; baseBar++;
     }
@@ -5730,7 +5817,7 @@ if (typeof module !== 'undefined') {
     function baseBtn(key) {
       var b = h('button', 'b pl-base'); b.type = 'button'; b.dataset.base = key; var on = baseKey === key;
       b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.appendChild(h('span', 'bl', on ? 'Parar base' : 'Tocar a base'));
-      b.title = BASES[key].txt; b.addEventListener('click', function () { baseToggle(key); });
+      b.title = key.indexOf(':') < 0 ? BASES[key].txt : 'Dois acordes em loop com a tônica no baixo.'; b.addEventListener('click', function () { baseToggle(key); });
       return b;
     }
     function go(i) {
@@ -6619,10 +6706,44 @@ if (typeof module !== 'undefined') {
     dor: { off: 2, ch: ['m', 'm7', 'm7(9)', 'm6', 'm6(9)', 'm7(13)', 'sus4'], avoid: null, char: 'a 6ª (13ª)', pent: [2, 3, 6], tip: 'Sem nota a evitar, é o menor com mais liberdade para improvisar.' },
     phr: { off: 4, ch: ['m', 'm7', 'm(b9)', 'm6(b13)', 'sus4(b9)', 'm7(b13)'], avoid: 'a b6 (b13)', char: 'a b9 (b2)', pent: [2], tip: 'Arpejos do campo harmônico, com atenção às notas de resolução.' },
     lyd: { off: 5, ch: ['', '7M', '7M(9)', '6', '6(9)', '7M(#11)', '7M(13)'], avoid: null, char: 'a #4 (#11)', pent: [2, 3, 6], tip: 'Tocar a pentatônica do 2º grau do campo cria um efeito lídio imediato.' },
-    mix: { off: 7, ch: ['', '7', '7(9)', '6', '6(9)', '7(13)', 'sus4'], avoid: null, char: 'o trítono (3ª e b7)', pent: [2, 3, 6], tip: 'Tocar o dórico da mesma tônica sobre o dominante dá um som de blues; a pentatônica menor da tônica faz o mesmo.' },
+    mix: { off: 7, ch: ['', '7', '7(9)', '6', '6(9)', '7(13)', 'sus4'], avoid: null, char: 'a b7', pent: [2, 3, 6], tip: 'Tocar o dórico da mesma tônica sobre o dominante dá um som de blues; a pentatônica menor da tônica faz o mesmo.' },
     nat: { off: 9, ch: ['m', 'm7', 'm7(9)', 'm(b13)', 'sus4', 'm7(b13)'], avoid: 'a b6 (que também é a nota característica: use, mas resolva com cuidado)', char: 'a b6', pent: [2, 3, 6], tip: 'Numa sequência como C – Am – F – G, vale Lá eólio ou Fá lídio: os acordes são do mesmo campo harmônico.' },
     loc: { off: 11, ch: ['°', 'm7(b5)', 'm7(b5,b9)', 'm7(b5,11)'], avoid: 'a b6 (b13)', char: 'a b5', pent: [2], tip: 'Frases do dórico a partir do 2º grau e do mixolídio a partir do 5º grau do campo funcionam bem.' }
   };
+  /* c = semitom da nota característica; a = nota a evitar; t = tônica da base gravada em BASES */
+  var MODE_INFO = { lyd: { n: 'Lídio', c: 6, t: 5, b: 'lyd' }, maj: { n: 'Jônio', c: 11, a: 5, t: 0, b: 'ion' }, mix: { n: 'Mixolídio', c: 10, t: 7, b: 'mix' }, dor: { n: 'Dórico', c: 9, t: 2, b: 'dor' }, nat: { n: 'Eólio', c: 8, t: 9, b: 'aeo' }, phr: { n: 'Frígio', c: 1, a: 8, t: 4, b: 'phr' }, loc: { n: 'Lócrio', c: 6, a: 8, t: 11, b: 'loc' } };
+  var MODE_ORDER = ['lyd', 'maj', 'mix', 'dor', 'nat', 'phr', 'loc'], modePrev = null;
+  function renderModeBar(sc, rootPc) {
+    var box = $('mode-bar'), m = MODE_INFO[sc.id];
+    box.hidden = !m; if (!m) { modePrev = null; return; }
+    var root = ROOT_BY_PC[rootPc].sym, notes = scaleNotes(sc, root);
+    var sh = ((rootPc - m.t + 18) % 12) - 6;
+    var named = function (semi) { var n = notes.filter(function (x) { return x.semis === semi; })[0]; return n ? ptName(n.name) : ''; };
+    box.textContent = '';
+    var mk = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+    var top = mk('div', 'mbar-top'); top.appendChild(mk('b', '', 'Mesma tônica, do mais claro ao mais escuro'));
+    if (window.PlanBase) { PlanBase.swap(m.b, sh); top.appendChild(PlanBase.btn(m.b, sh)); }
+    box.appendChild(top);
+    var row = mk('div', 'mbar-row'); row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Modos a partir de ' + ptName(root));
+    MODE_ORDER.forEach(function (id) {
+      var b = mk('button', '', MODE_INFO[id].n); b.type = 'button'; b.setAttribute('aria-pressed', String(id === sc.id));
+      b.addEventListener('click', function () { if (id === S.s.id) return; S.s.id = id; S.s.deg = 0; S.s.anchor = null; S.s.auto = true; render(true); var on = box.querySelector('[aria-pressed="true"]'); if (on) on.focus({ preventScroll: true }); });
+      row.appendChild(b);
+    });
+    box.appendChild(row);
+    var key = mk('div', 'mbar-key');
+    var k1 = mk('span'); k1.appendChild(mk('i', 'k-car')); k1.appendChild(document.createTextNode('Nota que dá a cor: ' + named(m.c))); key.appendChild(k1);
+    if (m.a != null) { var k2 = mk('span'); k2.appendChild(mk('i', 'k-ev')); k2.appendChild(document.createTextNode('Passe sem parar: ' + named(m.a))); key.appendChild(k2); }
+    if (modePrev && modePrev.root === rootPc && modePrev.id !== sc.id) {
+      var old = SCALE_BY_ID[modePrev.id], on = scaleNotes(old, root), dif = [];
+      sc.semis.forEach(function (x, i) { if (x !== old.semis[i]) dif.push(ptName(on[i].name) + ' vira ' + ptName(notes[i].name)); });
+      modePrev.msg = 'Do ' + MODE_INFO[modePrev.id].n + ' para o ' + m.n + ': ' + dif.join(', ') + '.';
+    }
+    var msg = modePrev && modePrev.root === rootPc ? modePrev.msg : '';
+    if (msg) key.appendChild(mk('span', 'mbar-dif', msg));
+    box.appendChild(key);
+    modePrev = { id: sc.id, root: rootPc, msg: msg };
+  }
   function renderApply(sc, rootPc) {
     var d = $('acc-apply'), a = MODE_APPLY[sc.id];
     if (!a) { d.hidden = true; return; }
@@ -6724,6 +6845,7 @@ if (typeof module !== 'undefined') {
       if (SS.avoid && overlay && inPos && !isChord && !inV && chordPcs[(pc + 11) % 12]) { cls = 'pos tone avoid'; avoidSeen = true; }
       if (cls === 'pos') { setPos(key, 'pos', ''); return; }
       if (info.semis === 0) cls += ' isroot';
+      if (inPos && MODE_INFO[sc.id]) { if (info.semis === MODE_INFO[sc.id].c) cls += ' carac'; else if (info.semis === MODE_INFO[sc.id].a && !inV && !isChord) cls += ' evitar'; }
       if (inPos && diffPc[pc]) cls += ' diff';
       if (inV && SS.bass != null && pc === SS.bass) cls += ' bass';
       if (SS.anchor && voic && SS.anchor.s === p.s && SS.anchor.f === p.f) cls += ' anchor';
@@ -6890,6 +7012,7 @@ if (typeof module !== 'undefined') {
     });
     var cards = $('f-cards'); cards.textContent = '';
     $('f-note').hidden = !!field;
+    renderModeBar(sc, root.pc);
     renderApply(sc, root.pc);
     if (!field) {
       $('f-note').textContent = 'Esta escala tem ' + notes.length + ' notas e não forma um campo harmônico em terças. Os pontos mostram suas notas em todo o braço.';
