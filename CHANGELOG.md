@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.21.1 (24/12/2026)
+
+- Degradê azul suave na parte de baixo do sistema (claro e escuro); fundo passa a ser fixo também no iPhone.
+
 ## 0.21.0 (24/12/2026)
 
 - Estilo vidro no sistema (claro e escuro): janelas translúcidas sobre manchas suaves de cor.
