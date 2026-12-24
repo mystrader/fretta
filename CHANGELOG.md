@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.18.2 (24/12/2026)
+
+- Plano: filtro marcado em âmbar (complementar do azul) e negrito.
+
 ## 0.18.1 (24/12/2026)
 
 - Plano: botão para excluir a anotação de uma etapa, com confirmação.
