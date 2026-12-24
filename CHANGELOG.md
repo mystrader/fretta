@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.20.0 (24/12/2026)
+
+- Acorde × escala: base do próprio acorde em loop, três passos para praticar e legenda de cores. A base acompanha a troca de acorde.
+- Escalas e Acorde × escala: setas nas laterais do braço para o desenho anterior e o próximo.
+
 ## 0.19.1 (24/12/2026)
 
 - A faixa do plano aparece só na tela da etapa atual (antes surgia em todas, com um botão de base que não tocava).
