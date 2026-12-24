@@ -2,6 +2,17 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.25.0 (24/12/2026)
+
+- Cadências: análise de escalas refeita. Tom menor, dominante do menor, preparação, empréstimo modal, troca de tom, blues e diminuto de passagem são lidos pelo papel do acorde.
+- Cadências: o mapa de escalas chegou ao celular, com as casas em uso e as opções em uma gaveta. Acordes vizinhos com a mesma escala formam uma faixa só.
+- Cadências: a sugestão acompanha cada edição. Escala escolhida à mão fica no acorde e, se não couber mais, volta para a automática com aviso.
+- Cadências: versão Simples (pentatônica) quando ela cabe no acorde, e "Tom do trecho" para corrigir a leitura sem transpor.
+- Cadências: nomes pelo acorde tocado (Ré bemol lídio dominante) e grafia pelo tom (Dó sustenido menor em Mi maior).
+- MCP: `suggestScale` usa o mesmo motor do mapa.
+- Acordes: digitações de uso comum no lugar das calculadas (ex.: Cm7(b5) em 8 x 8 8 7 x), todas com a tônica no baixo e até quatro dedos. Forma sem digitação usual fica desativada.
+- Acordes: pestana desenhada no braço e × nas cordas que não tocam. O Dicionário segue a mesma regra.
+
 ## 0.24.1 (24/12/2026)
 
 - Cadências no celular: o botão de copiar a cifra voltou para a barra de ferramentas.
