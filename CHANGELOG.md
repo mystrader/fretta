@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.21.0 (24/12/2026)
+
+- Estilo vidro no sistema (claro e escuro): janelas translúcidas sobre manchas suaves de cor.
+- Apresentação: vidro mais transparente e cartões sem piscar na rolagem.
+
 ## 0.20.0 (24/12/2026)
 
 - Acorde × escala: base do próprio acorde em loop, três passos para praticar e legenda de cores. A base acompanha a troca de acorde.

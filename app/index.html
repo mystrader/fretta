@@ -3634,7 +3634,7 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.20.0 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.21.0 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -14410,5 +14410,14 @@ button.pl-base, button.pl-base.on { background: #1f7a45; border-color: #1f7a45; 
   setInterval(tick, 80);
 })();
 </script>
+<style id="m-vidro">
+/* vidro: janelas translúcidas sobre manchas suaves de cor. O desfoque fica só no dock, que cobre conteúdo */
+:root { --vidro: rgba(255,255,255,.42); --vidro-b: rgba(255,255,255,.7); --vidro-s: 0 18px 44px -18px rgba(53,58,86,.22), inset 0 1px 0 rgba(255,255,255,.85); --m1c: rgba(110,150,235,.24); --m2c: rgba(232,140,100,.2); --m3c: rgba(90,180,140,.18); }
+html[data-theme="dark"] { --vidro: rgba(255,255,255,.045); --vidro-b: rgba(255,255,255,.09); --vidro-s: 0 18px 44px -18px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.06); --m1c: rgba(90,130,230,.16); --m2c: rgba(220,120,80,.1); --m3c: rgba(70,170,130,.09); }
+body { background-image: radial-gradient(ellipse 46% 42% at 6% 16%, var(--m1c), transparent), radial-gradient(ellipse 42% 40% at 94% 40%, var(--m2c), transparent), radial-gradient(ellipse 48% 42% at 22% 94%, var(--m3c), transparent); background-attachment: fixed; background-repeat: no-repeat; }
+section.controls, .ivbar, .pbar, .plbar, .dcard.kshape { background: var(--vidro); border: 1px solid var(--vidro-b); box-shadow: var(--vidro-s); }
+.tabs { background: var(--vidro); box-shadow: inset 0 0 0 1px var(--vidro-b); }
+@media (min-width: 901px) { .fdk { background: color-mix(in srgb, var(--surf) 68%, transparent); border: 1px solid var(--vidro-b); -webkit-backdrop-filter: blur(18px) saturate(145%); backdrop-filter: blur(18px) saturate(145%); } }
+</style>
 </body>
 </html>

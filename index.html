@@ -1136,12 +1136,14 @@ addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
 </script>
 <style id="vidro">
 /* fundo: vidro nas janelas; manchas suaves no branco para o efeito aparecer (intensidade média) */
-:root{--vidro:rgba(255,255,255,.52);--vidro-b:1px solid rgba(255,255,255,.68);--vidro-s:0 24px 60px rgba(53,58,86,.14),inset 0 1px 0 rgba(255,255,255,.85);--vidro-f:blur(18px) saturate(145%)}
+:root{--vidro:rgba(255,255,255,.4);--vidro-b:1px solid rgba(255,255,255,.68);--vidro-s:0 24px 60px rgba(53,58,86,.14),inset 0 1px 0 rgba(255,255,255,.85);--vidro-f:blur(18px) saturate(145%)}
 body{background:transparent}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 45% 40% at 8% 18%,rgba(110,150,235,.22),#0000),radial-gradient(ellipse 40% 38% at 92% 42%,rgba(232,140,100,.2),#0000),radial-gradient(ellipse 45% 40% at 20% 92%,rgba(90,180,140,.17),#0000),#fff}
 /* as fotos dos cartões terminam em branco: o degradê deixa o vidro aparecer */
 .sound .c img{-webkit-mask-image:linear-gradient(#000 50%,#0000 84%);mask-image:linear-gradient(#000 50%,#0000 84%)}
-.facts>div,.facts>div:hover,.synth .box,.micro li,.sound .c,.tool,.nota .stage,.rail,.topnav{background:var(--vidro)!important;border:var(--vidro-b);box-shadow:var(--vidro-s);-webkit-backdrop-filter:var(--vidro-f);backdrop-filter:var(--vidro-f)}
+.facts>div,.facts>div:hover,.synth .box,.micro li,.sound .c,.tool,.nota .stage,.rail,.topnav{background:var(--vidro)!important;border:var(--vidro-b);box-shadow:var(--vidro-s)}
+/* desfoque só no menu fixo: nos cartões ele piscava quando entravam na tela */
+.rail,.topnav{-webkit-backdrop-filter:var(--vidro-f);backdrop-filter:var(--vidro-f)}
 .facts>div:hover{background:rgba(255,255,255,.68)!important}
 .synth .box{border-radius:36px}
 .topnav{border-width:0 0 1px}
