@@ -2527,6 +2527,11 @@ html[data-theme="dark"] .pl-note-e textarea:focus { outline-color: #8fb0ee; }
 .pl-note-a small { color: var(--muted); font-size: 12.5px; }
 .pl-step p { margin: 6px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.55; max-width: 62ch; }
 .pl-step .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.pl-step p.pl-basetxt { font-size: 13.5px; margin-top: 8px; }
+button.pl-base::before { content: ''; display: inline-block; margin-right: 8px; border-left: 8px solid currentColor; border-block: 5px solid transparent; }
+button.pl-base.on::before { width: 9px; height: 10px; border: 0; background: currentColor; border-radius: 2px; }
+button.pl-base.on { background: #1f3a68; border-color: #1f3a68; color: #fff; }
+@media (max-width: 560px) { #pl-bar:has(.pl-base) { flex-wrap: wrap; row-gap: 10px; } #pl-bar:has(.pl-base) .plt { flex: 1 0 100%; } #pl-bar:has(.pl-base) .pla { width: 100%; } #pl-bar:has(.pl-base) .pla .pl-base { flex: 1; justify-content: center; } }
 .pl-step .meta { font-size: 12.5px; color: var(--muted); white-space: nowrap; padding: 5px 11px 5px 9px; border-radius: 999px; background: color-mix(in oklab, oklch(.62 .15 var(--h)) 9%, transparent); }
 .pl-step.cur .meta { color: oklch(.45 .14 var(--h)); background: color-mix(in oklab, oklch(.62 .15 var(--h)) 14%, transparent); }
 html[data-theme="dark"] .pl-step.cur .meta { color: oklch(.82 .12 var(--h)); }
@@ -3538,7 +3543,7 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.16.8 · 23/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.16.9 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -5217,13 +5222,13 @@ if (typeof module !== 'undefined') {
         { t: 'Tétrades', d: 'Com sétima, ganhamos uma quarta inversão. Comece pelas formas em drop 2.', tab: 'inv', min: 8, set: fI('maj7', 0, 0) }
       ] },
       { id: 'mod', lv: 2, cat: 'Escalas', h: 262, ic: '<path d="M3 15h2.5v-2.5H8V10h2.5V7.5H13V5h4"/>', t: 'Modos gregos', d: 'Começa por maior e menor natural. Depois cada modo, a nota que o define e o acorde onde ele fica.', steps: [
-        { t: 'Maior (Jônio)', d: 'O ponto de partida. Em Escalas, veja C maior e toque subindo e descendo.', tab: 'scales', min: 6, set: fS(0, 'maj', 0) },
-        { t: 'Menor natural (Eólio)', d: 'O mesmo conjunto de notas, começando na sexta nota. Toque A menor e compare o clima.', tab: 'scales', min: 6, set: fS(9, 'nat', 0) },
-        { t: 'Dórico: sobre m7', d: 'Menor com 6ª maior, o som do funk e do rock modal. Toque D dórico sobre Dm7.', tab: 'scales', min: 7, set: fS(2, 'dor', 0) },
-        { t: 'Mixolídio: sobre 7', d: 'Maior com 7ª menor. É o modo do acorde dominante, no blues e no rock. Toque G mixolídio.', tab: 'scales', min: 7, set: fS(7, 'mix', 0) },
-        { t: 'Lídio: sobre 7M', d: 'Maior com 4ª aumentada, som aberto e sonhador. Toque F lídio sobre F7M.', tab: 'scales', min: 7, set: fS(5, 'lyd', 0) },
-        { t: 'Frígio: sobre o menor', d: 'Menor com 2ª bemol, som espanhol e tenso. Toque E frígio.', tab: 'scales', min: 7, set: fS(4, 'phr', 0) },
-        { t: 'Lócrio: sobre m7(b5)', d: 'O mais instável, com 2ª e 5ª bemol. Toque B lócrio sobre Bm7(b5).', tab: 'scales', min: 7, set: fS(11, 'loc', 0) },
+        { t: 'Maior (Jônio)', base: 'ion', d: 'O ponto de partida. Em Escalas, veja C maior e toque subindo e descendo.', tab: 'scales', min: 6, set: fS(0, 'maj', 0) },
+        { t: 'Menor natural (Eólio)', base: 'aeo', d: 'O mesmo conjunto de notas, começando na sexta nota. Toque A menor e compare o clima.', tab: 'scales', min: 6, set: fS(9, 'nat', 0) },
+        { t: 'Dórico: sobre m7', base: 'dor', d: 'Menor com 6ª maior, o som do funk e do rock modal. Toque D dórico sobre Dm7.', tab: 'scales', min: 7, set: fS(2, 'dor', 0) },
+        { t: 'Mixolídio: sobre 7', base: 'mix', d: 'Maior com 7ª menor. É o modo do acorde dominante, no blues e no rock. Toque G mixolídio.', tab: 'scales', min: 7, set: fS(7, 'mix', 0) },
+        { t: 'Lídio: sobre 7M', base: 'lyd', d: 'Maior com 4ª aumentada, som aberto e sonhador. Toque F lídio sobre F7M.', tab: 'scales', min: 7, set: fS(5, 'lyd', 0) },
+        { t: 'Frígio: sobre o menor', base: 'phr', d: 'Menor com 2ª bemol, som espanhol e tenso. Toque E frígio.', tab: 'scales', min: 7, set: fS(4, 'phr', 0) },
+        { t: 'Lócrio: sobre m7(b5)', base: 'loc', d: 'O mais instável, com 2ª e 5ª bemol. Toque B lócrio sobre Bm7(b5).', tab: 'scales', min: 7, set: fS(11, 'loc', 0) },
         { t: 'Ouvir cada modo no seu acorde', d: 'Em Acorde × escala, passe pelos acordes da tonalidade e ouça o modo certo sobre cada um.', tab: 'cs', min: 10, set: function () { S.k.root = 0; S.k.q = 'maj7'; } }
       ] },
       { id: 'arp', lv: 2, cat: 'Arpejos', h: 190, ic: '<path d="M3 14l3-7 3 7 3-7 3 7"/>', t: 'Arpejos', d: 'As notas do acorde tocadas uma a uma, para solar mostrando a harmonia.', steps: [
@@ -5249,7 +5254,7 @@ if (typeof module !== 'undefined') {
         { t: 'Ver a escala', d: 'Em Escalas, veja A menor harmônica. Só a 7ª muda em relação à menor natural: sobe meio tom.', tab: 'scales', min: 6, set: fS(9, 'harm', 0) },
         { t: 'O salto de segunda aumentada', d: 'Entre a 6ª e a 7ª há três semitons. Toque só esse trecho até soar natural.', tab: 'scales', min: 8, set: fS(9, 'harm', 0) },
         { t: 'Sobre o V7 menor', d: 'Em Acorde × escala, escolha E7 e ouça a escala por cima.', tab: 'cs', min: 7, set: function () { S.k.root = 4; S.k.q = '7'; } },
-        { t: 'Frígio dominante', d: 'O 5º modo da menor harmônica. Toque E frígio dominante sobre E7(b9).', tab: 'scales', min: 8, set: fS(4, 'phrdom', 0) },
+        { t: 'Frígio dominante', base: 'phrdom', d: 'O 5º modo da menor harmônica. Toque E frígio dominante sobre E7(b9).', tab: 'scales', min: 8, set: fS(4, 'phrdom', 0) },
         { t: 'Acordes que nascem dela', d: 'Clique em cada grau e veja o acorde, repare em m(7M) e 7M(#5).', tab: 'scales', min: 6, set: fS(9, 'harm', 0) }
       ] },
       { id: 'iivi', lv: 3, cat: 'Harmonia', h: 25, ic: '<path d="M3 15c3-8 5-8 7-4s4 4 7-6"/>', t: 'Improvisar sobre ii–V–I', d: 'Escolher a escala de cada acorde e conduzir as notas-guia de um para o outro.', steps: [
@@ -5530,10 +5535,11 @@ if (typeof module !== 'undefined') {
         var dn = isDone(p, i), cur = i === ci, li = h('li', 'pl-step' + (dn ? ' done' : '') + (cur ? ' cur' : '')); if (p.mine && s.h != null) li.style.setProperty('--h', s.h);
         var nn = h('span', 'n', dn ? null : String(i + 1)); if (dn) nn.appendChild(svgI(CHK, 16)); li.appendChild(nn);
         var body = h('div'); if (p.mine && s.from) body.appendChild(h('small', 'pl-from', s.from)); var tt = h('h3', '', s.t); body.appendChild(tt);
-        if (cur || dn === false && i === ci) { body.appendChild(emph(h('p'), s.d)); }
+        if (cur || dn === false && i === ci) { body.appendChild(emph(h('p'), s.d)); if (s.base) body.appendChild(emph(h('p', 'pl-basetxt'), 'Base: ' + BASES[s.base].txt)); }
         if (cur) {
           var ac = h('div', 'acts');
           ac.appendChild(btn('Ir para ' + TABN[s.tab], 'b prim', function () { go(i); }, 'go'));
+          if (s.base) ac.appendChild(baseBtn(s.base));
           if (!s.auto) ac.appendChild(btn('Marcar como feita', 'b ok', function () { finish(i); }, 'check'));
           else ac.appendChild(btn('Marcar como feita', 'b ok', function () { finish(i); }, 'check'));
           body.appendChild(ac);
@@ -5572,6 +5578,7 @@ if (typeof module !== 'undefined') {
         ok.appendChild(h('span', 'full', 'Marcar como feita')); ok.appendChild(h('span', 'short', 'Feita'));
         ac.appendChild(ok);
       }
+      if (i >= 0 && p.steps[i].base) ac.appendChild(baseBtn(p.steps[i].base));
       var rd = btn('', 'b ghost', function () { view = 'road'; setTab('plan'); }, 'list');
       rd.setAttribute('aria-label', 'Abrir o roteiro'); rd.appendChild(h('span', 'rt', 'Roteiro'));
       ac.appendChild(rd); bar.appendChild(ac);
@@ -5687,8 +5694,48 @@ if (typeof module !== 'undefined') {
       sync();
     }
     $('pl-mine').addEventListener('click', openBuild);
+    /* base em loop das lições de modos: dois acordes com a tônica do modo sempre no baixo, para o ouvido não escorregar para a tonalidade maior */
+    var BASES = {
+      ion: { bass: 48, c: [[52, 55, 59, 64], [53, 57, 60, 64]], txt: 'C7M e F7M sobre o Dó. Repouse no Dó.' },
+      aeo: { bass: 45, c: [[55, 60, 64, 69], [53, 57, 60, 64]], txt: 'Am7 e F7M sobre o Lá. A nota que dá a cor é o Fá.' },
+      dor: { bass: 50, c: [[53, 57, 60, 62], [53, 55, 59, 62]], txt: 'Dm7 e G7 sobre o Ré. A nota que dá a cor é o Si.' },
+      mix: { bass: 43, c: [[53, 55, 59, 62], [53, 57, 60, 65]], txt: 'G7 e F sobre o Sol. A nota que dá a cor é o Fá.' },
+      lyd: { bass: 41, c: [[57, 60, 64, 65], [55, 59, 62, 67]], txt: 'F7M e G sobre o Fá. A nota que dá a cor é o Si.' },
+      phr: { bass: 40, c: [[55, 59, 64, 67], [53, 57, 60, 64]], txt: 'Em e F7M sobre o Mi. A nota que dá a cor é o Fá: toque e resolva no Mi.' },
+      loc: { bass: 47, c: [[53, 57, 59, 62], [53, 57, 59, 62]], txt: 'Bm7(b5) sobre o Si. A nota que dá a cor é o Fá.' },
+      phrdom: { bass: 40, c: [[56, 59, 62, 65], [53, 57, 60, 65]], txt: 'E7(b9) e F sobre o Mi. As notas que dão a cor são Fá e Sol sustenido.' }
+    };
+    var baseKey = null, baseTm = null, baseAt = 0, baseBar = 0;
+    function basePaint() {
+      [].forEach.call(document.querySelectorAll('button.pl-base'), function (b) {
+        var on = baseKey === b.dataset.base; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+        b.querySelector('.bl').textContent = on ? 'Parar base' : 'Tocar a base';
+      });
+    }
+    function baseStop() { if (!baseKey) return; clearInterval(baseTm); baseKey = null; auKill(); basePaint(); }
+    function baseTick() {
+      if (['plan', 'scales', 'cs', 'chords', 'dic'].indexOf(S.tab) < 0) { baseStop(); return; }
+      var B = BASES[baseKey], beat = 60 / 72; if (actx.currentTime + 0.3 < baseAt) return;
+      var t = Math.max(baseAt, actx.currentTime + 0.03), ch = B.c[baseBar % 2], keep = Au.inst; Au.inst = 'guitar';
+      [0, 2].forEach(function (k) {
+        pluck(B.bass, t + k * beat, k ? 0.5 : 0.62, beat * 1.9);
+        ch.forEach(function (m, i) { pluck(m, t + k * beat + i * 0.022, k ? 0.24 : 0.34, beat * 1.9); });
+      });
+      Au.inst = keep; baseAt = t + 4 * beat; baseBar++;
+    }
+    function baseToggle(key) {
+      if (baseKey === key) { baseStop(); return; }
+      baseStop(); ctxOk(); auKill(); baseKey = key; baseBar = 0; baseAt = 0; baseTick(); baseTm = setInterval(baseTick, 100); basePaint();
+    }
+    function baseBtn(key) {
+      var b = h('button', 'b pl-base'); b.type = 'button'; b.dataset.base = key; var on = baseKey === key;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.appendChild(h('span', 'bl', on ? 'Parar base' : 'Tocar a base'));
+      b.title = BASES[key].txt; b.addEventListener('click', function () { baseToggle(key); });
+      return b;
+    }
     function go(i) {
-      var p = byId(st.id); if (!p) return; var s = p.steps[i]; st.cur[p.id] = i; save(); note = '';
+      var p = byId(st.id); if (!p) return; var s = p.steps[i];
+      if (baseKey && baseKey !== s.base) baseStop(); st.cur[p.id] = i; save(); note = '';
       try { if (s.set) s.set(); } catch (e) { /* ok */ }
       setTab(s.tab); window.scrollTo({ top: 0, behavior: 'auto' });
     }

@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.16.9 (24/12/2026)
+
+- Plano: as lições de modos (e de frígio dominante) ganharam **Tocar a base**, um loop de dois acordes com a tônica do modo no baixo. O botão aparece na etapa e na barra do plano, sobre a aba Escalas.
+
 ## Fases
 
 - **v0.9 (#226):** primeira publicação. Landing de apresentação como página inicial, app movido para `/app/`.
