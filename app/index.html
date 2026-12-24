@@ -3633,7 +3633,7 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.19.0 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.19.1 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -5708,7 +5708,7 @@ if (typeof module !== 'undefined') {
     }
     function renderBar() {
       var bar = $('pl-bar'), p = byId(st.id), i = p ? next(p, st.cur[p.id] || 0) : -1;
-      if (!p || S.tab === 'plan' || (i < 0 && !note)) { bar.hidden = true; return; }
+      if (!p || S.tab === 'plan' || (i < 0 && !note) || (i >= 0 && p.steps[i].tab !== S.tab)) { bar.hidden = true; return; }
       bar.textContent = ''; bar.hidden = false;
       var tx = h('div', 'plt');
       tx.appendChild(h('small', '', 'Plano · ' + p.t + (i >= 0 ? ' · ' + (i + 1) + ' de ' + p.steps.length : '')));

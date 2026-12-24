@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.19.1 (24/12/2026)
+
+- A faixa do plano aparece só na tela da etapa atual (antes surgia em todas, com um botão de base que não tocava).
+
 ## 0.19.0 (24/12/2026)
 
 - Desktop: dock de reprodução no rodapé (Escalas/base, Cadências, Progressões, Bateria, Ritmos, Metrônomo) com o que toca agora, o que vem depois e uma dica.
