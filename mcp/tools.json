@@ -302,7 +302,7 @@
   },
   {
     "name": "setSound",
-    "description": "Som da Bateria, todos os campos opcionais: reverb (seca, room, plate, hall, spring), nível do reverb de 0 a 100, timbre do baixo, humanização (desligado, leve, media, solta) e quanto os pratos soam (curto, normal, longo).",
+    "description": "Som da Bateria, todos os campos opcionais: reverb (seca, room, plate, hall, spring), nível do reverb de 0 a 100, timbre do baixo, humanização (desligado, leve, media, solta), quanto os pratos soam (curto, normal, longo) e suingue de 50 a 75.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -329,7 +329,8 @@
             "palheta",
             "contrabaixo",
             "fretless",
-            "slap"
+            "slap",
+            "pizzicato"
           ],
           "description": "eletrico (dedos), palheta, contrabaixo, fretless ou slap"
         },
@@ -350,12 +351,18 @@
             "longo"
           ],
           "description": "quanto pratos e chimbal aberto soam"
+        },
+        "swing": {
+          "type": "number",
+          "minimum": 50,
+          "maximum": 75,
+          "description": "onde cai a segunda colcheia, em % do tempo: 50 reto, 67 tercina, 75 forte"
         }
       },
       "required": []
     },
-    "returns": "{ok, reverb, reverbLevel, bassTimbre, humanize, ring}",
-    "signature": "setSound(reverb, reverbLevel, bassTimbre, humanize, ring)"
+    "returns": "{ok, reverb, reverbLevel, bassTimbre, humanize, ring, swing}",
+    "signature": "setSound(reverb, reverbLevel, bassTimbre, humanize, ring, swing)"
   },
   {
     "name": "setDivision",
@@ -462,7 +469,7 @@
   },
   {
     "name": "setBatChord",
-    "description": "Acorde numa casa da linha de acordes da Bateria (chord vazio apaga). Com ghost: true o acorde fica só como guia: o baixo o segue, mas ele não toca.",
+    "description": "Acorde numa casa da linha de acordes da Bateria (chord vazio apaga). Com ghost: true o acorde fica só como guia: o baixo o segue, mas ele não toca. touch faz corte seco ou pausa; figure divide o tempo em tercina ou sextina.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -483,6 +490,27 @@
           "type": "boolean",
           "description": "só guia do baixo, sem tocar"
         },
+        "touch": {
+          "type": "string",
+          "enum": [
+            "toca",
+            "corte",
+            "pausa"
+          ],
+          "description": "corte abafa logo; pausa silencia até a próxima nota e dispensa chord"
+        },
+        "figure": {
+          "type": "string",
+          "enum": [
+            "tercina",
+            "sextina"
+          ],
+          "description": "divide o tempo inteiro; use na casa que abre o tempo"
+        },
+        "pattern": {
+          "type": "string",
+          "description": "uma letra por parte da figura: x toca, c corte, l liga, . pausa, ex.: 'x.c'"
+        },
         "force": {
           "type": "string",
           "enum": [
@@ -497,11 +525,11 @@
       ]
     },
     "returns": "gridState",
-    "signature": "setBatChord(bar, step, chord, ghost, force)"
+    "signature": "setBatChord(bar, step, chord, ghost, touch, figure, pattern, force)"
   },
   {
     "name": "setBatBass",
-    "description": "Notas do baixo numa casa da Bateria, relativas ao acorde vigente: R tônica, 3, 5, 7 e 8 oitava, juntas (ex.: 'R5'). Vazio apaga.",
+    "description": "Notas do baixo numa casa da Bateria, relativas ao acorde vigente: R tônica, 3, 5, 7 e 8 oitava, juntas (ex.: 'R5'). Vazio apaga. touch faz corte seco ou pausa; figure divide o tempo em tercina ou sextina.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -517,6 +545,27 @@
           "type": "string",
           "description": "ex.: 'R', 'R5', '3'; vazio apaga"
         },
+        "touch": {
+          "type": "string",
+          "enum": [
+            "toca",
+            "corte",
+            "pausa"
+          ],
+          "description": "corte abafa logo; pausa silencia até a próxima nota e dispensa notes"
+        },
+        "figure": {
+          "type": "string",
+          "enum": [
+            "tercina",
+            "sextina"
+          ],
+          "description": "divide o tempo inteiro; use na casa que abre o tempo"
+        },
+        "pattern": {
+          "type": "string",
+          "description": "uma nota por parte da figura, ex.: 'R 5 8'; c no fim faz corte (Rc), l liga, . pausa"
+        },
         "force": {
           "type": "string",
           "enum": [
@@ -531,7 +580,7 @@
       ]
     },
     "returns": "gridState",
-    "signature": "setBatBass(bar, step, notes, force)"
+    "signature": "setBatBass(bar, step, notes, touch, figure, pattern, force)"
   },
   {
     "name": "gridState",

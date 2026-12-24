@@ -5,12 +5,13 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 ## Estado atual
 
 - App em um único arquivo: `app/index.html` (~1,2 MB, com CSS, JavaScript e a biblioteca SMPLR minificada na linha 3273).
-- Service worker: `app/sw.js`, com `VERSION` e a lista `SHELL` de arquivos em cache. Versão atual: `fretta-v185`.
-- Versão exibida: 0.27.0 (rodapé e `CHANGELOG.md`). Subir a versão a cada rodada de mudanças.
+- Service worker: `app/sw.js`, com `VERSION` e a lista `SHELL` de arquivos em cache. Versão atual: `fretta-v186`.
+- Versão exibida: 0.28.0 (rodapé e `CHANGELOG.md`). Subir a versão a cada rodada de mudanças.
 - Análise de escalas (0.25.0): `cmAna` em `app/index.html` é o motor único, usado pelo mapa (`cadMap`) e pelo `suggestScale`. Papéis em `cmRole`, tom do momento em `cmKeys`.
 - Digitações de acorde (0.25.0): tabela `VOICINGS`; pestanas em `barresOf`.
 - Grafia das notas (0.26.0): `chRoot` (acorde solto), `scRoot` (escala), `degRoot` (acorde no tom). Não usar `ROOT_BY_PC[...].sym` direto em texto de tela.
-- Próximo na Bateria: suingue contínuo, figuras em acordes e baixo, pausa e corte; depois levadas de acordes com inversões próximas; por fim viradas, partes A/B, repetição de trecho e compassos novos (rascunho de tela antes).
+- Toque e figuras na Bateria (0.28.0): `S.dr.cx` (acordes) e `S.dr.bx` (baixo) guardam pausa, corte ou figura; `drEvs` é o cálculo único usado pelo som, pelo MIDI e pela grade. Suingue em `S.dr.sw`, de 50 a 75.
+- Próximo na Bateria: levadas de acordes com inversões próximas; depois viradas, partes A/B, repetição de trecho e compassos novos (rascunho de tela antes).
 - Guitarra (0.27.0): `gSampler`, `gAmpNode` e `gtrUI` em `app/index.html`; arquivos em `app/sounds/guitar/`. Arquivo de som novo pede nome novo, porque o cache de áudio não muda com a versão.
 - Centro da música em Cadências (0.26.0): `cadHome`; a escolha da pessoa fica em `S.cad.tn`.
 - Passagem da última sessão: `docs/PASSAGEM-2026-12-21.md`.

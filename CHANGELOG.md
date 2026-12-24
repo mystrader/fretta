@@ -2,6 +2,16 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.28.0 (24/12/2026)
+
+- Bateria, acordes e baixo: linha Toque com Toca, Corte (curto e abafado) e Pausa (silêncio até a próxima nota).
+- Bateria, acordes e baixo: linha Tempo com Normal, Tercina e Sextina. Cada parte da figura pode tocar, cortar, pausar ou ligar na anterior; no baixo, cada parte tem a sua nota.
+- Bateria: suingue contínuo de 50% (reto) a 75%, com 67% na tercina. Padrões salvos com Leve, Médio e Forte viram 55%, 60% e 67%.
+- A linha entre os acordes da grade mostra até onde o acorde soa.
+- Exportar .mid leva cortes, pausas, tercinas, sextinas e suingue de acordes e baixo.
+- API e MCP: `setBatChord` e `setBatBass` aceitam `touch`, `figure` e `pattern`; `setSound` aceita `swing`.
+- Tema escuro: texto de acordes e baixo, ícones das peças e botões M, S e tocar com contraste na grade.
+
 ## 0.27.0 (24/12/2026)
 
 - Guitarra com gravações reais em todas as abas: Encorpada (padrão) e Cristalina, com toque leve e forte e gravações alternadas. A Sintetizada continua como opção e como reserva sem internet.
