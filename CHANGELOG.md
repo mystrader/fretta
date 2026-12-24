@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.30.1 (24/12/2026)
+
+- Base de estudo ("Tocar a base"): toca com o instrumento e o baixo escolhidos. Antes era sempre piano e contrabaixo. O player mostra quem está tocando.
+- O instrumento escolhido em uma aba aparece igual em todas: o rótulo "Tocar acorde" não fica mais com o nome antigo.
+- Volume do baixo reduzido para equilibrar com a guitarra.
+
 ## 0.30.0 (24/12/2026)
 
 - Baixo com gravações reais: Redondo (padrão), Firme, Rasgado e Acústico, com toque leve e forte e gravações alternadas. A nota nova apaga a anterior.

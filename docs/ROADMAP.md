@@ -5,8 +5,8 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 ## Estado atual
 
 - App em um único arquivo: `app/index.html` (~1,2 MB, com CSS, JavaScript e a biblioteca SMPLR minificada na linha 3273).
-- Service worker: `app/sw.js`, com `VERSION` e a lista `SHELL` de arquivos em cache. Versão atual: `fretta-v189`.
-- Versão exibida: 0.30.0 (rodapé e `CHANGELOG.md`). Subir a versão a cada rodada de mudanças.
+- Service worker: `app/sw.js`, com `VERSION` e a lista `SHELL` de arquivos em cache. Versão atual: `fretta-v190`.
+- Versão exibida: 0.30.1 (rodapé e `CHANGELOG.md`). Subir a versão a cada rodada de mudanças.
 - Análise de escalas (0.25.0): `cmAna` em `app/index.html` é o motor único, usado pelo mapa (`cadMap`) e pelo `suggestScale`. Papéis em `cmRole`, tom do momento em `cmKeys`.
 - Digitações de acorde (0.25.0): tabela `VOICINGS`; pestanas em `barresOf`.
 - Grafia das notas (0.26.0): `chRoot` (acorde solto), `scRoot` (escala), `degRoot` (acorde no tom). Não usar `ROOT_BY_PC[...].sym` direto em texto de tela.
@@ -15,6 +15,7 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 - Reverb da guitarra (0.29.0): `gRvIn` e `gRvSet`, depois do amplificador; escolha em `Au.grv`, salva em `fretta.gtr`.
 - Baixo (0.29.1): tônica em `cadBassMidi`, de 28 a 39.
 - Sons gravados (0.30.0): `gSampler` serve guitarra, baixo (`mono`) e sustentados (`sus`); arquivos em `app/sounds/guitar`, `bass` e `keys`, volume em `BVOL`. O violão de nylon e o piano elétrico ainda usam o banco MusyngKite (CC BY-SA 3.0).
+- Instrumento (0.30.1): trocar sempre por `instPick`, que atualiza todos os seletores e rótulos.
 - Telas de som: `gtrUI(..., junto)` recolhe amplificador e reverb; `bassUI` é o seletor de baixo comum à Bateria e a Cadências.
 - Próximo na Bateria: viradas, partes A/B, repetição de trecho e compassos novos (rascunho de tela antes).
 - Guitarra (0.27.0): `gSampler`, `gAmpNode` e `gtrUI` em `app/index.html`; arquivos em `app/sounds/guitar/`. Arquivo de som novo pede nome novo, porque o cache de áudio não muda com a versão.
