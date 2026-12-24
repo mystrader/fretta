@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.19.0 (24/12/2026)
+
+- Desktop: dock de reprodução no rodapé (Escalas/base, Cadências, Progressões, Bateria, Ritmos, Metrônomo) com o que toca agora, o que vem depois e uma dica.
+- Botão da base agora é verde.
+
 ## 0.18.9 (24/12/2026)
 
 - O botão da base mostra os acordes que ela toca, no tom escolhido, e destaca o que está soando.
