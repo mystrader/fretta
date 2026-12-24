@@ -2,6 +2,14 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.26.1 (24/12/2026)
+
+- Bossa nova: clave corrigida (a última batida cai no "e" do 3) na Bateria, em Cadências e em Ritmos, também na forma invertida.
+- Bateria em 6/8: contagem de 1 a 6 e figuras com o nome certo (três colcheias, seis semicolcheias, duína).
+- Bateria: os acordes seguem o suingue, junto com a bateria e o baixo.
+- Bateria, baixo: a 7ª segue o tom quando o acorde não tem sétima; no sus, a 3ª vira a nota suspensa (4ª ou 2ª); no 7(#9), toca a terça maior; no dim7, a sétima diminuta.
+- Exportar .mid: trilhas de bateria, acordes e baixo, com tercinas, quintinas, sextinas, flam e rufo.
+
 ## 0.26.0 (24/12/2026)
 
 - Grafia das notas revisada em todo o app: Dó sustenido menor e Sol sustenido menor (não Ré bemol e Lá bemol menores), escalas com menos acidentes e acordes escritos pelo tom em Progressões, Inversões, Arpejos, Dicionário, Bateria e Cadências. Os botões de tônica acompanham.
