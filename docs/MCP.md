@@ -1,6 +1,6 @@
 # MCP do Fretta: comandos
 
-Referência das 23 ferramentas que uma IA usa para controlar o Fretta aberto no navegador. Fonte: `mcp/server.mjs` e `mcp/tools.json`. Instalação e erros comuns: `mcp/README.md` e `.claude/skills/fretta-mcp-local/SKILL.md`.
+Referência das 24 ferramentas que uma IA usa para controlar o Fretta aberto no navegador. Fonte: `mcp/server.mjs` e `mcp/tools.json`. Instalação e erros comuns: `mcp/README.md` e `.claude/skills/fretta-mcp-local/SKILL.md`.
 
 ## Como funciona
 
@@ -49,6 +49,7 @@ Pareamento (uma vez por navegador): rode `node mcp/server.mjs --codigo` e abra o
 
 | Ferramenta | O que faz | Parâmetros | Pedido | Argumentos |
 |---|---|---|---|---|
+| `setLevada` | Levada (ritmo) dos acordes da Bateria e montagem. Marque só as trocas de acorde; as opções dependem do compasso e voltam em `options`. `voicing` proxima usa posições vizinhas e inversões. | `levada`, `voicing` | “Põe levada de bossa nos acordes” | `{"levada":"Bossa nova"}` |
 | `gridState` | Grade da Bateria: peças com batidas, subdivisões (tercina, sextina...), acordes (com ghost), baixo e o som atual. Use para ler antes de editar. | nenhum | “Lê a grade antes de editar” | `{}` |
 | `setRow` | Padrão inteiro de uma peça da Bateria: . pausa, x normal, X acento, o fantasma. Informe as casas de um compasso (repete nos demais) ou de todos. Também ajusta volume, mudo e solo da peça. | `piece`*, `pattern`, `volume`, `mute`, `solo` | “Bumbo nos tempos 1 e 3, volume 80” | `{"piece":"k","pattern":"X...x...","volume":80}` |
 | `setDivision` | Divisão rítmica de um tempo de uma peça: semínima (1), colcheias (2), tercina (3), semicolcheias (4), quintina (5) ou sextina (6). Opcionalmente já define a força de cada nota com pattern (. pausa, x normal, X acento, o fantasma). | `piece`*, `bar`, `beat`*, `figure`*, `pattern` | “Tercina no chimbal no tempo 4” | `{"piece":"h","beat":4,"figure":"tercina","pattern":"xxX"}` |

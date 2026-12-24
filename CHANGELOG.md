@@ -2,6 +2,15 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.29.0 (24/12/2026)
+
+- Bateria: levadas de acordes por compasso (Pop e balada, Bossa nova, Reggae, Funk, Charleston, Shuffle, Valsa e outras). Marque só as trocas de acorde; a levada faz o ritmo e aparece desenhada na grade.
+- Levada: casas com corte, pausa, figura ou só guia valem mais que ela. "Passar a levada para a grade" transforma o ritmo em casas editáveis.
+- Montagem próxima dos acordes: posições vizinhas no braço para guitarra e violão, inversões no teclado para os outros. A montagem Fundamental, de antes, continua como opção.
+- Guitarra: reverb próprio (Seco, Room, Plate, Hall e Spring) com nível, em todas as abas. O afinador segue sem efeito.
+- Escalas e Acorde + escala: botão "Ajustar guitarra" ao lado dos sons.
+- API e MCP: nova `setLevada`; `gridState` informa a levada e a montagem.
+
 ## 0.28.0 (24/12/2026)
 
 - Bateria, acordes e baixo: linha Toque com Toca, Corte (curto e abafado) e Pausa (silêncio até a próxima nota).

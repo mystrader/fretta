@@ -583,6 +583,29 @@
     "signature": "setBatBass(bar, step, notes, touch, figure, pattern, force)"
   },
   {
+    "name": "setLevada",
+    "description": "Levada (ritmo) dos acordes da Bateria e montagem. A levada repete os acordes marcados na grade; marque só as trocas. As opções dependem do compasso (4/4: A cada tempo, Pop e balada, Colcheias, Bossa nova, Reggae, Contratempo, Funk, Charleston); options no retorno lista as do compasso atual. voicing proxima usa posições vizinhas e inversões; fundamental parte da tônica.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "levada": {
+          "type": "string",
+          "description": "nome da levada ou 'Segurar' para tirar"
+        },
+        "voicing": {
+          "type": "string",
+          "enum": [
+            "proxima",
+            "fundamental"
+          ]
+        }
+      },
+      "required": []
+    },
+    "returns": "{ok, levada, voicing, options}",
+    "signature": "setLevada(levada, voicing)"
+  },
+  {
     "name": "gridState",
     "description": "Grade da Bateria: peças com batidas, subdivisões (tercina, sextina...), acordes (com ghost), baixo e o som atual. Use para ler antes de editar.",
     "inputSchema": {
