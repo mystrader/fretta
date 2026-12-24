@@ -3638,7 +3638,7 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.24.0 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.24.1 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -10317,6 +10317,15 @@ if (typeof module !== 'undefined') {
     tools.appendChild(hist); tools.appendChild(clr); tools.appendChild(sep());
     tools.appendChild($('cad-fn')); tools.appendChild($('cad-lp')); tools.appendChild(document.querySelector('.libw'));
     head.insertBefore(tools, play);
+    /* no computador o "Copiar cifra" fica na linha da cifra; no celular essa linha não existe, então ele volta para a barra */
+    var cp = $('cad-copy'), mqc = window.matchMedia('(max-width: 720px)');
+    cp.setAttribute('aria-label', 'Copiar cifra'); cp.title = 'Copiar cifra';
+    function lugar() {
+      cp.classList.toggle('ico', mqc.matches);
+      if (mqc.matches) tools.insertBefore(cp, clr); else document.querySelector('.cad-cif').appendChild(cp);
+    }
+    if (mqc.addEventListener) mqc.addEventListener('change', lugar); else mqc.addListener(lugar);
+    lugar();
   })();
   /* limpar a sequência: pede confirmação; fica um acorde só (a tônica) e dá para desfazer */
   function cadClearConfirm() {

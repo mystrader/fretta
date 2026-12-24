@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.24.1 (24/12/2026)
+
+- Cadências no celular: o botão de copiar a cifra voltou para a barra de ferramentas.
+
 ## 0.24.0 (24/12/2026)
 
 - Cadências: mapa de escalas acima da sequência (só no computador). Linha do tempo por acorde, trecho ou música; a escala de cada acorde sai da análise de função; digitação 3 notas por corda com a tônica na 6ª corda; seta para o próximo acorde; "Outras digitações" fechado por padrão.
