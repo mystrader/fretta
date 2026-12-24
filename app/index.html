@@ -2586,6 +2586,11 @@ html[data-theme="dark"] .pl-note-t .act { color: #a9c2f5; border-color: color-mi
 html[data-theme="dark"] .pl-note-e textarea:focus { outline-color: #8fb0ee; }
 .pl-note-a { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 8px; }
 .pl-note-a small { color: var(--muted); font-size: 12.5px; }
+.pl-note-a .pl-note-del { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; background: transparent; border: 1.5px solid color-mix(in oklab, oklch(0.56 0.2 25) 40%, transparent); color: oklch(0.5 0.2 25); }
+.pl-note-a .pl-note-del[hidden] { display: none; }
+.pl-note-del svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+html[data-theme="dark"] .pl-note-a .pl-note-del { color: oklch(0.75 0.15 25); border-color: color-mix(in oklab, oklch(0.75 0.15 25) 45%, transparent); }
+.pl-note-q { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: color-mix(in oklab, var(--ink) 5%, transparent); font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; white-space: pre-wrap; max-height: 30vh; overflow: auto; }
 .pl-step p { margin: 6px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.55; max-width: 62ch; }
 .pl-step .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .pl-step p.pl-basetxt { font-size: 13.5px; margin-top: 8px; }
@@ -3610,7 +3615,7 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.18.0 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.18.1 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -5617,14 +5622,26 @@ if (typeof module !== 'undefined') {
         tog.textContent = '';
         if (v && !open) tog.appendChild(h('span', 'tx', v));
         var act = h('span', 'act'); act.appendChild(svgI(PIC.pencil, 15)); act.appendChild(h('span', null, open ? 'Fechar anotação' : v ? 'Editar' : 'Anotar')); tog.appendChild(act);
+        del.hidden = !v;
         tog.classList.toggle('has', !!v && !open); tog.setAttribute('aria-expanded', String(open)); tog.setAttribute('aria-label', (open ? 'Fechar anotação: ' : v ? 'Editar anotação: ' : 'Anotar: ') + s.t);
       }
+      var del = h('button', 'b pl-note-del'); del.type = 'button';
+      del.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg><span>Excluir</span>';
+      del.addEventListener('click', function () {
+        drBox('Excluir a anotação?', 'Ela só existe neste aparelho e não dá para recuperar depois.', function (bx) { bx.appendChild(h('p', 'pl-note-q', st.notes[key] || '')); }, function (acts) {
+          var c = h('button', 'b', 'Cancelar'), ok = h('button', 'b dr-danger', 'Excluir'); c.type = ok.type = 'button';
+          c.addEventListener('click', drBoxClose);
+          ok.addEventListener('click', function () { drBoxClose(); delete st.notes[key]; ta.value = ''; save(); paint(); ta.focus(); });
+          acts.appendChild(c); acts.appendChild(ok);
+        });
+      });
       ta.value = st.notes[key] || '';
-      ta.addEventListener('input', function () { var v = ta.value.trim(); if (v) st.notes[key] = ta.value; else delete st.notes[key]; save(); });
+      ta.addEventListener('input', function () { var v = ta.value.trim(); if (v) st.notes[key] = ta.value; else delete st.notes[key]; del.hidden = !v; save(); });
       ta.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Escape') { ed.hidden = true; paint(); tog.focus(); } });
       tog.addEventListener('click', function () { ed.hidden = !ed.hidden; paint(); if (!ed.hidden) ta.focus(); });
       var row = h('div', 'pl-note-a');
       row.appendChild(btn('Compartilhar', 'b prim', function () { noteShare(p, s, i, ta.value.trim()); }));
+      row.appendChild(del);
       row.appendChild(h('small', '', 'Salva sozinho, só neste aparelho.'));
       ed.appendChild(ta); ed.appendChild(row); w.appendChild(tog); w.appendChild(ed); paint(); return w;
     }

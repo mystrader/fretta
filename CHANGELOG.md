@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.18.1 (24/12/2026)
+
+- Plano: botão para excluir a anotação de uma etapa, com confirmação.
+
 ## 0.18.0 (24/12/2026)
 
 - Base dos modos com instrumentos gravados (piano de cauda e contrabaixo acústico), com pequenas variações.
