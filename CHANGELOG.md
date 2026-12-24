@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.26.0 (24/12/2026)
+
+- Grafia das notas revisada em todo o app: Dó sustenido menor e Sol sustenido menor (não Ré bemol e Lá bemol menores), escalas com menos acidentes e acordes escritos pelo tom em Progressões, Inversões, Arpejos, Dicionário, Bateria e Cadências. Os botões de tônica acompanham.
+- Cadências: trechos ambíguos (C Am F G, Am F C G) são lidos pelo peso dos acordes, com a pergunta "Qual soa como repouso?" para escolher entre o tom maior e a relativa menor.
+- Cadências: graus, funções, sugestões e mapa usam o mesmo centro.
+
 ## 0.25.0 (24/12/2026)
 
 - Cadências: análise de escalas refeita. Tom menor, dominante do menor, preparação, empréstimo modal, troca de tom, blues e diminuto de passagem são lidos pelo papel do acorde.

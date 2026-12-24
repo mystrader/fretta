@@ -5,11 +5,12 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 ## Estado atual
 
 - App em um único arquivo: `app/index.html` (~1,2 MB, com CSS, JavaScript e a biblioteca SMPLR minificada na linha 3273).
-- Service worker: `app/sw.js`, com `VERSION` e a lista `SHELL` de arquivos em cache. Versão atual: `fretta-v182`.
-- Versão exibida: 0.25.0 (rodapé e `CHANGELOG.md`). Subir a versão a cada rodada de mudanças.
+- Service worker: `app/sw.js`, com `VERSION` e a lista `SHELL` de arquivos em cache. Versão atual: `fretta-v183`.
+- Versão exibida: 0.26.0 (rodapé e `CHANGELOG.md`). Subir a versão a cada rodada de mudanças.
 - Análise de escalas (0.25.0): `cmAna` em `app/index.html` é o motor único, usado pelo mapa (`cadMap`) e pelo `suggestScale`. Papéis em `cmRole`, tom do momento em `cmKeys`.
 - Digitações de acorde (0.25.0): tabela `VOICINGS`; pestanas em `barresOf`.
-- Próximo: levar a grafia pelo tom (`cadRt`) para as outras abas.
+- Grafia das notas (0.26.0): `chRoot` (acorde solto), `scRoot` (escala), `degRoot` (acorde no tom). Não usar `ROOT_BY_PC[...].sym` direto em texto de tela.
+- Centro da música em Cadências (0.26.0): `cadHome`; a escolha da pessoa fica em `S.cad.tn`.
 - Passagem da última sessão: `docs/PASSAGEM-2026-12-21.md`.
 - Comandos do MCP: `docs/MCP.md`. Publicação (para depois): `docs/PUBLICACAO.md`.
 - Publicação: GitHub Pages em `mystrader.github.io/fretta/`, com o app em `/app/`.
