@@ -3604,7 +3604,7 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.18.4 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.18.5 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -8874,7 +8874,7 @@ if (typeof module !== 'undefined') {
     var tabs = $('sg-tabs'), dsc = $('sg-d'), cur2 = null;
     gs.forEach(function (g) { if (g.cap === cadSugTab) cur2 = g; });
     if (!cur2) cur2 = gs[0];
-    tabs.textContent = '';
+    var sx = tabs.scrollLeft; tabs.textContent = '';
     gs.forEach(function (g) {
       var t = document.createElement('button'); t.type = 'button'; t.className = 'sg-tab'; t.setAttribute('role', 'tab');
       t.setAttribute('aria-selected', String(g === cur2)); t.title = CAD_SG_D[g.cap] || '';
@@ -8883,6 +8883,8 @@ if (typeof module !== 'undefined') {
       tabs.appendChild(t);
     });
     tabs.hidden = gs.length < 2;
+    /* mantém a rolagem e deixa a aba escolhida inteira à vista */
+    tabs.scrollLeft = sx; requestAnimationFrame(function () { var on = tabs.querySelector('[aria-selected="true"]'); if (!on) return; var a = on.getBoundingClientRect(), r = tabs.getBoundingClientRect(); if (a.right > r.right) tabs.scrollLeft += a.right - r.right + 8; else if (a.left < r.left) tabs.scrollLeft -= r.left - a.left + 8; });
     dsc.textContent = CAD_SG_D[cur2.cap] || ''; dsc.hidden = !dsc.textContent;
     cur2.items.forEach(function (n) { l.appendChild(chip(n)); });
     box.hidden = false;
@@ -13194,6 +13196,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   }
   function open() {
     sheet.textContent = '';
+    var mx = document.createElement('button'); mx.type = 'button'; mx.className = 'mx'; mx.setAttribute('aria-label', 'Fechar menu'); mx.addEventListener('click', close); sheet.appendChild(mx);
     var skip = function (t) { return MAIN.some(function (m) { return m[0] === t.id; }) || t.id === 'tab-train'; };
     [].forEach.call(document.querySelectorAll('.top .tabs > [role="tab"]'), function (t) { if (!skip(t)) sheet.appendChild(item(t)); });
     var tm = document.querySelectorAll('.top .tabs .tmenu [role="menuitem"]');
@@ -13265,15 +13268,19 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   .cad-hint { margin-top: 2px; }
 }
 @media (max-width: 720px) {
-  .cad-sheet { position: fixed; z-index: 30; left: 8px; right: 8px; bottom: calc(108px + env(safe-area-inset-bottom)); height: var(--sh, 196px); max-height: calc(100dvh - 190px); display: flex; flex-direction: column; border-radius: 26px; background: var(--surf); box-shadow: 0 -10px 36px -14px rgba(var(--shd), .45), 0 0 0 1px rgba(var(--ov), .06); transition: height .24s cubic-bezier(.16, 1, .3, 1); will-change: height; touch-action: none; }
+  .cad-sheet { position: fixed; z-index: 30; left: 8px; right: 8px; bottom: calc(108px + env(safe-area-inset-bottom)); height: var(--sh, 196px); max-height: calc(100dvh - 190px); display: flex; flex-direction: column; border-radius: 26px; background: var(--surf); box-shadow: 0 -10px 36px -14px rgba(var(--shd), .45), 0 0 0 1px rgba(var(--ov), .06); transition: height .24s cubic-bezier(.16, 1, .3, 1); will-change: height; touch-action: pan-x; }
   .cad-sheet.drag { transition: none; }
   .cad-grip { display: flex; align-items: center; justify-content: center; flex: none; height: 30px; width: 100%; border: 0; background: none; cursor: grab; touch-action: none; }
   .cad-grip::before { content: ''; width: 40px; height: 4px; border-radius: 4px; background: rgba(var(--ov), .22); }
-  .cad-sh-body { flex: 1; min-height: 0; overflow: hidden; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 14px; touch-action: pan-y; }
+  .cad-sh-body { flex: 1; min-height: 0; overflow: hidden; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 14px; touch-action: pan-x; }
+  .cad-sheet.open, .cad-sheet.open .cad-sh-body { touch-action: pan-x pan-y; }
   .cad-sheet.open .cad-sh-body { overflow-y: auto; overscroll-behavior: contain; }
   .cad-ed { margin: 0; padding: 0; background: none; border-radius: 0; }
   .cad-ed .cad-edh { padding: 0 0 8px; }
   .cad-ed .cad-sug { overflow: visible; }
+  /* sem isto a faixa cresce até a largura do conteúdo e não há o que rolar */
+  .cad-ed, .cad-ed .cad-sug, .cad-ed .sg-tabs, .cad-ed .sg-l { min-width: 0; max-width: 100%; }
+  .cad-ed .cad-sug:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr); }
   .cad-ed .sg-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .cad-ed .sg-tabs::-webkit-scrollbar, .cad-ed .sg-l::-webkit-scrollbar { display: none; }
   .cad-ed .sg-tab { flex: none; min-height: 40px; }
@@ -13325,7 +13332,9 @@ html[data-theme="dark"] .cad-ed .sg-l button.b em { color: oklch(0.8 0.12 calc(v
   var grip = document.createElement('button'); grip.type = 'button'; grip.className = 'cad-grip'; grip.setAttribute('aria-expanded', 'false'); grip.setAttribute('aria-label', 'Mostrar mais ajustes do acorde');
   var body = document.createElement('div'); body.className = 'cad-sh-body';
   body.appendChild(ed); body.appendChild(set); body.appendChild(pd); body.appendChild(cd);
-  sheet.appendChild(grip); sheet.appendChild(body);
+  var shx = document.createElement('button'); shx.type = 'button'; shx.className = 'cad-shx mx'; shx.setAttribute('aria-label', 'Fechar ajustes');
+  shx.addEventListener('click', function () { set_(false); });
+  sheet.appendChild(grip); sheet.appendChild(body); sheet.appendChild(shx);
   P.appendChild(sheet);
 
   /* gaveta: arrastar a alça para cima abre, para baixo recolhe; toque alterna */
@@ -13447,7 +13456,7 @@ html[data-theme="dark"] .cad-ed .sg-l button.b em { color: oklch(0.8 0.12 calc(v
     var go = document.querySelector('.chord .cbtns'); if (go) go.parentNode.insertBefore(h, go);
   }
   /* 2) botão central do menu: tocar, pausar e parar, ligado ao botão real de cada tela */
-  var TX = { cad: { b: 'cad-play', pause: true }, prog: { b: 'p-play', pause: true }, met: { b: 'm-play' }, rit: { b: 'r-play' }, dru: { b: 'd-play' } };
+  var TX = { cad: { b: 'cad-play' }, prog: { b: 'p-play' }, met: { b: 'm-play' }, rit: { b: 'r-play' }, dru: { b: 'd-play' } };
   var S = '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>'
     + '<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>'
     + '<svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.4"/></svg>';
@@ -13942,6 +13951,70 @@ html[data-theme="dark"] .cad-ed .sg-l button.b em { color: oklch(0.8 0.12 calc(v
   g.addEventListener('pointermove', function (e) { if (!dr) return; dy = Math.max(0, e.clientY - y0); sh.style.transform = 'translateY(' + dy + 'px)'; });
   function end() { if (!dr) return; dr = false; sh.classList.remove('drag'); if (dy > 60 || dy < 4) close(); else sh.style.transform = ''; }
   g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+})();
+</script>
+<style id="m-etapas">
+@media (max-width: 560px) {
+  /* etapa atual: tudo na largura do cartão, botões altos e um por linha */
+  .pl-step.cur { padding: 20px 18px; row-gap: 14px; }
+  .pl-step.cur > div > p, .pl-step.cur > div > .acts, .pl-step.cur > div > .pl-note { margin-left: -48px; }
+  .pl-step.cur > div > .acts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 18px; }
+  .pl-step.cur > div > .acts > button { width: 100%; min-height: 54px; justify-content: center; border-radius: 16px; font-size: 16px; }
+  .pl-step.cur h3 { padding-top: 6px; font-size: 18px; }
+  .pl-step.cur > div > p:first-of-type { margin-top: 18px; }
+  /* hierarquia: principal cheio, secundários tom sobre tom, anotar só texto */
+  .pl-step.cur > div > .acts > button:not(.prim):not(.on) { background: color-mix(in oklab, #1f3a68 7%, var(--surf)); border-color: transparent; box-shadow: none; }
+  html[data-theme="dark"] .pl-step.cur > div > .acts > button:not(.prim):not(.on) { background: color-mix(in oklab, #a9c2f5 14%, var(--surf)); }
+  .pl-step.cur .pl-note-t:not(.has) .act { border-color: transparent; background: transparent; }
+  .pl-step.cur .pl-note { margin-top: 10px; }
+  .pl-step.cur .pl-note-t:not(.has), .pl-step.cur .pl-note-t:not(.has) .act { display: flex; width: 100%; }
+  .pl-step.cur .pl-note-t .act { justify-content: center; }
+  .pl-step.cur .pl-note-t:not(.has) .act { min-height: 50px; border-radius: 16px; font-size: 15px; }
+  .pl-step.cur .pl-note-e { max-width: none; }
+  .pl-step.cur .meta { grid-column: 1 / -1; justify-self: center; }
+  .pl-note-a { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+  .pl-note-a > button { min-height: 50px; justify-content: center; }
+  .pl-note-a small { grid-column: 1 / -1; text-align: center; }
+  /* as outras etapas ficam fechadas: só o número e o título; o toque abre */
+  .pl-step:not(.cur) { position: relative; align-items: center; row-gap: 8px; min-height: 68px; }
+  .pl-step:not(.cur) h3 { padding-top: 0; }
+  .pl-step:not(.cur) .meta, .pl-step:not(.cur) .pl-note:not(:has(.pl-note-t.has)):not(:has(.pl-note-e:not([hidden]))) { display: none; }
+  .pl-step:not(.cur) .jump { display: flex; align-items: center; gap: 10px; }
+  .pl-step:not(.cur) .jump::before { content: ''; position: absolute; inset: 0; }
+  .pl-step:not(.cur) .jump::after { content: ''; position: absolute; right: 20px; top: 30px; width: 7px; height: 7px; border: solid var(--muted); border-width: 1.6px 1.6px 0 0; transform: rotate(45deg); }
+  .pl-step:not(.cur) > div { padding-right: 22px; }
+  .pl-step:not(.cur) .pl-note { position: relative; z-index: 1; }
+  #mode-bar .mbar > .pl-base { width: 100%; min-height: 52px; justify-content: center; border-radius: 16px; }
+}
+</style>
+<style id="m-fechar">
+.mx { display: none; }
+@media (max-width: 720px) {
+  .mx, .msheet button.mx { display: grid; place-items: center; flex: none; width: 40px; height: 40px; min-height: 40px; padding: 0; border: 0; border-radius: 50%; background: color-mix(in oklab, var(--ink) 7%, var(--surf)); color: var(--ink); cursor: pointer; }
+  .mx::before { content: '\00d7'; font: 300 26px/1 system-ui, sans-serif; }
+  .msheet button.mx { align-self: flex-end; justify-content: center; position: sticky; top: 0; z-index: 2; }
+  .cad-sheet .cad-shx { display: none; position: absolute; top: 12px; right: 12px; z-index: 3; }
+  .cad-sheet.open .cad-shx { display: grid; }
+  body:has(.cad-sheet.open) #tips-fab { display: none; }
+  #tips-sheet > .mx, #mod-sheet > .mx, #dic-sheet > .mx { position: sticky; top: 8px; float: right; margin: -32px 8px 0 0; z-index: 4; }
+  .outpop > .mx, .libpop > .mx, .hlp-pan > .mx { justify-self: end; margin: 0 0 6px auto; }
+}
+</style>
+<script>
+/* toda tela que abre por cima tem um X */
+(function () {
+  function x(host, fn) {
+    if (!host) return; var b = document.createElement('button'); b.type = 'button'; b.className = 'mx'; b.setAttribute('aria-label', 'Fechar'); b.addEventListener('click', function (e) { e.stopPropagation(); fn(); });
+    var g = host.querySelector(':scope > .tg'); host.insertBefore(b, g ? g.nextSibling : host.firstChild);
+  }
+  ['tips-sheet', 'mod-sheet', 'dic-sheet'].forEach(function (id) {
+    var sh = document.getElementById(id); if (!sh) return; var g = sh.querySelector('.tg');
+    /* mesmo caminho do toque na alça */
+    x(sh, function () { g.dispatchEvent(new PointerEvent('pointerdown', { clientY: 0 })); g.dispatchEvent(new PointerEvent('pointerup', { clientY: 0 })); });
+  });
+  ['out-pop', 'lib-pop', 'hlp-pan'].forEach(function (id) {
+    var el = document.getElementById(id); x(el, function () { el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); if (!el.hidden) el.hidden = true; });
+  });
 })();
 </script>
 <script>(function(){var b=document.getElementById("boot");if(!b)return;var lg=document.querySelector("h1.mark .lg"),L=b.querySelector(".bt-logo");if(lg&&L){var m=document.createElement("span");m.className="mk";m.appendChild(lg.cloneNode(true));L.insertBefore(m,L.firstChild)}

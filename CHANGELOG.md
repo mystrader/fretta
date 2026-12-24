@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.18.5 (24/12/2026)
+
+- Celular: abas de sugestão rolam na gaveta de Cadências; um só botão de tocar/parar; telas que abrem ganharam X.
+- Celular (Plano): botões de largura total e as outras etapas fechadas.
+
 ## 0.18.4 (24/12/2026)
 
 - Base: o botão mostra a nota do baixo.
