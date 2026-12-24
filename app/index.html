@@ -1670,7 +1670,7 @@ html { color-scheme: light; scrollbar-width: thin; scrollbar-color: rgba(var(--o
   #panel-scales.cols > .modes { grid-column: 1 / -1; }
   #panel-chords.cols > .row { grid-column: 1 / -1; }
   #panel-prog.cols > .field, #panel-scales.cols > .field, #panel-cs.cols > .field, #panel-arp.cols > .field { grid-column: 2; grid-row: 3 / 14; border-top: 0; padding: 8px 0 0 40px; border-left: 1px solid rgba(var(--ov), .07); align-self: stretch; }
-  #panel-scales.cols > .field, #panel-cs.cols > .field { grid-row: 4 / 14; }
+  #panel-scales.cols > .field, #panel-cs.cols > .field, #panel-arp.cols > .field { grid-row: 4 / 14; }
   #panel-prog.cols, #panel-scales.cols, #panel-cs.cols, #panel-arp.cols { grid-template-rows: repeat(12, auto) 1fr; }
   #panel-prog .pcards { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
 }
@@ -3544,6 +3544,7 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
   </section>
 
   <section class="controls" id="panel-arp" role="tabpanel" aria-labelledby="tab-arp" hidden>
+    <div class="row wide" id="a-study"></div>
     <div class="row"><span class="lbl" id="l-aroot">Tônica</span><div class="seg ink" role="group" aria-labelledby="l-aroot" id="g-aroot"></div></div>
     <div class="row"><span class="lbl" id="l-aq">Acorde</span><div class="seg" role="group" aria-labelledby="l-aq" id="g-aq"></div></div>
     <div class="row"><span class="lbl" id="l-aov">Sobrepor</span><div class="seg" role="group" aria-labelledby="l-aov" id="g-aov"></div></div>
@@ -3555,6 +3556,7 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
       <p class="fsub" id="a-sub"></p>
       <ul class="scalenotes" id="a-notes" aria-label="Notas do arpejo"></ul>
       <p class="note" id="a-note" hidden></p>
+      <div id="a-roles"></div>
     </div>
   </section>
 
@@ -3634,7 +3636,7 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.21.3 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.22.0 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -5882,7 +5884,7 @@ if (typeof module !== 'undefined') {
     }
     function baseStop() { if (!baseKey) return; clearInterval(baseTm); baseKey = null; baseWait = 0; auKill(); basePaint(); baseMark(-1); }
     function baseTick() {
-      if (['plan', 'scales', 'cs', 'chords', 'dic'].indexOf(S.tab) < 0) { baseStop(); return; }
+      if (['plan', 'scales', 'cs', 'arp', 'chords', 'dic'].indexOf(S.tab) < 0) { baseStop(); return; }
       if (baseWait) { if (!baseReady() && Date.now() < baseWait) return; baseWait = 0; baseAt = 0; basePaint(); }
       var kk = baseKey.split(':'), B = BASES[kk[0]], sh = +kk[1] || 0, beat = 60 / 72; if (actx.currentTime + 0.3 < baseAt) return;
       var t = Math.max(baseAt, actx.currentTime + 0.05), ch = B.c[baseBar % 2], keep = Au.inst;
@@ -7524,6 +7526,41 @@ if (typeof module !== 'undefined') {
       li.firstChild.textContent = d.lab; li.lastChild.textContent = nameOfPc(pc);
       ul.appendChild(li);
     });
+    /* setas no braço: passam as posições (ligam a divisão se estiver desligada) */
+    neckNav(A.div ? A.pos : 0, wins.length, function (d) { if (!A.div) { A.div = true; S.reg = 0; A.pos = d > 0 ? 0 : wins.length - 1; } else A.pos = (A.pos + d + wins.length) % wins.length; render(true); });
+
+    /* praticar: base, escuta e roteiro */
+    (function () {
+      var box = $('a-study'); if (!window.PlanBase) return;
+      PlanBase.chord(A.root, q.sfx, q.iv); if (PlanBase.playing()) PlanBase.swap('cs');
+      var ter = q.iv.filter(function (v) { return v === 3 || v === 4; })[0];
+      var pouso = '<b>' + ptName(nameOfPc(A.root)) + '</b>' + (ter !== undefined ? ' ou no ' + ptName(nameOfPc((A.root + ter) % 12)) : '');
+      box.innerHTML = '<span class="lbl">Praticar</span><div class="kst"><div class="kst-b"></div><ol class="kst-p mbar-passos"><li>Ligue a base</li><li>Suba e desça o arpejo de ' + ovName + ', uma nota por tempo</li><li>Termine a frase no ' + pouso + '</li></ol></div>';
+      box.dataset.chord = baseName;
+      var bx = box.querySelector('.kst-b'); bx.appendChild(PlanBase.btn('cs'));
+      var ob = document.createElement('button'); ob.type = 'button'; ob.className = 'b a-hear'; ob.textContent = 'Ouvir o arpejo';
+      ob.addEventListener('click', function () {
+        try {
+          ctxOk();
+          var low = 48 + oRoot, up = oq.iv.map(function (v) { return low + v; }).concat([low + 12]), seq = up.concat(up.slice(0, -1).reverse());
+          seq.forEach(function (m, k) { pluck(m, actx.currentTime + 0.05 + k * 0.32, 0.8, 0.9); });
+        } catch (e) { /* ok */ }
+      });
+      bx.appendChild(ob);
+    })();
+
+    /* o papel de cada nota sobre o acorde base */
+    (function () {
+      var PAPEL = { 0: 'o chão: é onde a frase descansa', 1: 'tensão forte: passe por ela', 2: 'cor suave, pode sustentar', 3: 'define o som menor', 4: 'define o som maior', 5: 'suspende: pede resolução', 6: 'tensão marcante: resolva na vizinha', 7: 'dá firmeza, mas tem pouca cor', 8: 'tensão que puxa para a 5ª', 9: 'cor aberta e doce', 10: 'sétima menor: dá o tempero do acorde', 11: 'sétima maior: som sofisticado' };
+      if (q.iv.indexOf(3) > -1 && q.iv.indexOf(4) < 0) PAPEL[5] = 'cor aberta, ótima sobre acorde menor';
+      if (q.iv.indexOf(9) > -1 && q.sfx.indexOf('dim') > -1) PAPEL[9] = 'sétima diminuta: nota do acorde';
+      var h = '<h3 class="a-rh">O que cada nota faz sobre ' + baseName + '</h3><ul class="a-rl">', novas = 0;
+      pcs.forEach(function (pc) { var d = ovInfo[pc]; if (!d.isBase) novas++; h += '<li class="' + (d.isBase ? 'base' : 'nova') + '"><b>' + nameOfPc(pc) + '</b><em>' + d.lab + '</em><span>' + PAPEL[d.rel] + '</span></li>'; });
+      h += '</ul>';
+      if (o) h += '<p class="note">' + (novas === 0 ? 'Todas as notas já são do acorde: é um jeito de tocar o mesmo acorde começando de outro ponto.' : novas + (novas > 1 ? ' notas são novas' : ' nota é nova') + ' sobre ' + baseName + ': é ela que muda a cor. Toque o arpejo e volte para ' + ptName(nameOfPc(A.root)) + '.') + '</p>';
+      $('a-roles').innerHTML = h;
+    })();
+
     var nt = $('a-note'), txt = OVERLAY_NOTE[A.q] || '';
     nt.textContent = txt; nt.hidden = !txt;
     $('hint').textContent = o ? 'Notas cheias fazem parte do acorde base; notas vazadas são as tensões que a sobreposição acrescenta. O anel marca a tônica do arpejo sobreposto.' : 'Escolha uma sobreposição para ver quais notas e tensões ela acrescenta ao acorde.';
@@ -14290,8 +14327,20 @@ Promise.all(an).then(function(){setTimeout(go,300)});setTimeout(go,6500)})();</s
 .nnav { position: absolute; z-index: 5; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--surf); color: var(--ink); box-shadow: 0 4px 14px -6px rgba(0,0,0,.35); opacity: .7; cursor: pointer; }
 .nnav:hover, .nnav:focus-visible { opacity: 1; }
 .nnav svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.nnav[hidden], .stage.stuck .nnav, body:not([data-tab="scales"]):not([data-tab="cs"]):not([data-tab="prog"]) .nnav { display: none; }
-#k-study:empty { display: none; }
+.nnav[hidden], .stage.stuck .nnav, body:not([data-tab="scales"]):not([data-tab="cs"]):not([data-tab="prog"]):not([data-tab="arp"]) .nnav { display: none; }
+#k-study:empty, #a-study:empty { display: none; }
+.kst-b { display: flex; flex-wrap: wrap; gap: 8px; }
+.a-hear { min-height: 38px; padding: 0 16px; }
+#a-roles { margin-top: 6px; }
+.a-rh { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+.a-rl { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 6px; }
+.a-rl li { display: grid; grid-template-columns: 34px 30px minmax(0, 1fr); align-items: baseline; gap: 8px; padding: 8px 12px; border-radius: 12px; background: color-mix(in oklab, var(--q) 9%, transparent); font-size: 14px; }
+.a-rl li.nova { background: transparent; box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--q) 40%, transparent); }
+.a-rl b { font-size: 16px; font-weight: 650; }
+.a-rl em { font-style: normal; font-weight: 600; color: var(--q); }
+.a-rl span { color: var(--muted); }
+html[data-theme="dark"] .a-rl em { color: color-mix(in oklab, var(--q) 45%, #fff); }
+@media (max-width: 560px) { .a-hear { width: 100%; min-height: 46px; } }
 /* a legenda já está logo abaixo do braço: não repetir no fim da página */
 body[data-tab="cs"] .legend { display: none; }
 /* play é sempre verde */
@@ -14321,7 +14370,7 @@ body[data-tab="cs"] .legend { display: none; }
   .fdk { position: fixed; z-index: 59; left: 50%; bottom: var(--fdk-b, 16px); width: min(780px, calc(100vw - 180px)); display: flex; align-items: center; gap: 18px; padding: 14px 16px; border-radius: 22px; background: var(--surf); color: var(--ink); box-shadow: 0 18px 48px -18px rgba(0,0,0,.4), 0 0 0 1px rgba(var(--ov), .08); opacity: 0; visibility: hidden; transform: translate(-50%, 28px); transition: opacity .22s ease, transform .28s cubic-bezier(.2,.8,.2,1), visibility 0s linear .28s; }
   .fdk.on { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
   body.fdk-on { padding-bottom: 130px; }
-  body.fdk-on[data-tab="scales"] #mode-bar .pl-base, body.fdk-on #pl-bar .pl-base, body.fdk-on #k-study .pl-base { display: none; }
+  body.fdk-on[data-tab="scales"] #mode-bar .pl-base, body.fdk-on #pl-bar .pl-base, body.fdk-on #k-study .pl-base, body.fdk-on #a-study .pl-base { display: none; }
   .fdk-play { flex: none; width: 54px; height: 54px; display: grid; place-items: center; border: 0; border-radius: 50%; background: oklch(0.6 0.18 152); color: #fff; cursor: pointer; }
   .fdk-play svg { width: 24px; height: 24px; fill: currentColor; }
   .fdk-what { flex: none; max-width: 390px; display: grid; gap: 6px; }
@@ -14366,8 +14415,8 @@ button.pl-base, button.pl-base.on { background: #1f7a45; border-color: #1f7a45; 
     if (src.base) {
       var btn = document.querySelector('button.pl-base[data-base="' + src.base + '"]');
       if (btn) { d.c = [].map.call(btn.querySelectorAll('.bn'), function (x) { return chip(x.textContent, '', x.classList.contains('agora')); }); src.chips = d.c; src.sobre = btn.title; } else d.c = src.chips || [];
-      var tb = document.body.getAttribute('data-tab'), bx = tb === 'cs' ? '#k-study' : '#mode-bar', ttl = document.querySelector('#mode-bar .mbar-ttl'), cor = document.querySelector(bx + ' .mbar-key span'), ton = document.querySelector(bx + ' .mbar-passos b');
-      if (tb === 'cs' && src.base === 'cs') { src.t = 'Base de ' + $('k-study').dataset.chord; src.tip = [['Descanse no ', txt(ton)], [txt(cor), '']]; }
+      var tb = document.body.getAttribute('data-tab'), bx = tb === 'cs' ? '#k-study' : tb === 'arp' ? '#a-study' : '#mode-bar', ttl = document.querySelector('#mode-bar .mbar-ttl'), cor = document.querySelector(bx + ' .mbar-key span'), ton = document.querySelector(bx + ' .mbar-passos b');
+      if ((tb === 'cs' || tb === 'arp') && src.base === 'cs') { src.t = 'Base de ' + document.querySelector(bx).dataset.chord; src.tip = [['Descanse no ', txt(ton)], [txt(cor), '']]; }
       if (ttl && document.body.getAttribute('data-tab') === 'scales') { src.t = 'Base para o som ' + txt(ttl).replace(/^Para ouvir o som /, ''); src.tip = [['Descanse no ', txt(ton)], [txt(cor), '']]; }
       d.t = src.t || 'Base de estudo'; d.tip = src.tip || [];
       return d;
