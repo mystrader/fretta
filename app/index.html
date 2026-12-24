@@ -3636,7 +3636,7 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.22.0 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.22.1 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -14329,6 +14329,10 @@ Promise.all(an).then(function(){setTimeout(go,300)});setTimeout(go,6500)})();</s
 .nnav svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .nnav[hidden], .stage.stuck .nnav, body:not([data-tab="scales"]):not([data-tab="cs"]):not([data-tab="prog"]):not([data-tab="arp"]) .nnav { display: none; }
 #k-study:empty, #a-study:empty { display: none; }
+/* resultados da busca do Plano em branco, para destacar do fundo */
+.pl-sbox input#pl-q, .pl-tags > * { background: var(--surf); }
+.pl-res .pl-hit { background: var(--surf); box-shadow: 0 10px 24px -16px rgba(30,45,80,.35); }
+.pl-res .pl-hit:hover, .pl-res .pl-hit:focus-visible { background: color-mix(in oklab, oklch(0.62 0.13 var(--h)) 9%, var(--surf)); }
 .kst-b { display: flex; flex-wrap: wrap; gap: 8px; }
 .a-hear { min-height: 38px; padding: 0 16px; }
 #a-roles { margin-top: 6px; }

@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.22.1 (24/12/2026)
+
+- Plano: busca, filtros e resultados com fundo branco.
+
 ## 0.22.0 (24/12/2026)
 
 - Arpejos: bloco Praticar (base, ouvir o arpejo, roteiro), papel de cada nota sobre o acorde e setas de posição no braço.
