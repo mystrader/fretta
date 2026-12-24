@@ -528,6 +528,16 @@ html[data-theme="dark"] .pl-hit > span:first-child { color: oklch(0.8 0.11 var(-
 .pl-hit b { display: block; font-weight: 500; }
 .pl-hit small { opacity: .65; }
 .pl-hit > svg { opacity: .45; }
+.pl-tags button { opacity: 1; color: #1f3a68; border: 1px solid rgba(31, 58, 104, .22); padding: 7px 14px; }
+.pl-tags button:hover, .pl-tags button:focus-visible { background: rgba(31, 58, 104, .08); border-color: rgba(31, 58, 104, .45); }
+.pl-tags button[aria-pressed="true"] { background: rgba(31, 58, 104, .12); border-color: #1f3a68; }
+html[data-theme="dark"] .pl-tags button { color: #a9c2f5; border-color: rgba(169, 194, 245, .28); }
+html[data-theme="dark"] .pl-tags button:hover, html[data-theme="dark"] .pl-tags button:focus-visible { background: rgba(169, 194, 245, .1); border-color: rgba(169, 194, 245, .55); }
+html[data-theme="dark"] .pl-tags button[aria-pressed="true"] { background: rgba(169, 194, 245, .18); border-color: #a9c2f5; }
+.pl-res { gap: 8px; }
+.pl-hit { grid-template-columns: 44px 1fr 18px; gap: 14px; border: 1px solid oklch(0.55 0.12 var(--h) / .25); }
+.pl-hit:hover, .pl-hit:focus-visible { border-color: oklch(0.55 0.14 var(--h) / .6); }
+html[data-theme="dark"] .pl-hit { border-color: oklch(0.8 0.1 var(--h) / .25); }
 .pl-none { text-align: center; opacity: .7; }
 #pl-home.searching > #pl-cont, #pl-home.searching > .pl-act, #pl-home.searching > #pl-g, #pl-home.searching > #pl-cards { display: none !important; }
 body[data-tab="scales"] .pos.blue, body[data-tab="scales"] .pos.tone, body[data-tab="scales"] .pos.sel, body[data-tab="scales"] .pos.chordtone, body[data-tab="scales"] .pos.faint { pointer-events: all; cursor: pointer; }
@@ -3590,7 +3600,7 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.17.0 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.17.1 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -5524,6 +5534,7 @@ if (typeof module !== 'undefined') {
     var found = [];
     function paintSearch() {
       var q = $('pl-q').value.trim(), box = $('pl-res'), on = q.length > 1;
+      [].forEach.call($('pl-tags').children, function (t) { t.setAttribute('aria-pressed', String(fold(t.textContent) === fold(q))); });
       $('pl-home').classList.toggle('searching', on); box.hidden = !on; box.textContent = ''; found = on ? search(q) : [];
       if (!on) return;
       if (!found.length) { box.appendChild(h('p', 'pl-none', 'Nada com “' + q + '”. Tente “modos”, “blues”, “ouvido” ou “acordes”.')); return; }
@@ -5537,7 +5548,7 @@ if (typeof module !== 'undefined') {
     $('pl-q').addEventListener('input', paintSearch);
     $('pl-q').addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter' && found[0]) { e.preventDefault(); this.blur(); found[0].go(); } if (e.key === 'Escape') { this.value = ''; paintSearch(); } });
     ['Modos', 'Pentatônica', 'Improvisar', 'Acordes', 'Ouvido', 'Ritmo'].forEach(function (t) {
-      var b = h('button', '', t); b.type = 'button'; b.addEventListener('click', function () { $('pl-q').value = t; paintSearch(); }); $('pl-tags').appendChild(b);
+      var b = h('button', '', t); b.type = 'button'; b.addEventListener('click', function () { $('pl-q').value = fold($('pl-q').value) === fold(t) ? '' : t; paintSearch(); }); $('pl-tags').appendChild(b);
     });
     window.PlanBase = { btn: function (k, sh) { return baseBtn(sh ? k + ':' + sh : k); }, playing: function () { return baseKey; }, swap: function (k, sh) { var n = sh ? k + ':' + sh : k; if (baseKey && baseKey !== n) baseToggle(n); } };
     function renderHome() {

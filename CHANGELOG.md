@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.17.1 (24/12/2026)
+
+- Busca do Plano: filtros e resultados com contorno tom sobre tom, filtro ativo marcado e ícone separado do texto.
+
 ## 0.17.0 (24/12/2026)
 
 - Plano: busca central na página inicial, que leva à etapa, ao roteiro ou à ferramenta.
