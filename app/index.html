@@ -2290,6 +2290,16 @@ html[data-theme="dark"] .cm-st.err { color: oklch(0.78 0.12 25); }
 .cad-ctx { width: min(348px, calc(100vw - 16px)); max-height: min(76vh, 560px); overflow-y: auto; overscroll-behavior: contain; padding: 0 6px 6px; }
 .cad-ctx > * { flex: none; }
 .cx-x { position: absolute; top: 4px; right: 4px; width: 40px; height: 40px; border: 0; border-radius: 12px; background: none; color: inherit; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.cx-tabs { display: flex; gap: 6px; margin-top: 10px; overflow-x: auto; scrollbar-width: none; }
+.cx-tabs::-webkit-scrollbar, .cx-pags::-webkit-scrollbar { display: none; }
+.cx-tabs button { flex: none; min-height: 38px; padding: 0 14px; border: 0; border-radius: 999px; background: color-mix(in oklab, var(--ink) 7%, var(--surf)); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.cx-tabs button[aria-pressed="true"] { background: #1f3a68; color: #fff; font-weight: 600; }
+html[data-theme="dark"] .cx-tabs button[aria-pressed="true"] { background: #a9c2f5; color: #10213f; }
+.cx-pags { display: flex; align-items: flex-start; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.cx-pg { flex: 0 0 100%; min-width: 0; display: flex; flex-direction: column; scroll-snap-align: start; scroll-snap-stop: always; }
+.cx-pg .cx-h { margin: 0 -6px 4px; background: none; padding: 10px 16px 4px; }
+.cx-pg .cx-h small { margin: 0; font-size: 12.5px; }
+#cad-board .cs, #cad-board [data-add] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .cad-tb .tb-sug { display: inline-grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 10px; background: none; color: inherit; cursor: pointer; }
 .cad-tb .tb-sug svg { width: 19px; height: 19px; }
 @media (max-width: 560px) { .cad-ctx { left: 0 !important; top: auto !important; bottom: 0; width: 100vw; max-height: 72vh; border-radius: 20px 20px 0 0; z-index: 2000; padding-bottom: calc(12px + env(safe-area-inset-bottom)); } .cad-ctx .cx-i { min-height: 48px; } }
@@ -3604,7 +3614,7 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.18.5 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.18.6 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -9727,10 +9737,11 @@ if (typeof module !== 'undefined') {
   }
   function dragUp(e) {
     if (e.pointerId !== cdr.id) return;
-    var was = cdr.on, k = cdr.k, i = cdr.i;
+    var was = cdr.on, k = cdr.k, i = cdr.i, still = Math.hypot(e.clientX - cdr.x0, e.clientY - cdr.y0) < 10;
     dragClear();
     if (!was) return;
     cdr.just = true; setTimeout(function () { cdr.just = false; }, 60);
+    if (e.type === 'pointerup' && cdr.type !== 'mouse' && still) { var mx = e.clientX, my = e.clientY; S.cad.sel = i; cadRender(); cadUI(); setTimeout(function () { cadSugAt(i, mx, my, true); }, 90); return; }
     if (e.type === 'pointercancel' || k < 0) return;
     var kk = k > i ? k - 1 : k;
     cadSet(function () { var C = S.cad, c = C.chords.splice(i, 1)[0]; C.chords.splice(kk, 0, c); C.sel = kk; });
@@ -9803,10 +9814,13 @@ if (typeof module !== 'undefined') {
     }
     function sec(t, list, fn) {
       if (!list.length) return;
-      var h = document.createElement('div'); h.className = 'cx-h'; h.textContent = t;
+      var pg = document.createElement('div'); pg.className = 'cx-pg'; pags.appendChild(pg);
+      var tb = document.createElement('button'); tb.type = 'button'; tb.textContent = t; tb.setAttribute('aria-pressed', String(!tabs.children.length)); tabs.appendChild(tb);
+      tb.addEventListener('click', function () { pags.scrollTo({ left: pg.offsetLeft, behavior: 'smooth' }); });
+      var h = document.createElement('div'); h.className = 'cx-h';
       var d = t === 'Do próprio tom' ? CAD_SG_D['Diatônico'] : t === 'Trocar por' ? 'Entram no lugar de ' + cadSym(base) + '.' : CAD_SG_D[t];
       if (d) { var sm = document.createElement('small'); sm.textContent = d; h.appendChild(sm); }
-      m.appendChild(h);
+      pg.appendChild(h);
       list.forEach(function (n) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'cx-i'; b.setAttribute('role', 'menuitem');
         /* cor pela função harmônica; a descrição não repete o grau que já está no selo */
@@ -9814,13 +9828,23 @@ if (typeof module !== 'undefined') {
         if (head === rn || /^[b#]?[ivIV]+7?$/.test(head)) why = { T: 'tônica', S: 'subdominante', D: 'dominante', X: 'cor de fora do tom' }[f] + why.slice(head.length);
         b.style.setProperty('--fh', CAD_FH[f]);
         b.innerHTML = '<b>' + cadSym(n) + '</b><i>' + rn + '</i><em>' + why.charAt(0).toUpperCase() + why.slice(1) + '</em>';
-        b.addEventListener('click', function () { ctxClose(); fn(n); }); m.appendChild(b);
+        b.addEventListener('click', function () { ctxClose(); fn(n); }); pg.appendChild(b);
         ['pointerenter', 'focus'].forEach(function (ev) { b.addEventListener(ev, function () { prever(n, t === 'Trocar por'); }); });
       });
     }
+    var tabs = document.createElement('div'); tabs.className = 'cx-tabs'; top.appendChild(tabs);
+    var pags = document.createElement('div'); pags.className = 'cx-pags'; m.appendChild(pags);
     cadNextGroups(base).forEach(function (g) { sec(g.cap === 'Diatônico' ? 'Do próprio tom' : g.cap, g.items, function (n) { onPick.add(n); }); });
     if (onPick.rep) sec('Trocar por', cadSubs(base), function (n) { onPick.rep(n); });
     document.body.appendChild(m); CTX.el = m;
+    var cur = -1;
+    function pagina() {
+      var k = Math.round(pags.scrollLeft / (pags.clientWidth || 1)); if (k === cur || !pags.children[k]) return; cur = k;
+      [].forEach.call(tabs.children, function (b, j) { b.setAttribute('aria-pressed', String(j === k)); });
+      pags.style.height = pags.children[k].offsetHeight + 'px';
+      var on = tabs.children[k]; tabs.scrollLeft = on.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2;
+    }
+    pags.addEventListener('scroll', pagina, { passive: true }); pagina();
     var r = m.getBoundingClientRect();
     m.style.left = Math.max(8, Math.min(x, innerWidth - r.width - 8)) + 'px'; m.style.top = Math.max(8, Math.min(y, innerHeight - r.height - 8)) + 'px';
     var f = m.querySelector('.cx-i'); if (f) f.focus({ preventScroll: true });
@@ -9829,7 +9853,7 @@ if (typeof module !== 'undefined') {
   document.addEventListener('scroll', function (e) { if (CTX.el && e.target && e.target.nodeType === 1 && CTX.el.contains(e.target)) return; ctxClose(); }, true); window.addEventListener('resize', ctxClose);
   document.addEventListener('keydown', function (e) {
     if (!CTX.el) return;
-    var its = [].slice.call(CTX.el.querySelectorAll('.cx-i')), k = its.indexOf(document.activeElement);
+    var pg = CTX.el.querySelector('.cx-pags'), at = pg && pg.children[Math.round(pg.scrollLeft / (pg.clientWidth || 1))], its = [].slice.call((at || CTX.el).querySelectorAll('.cx-i')), k = its.indexOf(document.activeElement);
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); ctxClose(); }
     else if (e.key === 'ArrowDown') { e.preventDefault(); its[(k + 1) % its.length].focus(); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); its[(k - 1 + its.length) % its.length].focus(); }
@@ -9841,6 +9865,21 @@ if (typeof module !== 'undefined') {
     function rp(n) { cadSet(function () { C.chords[at].pc = n.pc; C.chords[at].q = n.q; }); cadPreview(C.chords[at]); }
     ctxOpen(x, y, i, base, onChord ? { add: ins, rep: rp } : { add: ins });
   }
+  /* segurar o "Novo acorde" no toque abre o mesmo menu; o toque curto continua adicionando */
+  (function () {
+    var bd = $('cad-board'), tm = 0, x0 = 0, y0 = 0, held = false, touch = false;
+    function off() { clearTimeout(tm); }
+    bd.addEventListener('pointerdown', function (e) {
+      touch = e.pointerType !== 'mouse'; held = false; off();
+      if (!touch || !e.target.closest('[data-add]')) return;
+      x0 = e.clientX; y0 = e.clientY;
+      tm = setTimeout(function () { held = true; try { if (navigator.vibrate) navigator.vibrate(12); } catch (er) { /* ok */ } cadSugAt(S.cad.chords.length - 1, x0, y0, false); }, 450);
+    });
+    bd.addEventListener('pointermove', function (e) { if (Math.hypot(e.clientX - x0, e.clientY - y0) > 8) off(); });
+    bd.addEventListener('pointerup', off); bd.addEventListener('pointercancel', off);
+    bd.addEventListener('click', function (e) { if (held && e.target.closest('[data-add]')) { held = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+    bd.addEventListener('contextmenu', function (e) { if (touch && e.target.closest('[data-add]')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  })();
   $('cad-board').addEventListener('contextmenu', function (e) {
     var C = S.cad, cs = e.target.closest('.cs'), ad = e.target.closest('[data-add]');
     if (!cs && !ad) return;

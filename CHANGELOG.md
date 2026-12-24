@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.18.6 (24/12/2026)
+
+- Cadências: segurar um acorde (sem arrastar) ou o Novo acorde abre o menu de sugestões; as seções viraram um carrossel.
+
 ## 0.18.5 (24/12/2026)
 
 - Celular: abas de sugestão rolam na gaveta de Cadências; um só botão de tocar/parar; telas que abrem ganharam X.
