@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.18.4 (24/12/2026)
+
+- Base: o botão mostra a nota do baixo.
+- Escalas: a barra de modos virou a linha Estudo (sem repetir o seletor de escala) e a coluna vazia no computador foi corrigida.
+
 ## 0.18.3 (24/12/2026)
 
 - Plano: negrito do filtro marcado mais leve (600).

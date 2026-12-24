@@ -492,23 +492,9 @@ html[data-theme="dark"] .pos.sel.isroot .dot { fill: oklch(0.56 0.28 var(--h)); 
 .pos.evitar { opacity: .45; }
 .pos.evitar .dot { stroke-dasharray: 3 3; }
 .pos { pointer-events: none; }
-.mbar { display: grid; gap: 10px; margin-bottom: 16px; }
-.mbar[hidden] { display: none; }
-.mbar-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.mbar-top b { font-weight: 500; }
-.mbar-row { display: flex; gap: 4px; flex-wrap: wrap; }
-.mbar-row button { flex: 1 1 82px; min-height: 40px; border: 0; border-radius: 10px; font: inherit; cursor: pointer; color: inherit; background: rgba(31, 58, 104, .08); }
-.mbar-row button[aria-pressed="true"] { background: #1f3a68; color: #fff; }
-html[data-theme="dark"] .mbar-row button { background: rgba(169, 194, 245, .12); }
-html[data-theme="dark"] .mbar-row button[aria-pressed="true"] { background: #a9c2f5; color: #10213f; }
-@media (max-width: 560px) { .mbar-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); } }
+.mbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; min-width: 0; }
+#mode-bar[hidden] { display: none; }
 body[data-tab="scales"]:has(#mode-bar:not([hidden])) #pl-bar .pl-base { display: none; }
-.mbar-fam { display: flex; gap: 2px; border-bottom: 1px solid rgba(31, 58, 104, .16); overflow-x: auto; scrollbar-width: none; }
-.mbar-fam button { flex: 0 0 auto; min-height: 40px; padding: 0 12px; border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; color: inherit; opacity: .65; cursor: pointer; }
-.mbar-fam button[aria-pressed="true"] { opacity: 1; color: #1f3a68; border-bottom-color: #1f3a68; font-weight: 500; }
-html[data-theme="dark"] .mbar-fam { border-bottom-color: rgba(169, 194, 245, .2); }
-html[data-theme="dark"] .mbar-fam button[aria-pressed="true"] { color: #a9c2f5; border-bottom-color: #a9c2f5; }
-@media (max-width: 560px) { .mbar-fam button { flex: 1 0 auto; padding: 0 6px; font-size: .9rem; } }
 .mbar-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .9rem; }
 .mbar-key span { display: inline-flex; align-items: center; gap: 7px; }
 .mbar-key i { width: 11px; height: 11px; border-radius: 50%; border: 3px solid oklch(0.74 0.16 70); }
@@ -2597,6 +2583,9 @@ html[data-theme="dark"] .pl-note-a .pl-note-del { color: oklch(0.75 0.15 25); bo
 button.pl-base::before { content: ''; display: inline-block; margin-right: 8px; border-left: 8px solid currentColor; border-block: 5px solid transparent; }
 button.pl-base.on::before { width: 9px; height: 10px; border: 0; background: currentColor; border-radius: 2px; }
 button.pl-base.on { background: #1f3a68; border-color: #1f3a68; color: #fff; }
+button.pl-base .bn { display: inline-block; margin-left: 10px; padding: 1px 9px; min-width: 1.6em; border-radius: 999px; background: #fbe5b6; color: #6b4300; font-weight: 600; font-size: .92em; }
+html[data-theme="dark"] button.pl-base .bn { background: rgba(240, 180, 70, .2); color: #ffd583; }
+html[data-theme="dark"] button.pl-base.on .bn { background: #fbe5b6; color: #6b4300; }
 @media (max-width: 560px) { #pl-bar:has(.pl-base) { flex-wrap: wrap; row-gap: 10px; } #pl-bar:has(.pl-base) .plt { flex: 1 0 100%; } #pl-bar:has(.pl-base) .pla { width: 100%; } #pl-bar:has(.pl-base) .pla .pl-base { flex: 1; justify-content: center; } }
 .pl-step .meta { font-size: 12.5px; color: var(--muted); white-space: nowrap; padding: 5px 11px 5px 9px; border-radius: 999px; background: color-mix(in oklab, oklch(.62 .15 var(--h)) 9%, transparent); }
 .pl-step.cur .meta { color: oklch(.45 .14 var(--h)); background: color-mix(in oklab, oklch(.62 .15 var(--h)) 14%, transparent); }
@@ -3475,7 +3464,6 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
   </section>
 
   <section class="controls" id="panel-scales" role="tabpanel" aria-labelledby="tab-scales" hidden>
-    <div id="mode-bar" class="mbar" hidden></div>
     <div class="row wide" id="row-bt"><button type="button" class="lbl bt-tg" id="bt-tg" aria-expanded="false" aria-controls="bt" data-tip="Mostrar ou ocultar as faixas para tocar junto"><span>Tocar junto</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg><i class="bt-dot" aria-hidden="true"></i></button>
       <div class="bt" id="bt">
         <div class="bt-main">
@@ -3493,6 +3481,7 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
     </div>
     <div class="row"><span class="lbl" id="l-sroot">Tônica</span><div class="seg ink" role="group" aria-labelledby="l-sroot" id="g-sroot"></div></div>
     <div class="row wide"><span class="lbl" id="l-scale">Escala</span><div class="grps ink" role="group" aria-labelledby="l-scale" id="g-scale"></div></div>
+    <div class="row" id="mode-bar" hidden></div>
     <div class="row" id="row-stack"><span class="lbl" id="l-stack">Acordes</span><div class="seg" role="group" aria-labelledby="l-stack" id="g-stack"></div></div>
     <div class="row" id="row-sview"><span class="lbl" id="l-sview">Exibir</span><div class="seg" role="group" aria-labelledby="l-sview" id="g-sview"></div></div>
     <div class="row" id="row-sfing"><span class="lbl" id="l-sfing">Digitação</span><div class="seg" role="group" aria-labelledby="l-sfing" id="g-sfing"></div></div>
@@ -3615,7 +3604,7 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.18.3 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.18.4 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -5872,6 +5861,8 @@ if (typeof module !== 'undefined') {
     function baseBtn(key) {
       var b = h('button', 'b pl-base'); b.type = 'button'; b.dataset.base = key; var on = baseKey === key;
       b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.appendChild(h('span', 'bl', baseLabel(on)));
+      /* a nota que o baixo está tocando */
+      var kk = key.split(':'), nt = ptName(ROOT_BY_PC[(BASES[kk[0]].bass + (+kk[1] || 0)) % 12].sym), tag = h('span', 'bn', nt); tag.title = 'Nota do baixo: ' + nt; b.appendChild(tag);
       b.title = key.indexOf(':') < 0 ? BASES[key].txt : 'Dois acordes em loop com a tônica no baixo.'; b.addEventListener('click', function () { baseToggle(key); });
       return b;
     }
@@ -6790,23 +6781,9 @@ if (typeof module !== 'undefined') {
     var named = function (semi) { var n = notes.filter(function (x) { return x.semis === semi; })[0]; return n ? ptName(n.name) : ''; };
     box.textContent = '';
     var mk = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
-    var fams = mk('div', 'mbar-fam'); fams.setAttribute('role', 'group'); fams.setAttribute('aria-label', 'Família de escalas');
-    MODE_FAM.forEach(function (f) {
-      var b = mk('button', '', f.n); b.type = 'button'; b.setAttribute('aria-pressed', String(f === fam));
-      b.addEventListener('click', function () { if (f === fam) return; modePick(f.n === 'Maior' ? 'maj' : f.ids[0]); var on = box.querySelector('.mbar-fam [aria-pressed="true"]'); if (on) on.focus({ preventScroll: true }); });
-      fams.appendChild(b);
-    });
-    box.appendChild(fams);
-    var top = mk('div', 'mbar-top'); top.appendChild(mk('b', '', fam.ttl));
-    if (window.PlanBase) { PlanBase.swap(m.b, sh); top.appendChild(PlanBase.btn(m.b, sh)); }
-    box.appendChild(top);
-    var row = mk('div', 'mbar-row'); row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Modos a partir de ' + ptName(root));
-    fam.ids.forEach(function (id) {
-      var b = mk('button', '', MODE_INFO[id].n); b.type = 'button'; b.setAttribute('aria-pressed', String(id === sc.id));
-      b.addEventListener('click', function () { if (id === S.s.id) return; modePick(id); var on = box.querySelector('.mbar-row [aria-pressed="true"]'); if (on) on.focus({ preventScroll: true }); });
-      row.appendChild(b);
-    });
-    box.appendChild(row);
+    box.appendChild(mk('span', 'lbl', 'Estudo'));
+    var body = mk('div', 'mbar');
+    if (window.PlanBase) { PlanBase.swap(m.b, sh); body.appendChild(PlanBase.btn(m.b, sh)); }
     var key = mk('div', 'mbar-key');
     if (m.c != null) { var k1 = mk('span'); k1.appendChild(mk('i', 'k-car')); k1.appendChild(document.createTextNode('Nota que dá a cor: ' + named(m.c))); key.appendChild(k1); }
     if (m.a != null) { var k2 = mk('span'); k2.appendChild(mk('i', 'k-ev')); k2.appendChild(document.createTextNode('Passe sem parar: ' + named(m.a))); key.appendChild(k2); }
@@ -6817,7 +6794,7 @@ if (typeof module !== 'undefined') {
     }
     var msg = modePrev && modePrev.root === rootPc && fam.ids.indexOf(modePrev.id) >= 0 && fam.n !== 'Pentatônicas' ? modePrev.msg : '';
     if (msg) key.appendChild(mk('span', 'mbar-dif', msg));
-    box.appendChild(key);
+    body.appendChild(key); box.appendChild(body);
     modePrev = { id: sc.id, root: rootPc, msg: msg };
   }
   function renderApply(sc, rootPc) {
