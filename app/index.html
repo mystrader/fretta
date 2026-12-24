@@ -3636,7 +3636,7 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.22.1 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.22.2 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -5573,7 +5573,14 @@ if (typeof module !== 'undefined') {
       [].forEach.call($('pl-tags').children, function (t) { t.setAttribute('aria-pressed', String(fold(t.textContent) === fold(q))); });
       $('pl-home').classList.toggle('searching', on); box.hidden = !on; box.textContent = ''; found = on ? search(q) : [];
       if (!on) return;
-      if (!found.length) { box.appendChild(h('p', 'pl-none', 'Nada com “' + q + '”. Tente “modos”, “blues”, “ouvido” ou “acordes”.')); return; }
+      if (!found.length) {
+        var vz = h('div', 'pl-vazio'), lupa = h('span', 'pl-vz-ic');
+        lupa.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4M7 9h4"/></svg>';
+        vz.appendChild(lupa); vz.appendChild(h('b', '', 'Nada encontrado para “' + q + '”')); vz.appendChild(h('p', '', 'Confira a escrita ou comece por um destes:'));
+        var sg = h('div', 'pl-vz-sg');
+        ['Modos', 'Blues', 'Ouvido', 'Acordes'].forEach(function (w) { var c = h('button', '', w); c.type = 'button'; c.addEventListener('click', function () { $('pl-q').value = w; paintSearch(); }); sg.appendChild(c); });
+        vz.appendChild(sg); box.appendChild(vz); return;
+      }
       found.forEach(function (r) {
         var b = h('button', 'pl-hit'); b.type = 'button'; b.style.setProperty('--h', r.hue);
         var i = r.svg ? h('span', 'pl-ic') : ico(r.ic, 20); if (r.svg) i.appendChild(r.svg.cloneNode(true));
@@ -14330,7 +14337,21 @@ Promise.all(an).then(function(){setTimeout(go,300)});setTimeout(go,6500)})();</s
 .nnav[hidden], .stage.stuck .nnav, body:not([data-tab="scales"]):not([data-tab="cs"]):not([data-tab="prog"]):not([data-tab="arp"]) .nnav { display: none; }
 #k-study:empty, #a-study:empty { display: none; }
 /* resultados da busca do Plano em branco, para destacar do fundo */
-.pl-sbox input#pl-q, .pl-tags > * { background: var(--surf); }
+.pl-sbox input#pl-q { background: var(--surf); }
+.pl-tags > *:not([aria-pressed="true"]), .pl-vz-sg button { background: #fcfbfb; }
+html[data-theme="dark"] .pl-tags > *:not([aria-pressed="true"]), html[data-theme="dark"] .pl-vz-sg button { background: var(--surf); }
+.pl-sbox > svg { color: #1f3a68; stroke: #1f3a68; opacity: 1; }
+html[data-theme="dark"] .pl-sbox > svg { color: #8fb0ea; stroke: #8fb0ea; }
+.pl-vazio { display: grid; justify-items: center; gap: 6px; text-align: center; padding: 28px 20px 24px; border-radius: 18px; background: var(--surf); box-shadow: 0 10px 24px -16px rgba(30,45,80,.35); }
+.pl-vz-ic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; margin-bottom: 8px; background: rgba(31,58,104,.09); color: #1f3a68; }
+.pl-vz-ic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.pl-vazio b { font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
+.pl-vazio p { margin: 0; font-size: 14px; color: var(--muted); }
+.pl-vz-sg { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
+.pl-vz-sg button { min-height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(31,58,104,.22); color: inherit; font: inherit; font-size: 14px; cursor: pointer; }
+.pl-vz-sg button:hover, .pl-vz-sg button:focus-visible { border-color: #1f3a68; }
+html[data-theme="dark"] .pl-vz-ic { background: rgba(143,176,234,.14); color: #8fb0ea; }
+html[data-theme="dark"] .pl-vz-sg button { border-color: rgba(143,176,234,.3); }
 .pl-res .pl-hit { background: var(--surf); box-shadow: 0 10px 24px -16px rgba(30,45,80,.35); }
 .pl-res .pl-hit:hover, .pl-res .pl-hit:focus-visible { background: color-mix(in oklab, oklch(0.62 0.13 var(--h)) 9%, var(--surf)); }
 .kst-b { display: flex; flex-wrap: wrap; gap: 8px; }
