@@ -2300,12 +2300,11 @@ html[data-theme="dark"] .cx-tabs button[aria-pressed="true"] { background: #a9c2
 .cx-pg .cx-h { margin: 0 -6px 4px; background: none; padding: 10px 16px 4px; }
 .cx-pg .cx-h small { margin: 0; font-size: 12.5px; }
 #cad-board .cs, #cad-board [data-add] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
-.cx-fit { display: block; margin-top: 1px; font-size: 12px; }
+.cx-fit { display: block; }
 .cx-fit.ok { color: #1f7a45; font-weight: 600; }
 .cx-fit.ok::before { content: "✓ "; }
-.cx-fit.no { color: #8a5300; }
+.cx-fit.no { color: var(--muted); }
 html[data-theme="dark"] .cx-fit.ok { color: #7fd6a2; }
-html[data-theme="dark"] .cx-fit.no { color: #e8b86a; }
 .cx-tabs button.tem::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 7px; border-radius: 50%; background: #2fa35f; vertical-align: 1px; }
 .cx-fila s.ok { height: 2.5px; background: #2fa35f; }
 .cx-fila s.ok::after { border-color: #2fa35f; }
@@ -3625,7 +3624,7 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.18.7 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.18.8 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -8824,7 +8823,10 @@ if (typeof module !== 'undefined') {
     var d = ((c.pc - S.cad.key) % 12 + 12) % 12, kind = cadKind(c.q), list = CAD_NEXT[d + ':' + kind], seen = {}, out = [];
     var rel = !!list;
     if (!list) list = [[5, kind === 'min' ? 'm7' : '7', 'quinta abaixo'], [0, 'maj7', 'volta à tônica']];
+    var menor = cadMode() === 'min';
     list.forEach(function (r, i) {
+      /* no tom menor a tônica é menor: nada de I7M nas sugestões */
+      if (menor && r[1] === 'maj7' && ((rel && r[0] === 0) || (!rel && i === 1))) r = [r[0], 'm7', r[2]];
       var root = !rel && i === 1 ? S.cad.key : rel ? (S.cad.key + r[0]) % 12 : (c.pc + 5) % 12, k = root + r[1];
       if (seen[k]) return; seen[k] = 1; out.push({ pc: root, q: r[1], why: r[2] });
     });
@@ -8842,22 +8844,30 @@ if (typeof module !== 'undefined') {
   function cadResolve(c) {
     if (c.res) return c.res;
     var k = cadKind(c.q), tp, tq = null;
-    if (k === 'dom') tp = (c.pc + 5) % 12;
+    if (k === 'dom' && /tr[ií]tono/.test(c.why || '')) tp = (c.pc + 11) % 12;
+    else if (k === 'dom') tp = (c.pc + 5) % 12;
     else if (k === 'hdim' && QUALITY_BY_ID[c.q].iv.indexOf(10) >= 0) { tp = (c.pc + 5) % 12; tq = '7'; }
     else if (c.q === 'dim7' || c.q === 'dim') tp = (c.pc + 1) % 12;
     else return null;
     var tbl = cadMode() === 'min' ? CAD_DEG_MIN : CAD_DEG_MAJ;
     return { pc: tp, q: tq || tbl[((tp - S.cad.key) % 12 + 12) % 12] || 'maj7' };
   }
-  function cadWhy(n) { var r = /resolve/.test(n.why) ? null : cadResolve(n); return n.why + (r ? ', resolve em ' + cadSym(r) : ''); }
+  function cadWhy(n) { var r = /resolve/.test(n.why) || n.rn === 'IV7' ? null : cadResolve(n); return n.why + (r ? ', resolve em ' + cadSym(r) : ''); }
   /* o acorde que entra combina com o que vem DEPOIS dele? null quando não há o que julgar */
   function cadFit(n, nx) {
     if (!nx || n.rn === 'IV7') return null;
     var r = cadResolve(n); if (!r) return null;
-    var d = ((nx.pc - r.pc) % 12 + 12) % 12;
-    if (d === 0) return { ok: true, txt: 'Resolve no ' + cadSym(nx) + ' que vem depois' };
-    if (d === 9 && cadKind(nx.q) === 'min' && cadKind(n.q) === 'dom' && cadKind(r.q) !== 'min') return { ok: true, txt: 'Resolução deceptiva no ' + cadSym(nx) };
-    return { ok: false, txt: 'Pede ' + cadSym(r) + ', mas depois vem ' + cadSym(nx) };
+    var d = ((nx.pc - r.pc) % 12 + 12) % 12, k = cadKind(n.q), rm = cadKind(r.q) === 'min', nk = cadKind(nx.q);
+    if (k === 'dom' && nk !== 'hdim' && (n.pc - nx.pc + 12) % 12 === 1) return { ok: true, txt: 'Desce meio tom até o ' + cadSym(nx) };
+    if (d === 0 && (k !== 'hdim' || nk === 'dom')) return { ok: true, txt: 'Puxa para o ' + cadSym(nx) };
+    if (k === 'dom' && ((d === 9 && nk === 'min' && !rm) || (d === 8 && nk === 'maj' && rm))) return { ok: true, txt: 'Engana: cai no ' + cadSym(nx) };
+    return { ok: false, txt: 'Pede ' + cadSym(r) + ' depois' };
+  }
+  /* todas as notas do acorde estão no tom? no menor, o V e o diminuto da sensível também contam */
+  function cadInKey(n) {
+    var sc = cadMode() === 'min' ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11], d = ((n.pc - S.cad.key) % 12 + 12) % 12;
+    if (cadMode() === 'min' && (d === 7 || d === 11)) sc = sc.concat(11);
+    return QUALITY_BY_ID[n.q].iv.every(function (x) { return sc.indexOf((d + x) % 12) >= 0; });
   }
   function cadNextGroups(c) {
     var K = S.cad.key, mode = cadMode(), seen = {}, groups = [];
@@ -8870,21 +8880,24 @@ if (typeof module !== 'undefined') {
       });
       if (out.length) groups.push({ cap: cap, items: out });
     }
-    add('Diatônico', cadNextList(c));
+    var nl = cadNextList(c);
+    add('Diatônico', nl.filter(cadInKey));
+    add('Fora do tom', nl.filter(function (n) { return !cadInKey(n); }));
     add('Dominantes secundários', mode === 'min'
       ? [it(2, '7', 'dominante do V', 'V7/V'), it(0, '7', 'dominante do iv', 'V7/iv'), it(10, '7', 'dominante do bIII', 'V7/bIII'), it(3, '7', 'dominante do bVI', 'V7/bVI')]
       : [it(2, '7', 'dominante do V', 'V7/V'), it(9, '7', 'dominante do ii', 'V7/ii'), it(4, '7', 'dominante do vi', 'V7/vi'), it(0, '7', 'dominante do IV', 'V7/IV')]);
     add('Menor harmônica', mode === 'min'
       ? [it(11, 'dim7', 'sensível', 'vii°7'), it(7, '7b9', 'dominante com 9ª menor', 'V7(b9)'), it(0, 'mMaj7', 'tônica com 7ª maior', 'i(7M)')]
       : [it(7, '7b9', 'dominante com 9ª menor', 'V7(b9)'), it(11, 'dim7', 'sensível', 'vii°7')]);
-    add('Menor melódica', [it(5, '7', 'IV7 da melódica', 'IV7'), it(9, 'm7b5', 'vi meio-diminuto', 'viø'), it(0, 'mMaj7', 'tônica com 7ª maior', 'i(7M)')]);
+    add('Menor melódica', [it(5, '7', 'cor de blues e jazz', 'IV7'), it(9, 'm7b5', 'cor suave de jazz', 'viø'), it(0, 'mMaj7', 'tônica com 7ª maior', 'i(7M)')]);
     add('Empréstimo modal', mode === 'min'
       ? [it(1, 'maj7', 'napolitano', 'bII', 7, '7'), it(0, 'maj7', 'terça de Picardy, fecha em maior', 'I'), it(5, 'maj7', 'IV maior (dórico)', 'IV'), it(10, '7', 'bVII dominante', 'bVII7')]
-      : [it(5, 'm7', 'iv do modo paralelo menor', 'iv'), it(10, '7', 'porta dos fundos, resolve na tônica', 'bVII7', 0, 'maj7'), it(8, 'maj7', 'bVI do modo paralelo', 'bVI'), it(3, 'maj7', 'bIII do modo paralelo', 'bIII'), it(2, 'm7b5', 'iiø do modo paralelo', 'iiø'), it(1, 'maj7', 'napolitano', 'bII', 7, '7')]);
+      : [it(5, 'm7', 'vem do tom menor', 'iv'), it(10, '7', 'porta dos fundos, resolve na tônica', 'bVII7', 0, 'maj7'), it(8, 'maj7', 'vem do tom menor', 'bVI'), it(3, 'maj7', 'vem do tom menor', 'bIII'), it(2, 'm7b5', 'vem do tom menor', 'iiø'), it(1, 'maj7', 'napolitano', 'bII', 7, '7')]);
     return groups;
   }
   var cadSugTab = 'Diatônico'; try { cadSugTab = localStorage.getItem('fretta_cadsugtab') || cadSugTab; } catch (e) { /* ok */ }
-  var CAD_SG_D = { 'Diatônico': 'Acordes que já fazem parte do tom.', 'Dominantes secundários': 'Dominantes que puxam para outro grau do tom, como o V do V.', 'Menor harmônica': 'Acordes que vêm da escala menor harmônica.', 'Menor melódica': 'Acordes que vêm da escala menor melódica.', 'Empréstimo modal': 'Acordes emprestados do modo paralelo, como o iv numa música maior.' };
+  var CAD_SG_D = { 'Diatônico': 'Usam só notas do tom.', 'Fora do tom': 'Saem do tom, mas funcionam aqui.', 'Dominantes secundários': 'Criam tensão e puxam para um acorde do tom.', 'Menor harmônica': 'A tensão da escala menor harmônica.', 'Menor melódica': 'Cores da menor melódica, comuns no jazz.', 'Empréstimo modal': 'Vêm do mesmo tom no outro modo (maior ou menor).' };
+  var CAD_SG_N = { 'Dominantes secundários': 'Dominantes', 'Empréstimo modal': 'Empréstimos' };
   function cadSugUI() {
     var C = S.cad, cur = C.chords[C.sel], box = $('cad-sug'); if (!cur) { box.hidden = true; return; }
     var rc = cadResolve(cur);
@@ -8908,7 +8921,7 @@ if (typeof module !== 'undefined') {
     gs.forEach(function (g) {
       var t = document.createElement('button'); t.type = 'button'; t.className = 'sg-tab'; t.setAttribute('role', 'tab');
       t.setAttribute('aria-selected', String(g === cur2)); t.title = CAD_SG_D[g.cap] || '';
-      t.innerHTML = g.cap + '<i>' + g.items.length + '</i>';
+      t.innerHTML = (CAD_SG_N[g.cap] || g.cap) + '<i>' + g.items.length + '</i>';
       t.addEventListener('click', function () { cadSugTab = g.cap; try { localStorage.setItem('fretta_cadsugtab', g.cap); } catch (e) { /* ok */ } cadSugUI(); });
       tabs.appendChild(t);
     });
@@ -9802,8 +9815,8 @@ if (typeof module !== 'undefined') {
     var k = cadKind(c.q), out = [];
     function add(pc, q, why) { pc = (pc % 12 + 12) % 12; if (pc === c.pc && q === c.q) return; out.push({ pc: pc, q: q, why: why }); }
     if (k === 'dom') { add(c.pc + 6, '7', 'substituto de trítono'); add(c.pc + 7, 'm7', 'preparação ii-V'); add(c.pc, '7b9', 'com tensão'); add(c.pc, '13', 'com cor'); }
-    else if (k === 'min') { add(c.pc + 3, 'maj7', 'relativa maior'); add(c.pc, 'm9', 'com 9ª'); add(c.pc + 5, '7', 'dominante do IV'); }
-    else if (k === 'hdim') { add(c.pc + 3, 'm7', 'relativa menor'); add(c.pc, 'dim7', 'diminuto'); }
+    else if (k === 'min') { add(c.pc + 3, 'maj7', 'relativa maior'); add(c.pc, 'm9', 'com 9ª'); }
+    else if (k === 'hdim') { add(c.pc + 3, 'm7', 'três notas em comum'); add(c.pc, 'dim7', 'diminuto'); }
     else { add(c.pc + 9, 'm7', 'relativa menor'); add(c.pc + 4, 'm7', 'mediante'); add(c.pc, '6', 'com sexta'); add(c.pc, 'maj9' in QUALITY_BY_ID ? 'maj9' : 'add9', 'com 9ª'); }
     return out.filter(function (n) { return QUALITY_BY_ID[n.q]; }).slice(0, 4);
   }
@@ -9837,7 +9850,7 @@ if (typeof module !== 'undefined') {
     function sec(t, list, fn) {
       if (!list.length) return;
       var pg = document.createElement('div'); pg.className = 'cx-pg'; pags.appendChild(pg);
-      var tb = document.createElement('button'); tb.type = 'button'; tb.textContent = t; tb.setAttribute('aria-pressed', String(!tabs.children.length)); tabs.appendChild(tb);
+      var tb = document.createElement('button'); tb.type = 'button'; tb.textContent = CAD_SG_N[t] || t; tb.setAttribute('aria-pressed', String(!tabs.children.length)); tabs.appendChild(tb);
       tb.addEventListener('click', function () { pags.scrollTo({ left: pg.offsetLeft, behavior: 'smooth' }); });
       var h = document.createElement('div'); h.className = 'cx-h';
       var d = t === 'Do próprio tom' ? CAD_SG_D['Diatônico'] : t === 'Trocar por' ? 'Entram no lugar de ' + cadSym(base) + '.' : CAD_SG_D[t];
@@ -9849,10 +9862,10 @@ if (typeof module !== 'undefined') {
       list.forEach(function (n) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'cx-i'; b.setAttribute('role', 'menuitem');
         /* cor pela função harmônica; a descrição não repete o grau que já está no selo */
-        var rn = n.rn || cadRoman(n), f = /^V7\//.test(rn) ? 'D' : cadFunc(n), ft = cadFit(n, nx), why = ft ? n.why.replace(/,? ?resolve.*$/, '') : cadWhy(n), head = why.split(', ')[0];
+        var rn = n.rn || cadRoman(n), f = /^V7\//.test(rn) ? 'D' : cadFunc(n), ft = cadFit(n, nx), rs = n.rn === 'IV7' ? null : cadResolve(n), why = ft ? '' : rs ? 'Puxa para ' + cadSym(rs) : n.why, head = why.split(', ')[0];
         if (head === rn || /^[b#]?[ivIV]+7?$/.test(head)) why = { T: 'tônica', S: 'subdominante', D: 'dominante', X: 'cor de fora do tom' }[f] + why.slice(head.length);
         b.style.setProperty('--fh', CAD_FH[f]);
-        b.innerHTML = '<b>' + cadSym(n) + '</b><i>' + rn + '</i><em>' + (/^[b#]?(iv|v?i{1,3}|v)(?![a-zà-ú])/.test(why) ? why : why.charAt(0).toUpperCase() + why.slice(1)) + (ft ? '<span class="cx-fit ' + (ft.ok ? 'ok' : 'no') + '">' + ft.txt + '</span>' : '') + '</em>';
+        b.innerHTML = '<b>' + cadSym(n) + '</b><i>' + rn + '</i><em>' + (/^[b#]?[ivIV]+(?![a-zA-Z])/.test(why) ? why : why.charAt(0).toUpperCase() + why.slice(1)) + (ft ? '<span class="cx-fit ' + (ft.ok ? 'ok' : 'no') + '">' + ft.txt + '</span>' : '') + '</em>';
         b.addEventListener('click', function () { ctxClose(); fn(n); }); pg.appendChild(b);
         ['pointerenter', 'focus'].forEach(function (ev) { b.addEventListener(ev, function () { prever(n, t === 'Trocar por'); }); });
       });
@@ -9860,7 +9873,7 @@ if (typeof module !== 'undefined') {
     var tabs = document.createElement('div'); tabs.className = 'cx-tabs'; top.appendChild(tabs);
     var pags = document.createElement('div'); pags.className = 'cx-pags'; m.appendChild(pags);
     cadNextGroups(base).forEach(function (g) { sec(g.cap === 'Diatônico' ? 'Do próprio tom' : g.cap, g.items, function (n) { onPick.add(n); }); });
-    if (onPick.rep) sec('Trocar por', cadSubs(base), function (n) { onPick.rep(n); });
+    if (onPick.rep) sec('Trocar por', cadSubs(base).map(function (n) { if (!cadInKey(n)) n.why += ' (fora do tom)'; return n; }), function (n) { onPick.rep(n); });
     document.body.appendChild(m); CTX.el = m;
     var cur = -1;
     function pagina() {
