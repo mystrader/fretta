@@ -5,14 +5,15 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 ## Estado atual
 
 - App em um único arquivo: `app/index.html` (~1,2 MB, com CSS, JavaScript e a biblioteca SMPLR minificada na linha 3273).
-- Service worker: `app/sw.js`, com `VERSION` e a lista `SHELL` de arquivos em cache. Versão atual: `fretta-v187`.
-- Versão exibida: 0.29.0 (rodapé e `CHANGELOG.md`). Subir a versão a cada rodada de mudanças.
+- Service worker: `app/sw.js`, com `VERSION` e a lista `SHELL` de arquivos em cache. Versão atual: `fretta-v188`.
+- Versão exibida: 0.29.1 (rodapé e `CHANGELOG.md`). Subir a versão a cada rodada de mudanças.
 - Análise de escalas (0.25.0): `cmAna` em `app/index.html` é o motor único, usado pelo mapa (`cadMap`) e pelo `suggestScale`. Papéis em `cmRole`, tom do momento em `cmKeys`.
 - Digitações de acorde (0.25.0): tabela `VOICINGS`; pestanas em `barresOf`.
 - Grafia das notas (0.26.0): `chRoot` (acorde solto), `scRoot` (escala), `degRoot` (acorde no tom). Não usar `ROOT_BY_PC[...].sym` direto em texto de tela.
 - Toque e figuras na Bateria (0.28.0): `S.dr.cx` (acordes) e `S.dr.bx` (baixo) guardam pausa, corte ou figura; `drEvs` é o cálculo único usado pelo som, pelo MIDI e pela grade. Suingue em `S.dr.sw`, de 50 a 75.
 - Levadas (0.29.0): `DLV` guarda os ritmos por compasso, `drLvEvs` aplica sobre os acordes, `S.dr.lv` é a escolhida. Montagem próxima em `drVoices`, com `S.dr.vp`.
 - Reverb da guitarra (0.29.0): `gRvIn` e `gRvSet`, depois do amplificador; escolha em `Au.grv`, salva em `fretta.gtr`.
+- Baixo (0.29.1): tônica em `cadBassMidi`, de 28 a 39. Em estudo: trocar o banco MusyngKite (CC BY-SA) por gravações CC0 da Karoryfer.
 - Próximo na Bateria: viradas, partes A/B, repetição de trecho e compassos novos (rascunho de tela antes).
 - Guitarra (0.27.0): `gSampler`, `gAmpNode` e `gtrUI` em `app/index.html`; arquivos em `app/sounds/guitar/`. Arquivo de som novo pede nome novo, porque o cache de áudio não muda com a versão.
 - Centro da música em Cadências (0.26.0): `cadHome`; a escolha da pessoa fica em `S.cad.tn`.

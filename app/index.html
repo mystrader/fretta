@@ -3639,7 +3639,7 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.29.0 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.29.1 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -10153,7 +10153,8 @@ if (typeof module !== 'undefined') {
     });
   }
   /* linha de baixo: raiz no início de cada acorde e de cada compasso; "Raiz e quinta" põe a quinta no meio do compasso */
-  function cadBassMidi(c) { return 40 + (((c.pc - 40) % 12) + 12) % 12; }
+  /* região real do baixo: tônicas do Mi solto (28) ao Ré sustenido (39) */
+  function cadBassMidi(c) { return 28 + (((c.pc - 28) % 12) + 12) % 12; }
   function cadBassFifth(c) { var iv = QUALITY_BY_ID[c.q].iv; return iv.indexOf(7) >= 0 ? 7 : (iv.indexOf(6) >= 0 ? 6 : (iv.indexOf(8) >= 0 ? 8 : 7)); }
   function cadBassNote(m, t, vel, len) {
     vel *= cadHv;
@@ -11922,7 +11923,7 @@ if (typeof module !== 'undefined') {
     return ok.length ? ok[0] : opt[0];
   }
   function drBassNotes(k, v) {
-    var q = drChordAt(k).split(':'), pc = +q[0], iv = QUALITY_BY_ID[q[1]].iv, r = 40 + (((pc - 40) % 12) + 12) % 12, out = [];
+    var q = drChordAt(k).split(':'), pc = +q[0], iv = QUALITY_BY_ID[q[1]].iv, r = cadBassMidi({ pc: pc }), out = [];
     var t3 = drBass3(iv), f5 = iv.indexOf(7) >= 0 ? 7 : (iv.indexOf(6) >= 0 ? 6 : (iv.indexOf(8) >= 0 ? 8 : 7)), s7 = drBass7(pc, q[1], iv);
     DBS.forEach(function (c) { if (v.indexOf(c) < 0) return; out.push(c === 'R' ? r : c === '3' ? r + t3 : c === '5' ? r + f5 : c === '7' ? r + s7 : r + 12); });
     return out;

@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.29.1 (24/12/2026)
+
+- Baixo na oitava certa, na Bateria e em Cadências: a tônica vai do Mi solto do baixo ao Ré sustenido. Antes tocava uma oitava acima. O .mid exportado acompanha.
+
 ## 0.29.0 (24/12/2026)
 
 - Bateria: levadas de acordes por compasso (Pop e balada, Bossa nova, Reggae, Funk, Charleston, Shuffle, Valsa e outras). Marque só as trocas de acorde; a levada faz o ritmo e aparece desenhada na grade.
