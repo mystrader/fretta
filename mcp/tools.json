@@ -325,14 +325,12 @@
         "bassTimbre": {
           "type": "string",
           "enum": [
-            "elétrico",
-            "palheta",
-            "contrabaixo",
-            "fretless",
-            "slap",
-            "pizzicato"
+            "redondo",
+            "firme",
+            "rasgado",
+            "acústico"
           ],
-          "description": "eletrico (dedos), palheta, contrabaixo, fretless ou slap"
+          "description": "redondo (grave e macio), firme (mais corpo), rasgado (brilhante) ou acústico (contrabaixo)"
         },
         "humanize": {
           "type": "string",

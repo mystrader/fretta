@@ -2,6 +2,15 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.30.0 (24/12/2026)
+
+- Baixo com gravações reais: Redondo (padrão), Firme, Rasgado e Acústico, com toque leve e forte e gravações alternadas. A nota nova apaga a anterior.
+- Órgão, Cordas (antes Pad de cordas) e Flauta agora são gravações, que sustentam enquanto a nota durar.
+- Saíram a guitarra Sintetizada e os seis timbres antigos do baixo. Padrões salvos passam para o timbre equivalente. O som gerado pelo app fica só como reserva enquanto uma gravação não baixa.
+- Cadências: escolha do timbre do baixo, igual à da Bateria.
+- Telas de som mais simples: timbre à vista, amplificador e reverb recolhidos numa linha. Na Bateria, a janela Acordes tem as abas Levada e Som.
+- As amostras de som esperam a gravação baixar antes de tocar.
+
 ## 0.29.1 (24/12/2026)
 
 - Baixo na oitava certa, na Bateria e em Cadências: a tônica vai do Mi solto do baixo ao Ré sustenido. Antes tocava uma oitava acima. O .mid exportado acompanha.
