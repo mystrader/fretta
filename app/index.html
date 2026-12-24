@@ -1670,7 +1670,7 @@ html { color-scheme: light; scrollbar-width: thin; scrollbar-color: rgba(var(--o
   #panel-scales.cols > .modes { grid-column: 1 / -1; }
   #panel-chords.cols > .row { grid-column: 1 / -1; }
   #panel-prog.cols > .field, #panel-scales.cols > .field, #panel-cs.cols > .field, #panel-arp.cols > .field { grid-column: 2; grid-row: 3 / 14; border-top: 0; padding: 8px 0 0 40px; border-left: 1px solid rgba(var(--ov), .07); align-self: stretch; }
-  #panel-scales.cols > .field { grid-row: 4 / 14; }
+  #panel-scales.cols > .field, #panel-cs.cols > .field { grid-row: 4 / 14; }
   #panel-prog.cols, #panel-scales.cols, #panel-cs.cols, #panel-arp.cols { grid-template-rows: repeat(12, auto) 1fr; }
   #panel-prog .pcards { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
 }
@@ -3559,7 +3559,7 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
   </section>
 
   <section class="controls" id="panel-cs" role="tabpanel" aria-labelledby="tab-cs" hidden>
-    <div class="row" id="k-study"></div>
+    <div class="row wide" id="k-study"></div>
     <div class="row"><span class="lbl" id="l-kroot">Tônica</span><div class="seg ink" role="group" aria-labelledby="l-kroot" id="g-kroot"></div></div>
     <div class="row"><span class="lbl" id="l-kq">Acorde</span><div class="grps" role="group" aria-labelledby="l-kq" id="g-kq"></div></div>
     <div class="row"><span class="lbl" id="l-ks">Escala</span><div class="seg ink" role="group" aria-labelledby="l-ks" id="g-ks"></div></div>
@@ -3634,7 +3634,7 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.21.1 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.21.2 · 24/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -14289,6 +14289,12 @@ Promise.all(an).then(function(){setTimeout(go,300)});setTimeout(go,6500)})();</s
 .nnav svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .nnav[hidden], .stage.stuck .nnav, body:not([data-tab="scales"]):not([data-tab="cs"]) .nnav { display: none; }
 #k-study:empty { display: none; }
+/* a legenda já está logo abaixo do braço: não repetir no fim da página */
+body[data-tab="cs"] .legend { display: none; }
+/* play é sempre verde */
+#c-play.chplay { background: #1f7a45; border-color: #1f7a45; color: #fff; }
+#c-play.chplay svg { fill: currentColor; }
+.pbar .pplay, .pchips .pplay { background: #1f7a45; box-shadow: 0 3px 10px rgba(31,122,69,.35); }
 .kst { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 .kst-p { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0 0 0 18px; font-size: 14px; }
 .kst .mbar-key { flex-basis: 100%; margin: 0; font-size: 13.5px; color: var(--muted); }
