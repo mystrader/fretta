@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.21.3 (24/12/2026)
+
+- Braço fixo no topo e dock levemente translúcidos, sem atrapalhar a leitura.
+- Progressões: setas no braço para passar os acordes.
+
 ## 0.21.2 (24/12/2026)
 
 - Acorde × escala: corrigido o vazio na coluna esquerda; legenda duplicada removida; play de tocar acorde e de Progressões em verde.
