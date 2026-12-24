@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.22.3 (24/12/2026)
+
+- Removido o selo "atualizado" da aba Acorde × escala: a aba Treino deixa de ser cortada na barra.
+
 ## 0.22.2 (24/12/2026)
 
 - Plano: novo estado de busca sem resultado, com sugestões clicáveis; lupa azul; filtros com fundo claro.
