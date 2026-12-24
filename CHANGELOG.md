@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.18.0 (24/12/2026)
+
+- Base dos modos com instrumentos gravados (piano de cauda e contrabaixo acústico), com pequenas variações.
+- Escalas: seletor com quatro famílias (maior, menor harmônica, menor melódica e pentatônicas), com nota característica e base.
+- Cadências: botão de sugestões na barra do acorde; no celular o menu abre pelo rodapé.
+
 ## 0.17.1 (24/12/2026)
 
 - Busca do Plano: filtros e resultados com contorno tom sobre tom, filtro ativo marcado e ícone separado do texto.
