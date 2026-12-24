@@ -1134,5 +1134,25 @@ addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
   addEventListener('pageshow', function (e) { if (e.persisted) links.forEach(function (a) { a.removeAttribute('aria-busy'); var tx = a.firstChild; if (tx && tx.nodeType === 3) tx.nodeValue = 'Abrir o Fretta'; }); });
 })();
 </script>
+<style id="vidro">
+/* fundo: a foto do violão desfocada, fixa; as janelas em vidro (intensidade média) */
+:root{--vidro:rgba(255,255,255,.52);--vidro-b:1px solid rgba(255,255,255,.68);--vidro-s:0 24px 60px rgba(53,58,86,.14),inset 0 1px 0 rgba(255,255,255,.85);--vidro-f:blur(18px) saturate(145%)}
+body{background:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(250,249,252,.7),rgba(248,248,253,.7)),#8a6a4c url(assets/background/fundo_blur.webp) center/cover no-repeat}
+/* as fotos dos cartões têm fundo branco: multiplicar deixa o vidro aparecer */
+.sound .c img{mix-blend-mode:multiply}
+.top,.micro,.synth{background:transparent}
+.top .bg{-webkit-mask-image:linear-gradient(#000 62%,#0000);mask-image:linear-gradient(#000 62%,#0000)}
+.facts>div,.facts>div:hover,.synth .box,.micro li,.sound .c,.tool,.nota .stage,.rail,.topnav{background:var(--vidro)!important;border:var(--vidro-b);box-shadow:var(--vidro-s);-webkit-backdrop-filter:var(--vidro-f);backdrop-filter:var(--vidro-f)}
+.facts>div:hover{background:rgba(255,255,255,.68)!important}
+.synth .box{border-radius:36px}
+.topnav{border-width:0 0 1px}
+.synth p,.synth li,.facts span:not(.n),.feat p,.nota p{color:#454a53}
+/* rodapé: a foto entra por degradê, sem a faixa branca */
+.close{background:none}
+.close::after{content:"";position:absolute;inset:0;z-index:-2;background:#1B120B url(assets/background/footer.webp) center -120px/100% auto no-repeat;-webkit-mask-image:linear-gradient(#0000 6%,#000 36%);mask-image:linear-gradient(#0000 6%,#000 36%)}
+.close::before{background:linear-gradient(#0000 62%,#1B120B 100%)}
+@media (max-width:860px){.close::after{background-size:auto 100%;background-position:60% 0}}
+</style>
 </body>
 </html>
