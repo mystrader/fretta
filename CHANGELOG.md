@@ -2,6 +2,14 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.56.0 (25/12/2026)
+- **Pads de bateria do teclado MIDI** (MPK mini e afins): no modo Mapear, clique no nome de uma peça e bata no pad. Sem atribuir nada, o canal 10 já segue o mapa General MIDI.
+- **Gravar pads**: botão vermelho ao lado do Tocar. Com ele ligado a música começa, e cada batida vai para a casa mais próxima da grade (forte vira acento, leve vira fantasma). Desfazer volta a gravação inteira.
+- **16 sons prontos no Synth**, em quatro famílias: Solo, Baixo, Teclas e Pads. Alguns já vêm com eco e efeitos.
+- **Salvar timbre** virou botão de verdade, com ícone; o campo do nome cabe numa linha no celular.
+- **Ajustar som** agora é um botão com contorno, na largura toda.
+- Perfil de demonstração com o badge **Ouro**.
+
 ## 0.55.1 (25/12/2026)
 - O botão de Mapear ganha uma bolinha laranja quando há algum knob MIDI atribuído.
 

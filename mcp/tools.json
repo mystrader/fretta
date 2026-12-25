@@ -693,10 +693,21 @@
           "type": "string",
           "enum": [
             "lead",
+            "quadrado",
+            "vibrato",
+            "chip",
             "baixo",
-            "pad",
+            "sub",
+            "acido",
+            "reese",
             "pluck",
-            "orgao"
+            "orgao",
+            "eletrico",
+            "sino",
+            "pad",
+            "nuvem",
+            "pulsante",
+            "cordas"
           ]
         },
         "wave": {

@@ -97,7 +97,7 @@ A parte mais completa do produto.
 - **1, 2 ou 4 compassos na mesma tela**, na melodia e no baixo, com notas que atravessam de um compasso para o outro.
 - **Ouvir** repete o trecho da tela com uma linha correndo pela grade no andamento e aceita edição ao vivo. **Só a melodia** cala o resto.
 - **Ideias** (tônicas e arpejos) e **Variar** (oitava, dobrar, meio tempo, trocar algumas notas) para não começar do zero.
-- **Synth** gerado na hora, com cinco sons prontos, e a janela **Ajustar som**: onda, brilho, ressonância, ataque, soltura e largura. Em **Avançado**, segunda onda, oitava, Glide e Drive; em **LFO**, vibrato, brilho ou tremolo, livre ou no andamento. **Delay** no andamento da música, em qualquer timbre menos a guitarra. Em **Efeitos**, Chorus, Phaser, Tremolo e Slice (os dois últimos no andamento), também em qualquer timbre menos a guitarra. **Salvar timbre** guarda o ajuste com um nome. Os knobs do teclado MIDI mexem nos controles. Os sons gravados têm brilho, ataque e soltura; piano e violão, só brilho e soltura.
+- **Synth** gerado na hora, com 16 sons prontos (Solo, Baixo, Teclas e Pads), e a janela **Ajustar som**: onda, brilho, ressonância, ataque, soltura e largura. Em **Avançado**, segunda onda, oitava, Glide e Drive; em **LFO**, vibrato, brilho ou tremolo, livre ou no andamento. **Delay** no andamento da música, em qualquer timbre menos a guitarra. Em **Efeitos**, Chorus, Phaser, Tremolo e Slice (os dois últimos no andamento), também em qualquer timbre menos a guitarra. **Salvar timbre** guarda o ajuste com um nome. Os knobs do teclado MIDI mexem nos controles. Os sons gravados têm brilho, ataque e soltura; piano e violão, só brilho e soltura.
 - **Pad** de cordas, synth, synth suave, coral, sino, órgão ou flauta, com toque segurar, pulso ou arpejo. O botão direito num trecho silencia ou troca o acorde do pad só ali.
 
 **Compassos**
@@ -191,3 +191,4 @@ Créditos de samples (CC0 e licenças com atribuição) ficam no arquivo `CREDIT
 ## Modo Mapear (MIDI)
 - Botão no topo ou Ctrl+M: clicar num controle aceso e girar um knob prende o CC a ele. Vale com a janela fechada (som das faixas, peças, volumes e andamento).
 - A atribuição feita aqui vale mais que a ordem dos 8 knobs das janelas. O movimento não é gravado na música.
+- **Pads de bateria**: clique no nome de uma peça e bata no pad. Sem atribuição, o canal 10 segue o General MIDI. O botão vermelho ao lado do Tocar grava as batidas na casa mais próxima.
