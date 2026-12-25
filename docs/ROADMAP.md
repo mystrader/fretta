@@ -5,8 +5,8 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 ## Estado atual
 
 - App em um único arquivo: `app/index.html` (~1,2 MB, com CSS, JavaScript e a biblioteca SMPLR minificada na linha 3273).
-- Service worker: `app/sw.js`, com `VERSION` e a lista `SHELL` de arquivos em cache. Versão atual: `fretta-v231`.
-- Versão exibida: 0.52.0 (rodapé e `CHANGELOG.md`). Subir a versão a cada rodada de mudanças.
+- Service worker: `app/sw.js`, com `VERSION` e a lista `SHELL` de arquivos em cache. Versão atual: `fretta-v232`.
+- Versão exibida: 0.53.0 (rodapé e `CHANGELOG.md`). Subir a versão a cada rodada de mudanças.
 - Análise de escalas (0.25.0): `cmAna` em `app/index.html` é o motor único, usado pelo mapa (`cadMap`) e pelo `suggestScale`. Papéis em `cmRole`, tom do momento em `cmKeys`.
 - Digitações de acorde (0.25.0): tabela `VOICINGS`; pestanas em `barresOf`.
 - Grafia das notas (0.26.0): `chRoot` (acorde solto), `scRoot` (escala), `degRoot` (acorde no tom). Não usar `ROOT_BY_PC[...].sym` direto em texto de tela.
@@ -37,6 +37,7 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 - Synth, Avançado e LFO (0.51.0): campos em `SY_X`, neutros por padrão, conferidos por `SY_LIM` em `syOk`. Segunda onda e LFO entram em `os` (param junto com a nota). O glide usa `ult[faixa]`, só em `ml` e `bs`. `syCv` faz a curva do drive e devolve o volume. LFO no andamento: `SY_FIG`, com `P.lb` de 1 a 6 (0 = livre, `P.lr`). Abas em `avanc`, dentro de `sndBox`.
 - Página inicial (25/12/2026): capturas em `assets/`, com versão `-m` para telas de até 720 px. Ao trocar uma, trocar as duas.
 - Delay (0.52.0): um circuito por faixa em `DLB` (`dlMk`, `dlBus`), campos em `SY_DL`. O Synth e os `gSampler` mandam nota a nota; piano, violão e piano elétrico (smplr) saem por um ganho só, então `dlPorta` abre e fecha por faixa. Sai em `auMus`, então parar corta o eco.
+- Som das peças (0.53.0): `S.dr.px[peça]` (só o que saiu do neutro, `PX0`), aplicado em `pxLiga`, dentro de `drPlay`. Delay do kit em `S.dr.dd`. Não vale para o som de reserva nem para a saída MIDI, e não entra no Desfazer, como o volume.
 - Knobs MIDI (0.52.0): objeto `KN`; `knLiga(janela, controles)` registra até 8, na ordem. CC 1 a 8 e 70 a 77 por padrão; trocas em `fretta_knobs`.
 - Gerar batida (0.47.0): jeitos em `DG`, gerador `dgGera(st, so, compassos)`, ajustes em `DG_AJ`. Nasce um compasso e uma variação do bumbo, que se alternam. `dgBars()` devolve os compassos do loop ligado ou da parte aberta.
 - Loop (0.46.0): `S.dr.rp` guarda `a`/`b` (compassos) e `i`/`f` (casa em que começa e em que acaba; 0 = inteiro). `rpLo`, `rpHi` e `rpSet` convertem para casas. O relógio lê `dRp()`: com um editor aberto (`dRoll.rg`), vale o loop dentro da tela dele. Loop no meio do compasso anda casa a casa em `drStep` (`DQ.par`, `DQ.lk`). A faixa é `lpFaixa(cels, c)`, a mesma nas quatro telas. Nas Cadências, `S.cad.lp` = `[a, b, tempo inicial, tempo final]` e `S.cad.lz` lembra o trecho desligado.

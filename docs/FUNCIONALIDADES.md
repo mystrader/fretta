@@ -1,6 +1,6 @@
 # Fretta: funcionalidades e diferenciais
 
-Versão de referência: **0.52.0** (25/12/2026). Documento de apoio para apresentação e venda do produto.
+Versão de referência: **0.53.0** (25/12/2026). Documento de apoio para apresentação e venda do produto.
 
 > **Fretta** é um estúdio de guitarra no navegador. Funciona no computador e no celular, instala como app (PWA) e não exige cadastro para usar. Une teoria, braço interativo, treino de ouvido, bateria completa e acompanhamento que toca sozinho, tudo no mesmo sistema.
 
@@ -64,6 +64,7 @@ A parte mais completa do produto.
 
 **Grade editável**
 - Uma linha por peça (bumbo, caixa, chimbal, pratos, tons e outras), com força leve, normal e forte.
+- **Som de cada peça:** afinação, duração, brilho, lado e delay.
 - Linhas de **acordes** e **baixo** na mesma grade, com mudo, solo e ouvir em cada uma.
 - **Corte, pausa, tercina e sextina** em acordes e baixo, e figuras por clique direito.
 - **Suingue contínuo** de 50% (reto) a 75%.

@@ -435,7 +435,7 @@
   },
   {
     "name": "setRow",
-    "description": "Padrão inteiro de uma peça da Bateria: . pausa, x normal, X acento, o fantasma. Informe as casas de um compasso (repete nos demais) ou de todos. Também ajusta volume, mudo e solo da peça.",
+    "description": "Padrão inteiro de uma peça da Bateria: . pausa, x normal, X acento, o fantasma. Informe as casas de um compasso (repete nos demais) ou de todos. Também ajusta volume, mudo, solo e o som da peça: afinação, duração, brilho, lado e delay.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -457,14 +457,43 @@
         },
         "solo": {
           "type": "boolean"
+        },
+        "tune": {
+          "type": "integer",
+          "minimum": -12,
+          "maximum": 12,
+          "description": "semitons; 0 = original"
+        },
+        "decay": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "duração; 100 = inteira"
+        },
+        "tone": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "brilho; 100 = aberto"
+        },
+        "pan": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100,
+          "description": "lado; negativo = esquerda"
+        },
+        "delay": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
         }
       },
       "required": [
         "piece"
       ]
     },
-    "returns": "{ok, piece, pattern, volume, mute, solo}",
-    "signature": "setRow(piece, pattern, volume, mute, solo)"
+    "returns": "{ok, piece, pattern, volume, mute, solo, sound}",
+    "signature": "setRow(piece, pattern, volume, mute, solo, tune, decay, tone, pan, delay)"
   },
   {
     "name": "setBatChord",

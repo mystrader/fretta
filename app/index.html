@@ -3466,6 +3466,7 @@ html[data-theme="dark"] .rl-ch { color: oklch(0.86 0.08 292); }
 .snd-c .ln { fill: none; stroke: #1f3a68; stroke-width: 2; stroke-linejoin: round; } .snd-c .ar { fill: #1f3a68; opacity: .12; } .snd-c .pt { opacity: 1; fill: #1f3a68; stroke: var(--surf); stroke-width: 3; } html[data-theme="dark"] .snd-c .ln { stroke: #a9c2f5; } html[data-theme="dark"] .snd-c :is(.ar, .pt) { fill: #a9c2f5; }
 .snd-tb { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; margin: 0 0 4px; border-bottom: 1px solid rgba(var(--ov), .1); } .snd-tb button { position: relative; appearance: none; border: 0; background: none; font: inherit; font-size: 14px; min-height: 44px; color: var(--muted); cursor: pointer; } .snd-tb button[aria-selected="true"] { color: var(--ink); font-weight: 600; } .snd-tb button[aria-selected="true"]::after { content: ''; position: absolute; left: 20%; right: 20%; bottom: -1px; height: 2px; border-radius: 2px; background: #1f3a68; } html[data-theme="dark"] .snd-tb button[aria-selected="true"]::after { background: #a9c2f5; } .snd-tb button.tem::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #2f9e58; vertical-align: 1px; } .snd-tb button:focus-visible { outline: 2px solid var(--q); outline-offset: -2px; border-radius: 10px; }
 .kn-b { display: none; appearance: none; border: 0; padding: 0; width: 19px; height: 19px; margin-right: 7px; border-radius: 50%; font-family: inherit; font-size: 11px; font-weight: 600; line-height: 19px; text-align: center; background: rgba(var(--ov), .09); color: var(--muted); cursor: pointer; vertical-align: 1px; position: relative; } .kn-b::after { content: ''; position: absolute; inset: -11px -5px; } .kn-on .kn-b { display: inline-block; } .kn-b.ap { background: #c2410c; color: #fff; } .kn-b:focus-visible { outline: 2px solid var(--q); outline-offset: 2px; } .gira .kn-b { background: #1f3a68; color: #fff; } html[data-theme="dark"] .gira .kn-b { background: #a9c2f5; color: #10213f; } .kn-on .snd-s { grid-template-columns: 112px minmax(0, 1fr) 62px; }
+.snd-dd { margin-top: 6px; padding: 10px 14px; border-radius: 14px; background: rgba(var(--ov), .035); } .snd-dd .sub { margin: 0 0 2px; } .snd-dd.offx { opacity: .42; } .snd-dd + .r { margin-top: 12px; } .snd-dd + .r .dr-mb { margin-top: 0; margin-bottom: 0; }
 .kn-w { appearance: none; border: 0; background: none; padding: 10px 0 2px; font: inherit; font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .kn-w:hover { color: var(--ink); }
 .snd-g[hidden] { display: none !important; } .snd-2 .snd-l { padding: 14px; border-radius: 14px; background: rgba(var(--ov), .035); } .snd-2 h4.dr-sub { margin: 0; } .snd-2 .snd-w .rl-b { min-height: 42px; font-size: 13px; } .snd-2 .offx { opacity: .42; } @media (min-width: 721px) { .snd.sy .snd-g { min-height: 236px; } } @media (max-width: 720px) { .snd.sy .snd-g { min-height: 424px; align-content: start; } }
 .snd-c span { position: absolute; bottom: 7px; left: 11px; font-size: 11.5px; color: var(--muted); pointer-events: none; } .snd-c span + span { left: auto; right: 11px; }
@@ -4102,7 +4103,7 @@ html body .trk-r button.b.tgl.sw { background: transparent; box-shadow: none; mi
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.52.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.53.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -9471,6 +9472,8 @@ if (typeof module !== 'undefined') {
   var SY_FIG = [null, ['1/1', 4], ['1/2', 2], ['1/4', 1], ['1/8', 0.5], ['1/8 T', 1 / 3], ['1/16', 0.25]], SY_RMS = { sine: 0.71, triangle: 0.58, sawtooth: 0.58, square: 1 }, SY_CV = {};
   /* Delay por faixa: dl volume, df repetições, db figura (0 = livre), dt tempo livre, dp alterna os lados. Vale para o Synth, para as gravações e para as peças da bateria */
   var SY_DL = { dl: 0, df: 38, db: 4, dt: 60, dp: 0 }, DL_FIG = [null, ['1/2', 2], ['1/4 pont.', 1.5], ['1/4', 1], ['1/8 pont.', 0.75], ['1/8', 0.5], ['1/8 T', 1 / 3], ['1/16', 0.25]], DLB = {};
+  /* peças da bateria: neutro e limites. Fica aqui em cima porque a leitura do que foi salvo já usa */
+  var PX0 = { af: 0, du: 100, br: 100, la: 0, dl: 0 }, PXL = { af: [-12, 12], du: [0, 100], br: [0, 100], la: [-100, 100], dl: [0, 100] };
   function syBpm() { return S.tab === 'cad' ? S.cad.bpm : S.m.bpm; }
   function dlMs(x) { return 40 * Math.pow(30, x / 100); }
   function dlSeg(P) { return Math.min(4, P.db ? DL_FIG[P.db][1] * 60 / syBpm() : dlMs(P.dt) / 1000); }
@@ -13707,7 +13710,7 @@ if (typeof module !== 'undefined') {
   function drSave() {
     var D = S.dr;
     if (drH.last !== null) drHist();
-    try { localStorage.setItem('fretta_dru', JSON.stringify({ pre: D.pre, gtab: D.gtab, m: D.m, bars: D.bars, kit: D.kit, kv: 1, rc: D.rc, rb: D.rb, sw: D.sw, hum: D.hl > 0, hl: D.hl, ring: D.ring, bi: D.bi, room: D.room, rv: D.rv, click: D.click, cnt: D.cnt, all: D.all, rows: D.rows, vol: D.vol, mute: D.mute, chords: D.chords, bass: D.bass, sub: D.sub, cv: D.cv, bv: D.bv, cx: D.cx, bx: D.bx, lv: D.lv, pt: D.pt, od: D.od, fl: D.fl, gr: D.gr, hs: D.hs, hmy: D.hmy, vp: D.vp, ci: D.ci, c2: D.c2, pd: D.pd, pi: D.pi, pm: D.pm, pq: D.pq, pc: D.pc, ar: D.ar, ab: D.ab, adv: D.adv, mo: D.mo, mi: D.mi, ml: D.ml, tk: D.tk, sy: D.sy })); } catch (e) { /* ok */ }
+    try { localStorage.setItem('fretta_dru', JSON.stringify({ pre: D.pre, gtab: D.gtab, m: D.m, bars: D.bars, kit: D.kit, kv: 1, rc: D.rc, rb: D.rb, sw: D.sw, hum: D.hl > 0, hl: D.hl, ring: D.ring, bi: D.bi, room: D.room, rv: D.rv, click: D.click, cnt: D.cnt, all: D.all, rows: D.rows, vol: D.vol, mute: D.mute, chords: D.chords, bass: D.bass, sub: D.sub, cv: D.cv, bv: D.bv, cx: D.cx, bx: D.bx, lv: D.lv, pt: D.pt, od: D.od, fl: D.fl, gr: D.gr, hs: D.hs, hmy: D.hmy, vp: D.vp, ci: D.ci, c2: D.c2, pd: D.pd, pi: D.pi, pm: D.pm, pq: D.pq, pc: D.pc, ar: D.ar, ab: D.ab, adv: D.adv, mo: D.mo, mi: D.mi, ml: D.ml, tk: D.tk, sy: D.sy, px: D.px, dd: D.dd })); } catch (e) { /* ok */ }
   }
   drApply(DPRE_BY.rock8);
   try {
@@ -13744,6 +13747,7 @@ if (typeof module !== 'undefined') {
         S.dr.pd = dsv.pd === true; if (['pad', 'organ', 'flute', 'syn', 'synth', 'choir', 'bell'].indexOf(dsv.pi) >= 0) S.dr.pi = dsv.pi;
         S.dr.pm = {}; if (dsv.pm && typeof dsv.pm === 'object') Object.keys(dsv.pm).forEach(function (k) { if (/^\d+$/.test(k) && +k < dn && dsv.pm[k]) S.dr.pm[k] = 1; });
         if (['h', 'p', 'a', 'd', 'u'].indexOf(dsv.pq) >= 0) S.dr.pq = dsv.pq;
+        S.dr.px = {}; if (dsv.px && typeof dsv.px === 'object') DRL.forEach(function (L) { var x = pxOk(dsv.px[L.id]); if (x) S.dr.px[L.id] = x; }); S.dr.dd = ddOk(dsv.dd);
         S.dr.sy = {}; if (dsv.sy && typeof dsv.sy === 'object') Object.keys(dsv.sy).forEach(function (k) { var x = k.split(':'), o; if (SY_D[x[0]] && (BS_BY[x[1]] || CH_DR.some(function (I) { return I.id === x[1]; }))) { o = syOk(x[1], dsv.sy[k]); if (o) S.dr.sy[k] = o; } });
         ['ar', 'ab'].forEach(function (f) { var o = dsv[f]; S.dr[f] = {}; if (o && typeof o === 'object') Object.keys(o).forEach(function (k) { if (/^\d+$/.test(k) && +k < dn && /^[adu]$/.test(o[k]) && (f === 'ar' ? S.dr.chords : S.dr.bass)[k]) S.dr[f][k] = o[k]; }); });
         S.dr.pc = {}; if (dsv.pc && typeof dsv.pc === 'object') Object.keys(dsv.pc).forEach(function (k) { if (/^\d+$/.test(k) && +k < dn && QUALITY_BY_ID[dsv.pc[k]]) S.dr.pc[k] = dsv.pc[k]; });
@@ -13864,6 +13868,19 @@ if (typeof module !== 'undefined') {
     }
     drPlay(L, ch, t, gain);
   }
+  /* som de cada peça: af afinação (semitons), du duração, br brilho, la lado (-100 a 100), dl delay. O tempo do delay (S.dr.dd) é um só para a bateria */
+  function pxOk(o) { var x = {}, k, tem = false; if (!o || typeof o !== 'object') return null; for (k in PX0) { x[k] = typeof o[k] === 'number' && o[k] >= PXL[k][0] && o[k] <= PXL[k][1] ? Math.round(o[k]) : PX0[k]; if (x[k] !== PX0[k]) tem = true; } return tem ? x : null; }
+  function ddOk(o) { var x = Object.assign({}, SY_DL, { dl: 100, db: 4, df: 35 }); if (o && typeof o === 'object') ['df', 'db', 'dt', 'dp'].forEach(function (k) { if (SY_LIM[k](o[k])) x[k] = o[k]; }); return x; }
+  function pxGet(id) { return (S.dr.px && S.dr.px[id]) || PX0; }
+  /* põe os ajustes entre a gravação e o volume; devolve a saída da peça */
+  function pxLiga(X, src, g, t) {
+    var a = src, f, e, p, n, h; if (X.af) src.playbackRate.value *= Math.pow(2, X.af / 12);
+    if (X.br < 100) { f = actx.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = 0; f.frequency.value = 220 * Math.pow(2, X.br / 100 * 6.4); a.connect(f); a = f; }
+    if (X.du < 100) { h = 0.012 + Math.pow(X.du / 100, 2) * 0.9; e = actx.createGain(); e.gain.setValueAtTime(1, t); e.gain.setTargetAtTime(0, t + h, 0.008 + h * 0.35); a.connect(e); a = e; }
+    a.connect(g); p = g; if (X.la) { p = actx.createStereoPanner(); p.pan.value = X.la / 100; g.connect(p); }
+    if (X.dl) { n = actx.createGain(); n.gain.value = X.dl / 100 * 0.9; p.connect(n); n.connect(dlBus('dr', S.dr.dd || (S.dr.dd = ddOk()))); }
+    return p;
+  }
   function drPlay(L, ch, t, gain) {
     if (cadMidiOn()) {
       var mn = MIDI.map[DRMIDI[L.id]], mv = ch === 'X' ? 1 : ch === 'x' ? 0.74 : ch === 'o' ? 0.42 : 0.95;
@@ -13879,7 +13896,7 @@ if (typeof module !== 'undefined') {
       if (key.charAt(0) === '@' && soft) g0 *= 0.45;
       src.buffer = buf; g.gain.value = g0;
       if (!DRING[L.id] && S.dr.hl) src.playbackRate.value = 1 + (Math.random() - 0.5) * 2 * DRRV[S.dr.hl | 0];
-      src.connect(g); g.connect(auDrums()); drRoomSend(g, DROOM[L.id]); src.start(t);
+      pxLiga(pxGet(L.id), src, g, t).connect(auDrums()); drRoomSend(g, DROOM[L.id]); src.start(t);
       if (DRING[L.id]) drRing(L.id, src, g, g0, t, S.dr.ring);
       if (L.id === 'hm') { try { g.gain.setValueAtTime(g0, t); g.gain.setTargetAtTime(0, t + 0.1, 0.045); src.stop(t + 0.5); } catch (e) { /* ok */ } }
       if (L.id === 'a' || L.id === 'hm') dOpen = { g: g, src: src };
@@ -14680,8 +14697,9 @@ if (typeof module !== 'undefined') {
       var b = x.b = hx('button', 'kn-b', String(i + 1)); b.type = 'button'; b.title = 'Knob ' + (i + 1) + '. Clique e gire outro knob para trocar'; b.setAttribute('aria-label', 'Trocar o knob ' + (i + 1));
       b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); KN.ap = KN.ap === i ? -1 : i; knUI(); }); x.l.firstChild.insertBefore(b, x.l.firstChild.firstChild);
     });
-    if (navigator.requestMIDIAccess && !MIDI.acc && matchMedia('(pointer: fine)').matches) {
-      var w = hx('button', 'kn-w', 'Usar os knobs do teclado MIDI'); w.type = 'button'; bx.appendChild(w);
+    if (navigator.requestMIDIAccess && !MIDI.acc) {
+      /* no celular a linha só aparece se o MIDI já foi liberado antes */
+      var w = hx('button', 'kn-w', 'Usar os knobs do teclado MIDI'); w.type = 'button'; if (matchMedia('(pointer: fine)').matches) bx.appendChild(w);
       w.addEventListener('click', function () { midiEnsure(function (ok) { w.textContent = !ok ? 'O navegador bloqueou o MIDI. Libere no cadeado do endereço.' : knTem() ? 'Knobs ligados.' : 'Nenhum teclado MIDI encontrado. Ligue por USB.'; knUI(); }); });
       try { navigator.permissions.query({ name: 'midi' }).then(function (q) { if (q.state === 'granted') { w.remove(); midiEnsure(knUI); } }, function () { /* ok */ }); } catch (e) { /* ok */ }
     }
@@ -16004,28 +16022,37 @@ if (typeof module !== 'undefined') {
   }
   function drInstBox(id) {
     var L = DRL.filter(function (x) { return x.id === id; })[0]; if (!L) return;
-    var rg = null, m = null, so = null;
+    var m = null, so = null;
     function st() { m.setAttribute('aria-pressed', String(!!S.dr.mute[L.id])); so.setAttribute('aria-pressed', String(!!S.dr.solo[L.id])); }
     drAudition(L);
-    drBox(L.n, 'Volume, silêncio e solo deste instrumento', function (bx) {
-      var r = hx('div', 'r'); r.appendChild(hx('span', 'lbl', 'Volume'));
-      rg = hx('input'); rg.type = 'range'; rg.className = 'rng'; rg.min = '0'; rg.max = '100'; rg.step = '1';
-      rg.value = String(Math.round(drVol(L.id) * 100)); rg.setAttribute('aria-label', 'Volume: ' + L.n);
-      r.appendChild(rg); bx.appendChild(r);
+    var P = Object.assign({}, pxGet(id)), D = S.dr.dd || (S.dr.dd = ddOk()), rows = {}, h2, tm = 0;
+    function lado(v) { return v ? (v < 0 ? 'E ' : 'D ') + Math.abs(v) : 'centro'; }
+    var V = { vo: function (v) { return v + '%'; }, af: function (v) { return v ? (v > 0 ? '+' : '\u2212') + Math.abs(v) : 'original'; }, du: function (v) { return v >= 100 ? 'inteira' : v + '%'; }, br: function (v) { return v >= 100 ? 'aberto' : v + '%'; }, la: lado, dl: function (v) { return v ? v + '%' : 'sem'; }, df: function (v) { return v + '%'; }, db: function (v) { return DL_FIG[v][0]; } };
+    function val(k) { return k === 'vo' ? Math.round(drVol(id) * 100) : k === 'df' || k === 'db' ? D[k] : P[k]; }
+    function pinta() { Object.keys(rows).forEach(function (k) { var v = val(k); rows[k].i.value = String(v); rows[k].o.textContent = V[k](v); rows[k].i.setAttribute('aria-valuetext', V[k](v)); }); if (h2) { h2.classList.toggle('offx', !P.dl); h2.inert = !P.dl; } }
+    function guarda() { var x = pxOk(P); S.dr.px = S.dr.px || {}; if (x) S.dr.px[id] = x; else delete S.dr.px[id]; if (DLB.dr) dlPoe(DLB.dr, D, actx.currentTime); clearTimeout(tm); tm = setTimeout(drSave, 250); }
+    drBox(L.n, L.fx ? 'Silêncio e solo' : 'Volume e som desta peça', function (bx) {
+      bx.classList.add('wide', 'deck', 'snd'); var gd = hx('div', 'snd-r');
+      function lin(host, k, nome, mn, mx) {
+        var l = hx('label', 'snd-s'), i = document.createElement('input'), o = hx('output', '', ''); i.type = 'range'; i.className = 'rng'; i.min = mn; i.max = mx; i.step = 1; l.appendChild(hx('span', '', nome)); l.appendChild(i); l.appendChild(o);
+        i.addEventListener('input', function () { var v = +i.value; if (k === 'vo') S.dr.vol[id] = v / 100; else if (k === 'df' || k === 'db') D[k] = v; else P[k] = v; guarda(); pinta(); });
+        i.addEventListener('change', function () { drSave(); if (k === 'vo') drMixBuild(); if (!Dru.isOn()) drAudition(L); }); rows[k] = { i: i, o: o, l: l }; host.appendChild(l);
+      }
+      if (!L.fx) {
+        [['vo', 'Volume', 0, 100], ['af', 'Afinação', -12, 12], ['du', 'Duração', 0, 100], ['br', 'Brilho', 0, 100], ['la', 'Lado', -100, 100], ['dl', 'Delay', 0, 100]].forEach(function (x) { lin(gd, x[0], x[1], x[2], x[3]); }); bx.appendChild(gd);
+        h2 = hx('div', 'snd-dd'); h2.appendChild(hx('p', 'sub', 'Tempo do delay, igual para todas as peças')); lin(h2, 'db', 'Intervalo', 1, 7); lin(h2, 'df', 'Repetições', 0, 100); bx.appendChild(h2);
+      }
       var r2 = hx('div', 'r');
-      m = hx('button', 'b dr-mb', 'M'); so = hx('button', 'b dr-mb', 'S');
-      m.type = 'button'; so.type = 'button';
-      m.title = 'Silenciar'; m.setAttribute('aria-label', 'Silenciar ' + L.n);
-      so.title = 'Tocar só esta'; so.setAttribute('aria-label', 'Tocar só ' + L.n);
+      m = hx('button', 'b dr-mb', 'M'); so = hx('button', 'b dr-mb', 'S'); m.type = 'button'; so.type = 'button';
+      m.title = 'Silenciar'; m.setAttribute('aria-label', 'Silenciar ' + L.n); so.title = 'Tocar só esta'; so.setAttribute('aria-label', 'Tocar só ' + L.n);
       m.addEventListener('click', function () { S.dr.mute[L.id] = !S.dr.mute[L.id]; st(); drMixLbl(); drSave(); drMixBuild(); });
       so.addEventListener('click', function () { S.dr.solo[L.id] = !S.dr.solo[L.id]; st(); drMixLbl(); drMixBuild(); });
-      r2.appendChild(hx('span', 'lbl', 'Estado')); r2.appendChild(m); r2.appendChild(so); bx.appendChild(r2);
-      st();
-      rg.addEventListener('input', function () { S.dr.vol[L.id] = +rg.value / 100; });
-      rg.addEventListener('change', function () { drSave(); drMixBuild(); drAudition(L); });
+      r2.appendChild(hx('span', 'lbl', 'Estado')); r2.appendChild(m); r2.appendChild(so); bx.appendChild(r2); st(); pinta();
+      if (!L.fx) knLiga(bx, ['vo', 'af', 'du', 'br', 'la', 'dl', 'db', 'df'].map(function (k) { return { i: rows[k].i, l: rows[k].l }; }));
     }, function (row) {
-      var done = hx('button', 'b prim', 'Fechar'); done.type = 'button';
-      done.addEventListener('click', drBoxClose); row.appendChild(done);
+      var d = drOkBtn(); d.addEventListener('click', drBoxClose);
+      if (!L.fx) { var z = hx('button', 'b', 'Voltar ao original'); z.type = 'button'; z.addEventListener('click', function () { P = Object.assign({}, PX0); guarda(); pinta(); drAudition(L); }); row.appendChild(z); row.appendChild(rlBtn('play', RL_PLAY, 'Ouvir', 'Ouvir esta peça', function () { drAudition(L); })); }
+      row.appendChild(d);
     });
   }
   /* mixer: volume, mudo e solo de cada peça */
@@ -16431,7 +16458,7 @@ if (typeof module !== 'undefined') {
         { name: 'suggestScale', description: 'Qual escala tocar sobre cada acorde da progressão, escolhida pelo papel do acorde (ii de um ii-V, V que resolve em menor, IV, tônica...). Traz as notas, as notas-guia (3ª e 7ª), as tensões, as notas a evitar, o porquê e escalas alternativas. O tom vem do setChords (key, padrão 0 = Dó); informe key para analisar em outro tom.', inputSchema: obj({ index: { type: 'integer', minimum: 0, description: 'posição do acorde (padrão: todos os acordes da progressão)' }, key: { type: 'integer', minimum: 0, maximum: 11, description: 'tônica do tom, 0 = Dó, 2 = Ré, 7 = Sol... (padrão: a do setChords)' } }), returns: '{ok, key, mode, chords:[{index, chord, spoken, degree, recommended:{id, name, root, notes, why, how, guideTones, tensions, avoid}, alternatives:[{id, name, notes, how}]}]}' },
         { name: 'setSound', description: 'Som da Bateria, todos os campos opcionais: reverb (seca, room, plate, hall, spring), nível do reverb de 0 a 100, timbre do baixo, humanização (desligado, leve, media, solta), quanto os pratos soam (curto, normal, longo) e suingue de 50 a 75.', inputSchema: obj({ reverb: { type: 'string', enum: ['seca', 'room', 'plate', 'hall', 'spring'] }, reverbLevel: { type: 'number', minimum: 0, maximum: 100, description: 'quantidade de reverb (50 = padrão)' }, bassTimbre: { type: 'string', enum: BS_INSTS.map(function (I) { return I.short.toLowerCase(); }), description: 'redondo (grave e macio), firme (mais corpo), rasgado (brilhante) ou acústico (contrabaixo)' }, humanize: { type: 'string', enum: ['desligado', 'leve', 'media', 'solta'] }, ring: { type: 'string', enum: ['curto', 'normal', 'longo'], description: 'quanto pratos e chimbal aberto soam' }, swing: { type: 'number', minimum: 50, maximum: 75, description: 'onde cai a segunda colcheia, em % do tempo: 50 reto, 67 tercina, 75 forte' } }), returns: '{ok, reverb, reverbLevel, bassTimbre, humanize, ring, swing}' },
         { name: 'setDivision', description: 'Divisão rítmica de um tempo de uma peça: semínima (1), colcheias (2), tercina (3), semicolcheias (4), quintina (5) ou sextina (6). Opcionalmente já define a força de cada nota com pattern (. pausa, x normal, X acento, o fantasma).', inputSchema: obj({ piece: { type: 'string', enum: DRL.filter(function (L) { return !L.fx; }).map(function (L) { return L.id; }), description: 'peça (ver gridState): k bumbo, s caixa, h chimbal, rd condução, c prato de ataque...' }, bar: { type: 'integer', minimum: 1, description: 'compasso (padrão 1)' }, beat: { type: 'integer', minimum: 1, description: 'tempo dentro do compasso (1 = primeiro)' }, figure: { oneOf: [{ type: 'integer', minimum: 1, maximum: 6 }, { type: 'string', enum: DFIG.map(function (f) { return f.l.toLowerCase(); }) }] }, pattern: { type: 'string', description: "uma letra por nota da figura, ex.: 'xxXxxo' numa sextina" } }, ['piece', 'beat', 'figure']), returns: '{ok, piece, name, bar, beat, figure, pattern}' },
-        { name: 'setRow', description: 'Padrão inteiro de uma peça da Bateria: . pausa, x normal, X acento, o fantasma. Informe as casas de um compasso (repete nos demais) ou de todos. Também ajusta volume, mudo e solo da peça.', inputSchema: obj({ piece: { type: 'string', description: 'id ou nome da peça (ver gridState)' }, pattern: { type: 'string', description: "ex.: 'x.x.x.x.' em casas de colcheia" }, volume: { type: 'number', minimum: 0, maximum: 100 }, mute: { type: 'boolean' }, solo: { type: 'boolean' } }, ['piece']), returns: '{ok, piece, pattern, volume, mute, solo}' },
+        { name: 'setRow', description: 'Padrão inteiro de uma peça da Bateria: . pausa, x normal, X acento, o fantasma. Informe as casas de um compasso (repete nos demais) ou de todos. Também ajusta volume, mudo, solo e o som da peça: afinação, duração, brilho, lado e delay.', inputSchema: obj({ piece: { type: 'string', description: 'id ou nome da peça (ver gridState)' }, pattern: { type: 'string', description: "ex.: 'x.x.x.x.' em casas de colcheia" }, volume: { type: 'number', minimum: 0, maximum: 100 }, mute: { type: 'boolean' }, solo: { type: 'boolean' }, tune: { type: 'integer', minimum: -12, maximum: 12, description: 'semitons; 0 = original' }, decay: { type: 'integer', minimum: 0, maximum: 100, description: 'duração; 100 = inteira' }, tone: { type: 'integer', minimum: 0, maximum: 100, description: 'brilho; 100 = aberto' }, pan: { type: 'integer', minimum: -100, maximum: 100, description: 'lado; negativo = esquerda' }, delay: { type: 'integer', minimum: 0, maximum: 100 } }, ['piece']), returns: '{ok, piece, pattern, volume, mute, solo, sound}' },
         { name: 'setBatChord', description: "Acorde numa casa da linha de acordes da Bateria (chord vazio apaga). Com ghost: true o acorde fica só como guia: o baixo o segue, mas ele não toca. touch faz corte seco ou pausa; figure divide o tempo em tercina ou sextina.", inputSchema: obj({ bar: { type: 'integer', minimum: 1 }, step: { type: 'integer', minimum: 1, description: 'casa dentro do compasso (1 = primeira)' }, chord: { type: 'string', description: "ex.: 'Dm7'; vazio apaga" }, ghost: { type: 'boolean', description: 'só guia do baixo, sem tocar' }, touch: { type: 'string', enum: ['toca', 'corte', 'pausa'], description: 'corte abafa logo; pausa silencia até a próxima nota e dispensa chord' }, figure: { type: 'string', enum: ['tercina', 'sextina'], description: 'divide o tempo inteiro; use na casa que abre o tempo' }, pattern: { type: 'string', description: "uma letra por parte da figura: x toca, c corte, l liga, . pausa, ex.: 'x.c'" }, force: { type: 'string', enum: ['leve', 'normal', 'forte'] }, arpeggio: { type: 'string', enum: ['sobe', 'desce', 'sobe-desce', 'nenhum'], description: 'toca as notas uma a uma nesta casa; sozinho, altera o que já está nela' } }, ['step']), returns: 'gridState' },
         { name: 'setBatBass', description: "Notas do baixo numa casa da Bateria, relativas ao acorde vigente: R tônica, 3, 5, 7 e 8 oitava, juntas (ex.: 'R5'). Vazio apaga. touch faz corte seco ou pausa; figure divide o tempo em tercina ou sextina.", inputSchema: obj({ bar: { type: 'integer', minimum: 1 }, step: { type: 'integer', minimum: 1 }, notes: { type: 'string', description: "ex.: 'R', 'R5', '3'; vazio apaga" }, touch: { type: 'string', enum: ['toca', 'corte', 'pausa'], description: 'corte abafa logo; pausa silencia até a próxima nota e dispensa notes' }, figure: { type: 'string', enum: ['tercina', 'sextina'], description: 'divide o tempo inteiro; use na casa que abre o tempo' }, pattern: { type: 'string', description: "uma nota por parte da figura, ex.: 'R 5 8'; c no fim faz corte (Rc), l liga, . pausa" }, force: { type: 'string', enum: ['leve', 'normal', 'forte'] }, velocity: { type: 'integer', minimum: 10, maximum: 100, description: 'intensidade em %; 75 é o normal e vale no lugar de force' }, arpeggio: { type: 'string', enum: ['sobe', 'desce', 'sobe-desce', 'nenhum'], description: 'toca as notas uma a uma nesta casa; sozinho, altera o que já está nela' } }, ['step']), returns: 'gridState' },
         { name: 'createDrums', description: 'Gera uma batida nova na grade da Bateria, no compasso atual, para a parte aberta (ou só no loop, se estiver ligado). Acordes, baixo e melodia não mudam. Com adjust, mexe na batida que já existe em vez de gerar outra.', inputSchema: obj({ feel: { type: 'string', enum: ['leve', 'reta', 'suingada', 'cheia'] }, only: { type: 'string', enum: ['bumbo', 'caixa', 'pratos'], description: 'gera só essa peça' }, adjust: { type: 'string', enum: ['variar', 'simplificar', 'fantasma'] } }), returns: '{ok, feel, bars, rows}' },
@@ -16548,7 +16575,10 @@ if (typeof module !== 'undefined') {
       if (o.volume != null) { v = Number(o.volume); if (!(v >= 0 && v <= 100)) return { ok: false, error: 'volume vai de 0 a 100' }; D.vol[L.id] = v / 100; }
       if (typeof o.mute === 'boolean') D.mute[L.id] = o.mute;
       if (typeof o.solo === 'boolean') D.solo[L.id] = o.solo;
-      D.pre = ''; drFull(); return { ok: true, piece: L.id, name: L.n, pattern: drRow(L.id), volume: Math.round(drVol(L.id) * 100), mute: !!D.mute[L.id], solo: !!D.solo[L.id] };
+      var X = Object.assign({}, pxGet(L.id)), PM = { tune: 'af', decay: 'du', tone: 'br', pan: 'la', delay: 'dl' }, ruim = '';
+      Object.keys(PM).forEach(function (k) { if (o[k] == null) return; var n = Number(o[k]), q = PXL[PM[k]]; if (!(n >= q[0] && n <= q[1])) ruim = k + ' vai de ' + q[0] + ' a ' + q[1]; else X[PM[k]] = Math.round(n); }); if (ruim) return { ok: false, error: ruim };
+      D.px = D.px || {}; X = pxOk(X); if (X) D.px[L.id] = X; else delete D.px[L.id];
+      if (pat == null) drSave(); else D.pre = ''; drFull(); X = pxGet(L.id); return { sound: { tune: X.af, decay: X.du, tone: X.br, pan: X.la, delay: X.dl }, ok: true, piece: L.id, name: L.n, pattern: drRow(L.id), volume: Math.round(drVol(L.id) * 100), mute: !!D.mute[L.id], solo: !!D.solo[L.id] };
     }
     function forceCode(f) { var x = norm(f); return x === 'leve' || x === 'l' ? 'l' : (x === 'forte' || x === 'f' ? 'f' : ''); }
     function setLevada(o) {

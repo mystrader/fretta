@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.53.0 (25/12/2026)
+- **Som de cada peça da bateria**: clicando no nome da peça, além do volume, dá para mudar Afinação (até uma oitava para cada lado), Duração, Brilho, Lado e Delay. O intervalo e as repetições do delay valem para o kit todo.
+- Os knobs do teclado MIDI também funcionam nessa janela, que no celular abre como gaveta.
+- MCP: `setRow` ganhou `tune`, `decay`, `tone`, `pan` e `delay`.
+
 ## 0.52.0 (25/12/2026)
 - **Delay** na janela Ajustar som, para o Synth e também para os sons gravados (violão de nylon, piano, flauta, cordas, baixo e outros). O eco segue o andamento, de 1/2 a 1/16, ou fica livre de 40 a 1200 ms, e pode alternar os lados.
 - **Knobs do teclado MIDI**: os oito knobs do MPK mini mexem nos controles da janela, e a aba acompanha o que você gira. Clique no número ao lado do controle para trocar o knob.
