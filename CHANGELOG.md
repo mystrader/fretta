@@ -2,6 +2,18 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.60.0 (25/12/2026)
+
+- Baixo com técnicas de mão esquerda, na janela da nota (botão direito ou segurar), linha Técnica:
+  - **Hammer-on** e **Pull-off:** a nota sai da anterior sem novo ataque.
+  - **Slide:** escorrega da nota anterior.
+  - **Vibrato:** balança a altura.
+  - **Abafada:** nota morta, só o golpe.
+- Ao escolher uma técnica, o app toca a nota anterior e esta para você ouvir.
+- A casa mostra H, P, /, ~ ou × no canto.
+- Vale para o baixo gravado e para o Synth. Quando a gravação não tem mais som para esticar, a nota entra de novo sem o ataque.
+- MCP: setBatBass aceita technique.
+
 ## 0.59.1 (25/12/2026)
 
 - Afinador mais preciso:

@@ -627,6 +627,18 @@
             "nenhum"
           ],
           "description": "toca as notas uma a uma nesta casa; sozinho, altera o que já está nela"
+        },
+        "technique": {
+          "type": "string",
+          "enum": [
+            "normal",
+            "hammer-on",
+            "pull-off",
+            "slide",
+            "vibrato",
+            "abafada"
+          ],
+          "description": "hammer-on, pull-off e slide saem da nota anterior sem tocar a corda de novo"
         }
       },
       "required": [

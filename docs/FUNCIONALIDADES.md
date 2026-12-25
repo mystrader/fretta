@@ -105,6 +105,7 @@ A parte mais completa do produto.
 
 **Estrutura da música**
 - **Partes** (A, B e outras) e **ordem da música** com repetições, reordenada arrastando pela alça, mostrando qual parte toca.
+- **Técnicas no baixo:** hammer-on, pull-off, slide, vibrato e nota abafada por casa.
 - **Viradas prontas:** doze tipos, em páginas que deslizam, três tamanhos, prato no fim, opção de tocar só na última vez da parte.
 - **Gerar batida** nova no compasso atual, em quatro jeitos (leve, reta, com suingue, cheia), inteira ou só bumbo, caixa ou pratos. Também varia, simplifica ou põe notas fantasma na batida que já existe.
 - **Loop** de um trecho, com precisão de tempo: uma faixa em cima dos compassos, igual na Bateria, na Melodia, no Baixo e nas Cadências. Na Bateria, o andamento pode subir a cada volta e volta ao inicial ao parar.
