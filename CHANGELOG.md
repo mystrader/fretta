@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.34.0 (25/12/2026)
+- Bateria: linha de pad. Liga em Acordes → Som → Linha de pad. Segura cada acorde da linha de cima até a próxima troca (segue a ordem da música); tocar num trecho silencia ou religa só aquele acorde. Timbres: cordas, órgão e flauta. Tem mudo, solo e volume no Mixer.
+- FM-1: canal do pad em Saída do som (padrão canal 3). Ordem padrão: notas 1, baixo 2, pad 3, bateria 10.
+- Ainda não entra no .mid exportado.
+
 ## 0.33.3 (25/12/2026)
 - Cortinas no celular (janelas da Bateria, Dicas, Escalas e Dicionário) agora arrastam como no iPhone: puxar para baixo em qualquer ponto fecha, desde que a lista esteja no topo; a cortina segue o dedo, fecha com um puxão rápido ou longo e volta com mola se for pouco. Rolagem da lista e chips na horizontal continuam funcionando.
 - Mixer da Bateria: volume para Acordes, Baixo e um canal Geral (80 é o nível de sempre; 100 sobe um pouco). Os volumes ficam salvos.

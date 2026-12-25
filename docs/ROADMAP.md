@@ -21,6 +21,7 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 - Início do toque (0.33.2): `DQ.st` guarda o compasso marcado ao tocar; `drStep` começa nele e `S.dr.p0` devolve a marcação ao parar.
 - Cortinas (0.33.3): `window.frettaSwipe(el, {close, scrim, mq})` no <head> é o gesto único de arrastar para fechar (eventos de toque, decide pela direção, distância e velocidade). Usado em `drBox` quando a janela tem `.deck` e nas cortinas de Dicas, Escalas e Dicionário.
 - Saída de áudio (0.33.3): `ctxOk` cria um barramento (`actx.destination` aponta para ele); `spkRoute` liga direto à saída ou passa pelo reforço de grave (`SPK`, `fretta_spk`). `audioSess` define `navigator.audioSession.type`. Mixer: `dMv(id)` com `S.dr.vol.mx/ch/bs` (0,8 = nível normal).
+- Pad (0.34.0): `S.dr.pd` (linha ligada), `S.dr.pi` (pad/organ/flute), `S.dr.pm` (acordes silenciados, chave = passo do acorde). `drPadTick` no tick do relógio, `dPadLen` mede até a próxima troca seguindo `DQ.s`; `drPadStop` no fim. MIDI no canal `MIDI.pch` (padrão 2 = canal 3). Falta: .mid e ferramentas MCP.
 - Próximo na Bateria: viradas, partes A/B, repetição de trecho e compassos novos (rascunho de tela antes).
 - Guitarra (0.27.0): `gSampler`, `gAmpNode` e `gtrUI` em `app/index.html`; arquivos em `app/sounds/guitar/`. Arquivo de som novo pede nome novo, porque o cache de áudio não muda com a versão.
 - Centro da música em Cadências (0.26.0): `cadHome`; a escolha da pessoa fica em `S.cad.tn`.
