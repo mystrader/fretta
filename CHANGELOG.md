@@ -2,6 +2,13 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.33.1 (25/12/2026)
+- Controle deslizante com a mesma cara em todo o app: linha fina e bola azul redonda; ao segurar aparece a gota com o número. No iPad e no iPhone a bola não fica mais achatada.
+- Toda janela tem o botão de fechar, também no celular (Opções, Mixer, Acordes, Estilos, Virada, Compasso, Ordem).
+- Bateria no iPad: os blocos dos compassos não ficam mais um por cima do outro.
+- Cadências: o card Reprodução quebra a linha em vez de esconder o Clique, e o card Som não passa mais da borda.
+- Cadências: o mapa de escalas começa fechado e abre pelo botão com ícone.
+
 ## 0.33.0 (24/12/2026)
 
 - Bateria: cada estilo entra com acordes, levada e linha de baixo próprios, em quatro compassos. O que a pessoa escreveu fica: acordes e baixo só são trocados se estiverem vazios ou iguais aos do estilo anterior. Rock cadenciado e Rock cadenciado nos tons são só bateria.
