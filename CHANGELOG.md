@@ -2,6 +2,13 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.36.0 (25/12/2026)
+- Melodia: editor de notas refeito. Arrastar a nota move, puxar a borda direita estica, um toque apaga; no computador, clicar e arrastar numa casa vazia já desenha a nota no tamanho. Setas, Shift e setas e Delete fazem o mesmo no teclado.
+- Melodia: botão Ouvir toca o compasso aberto em repetição, com o cursor andando e a edição ao vivo. "Só a melodia" cala o resto.
+- Melodia: acordes escritos em cima dos tempos, notas do acorde pintadas, números dos tempos alinhados, ferramentas com ícones, desfazer e limpar na própria janela. A oitava à vista acompanha as notas.
+- Botão Faixas, ao lado de Nova parte, liga Pad e Melodia. Substitui o modo avançado, que ficava escondido nas Opções.
+- Página de apresentação: ícone, nome e manifesto do Fretta, para quem adiciona à tela de início a partir dela.
+
 ## 0.35.4 (25/12/2026)
 - Bateria: arpejo por casa nos acordes e no baixo (sobe, desce, sobe e desce), na mesma janela do acorde e do baixo. Segue o andamento, respeita o Mixer, sai no FM-1 e no .mid exportado, e a casa mostra uma seta.
 - No baixo, uma nota só vira tônica, terça, quinta e oitava; com duas ou mais marcadas, são elas que se alternam.

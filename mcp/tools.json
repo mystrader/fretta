@@ -814,7 +814,7 @@
   },
   {
     "name": "setPad",
-    "description": "Linha de pad: notas longas que seguem os acordes da linha de cima. Ligar liga o modo avançado. mute/unmute e variants apontam um ponto ({bar, step}) dentro do acorde; variants troca só a qualidade do acorde do pad (ex.: add9, sus4, 6).",
+    "description": "Linha de pad: notas longas que seguem os acordes da linha de cima. mute/unmute e variants apontam um ponto ({bar, step}) dentro do acorde; variants troca só a qualidade do acorde do pad (ex.: add9, sus4, 6).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -903,7 +903,7 @@
   },
   {
     "name": "setMelody",
-    "description": "Linha de melodia (uma nota por vez). notes: [{bar, step, note: 'E5' ou número MIDI, length: casas (0 = até a próxima nota ou o fim do compasso; -1 apaga)}]. idea gera a partir dos acordes; variation transforma o que já existe. bar limita idea/variation a um compasso. Ligar liga o modo avançado.",
+    "description": "Linha de melodia (uma nota por vez). notes: [{bar, step, note: 'E5' ou número MIDI, length: casas (0 = até a próxima nota ou o fim do compasso; -1 apaga)}]. idea gera a partir dos acordes; variation transforma o que já existe. bar limita idea/variation a um compasso.",
     "inputSchema": {
       "type": "object",
       "properties": {
