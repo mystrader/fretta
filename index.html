@@ -127,7 +127,9 @@ h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.12}
 </style>
 <style>
 .demo .view{position:relative;background:var(--bg);border-radius:14px;overflow:hidden}
-.demo .view img{width:100%;height:auto}
+.demo .view{aspect-ratio:var(--r)}
+@media (max-width:720px){.demo .view{aspect-ratio:var(--rm)}.demo .stage,.nota .stage{padding:14px}}
+.demo .view img{display:block;width:100%;height:auto}
 .demo .view img.shot{box-shadow:none;border-radius:14px}
 .demo .stage .view{margin:0}
 .demo .strings{margin-top:14px}
@@ -216,7 +218,7 @@ a.btn.ink[aria-busy="true"] svg { animation: openspin .8s linear infinite; }
     <span class="mark">Fretta</span>
   </a>
   <h1>Estude o braço da guitarra tocando de verdade.</h1>
-  <p>Acordes, escalas, progressões e cadências no mesmo lugar, com piano de verdade e sem instalar nada. Abra no navegador e comece a tocar.</p>
+  <p>Acordes, escalas, progressões e cadências no mesmo lugar, com instrumentos gravados de verdade e sem instalar nada. Abra no navegador e comece a tocar.</p>
   <div class="cta">
     <a class="btn ink" href="app/">Abrir o Fretta<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.500H5.500A1.500 1.500 0 0 0 4 6v8.500A1.500 1.500 0 0 0 5.500 16H14a1.500 1.500 0 0 0 1.500-1.500V12"/><path d="M11 4h5v5M16 4l-7 7"/></svg></a>
     <a class="btn ghost" href="#modulos">Ver o que ele faz<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5"/></svg></a>
@@ -311,7 +313,7 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 .nota h2{font-size:clamp(30px,3.8vw,46px);letter-spacing:-.04em}
 .nota .head p{color:var(--mut);font-size:17px;margin:16px 0 0}
 .nota .stage{margin-top:40px;background:var(--surf);border-radius:24px;box-shadow:var(--shd);padding:20px 20px 24px}
-.nota .stage img{width:100%;height:auto;border-radius:14px;background:var(--bg)}
+.nota .stage img{display:block;width:100%;height:auto;border-radius:14px;background:var(--bg)}
 .nota .strings{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}
 .nota .strings>span{color:var(--mut);font-size:14.5px;margin-right:6px}
 .nota button{font:500 15.5px 'Manrope',sans-serif;height:42px;padding:0 18px;border:0;border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:10px}
@@ -324,7 +326,8 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 .tg .i.sol{background:oklch(.94 .12 90);color:oklch(.66 .16 72)}
 .sr{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;margin:0}
 .swap{display:grid;position:relative}
-.swap>img{grid-area:1/1;transition:opacity .45s ease}
+.swap>picture{grid-area:1/1}
+.swap img{display:block;transition:opacity .45s ease}
 .tg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#5A606B;margin-top:26px}
 .tg label{font-size:14.5px;font-weight:500;color:#F1F3F6;border-radius:999px;padding:8px 16px 8px 10px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:background .2s,color .2s}
 .tg .i{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:oklch(.93 .045 var(--h));color:oklch(.48 .15 var(--h))}
@@ -345,15 +348,15 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
   <div class="txt">
     <div class="tag"><i></i>Plano de estudo</div>
     <h2>Não sabe por onde começar? Siga um caminho.</h2>
-    <p>Cada plano leva você, etapa por etapa, a uma ferramenta do Fretta. São poucos minutos por etapa, e o progresso fica salvo no seu navegador.</p>
+    <p>Cada plano leva você, etapa por etapa, a uma ferramenta do Fretta. São 18 planos, do iniciante ao avançado, com poucos minutos por etapa. Dá para montar o seu, e o progresso fica salvo no navegador.</p>
     <div class="tg" role="group" aria-label="Telas do plano">
-      <label for="pl-a"><span class="i"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="6" height="6" rx="1.6"/><rect x="11" y="3" width="6" height="6" rx="1.6"/><rect x="3" y="11" width="6" height="6" rx="1.6"/><rect x="11" y="11" width="6" height="6" rx="1.6"/></svg></span>Caminhos</label>
+      <label for="pl-a"><span class="i"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="6" height="6" rx="1.6"/><rect x="11" y="3" width="6" height="6" rx="1.6"/><rect x="3" y="11" width="6" height="6" rx="1.6"/><rect x="11" y="11" width="6" height="6" rx="1.6"/></svg></span>Início</label>
       <label for="pl-b"><span class="i"><svg viewBox="0 0 20 20"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"/></svg></span>Etapas</label>
     </div>
   </div>
   <div class="swap">
-    <img class="shot s1" src="assets/plano-caminhos.webp" width="1200" height="622" loading="lazy" alt="Tela de planos do Fretta com três caminhos: Menor melódica, Tocar por cima de cadências e Ler a pauta">
-    <img class="shot s2" src="assets/plano-etapas.webp" width="1200" height="641" loading="lazy" alt="Etapas do plano Menor melódica, com a primeira etapa concluída">
+    <picture><source media="(max-width:720px)" srcset="assets/plano-caminhos-m.webp" width="390" height="490"><img class="shot s1" src="assets/plano-caminhos.webp" width="866" height="650" loading="lazy" alt="Tela inicial do plano de estudo: busca, continuar de onde parou, dias seguidos e conquistas"></picture>
+    <picture><source media="(max-width:720px)" srcset="assets/plano-etapas-m.webp" width="390" height="490"><img class="shot s2" src="assets/plano-etapas.webp" width="866" height="650" loading="lazy" alt="Etapas do plano Menor melódica, com a primeira etapa concluída"></picture>
   </div>
 </section>
 <section class="wrap nota" id="clique-na-nota">
@@ -363,7 +366,7 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
     <p>Em Escalas, cada nota da escala, a partir da sexta corda, vira o acorde do campo harmônico. Um clique mostra o desenho no braço, as notas e o nome. A cor segue o tipo do acorde.</p>
   </div>
   <div class="stage">
-    <img id="nota-img" src="assets/seq-do.webp" width="1400" height="311" alt="Dó maior com sétima maior no braço, com as notas R, 3, 5 e 7 destacadas">
+    <picture><source media="(max-width:720px)" srcset="assets/seq-do-m.webp" width="390" height="680"><img id="nota-img" src="assets/seq-do.webp" width="1336" height="480" alt="Dó maior com sétima maior no braço, com as notas R, 3, 5 e 7 destacadas"></picture>
     <div class="strings" role="group" aria-label="Notas da sexta corda">
       <span>Sexta corda:</span>
       <button type="button" data-i="0" aria-pressed="true">Dó <small>C7M</small></button>
@@ -378,9 +381,9 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 <script>
 (function(){
   var f=["do","re","mi","fa","sol"],alts=["Dó maior com sétima maior no braço","Ré menor com sétima no braço","Mi menor com sétima no braço","Fá com sétima maior no braço","Sol com sétima no braço"];
-  var img=document.getElementById("nota-img"),bs=[].slice.call(document.querySelectorAll("#clique-na-nota button")),cur=0,timer=null;
-  f.forEach(function(n){var i=new Image();i.src="assets/seq-"+n+".webp"});
-  function show(i){cur=i;img.src="assets/seq-"+f[i]+".webp";img.alt=alts[i];bs.forEach(function(b,k){b.setAttribute("aria-pressed",String(k===i))})}
+  var M=matchMedia("(max-width:720px)").matches?"-m":"",img=document.getElementById("nota-img"),so=img.parentNode.querySelector("source"),bs=[].slice.call(document.querySelectorAll("#clique-na-nota button")),cur=0,timer=null;
+  f.forEach(function(n){var i=new Image();i.src="assets/seq-"+n+M+".webp"});
+  function show(i){cur=i;so.srcset="assets/seq-"+f[i]+"-m.webp";img.src="assets/seq-"+f[i]+".webp";img.alt=alts[i];bs.forEach(function(b,k){b.setAttribute("aria-pressed",String(k===i))})}
   function stop(){if(timer){clearInterval(timer);timer=null}}
   bs.forEach(function(b){b.addEventListener("click",function(){stop();show(+b.dataset.i)})});
   if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
@@ -398,7 +401,7 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
     <p class="aviso">Por enquanto, piano e ukulele existem só no Dicionário. Os outros módulos são para guitarra e violão.</p>
   </div>
   <div class="stage">
-    <div class="view" style="aspect-ratio:1200/422"><img class="shot" src="assets/dic-vi-maior.webp" width="1200" height="422" alt="Dicionário do Fretta com o acorde de Dó no violão" loading="lazy"></div>
+    <div class="view" style="--r:1302/560;--rm:390/440"><picture><source media="(max-width:720px)" srcset="assets/dic-vi-maior-m.webp" width="390" height="440"><img class="shot" src="assets/dic-vi-maior.webp" width="1302" height="560" alt="Dicionário do Fretta com o acorde de Dó no violão" loading="lazy"></picture></div>
     <div class="strings" role="group" aria-label="Instrumento" data-key="a">
       <span>Instrumento:</span>
       <button type="button" data-v="vi" aria-pressed="true">Violão</button>
@@ -431,7 +434,25 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
       <li>Tocar junto com uma base</li>
     </ul>
   </div>
-  <img class="shot" src="assets/escalas.webp" width="1500" height="573" loading="lazy" alt="Escalas do Fretta: Dó dórico b2 com os graus numerados no braço e o acorde Cm7 ao lado">
+  <picture><source media="(max-width:720px)" srcset="assets/escalas-m.webp" width="390" height="680"><img class="shot" src="assets/escalas.webp" width="1336" height="510" loading="lazy" alt="Escalas do Fretta: Dó dórico b2 com os graus numerados no braço e o acorde Cm7 ao lado"></picture>
+</section>
+
+<section class="wrap nota demo" id="arpejos" data-prefix="arp-" data-init="">
+  <div class="head">
+    <div class="tag"><i style="width:10px;height:10px;border-radius:50%;background:oklch(.58 .15 150);display:inline-block"></i>Arpejos</div>
+    <h2>O acorde, uma nota de cada vez.</h2>
+    <p>São cinco desenhos que cobrem o braço, com uma cor para cada função. Ligue a base do acorde, toque por cima e termine a frase na nota certa.</p>
+  </div>
+  <div class="stage">
+    <div class="view" style="--r:1336/510;--rm:390/570"><picture><source media="(max-width:720px)" srcset="assets/arp-7m-m.webp" width="390" height="570"><img class="shot" src="assets/arp-7m.webp" width="1336" height="510" alt="Arpejo de C7M no braço, com tônica, terça, quinta e sétima em cores diferentes" loading="lazy"></picture></div>
+    <div class="strings" role="group" aria-label="Acorde do arpejo" data-key="a">
+      <span>Arpejo:</span>
+      <button type="button" data-v="7m" aria-pressed="true">C7M <small>maior</small></button>
+      <button type="button" data-v="m7" aria-pressed="false">Cm7 <small>menor</small></button>
+      <button type="button" data-v="7" aria-pressed="false">C7 <small>dominante</small></button>
+    </div>
+    <p class="cap">Veja intervalos, notas ou o dedo de cada nota. Dá para sobrepor outro arpejo e descobrir as tensões que ele acrescenta.</p>
+  </div>
 </section>
 
 <style>
@@ -464,7 +485,7 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
   <div class="head">
     <div class="tag" style="--h:45"><i style="width:10px;height:10px;border-radius:50%;background:oklch(.58 .15 45);display:inline-block"></i>Cadências</div>
     <h2>Monte a cadência e toque por cima.</h2>
-    <p>É a parte favorita de quem toca: escolha uma progressão, aperte Tocar e improvise em cima, com piano, bateria e o som que você escolher. Clique nas cadências para ver as prontas.</p>
+    <p>É a parte favorita de quem toca: escolha uma progressão, aperte Tocar e improvise em cima, com guitarra, baixo e bateria gravados de verdade. Clique nas cadências para ver as prontas.</p>
   </div>
   <div class="tourbar"><div class="tour" role="tablist" aria-label="Telas das cadências">
     <button type="button" role="tab" id="tb0" aria-selected="true" aria-controls="tp0" style="--dur:10s"><svg class="i" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h8M3 10h8M3 14h5"/><path d="M16 5v8"/><circle cx="14" cy="13.5" r="2"/></svg>Cadências prontas<i class="pg" aria-hidden="true"></i></button>
@@ -474,7 +495,7 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
   </div>
   <div class="tnav"><button type="button" id="tprev" aria-label="Slide anterior"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg></button><button type="button" id="tpause" aria-label="Pausar a troca automática"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5v11M12.5 4.5v11"/></svg></button><button type="button" id="tnext" aria-label="Próximo slide"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button></div></div>
   <div class="stage tp" id="tp0" role="tabpanel" aria-labelledby="tb0">
-    <div class="view" style="aspect-ratio:1200/491"><img class="shot" src="assets/cad-ii-v-i.webp" width="1200" height="491" alt="Cadência do Fretta com acordes coloridos por função" loading="lazy"></div>
+    <div class="view" style="--r:1302/620;--rm:390/440"><picture><source media="(max-width:720px)" srcset="assets/cad-ii-v-i-m.webp" width="390" height="440"><img class="shot" src="assets/cad-ii-v-i.webp" width="1302" height="620" alt="Cadência do Fretta com acordes coloridos por função" loading="lazy"></picture></div>
     <div class="strings" role="group" aria-label="Cadência pronta" data-key="a">
       <span>Cadência pronta:</span>
       <button type="button" data-v="ii-v-i" aria-pressed="true">ii–V–I</button>
@@ -489,20 +510,20 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
       <button type="button" data-v="v-i" aria-pressed="false">V–I</button>
       <button type="button" data-v="iv-i" aria-pressed="false">IV–I</button>
     </div>
-    <p class="over"><b>Para tocar por cima:</b> a barra de espaço toca a partir do acorde selecionado, o clique no número do compasso repete só aquele trecho e o ajuste de andamento deixa a base na velocidade do seu estudo.</p>
-    <p class="cap">Troque, estique ou encurte qualquer acorde, mude o tom e tudo é transposto. As cores mostram a função: tônica, subdominante e dominante.</p>
+    <p class="over"><b>Para tocar por cima:</b> a barra de espaço toca a partir do acorde selecionado, a faixa em cima dos compassos repete só o trecho que você marcar e o ajuste de andamento deixa a base na velocidade do seu estudo.</p>
+    <p class="cap">Troque, estique ou encurte qualquer acorde, mude o tom e tudo é transposto. O mapa de escalas mostra o que tocar em cada acorde.</p>
   </div>
   <div class="stage tp" id="tp1" role="tabpanel" aria-labelledby="tb1" hidden>
-    <div class="view" style="aspect-ratio:1300/463"><img class="shot" src="assets/clique-direito.webp" width="1300" height="463" alt="Menu aberto com o botão direito sobre um acorde G7, com sugestões como C7M, que resolve na tônica, e Db7, substituto de trítono" loading="lazy"></div>
-    <p class="over"><b>Clique com o botão direito num acorde.</b> O Fretta mostra o que combina com ele: resolve na tônica, cadência de engano, substituto de trítono, com tensão. Um clique insere o acorde depois ou troca o atual.</p>
+    <div class="view" style="--r:1302/620;--rm:390/440"><picture><source media="(max-width:720px)" srcset="assets/clique-direito-m.webp" width="390" height="440"><img class="shot" src="assets/clique-direito.webp" width="1302" height="620" alt="Menu aberto sobre o acorde G7: o caminho de G7 para C7M, as funções tônica, subdominante e dominante e as sugestões do próprio tom" loading="lazy"></picture></div>
+    <p class="over"><b>Clique com o botão direito num acorde.</b> O Fretta mostra o caminho e o que combina com ele: resolve na tônica, cadência de engano, dominantes, empréstimos. Um clique insere o acorde. No celular, segure em Novo acorde.</p>
   </div>
   <div class="stage tp" id="tp2" role="tabpanel" aria-labelledby="tb2" hidden>
-    <div class="view" style="aspect-ratio:1200/255"><img class="shot" src="assets/cad-lib.webp" width="1200" height="255" alt="Janela Minhas progressões, com campo para dar nome, botão Salvar e opções de exportar e abrir arquivo" loading="lazy"></div>
+    <div class="view" style="--r:1302/620;--rm:390/440"><picture><source media="(max-width:720px)" srcset="assets/cad-lib-m.webp" width="390" height="440"><img class="shot" src="assets/cad-lib.webp" width="1302" height="620" alt="Janela Minhas progressões, com campo para dar nome, botão Salvar e opções de exportar e abrir arquivo" loading="lazy"></picture></div>
     <p class="over"><b>Guarde as suas cadências.</b> Dê um nome, salve no navegador e volte quando quiser. Dá para exportar para um arquivo e abrir em outro aparelho.</p>
   </div>
   <div class="stage tp" id="tp3" role="tabpanel" aria-labelledby="tb3" hidden>
-    <div class="view" style="aspect-ratio:1200/310"><img class="shot" src="assets/cad-cfg.webp" width="1200" height="310" alt="Configurações da cadência: ritmo, suingue, humanizar, bateria, som, reprodução e baixo" loading="lazy"></div>
-    <p class="over"><b>Ajuste a base ao seu estudo.</b> Acorde inteiro, a cada tempo ou arpejo, com suingue e humanização. Bateria de rock a bossa nova, linha de baixo, contagem e clique.</p>
+    <div class="view" style="--r:1302/620;--rm:390/440"><picture><source media="(max-width:720px)" srcset="assets/cad-cfg-m.webp" width="390" height="440"><img class="shot" src="assets/cad-cfg.webp" width="1302" height="620" alt="Configurações da cadência: ritmo, suingue, humanizar, bateria, som, reprodução e baixo" loading="lazy"></picture></div>
+    <p class="over"><b>Ajuste a base ao seu estudo.</b> Acorde inteiro, a cada tempo ou arpejo, com suingue e humanização. Guitarra com amplificador e reverb, quatro baixos gravados, bateria de rock a bossa nova, contagem e clique.</p>
   </div>
   <div class="dots" aria-hidden="true"><button type="button" tabindex="-1" aria-label="Ir ao slide 1" data-i="0" class="on" style="--dur:10s"></button><button type="button" tabindex="-1" aria-label="Ir ao slide 2" data-i="1" style="--dur:6.5s"></button><button type="button" tabindex="-1" aria-label="Ir ao slide 3" data-i="2" style="--dur:6.5s"></button><button type="button" tabindex="-1" aria-label="Ir ao slide 4" data-i="3" style="--dur:6.5s"></button></div>
 </section>
@@ -511,6 +532,9 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 <style>
 .nota.banda .bt img{display:block;background:#E9EDF6}
 .nota.banda .strings{margin:0 0 16px}
+.ouca{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);align-items:center;gap:10px 24px;margin-top:12px;padding:12px 18px;border-radius:14px;background:var(--bg);font-size:15.5px}
+.ouca audio{display:block;width:100%;height:36px}
+@media (max-width:720px){.ouca{grid-template-columns:1fr}}
 .nota.banda .over{margin:16px 0 0;padding:14px 18px;border-radius:14px;background:var(--bg);color:var(--ink);font-size:15.5px}
 .nota.banda .bt:not([hidden]){animation:btin .3s cubic-bezier(.2,.7,.2,1)}
 @keyframes btin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -530,10 +554,11 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
       <button type="button" data-v="melodia" aria-pressed="false">Melodia</button>
       <button type="button" data-v="synth" aria-pressed="false">Synth</button>
     </div>
-    <div class="bt" data-v="grade"><picture><source media="(max-width:720px)" srcset="assets/bat-grade-m.webp" width="780" height="880"><img class="shot" src="assets/bat-grade.webp" width="1360" height="668" alt="Bateria do Fretta: grade com acordes, melodia, baixo e peças da bateria, e a faixa azul do loop sobre os compassos 2 e 3" loading="lazy"></picture><p class="over"><b>Repita só o que interessa.</b> Arraste a faixa azul em cima dos compassos e estude aquele trecho em loop, com o andamento subindo a cada volta se você quiser.</p></div>
-    <div class="bt" data-v="gerar" hidden><picture><source media="(max-width:720px)" srcset="assets/bat-gerar-m.webp" width="780" height="880"><img class="shot" src="assets/bat-gerar.webp" width="1360" height="668" alt="Menu Gerar da Bateria, com os jeitos leve, reta, com suingue e cheia" loading="lazy"></picture><p class="over"><b>Sem ideia? Gere uma.</b> Leve, reta, com suingue ou cheia. Dá para gerar só o bumbo, a caixa ou os pratos, e variar a batida que já está na grade.</p></div>
-    <div class="bt" data-v="melodia" hidden><picture><source media="(max-width:720px)" srcset="assets/bat-melodia-m.webp" width="780" height="880"><img class="shot" src="assets/bat-melodia.webp" width="1360" height="668" alt="Editor de melodia da Bateria, com as notas na grade e a faixa de força embaixo" loading="lazy"></picture><p class="over"><b>Desenhe ou grave.</b> Escreva as notas na grade ou toque num teclado MIDI: elas entram no tempo, com a duração e a força que você tocou. Para gravar, use o Chrome ou o Edge.</p></div>
-    <div class="bt" data-v="synth" hidden><picture><source media="(max-width:720px)" srcset="assets/bat-synth-m.webp" width="780" height="880"><img class="shot" src="assets/bat-synth.webp" width="1360" height="668" alt="Janela de som do Synth, com cinco sons prontos, a curva do filtro e os controles" loading="lazy"></picture><p class="over"><b>Monte o seu som.</b> Escolha um ponto de partida e arraste a curva: brilho, ressonância, ataque, soltura e largura, para a melodia, o baixo, o pad e os acordes.</p></div>
+    <div class="bt" data-v="grade"><picture><source media="(max-width:720px)" srcset="assets/bat-grade-m.webp" width="780" height="880"><img class="shot" src="assets/bat-grade.webp" width="1302" height="690" alt="Bateria do Fretta: grade com acordes, melodia, baixo e peças da bateria, e a faixa azul do loop sobre os compassos 2 e 3" loading="lazy"></picture><p class="over"><b>Repita só o que interessa.</b> Arraste a faixa azul em cima dos compassos e estude aquele trecho em loop, com o andamento subindo a cada volta se você quiser.</p></div>
+    <div class="bt" data-v="gerar" hidden><picture><source media="(max-width:720px)" srcset="assets/bat-gerar-m.webp" width="780" height="880"><img class="shot" src="assets/bat-gerar.webp" width="1302" height="690" alt="Menu Gerar da Bateria, com os jeitos leve, reta, com suingue e cheia" loading="lazy"></picture><p class="over"><b>Sem ideia? Gere uma.</b> Leve, reta, com suingue ou cheia. Dá para gerar só o bumbo, a caixa ou os pratos, e variar a batida que já está na grade.</p></div>
+    <div class="bt" data-v="melodia" hidden><picture><source media="(max-width:720px)" srcset="assets/bat-melodia-m.webp" width="780" height="880"><img class="shot" src="assets/bat-melodia.webp" width="1302" height="690" alt="Editor de melodia da Bateria, com as notas na grade e a faixa de força embaixo" loading="lazy"></picture><p class="over"><b>Desenhe ou grave.</b> Escreva as notas na grade ou toque num teclado MIDI: elas entram no tempo, com a duração e a força que você tocou. Para gravar, use o Chrome ou o Edge.</p></div>
+    <div class="bt" data-v="synth" hidden><picture><source media="(max-width:720px)" srcset="assets/bat-synth-m.webp" width="780" height="880"><img class="shot" src="assets/bat-synth.webp" width="1302" height="690" alt="Janela de som do Synth, com cinco sons prontos, a curva do filtro e os controles" loading="lazy"></picture><p class="over"><b>Monte o seu som.</b> Escolha um ponto de partida e arraste a curva: brilho, ressonância, ataque, soltura e largura, para a melodia, o baixo, o pad e os acordes.</p></div>
+    <div class="ouca"><span><b>Ouça uma bossa nova feita no app:</b> guitarra, baixo acústico, cordas e bateria, tudo gravado.</span><audio class="amo" controls preload="none" src="assets/audio/banda.mp3" aria-label="Ouvir a banda completa em bossa nova"></audio></div>
   </div>
 </section>
 <script>
@@ -552,7 +577,7 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
     <p>Escolha o compasso e a célula rítmica e veja a notação com a contagem embaixo. No app, aperte Tocar e ouça no andamento que quiser.</p>
   </div>
   <div class="stage">
-    <div class="view" style="aspect-ratio:1200/489"><img class="shot" src="assets/rit-44-col.webp" width="1200" height="489" alt="Ritmos do Fretta com a notação em 4/4" loading="lazy"></div>
+    <div class="view" style="--r:1302/540;--rm:390/440"><picture><source media="(max-width:720px)" srcset="assets/rit-44-col-m.webp" width="390" height="440"><img class="shot" src="assets/rit-44-col.webp" width="1302" height="540" alt="Ritmos do Fretta com a notação em 4/4" loading="lazy"></picture></div>
     <div class="strings" role="group" aria-label="Compasso" data-key="a">
       <span>Compasso:</span>
       <button type="button" data-v="24" aria-pressed="false">2/4</button>
@@ -584,7 +609,7 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
       <li>Opção de mostrar a cola quando travar</li>
     </ul>
   </div>
-  <img class="shot" src="assets/partitura.webp" width="1500" height="796" loading="lazy" alt="Partitura do Fretta: uma nota na pauta em clave de Sol, botões de resposta Dó a Si e o braço da guitarra ao lado">
+  <picture><source media="(max-width:720px)" srcset="assets/partitura-m.webp" width="390" height="500"><img class="shot" src="assets/partitura.webp" width="1302" height="690" loading="lazy" alt="Partitura do Fretta: uma nota na pauta em clave de Sol, botões de resposta Dó a Si e o braço da guitarra ao lado"></picture>
 </section>
 
 <section class="wrap nota demo" id="intervalos" data-prefix="int-" data-init="int-idle">
@@ -594,7 +619,7 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
     <p>O Fretta toca dois sons e você diz que intervalo é. Escolha uma resposta e veja o retorno, o nome em semitons e onde estão as duas notas no braço.</p>
   </div>
   <div class="stage">
-    <div class="view" style="aspect-ratio:1200/640"><img class="shot" src="assets/int-idle.webp" width="1200" height="640" alt="Intervalos do Fretta, treino de ouvido" loading="lazy"></div>
+    <div class="view" style="--r:1302/640;--rm:390/560"><picture><source media="(max-width:720px)" srcset="assets/int-idle-m.webp" width="390" height="560"><img class="shot" src="assets/int-idle.webp" width="1302" height="640" alt="Intervalos do Fretta, treino de ouvido" loading="lazy"></picture></div>
     <div class="strings" role="group" aria-label="Responder" data-key="a">
       <span>Responder:</span>
       <button type="button" data-v="0" aria-pressed="false">3m <small>terça menor</small></button>
@@ -611,7 +636,7 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 (function(){
   var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   [].slice.call(document.querySelectorAll(".demo")).forEach(function(sec){
-    var prefix=sec.dataset.prefix,img=sec.querySelector(".view img"),init=sec.dataset.init;
+    var prefix=sec.dataset.prefix,img=sec.querySelector(".view img"),so=sec.querySelector(".view source"),init=sec.dataset.init;
     var groups=[].slice.call(sec.querySelectorAll(".strings[data-key]"));
     var state=groups.map(function(g){var b=g.querySelector('button[aria-pressed="true"]');return b?b.dataset.v:null});
     function name(){
@@ -621,7 +646,7 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
     }
     function label(){return groups.map(function(g,i){var b=g.querySelector('button[data-v="'+state[i]+'"]');return b?b.textContent.replace(/\s+/g," ").trim():""}).filter(Boolean).join(", ")}
     function render(){
-      var n=name();img.src="assets/"+n+".webp";
+      var n=name();so.srcset="assets/"+n+"-m.webp";img.src="assets/"+n+".webp";
       img.alt=sec.querySelector("h2").textContent+" "+label();
     }
     groups.forEach(function(g,gi){
@@ -634,7 +659,7 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
       });
     });
     if(sec.id==="intervalos"){ /* respostas viram int-N */
-      groups[0].querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){img.src="assets/int-"+b.dataset.v+".webp";img.alt="Intervalos: resposta "+b.textContent.replace(/\s+/g," ").trim()})});
+      groups[0].querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){so.srcset="assets/int-"+b.dataset.v+"-m.webp";img.src="assets/int-"+b.dataset.v+".webp";img.alt="Intervalos: resposta "+b.textContent.replace(/\s+/g," ").trim()})});
     }
   });
   var pre=function(){
@@ -645,7 +670,8 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
       if(gs.length===1)gs[0].querySelectorAll("button").forEach(function(b){all.push(p+b.dataset.v)});
       else gs[0].querySelectorAll("button").forEach(function(a){gs[1].querySelectorAll("button").forEach(function(b){all.push(p+a.dataset.v+"-"+b.dataset.v)})});
     });
-    all.forEach(function(n){var i=new Image();i.src="assets/"+n+".webp"});
+    var m=matchMedia("(max-width:720px)").matches?"-m":"";
+    all.forEach(function(n){var i=new Image();i.src="assets/"+n+m+".webp"});
   };
   if(!reduce){(window.requestIdleCallback||function(f){setTimeout(f,1800)})(pre)}
 })();
@@ -686,7 +712,7 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
     <ol>
       <li><span class="mi"><svg class="" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="4.5"/><path d="M10 2.5v6M10 8.5h4.5"/></svg></span><b>Botão direito num acorde</b><span>Veja o que combina: resolve na tônica, cadência de engano, substituto de trítono, com tensão.</span><a class="where" href="#cadencias">Em Cadências<small> · menu Treino</small></a></li>
       <li><span class="mi"><svg class="" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5v15M2.5 10h15M10 2.5L8 4.5M10 2.5l2 2M10 17.5l-2-2M10 17.5l2-2M2.5 10l2-2M2.5 10l2 2M17.5 10l-2-2M17.5 10l-2 2"/></svg></span><b>Arraste e estique</b><span>Mude um acorde de posição ou alongue a duração pela borda.</span><a class="where" href="#cadencias">Em Cadências<small> · menu Treino</small></a></li>
-      <li><span class="mi"><svg class="" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V8a3 3 0 0 1 3-3h8l-2-2M16 11v1a3 3 0 0 1-3 3H5l2 2"/></svg></span><b>Clique no número do compasso</b><span>Repita só aquele trecho, em loop, até ficar bom.</span><a class="where" href="#cadencias">Em Cadências<small> · menu Treino</small></a></li>
+      <li><span class="mi"><svg class="" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V8a3 3 0 0 1 3-3h8l-2-2M16 11v1a3 3 0 0 1-3 3H5l2 2"/></svg></span><b>Arraste a faixa dos compassos</b><span>Marque um trecho e repita em loop, até ficar bom.</span><a class="where" href="#cadencias">Em Cadências<small> · menu Treino</small></a></li>
       <li><span class="mi"><svg class="" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="15" height="8" rx="2"/><path d="M6.5 9.5v1h7v-1"/></svg></span><b>Barra de espaço</b><span>Toca a partir do acorde selecionado.</span><a class="where" href="#cadencias">Em Cadências<small> · menu Treino</small></a></li>
       <li><span class="mi"><svg class="" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10c2-6 3-6 4.5 0s2.5 6 4.5 0 3-6 4.5 0 1.5 3 2.5 1"/></svg></span><b>Humanizar e suingue</b><span>Tempo e dinâmica menos quadrados, para soar como gente tocando.</span><a class="where" href="#cadencias">Em Cadências<small> · menu Treino</small></a></li>
     </ol>
@@ -725,13 +751,24 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 .sound .c span{color:var(--mut);font-size:14.5px}
 @media (max-width:860px){.sound .row{grid-template-columns:1fr 1fr}}
 .sound .c .t{display:flex;flex-direction:column}
+.sound .grv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.sound .g{display:flex;flex-direction:column;gap:6px;padding:22px 24px;border-radius:22px;background:var(--surf);box-shadow:0 1px 2px #15171B14,0 2px 6px #15171B0A}
+.sound .g b{font-size:18px;font-weight:600;letter-spacing:-.02em}
+.sound .g span{color:var(--mut);font-size:14.5px}
+.sound .grv+.row{margin-top:16px}
+@media (max-width:860px){.sound .grv{grid-template-columns:1fr}}
 .sound .mais{max-width:60ch;margin:16px 0 0;color:#454a53;font-size:17px}
 .sound .amo{display:block;width:100%;height:36px;margin-top:auto;padding-top:14px}
 </style>
 <section class="wrap sound" id="som">
   <div class="tag"><i style="width:10px;height:10px;border-radius:50%;background:oklch(.58 .15 190);display:inline-block"></i>Som</div>
   <h2>Ouvir faz parte do estudo.</h2>
-  <p class="mais">Além destes, o app tem guitarra com amplificador, órgão, cordas, flauta, coral, sino, quatro baixos e um synth que você monta.</p>
+  <p class="mais">Guitarra, baixo e cordas são gravações de instrumentos reais, não som de computador. Além destes, o app tem órgão, flauta, coral, sino e um synth que você monta.</p>
+  <div class="grv">
+    <div class="g"><b>Guitarra</b><span>Duas guitarras gravadas, três amplificadores e reverb.</span><audio class="amo" controls preload="none" src="assets/audio/guitarra.mp3" aria-label="Ouvir a guitarra"></audio></div>
+    <div class="g"><b>Baixo</b><span>Redondo, firme, rasgado e acústico. Aqui, o acústico.</span><audio class="amo" controls preload="none" src="assets/audio/baixo.mp3" aria-label="Ouvir o baixo acústico"></audio></div>
+    <div class="g"><b>Cordas</b><span>Violoncelos, violas e violinos para segurar a harmonia.</span><audio class="amo" controls preload="none" src="assets/audio/cordas.mp3" aria-label="Ouvir as cordas"></audio></div>
+  </div>
   <div class="row">
     <div class="c"><img src="assets/card-piano.webp" width="720" height="648" alt="Foto de um piano de cauda" loading="lazy"><div class="t"><b>Piano</b><span>Amostras de piano de cauda, iguais em todos os módulos.</span><audio class="amo" controls preload="none" src="assets/audio/piano-acorde.mp3" aria-label="Ouvir o acorde de Dó maior no Piano"></audio></div></div>
     <div class="c"><img src="assets/card-violao.webp" width="720" height="648" alt="Foto do tampo de um violão de nylon" loading="lazy"><div class="t"><b>Violão de nylon</b><span>Para ouvir o acorde como ele soa no braço.</span><audio class="amo" controls preload="none" src="assets/audio/violao-acorde.mp3" aria-label="Ouvir o acorde de Dó maior no Violão de nylon"></audio></div></div>
@@ -811,8 +848,8 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
     </div>
   </div>
   <div class="swap">
-    <img class="shot s1" src="assets/dicionario.webp" width="1500" height="635" loading="lazy" alt="Dicionário do Fretta no tema claro, mostrando o acorde de Dó maior">
-    <img class="shot s2" src="assets/escuro.webp" width="1500" height="635" loading="lazy" alt="Dicionário do Fretta no tema escuro, mostrando o acorde de Dó maior em formas CAGED">
+    <picture><source media="(max-width:720px)" srcset="assets/dicionario-m.webp" width="390" height="440"><img class="shot s1" src="assets/dicionario.webp" width="1302" height="560" loading="lazy" alt="Dicionário do Fretta no tema claro, mostrando o acorde de Dó maior"></picture>
+    <picture><source media="(max-width:720px)" srcset="assets/escuro-m.webp" width="390" height="440"><img class="shot s2" src="assets/escuro.webp" width="1302" height="560" loading="lazy" alt="Dicionário do Fretta no tema escuro, mostrando o acorde de Dó maior em formas CAGED"></picture>
   </div>
 </section>
 
@@ -935,6 +972,7 @@ footer b{font-weight:500;color:var(--ink)}
 <li data-l="Notas"><a href="#clique-na-nota">Notas</a></li>
 <li data-l="Dicionário"><a href="#dicionario">Dicionário</a></li>
 <li data-l="Escalas"><a href="#escalas">Escalas</a></li>
+<li data-l="Arpejos"><a href="#arpejos">Arpejos</a></li>
 <li data-l="Cadências"><a href="#cadencias">Cadências</a></li>
 <li data-l="Bateria"><a href="#bateria">Bateria</a></li>
 <li data-l="Ritmos"><a href="#ritmos">Ritmos</a></li>
@@ -952,7 +990,7 @@ footer b{font-weight:500;color:var(--ink)}
       <path d="M13.5 23.2V10.4L25.5 8.8V21.6" stroke="var(--logo-stem,#181A1F)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
       <ellipse cx="11.2" cy="23.4" rx="3.3" ry="2.4" transform="rotate(-20 11.2 23.4)" fill="var(--logo-stem,#181A1F)"/>
       <ellipse cx="23.2" cy="21.8" rx="3.3" ry="2.4" transform="rotate(-20 23.2 21.8)" fill="var(--logo-accent,#2D63E2)"/>
-    </svg><span>Fretta</span></a><span aria-hidden="true"></span></div><div class="tn-menu" id="tn-menu"><ol><li><a href="#plano">Plano</a></li><li><a href="#clique-na-nota">Notas</a></li><li><a href="#dicionario">Dicionário</a></li><li><a href="#escalas">Escalas</a></li><li><a href="#cadencias">Cadências</a></li><li><a href="#bateria">Bateria</a></li><li><a href="#ritmos">Ritmos</a></li><li><a href="#pauta">Pauta</a></li><li><a href="#intervalos">Intervalos</a></li><li><a href="#interacoes">Interações</a></li><li><a href="#som">Som</a></li><li><a href="#sintetizador">Sintetizador</a></li><li><a href="#aparencia">Aparência</a></li><li><a href="#ferramentas">Ferramentas</a></li><li><a href="#fim">Começar</a></li></ol></div></nav>
+    </svg><span>Fretta</span></a><span aria-hidden="true"></span></div><div class="tn-menu" id="tn-menu"><ol><li><a href="#plano">Plano</a></li><li><a href="#clique-na-nota">Notas</a></li><li><a href="#dicionario">Dicionário</a></li><li><a href="#escalas">Escalas</a></li><li><a href="#arpejos">Arpejos</a></li><li><a href="#cadencias">Cadências</a></li><li><a href="#bateria">Bateria</a></li><li><a href="#ritmos">Ritmos</a></li><li><a href="#pauta">Pauta</a></li><li><a href="#intervalos">Intervalos</a></li><li><a href="#interacoes">Interações</a></li><li><a href="#som">Som</a></li><li><a href="#sintetizador">Sintetizador</a></li><li><a href="#aparencia">Aparência</a></li><li><a href="#ferramentas">Ferramentas</a></li><li><a href="#fim">Começar</a></li></ol></div></nav>
 <a class="totop" href="#top" aria-label="Voltar ao topo"><svg class="ring" viewBox="0 0 46 46" aria-hidden="true"><circle class="bg" cx="23" cy="23" r="21" pathLength="100"/><circle class="fg" cx="23" cy="23" r="21" pathLength="100"/></svg><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
 
 <script>
@@ -969,7 +1007,7 @@ d.querySelectorAll(sel).forEach(function(el){
   if(el.closest(".hero"))return;
   var sib=el.parentElement?[].filter.call(el.parentElement.children,function(c){return c.matches(sel)}):[el];
   el.style.setProperty("--d",(Math.min(sib.indexOf(el),6)*.07)+"s"); el.classList.add("rv")});
-d.querySelectorAll(".demo .view, .nota .stage > img, .feat img, .synth img").forEach(function(el){el.classList.add("rv-img")});
+d.querySelectorAll(".demo .view, .nota .stage > picture, .feat img, .synth img").forEach(function(el){el.classList.add("rv-img")});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15,rootMargin:"0px 0px -6% 0px"});
 d.querySelectorAll(".rv,.rv-img").forEach(function(el){io.observe(el)});
 /* números dos fatos contam até o valor */
