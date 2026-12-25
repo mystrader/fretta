@@ -3267,6 +3267,36 @@ window.frettaSwipe = function (sh, o) {
 html[data-theme="dark"] .dr-ml.on { background: oklch(0.38 0.07 60); } html[data-theme="dark"] .dr-ml b { color: oklch(0.9 0.07 70); }
 html[data-theme="dark"] .dr-pl.ml .v { color: oklch(0.82 0.1 70); }
 .dr-box.mix #d-mix .dr-mr[data-id="ml"] { background: oklch(0.94 0.04 70); }
+/* aparelho deitado: a mesa de som encolhe para M, S e ouvir ficarem na tela */
+@media (orientation: landscape) and (max-height: 560px) {
+  html .dr-box.mix { width: calc(100vw - 16px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)); max-height: calc(100dvh - 8px); padding: 10px 14px; }
+  html .dr-box.mix h3 { margin: 0; } html .dr-box.mix .sub, html .dr-box.mix .spk-row .ohint, html .dr-box.mix .dr-ok-row, html .dr-box.mix .ok { display: none; }
+  html .dr-box.mix .spk-row { margin: 4px 0 2px; }
+}
+@media (orientation: landscape) and (max-height: 560px) and (min-width: 900px) {
+  html .dr-box.mix #d-mix { padding: 4px 0 0; }
+  html .dr-box.mix #d-mix .dr-mr { gap: 4px; padding: 6px 0; }
+  html .dr-box.mix #d-mix .dr-fd, html .dr-box.mix #d-mix .dr-mr.nov .dr-nv { height: clamp(64px, calc(100dvh - 306px), 180px); }
+  html .dr-box.mix #d-mix .dr-fd input.rng { width: clamp(64px, calc(100dvh - 306px), 180px); }
+  html .dr-box.mix #d-mix .dr-sc i:nth-child(even) { display: none; }
+  html .dr-box.mix #d-mix .dr-vv { height: 22px; line-height: 22px; }
+  html .dr-box.mix #d-mix .dr-mr > .dr-mb { height: 30px; }
+  html .dr-box.mix #d-mix .dr-mn { flex-direction: column; gap: 2px; font-size: 10px; }
+  html .dr-box.mix #d-mix .dr-mt { min-height: 2.4em; }
+}
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 899px) {
+  html .dr-box.mix #d-mix { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
+}
+/* notch e barra de início: a tela cheia não põe botão embaixo deles */
+@media (orientation: landscape) {
+  html body.dr-fs #d-bar { padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); }
+  html body.dr-fs #panel-dru .dr-card { padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
+}
+@media (orientation: portrait) {
+  /* a tela está girada: o começo da barra é o topo do aparelho */
+  html body.dr-fs #d-bar { padding-left: max(8px, env(safe-area-inset-top, 0px)); padding-right: max(8px, env(safe-area-inset-bottom, 0px)); }
+  html body.dr-fs #panel-dru .dr-card { padding-left: max(12px, env(safe-area-inset-top, 0px)); padding-right: max(12px, env(safe-area-inset-bottom, 0px)); }
+}
 html[data-theme="dark"] .dr-box.mix #d-mix .dr-mr[data-id="ml"] { background: oklch(0.34 0.05 60); }
 .dr-box.roll { width: min(1000px, calc(100vw - 32px)); }
 .dr-box.roll > .sub { max-width: 100ch; }
@@ -3916,7 +3946,7 @@ html body .trk-r button.b.tgl.sw { background: transparent; box-shadow: none; mi
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.36.1 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.36.2 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>

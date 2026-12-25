@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.36.2 (25/12/2026)
+- Mixer com o aparelho deitado: M, S e ouvir voltam a ficar na tela. Num iPhone grande, a mesa de som escondia esses botões abaixo da borda; em aparelhos menores, a lista passa a ter duas colunas.
+- Tela cheia da Bateria: a barra e a grade respeitam o notch e a barra de início.
+
 ## 0.36.1 (25/12/2026)
 - Bateria no computador: as janelas arrastam pelo cabeçalho e o fundo clareia, para ver a grade atrás. Dois cliques no cabeçalho voltam ao centro.
 - Cadências no computador: "Mapa de escalas" e as ferramentas da barra ficam na altura do Tocar, com letra maior.
