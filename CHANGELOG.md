@@ -2,6 +2,13 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.50.0 (25/12/2026)
+- Melodia e Baixo: o teclado em pé toca o timbre da faixa (no mouse, deslizando entre as teclas) e as teclas acendem em tom quente durante a reprodução, a gravação MIDI e a criação de notas.
+- Acordes: o cartão do acorde que está soando acende, e há um botão de **Ajustar som** na barra.
+- **Gravar** e **Ouvir** passam para o canto direito nos editores de Melodia, Baixo e Acordes.
+- Volume dos timbres nivelado: flauta, órgão, cordas, coral, sino, piano elétrico, violão, Synth suave e o Synth nos acordes soam mais perto do piano.
+- No celular, o Baixo abre mostrando a linha da Tônica.
+
 ## 0.49.1 (25/12/2026)
 - Barra da Bateria: o botão de tocar volta a ficar na mesma linha em telas a partir de 1366 px, também com nome de estilo comprido.
 
