@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.35.1 (25/12/2026)
+- Pad: toque com Arpejo subindo, descendo e sobe e desce.
+- Pad: botão direito num trecho abre um menu com silenciar, troca do acorde do pad só naquele trecho (tríade, 6, add9, sus2, sus4… conforme o acorde) e o toque. A linha de acordes não muda.
+- Melodia: Ideias com arpejo subindo, descendo e sobe e desce, dentro de uma oitava.
+
 ## 0.35.0 (25/12/2026)
 - Modo avançado (Opções do padrão): liga as faixas extras. Desligado, a grade fica só com acordes, baixo e bateria.
 - Linha de melodia com editor de notas (rolo) por compasso: tamanho da nota (curta, média, longa, até a próxima), oitavas, notas do acorde marcadas. Ideias (tônicas, arpejo) e Variar (oitava acima/abaixo, dobrar, meio tempo, trocar algumas notas, limpar). Timbre próprio, volume no Mixer e canal MIDI da melodia.

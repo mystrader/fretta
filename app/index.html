@@ -3318,6 +3318,13 @@ html[data-theme="dark"] .rl-c:hover { background: oklch(0.4 0.06 60); } html[dat
 #d-name .dr-pbadge b { font-weight: 500; }
 @media (max-width: 720px) { #d-name .dr-pbadge { height: 26px; padding: 0 11px; font-size: 12px; } }
 </style>
+<style id="m-pdcx">
+.st-hv.pd-cx { flex-direction: column; align-items: stretch; gap: 2px; width: 300px; padding: 8px; }
+.pd-cx .hv-b { justify-content: flex-start; }
+.pd-cx .cx-h { padding: 10px 8px 4px; font-size: 11.5px; color: var(--muted); }
+.pd-cx .cx-g { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 4px 4px; }
+.pd-cx .cx-c { min-height: 34px; padding: 0 10px; font-size: 13px; }
+</style>
 </head>
 <body>
 <div id="boot" aria-hidden="true"><div class="bt-bg"></div><div class="bt-logo"><b>Fretta</b></div></div>
@@ -3813,7 +3820,7 @@ html[data-theme="dark"] .rl-c:hover { background: oklch(0.4 0.06 60); } html[dat
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.35.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.35.1 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -13017,7 +13024,7 @@ if (typeof module !== 'undefined') {
     D.pt = cp(p.pt); D.od = cp(p.od); D.fl = cp(p.fl); D.gr = p.gr || '223'; if (D.rp) D.rp.on = false; drStruct();
   }
   function drApply(p) {
-    S.dr.pm = {};
+    S.dr.pm = {}; S.dr.pc = {};
     if (p.raw) { drApplyRaw(p); return; }
     var D = S.dr, n = DM[p.m].n, livre = drMulti() ? { c: true, b: true } : drHarmFree(0, D.bars, D.hs), m0 = D.m, base = p.bars || 1, reps = drHarmReps(p), fim = 0;
     if (!livre.c || !livre.b) { drHarmMove(m0, p.m); (livre.c ? [] : DHG.c).concat(livre.b ? [] : DHG.b).forEach(function (k) { Object.keys(D[k]).forEach(function (x) { fim = Math.max(fim, Math.floor(+x / n) + 1); }); }); reps = Math.max(livre.c ? reps : 1, Math.min(Math.floor(DR_MAXB / base), Math.ceil(fim / base))); }
@@ -13049,7 +13056,7 @@ if (typeof module !== 'undefined') {
   function drSave() {
     var D = S.dr;
     if (drH.last !== null) drHist();
-    try { localStorage.setItem('fretta_dru', JSON.stringify({ pre: D.pre, gtab: D.gtab, m: D.m, bars: D.bars, kit: D.kit, kv: 1, rc: D.rc, rb: D.rb, sw: D.sw, hum: D.hl > 0, hl: D.hl, ring: D.ring, bi: D.bi, room: D.room, rv: D.rv, click: D.click, cnt: D.cnt, all: D.all, rows: D.rows, vol: D.vol, mute: D.mute, chords: D.chords, bass: D.bass, sub: D.sub, cv: D.cv, bv: D.bv, cx: D.cx, bx: D.bx, lv: D.lv, pt: D.pt, od: D.od, fl: D.fl, gr: D.gr, hs: D.hs, hmy: D.hmy, vp: D.vp, ci: D.ci, c2: D.c2, pd: D.pd, pi: D.pi, pm: D.pm, pq: D.pq, adv: D.adv, mo: D.mo, mi: D.mi, ml: D.ml })); } catch (e) { /* ok */ }
+    try { localStorage.setItem('fretta_dru', JSON.stringify({ pre: D.pre, gtab: D.gtab, m: D.m, bars: D.bars, kit: D.kit, kv: 1, rc: D.rc, rb: D.rb, sw: D.sw, hum: D.hl > 0, hl: D.hl, ring: D.ring, bi: D.bi, room: D.room, rv: D.rv, click: D.click, cnt: D.cnt, all: D.all, rows: D.rows, vol: D.vol, mute: D.mute, chords: D.chords, bass: D.bass, sub: D.sub, cv: D.cv, bv: D.bv, cx: D.cx, bx: D.bx, lv: D.lv, pt: D.pt, od: D.od, fl: D.fl, gr: D.gr, hs: D.hs, hmy: D.hmy, vp: D.vp, ci: D.ci, c2: D.c2, pd: D.pd, pi: D.pi, pm: D.pm, pq: D.pq, pc: D.pc, adv: D.adv, mo: D.mo, mi: D.mi, ml: D.ml })); } catch (e) { /* ok */ }
   }
   drApply(DPRE_BY.rock8);
   try {
@@ -13085,7 +13092,8 @@ if (typeof module !== 'undefined') {
         });
         S.dr.pd = dsv.pd === true; if (['pad', 'organ', 'flute'].indexOf(dsv.pi) >= 0) S.dr.pi = dsv.pi;
         S.dr.pm = {}; if (dsv.pm && typeof dsv.pm === 'object') Object.keys(dsv.pm).forEach(function (k) { if (/^\d+$/.test(k) && +k < dn && dsv.pm[k]) S.dr.pm[k] = 1; });
-        if (['h', 'p', 'a'].indexOf(dsv.pq) >= 0) S.dr.pq = dsv.pq;
+        if (['h', 'p', 'a', 'd', 'u'].indexOf(dsv.pq) >= 0) S.dr.pq = dsv.pq;
+        S.dr.pc = {}; if (dsv.pc && typeof dsv.pc === 'object') Object.keys(dsv.pc).forEach(function (k) { if (/^\d+$/.test(k) && +k < dn && QUALITY_BY_ID[dsv.pc[k]]) S.dr.pc[k] = dsv.pc[k]; });
         S.dr.adv = dsv.adv === true || (dsv.adv === undefined && dsv.pd === true);
         S.dr.mo = dsv.mo === true; if (['rhodes', 'piano', 'flute', 'guitar', 'nylon', 'organ'].indexOf(dsv.mi) >= 0) S.dr.mi = dsv.mi;
         S.dr.ml = {}; if (dsv.ml && typeof dsv.ml === 'object') Object.keys(dsv.ml).forEach(function (k) { var e = dsv.ml[k]; if (/^\d+$/.test(k) && +k < dn && e && e.m >= 24 && e.m <= 108 && e.l >= 0 && e.l <= 64) S.dr.ml[k] = { m: e.m | 0, l: e.l | 0 }; });
@@ -13320,19 +13328,19 @@ if (typeof module !== 'undefined') {
     var D = S.dr, st = -1, first = !DQ.pg, i;
     DQ.pg = 1;
     if (!dPdOn() || !drAudible('pd')) return;
-    if (D.pq === 'p' || D.pq === 'a') {
+    if (D.pq !== 'h') {
       var M = DM[D.m], iv = M.sp >= 4 ? 2 : 1, cs = dChordStart(k);
       if (cs < 0 || D.pm[cs] || (k % M.n) % iv) return;
-      var v = D.chords[cs], tt = t + (sh || 0);
+      var v = dPadChord(cs), tt = t + (sh || 0);
       if (D.pq === 'p') { drPadPlay(v, tt, iv * stp * 0.85, cs); return; }
-      var ns = drVoiced(v, D.pi, cs).map(function (n) { return n.m; }).sort(function (a, b) { return a - b; }), ix = Math.floor((k - cs) / iv) % ns.length;
+      var ns = drVoiced(v, D.pi, cs).map(function (n) { return n.m; }).sort(function (a, b) { return a - b; }), ix = dArpIx(Math.floor((k - cs) / iv), ns.length, D.pq);
       drPadNotes([ns[ix]], tt, iv * stp * 1.8, 0); return;
     }
     if (dPadStart(k)) st = k;
     else if (first) { for (i = k - 1; i >= 0; i--) { if (dPadBreak(i)) break; if (dPadStart(i)) { st = i; break; } } }
     if (st < 0 || D.pm[st]) return;
     var len = dPadLen(k, lim);
-    drPadPlay(D.chords[st], t, Math.max(0.2, Math.min(16, len * stp)), st);
+    drPadPlay(dPadChord(st), t, Math.max(0.2, Math.min(16, len * stp)), st);
   }
   function drPadPaint() {
     var D = S.dr, tot = drTot(), k, cur = -1;
@@ -13344,7 +13352,7 @@ if (typeof module !== 'undefined') {
       el.className = 'dr-pd' + (el.classList.contains('off') ? ' off' : '') + (el.classList.contains('now') ? ' now' : '') + (D.bars > 1 && k % DM[D.m].n === 0 && k > 0 ? ' bar0' : '');
       el.textContent = ''; el.dataset.s = String(cur);
       if (cur < 0) { el.title = 'Marque acordes na linha de cima'; el.setAttribute('aria-label', 'Pad: sem acorde'); continue; }
-      var y = drChordSym(D.chords[cur]), mt = !!D.pm[cur];
+      var y = drChordSym(dPadChord(cur)), mt = !!D.pm[cur];
       el.classList.add('on'); if (k === cur) el.classList.add('s'); if (nx) el.classList.add('e'); if (mt) el.classList.add('mt');
       if (k === cur) el.appendChild(hx('b', '', y.r + y.s));
       el.title = mt ? 'Pad silenciado neste acorde. Toque para religar.' : 'Toque para silenciar o pad neste acorde.';
@@ -13364,8 +13372,9 @@ if (typeof module !== 'undefined') {
         var s0 = +this.dataset.s; if (!(s0 >= 0)) return;
         if (S.dr.pm[s0]) delete S.dr.pm[s0]; else S.dr.pm[s0] = 1;
         drSave(); drPadPaint();
-        if (!S.dr.pm[s0] && !Dru.isOn()) drPadHear(S.dr.chords[s0], s0);
+        if (!S.dr.pm[s0] && !Dru.isOn()) drPadHear(dPadChord(s0), s0);
       });
+      c.addEventListener('contextmenu', function (e) { var s0 = +this.dataset.s; e.preventDefault(); e.stopPropagation(); if (s0 >= 0) drPadMenu(s0, e.clientX, e.clientY); });
       host.appendChild(c); dPad[k] = c; dCols[k].push(c);
     }
     drPadPaint();
@@ -13383,7 +13392,7 @@ if (typeof module !== 'undefined') {
       });
       bx.appendChild(g);
       var gq = hx('div', 'dr-pick three'), hq = hx('h4', 'dr-sub', 'Toque');
-      [['h', 'Segurar'], ['p', 'Pulso'], ['a', 'Arpejo']].forEach(function (x) {
+      PQ_OPTS.forEach(function (x) {
         var b = hx('button', 'b', x[1]); b.type = 'button'; b.setAttribute('aria-pressed', String(S.dr.pq === x[0]));
         b.addEventListener('click', function () { S.dr.pq = x[0]; drSave(); gq.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); }); nq.textContent = PQ_TXT[x[0]]; });
         gq.appendChild(b);
@@ -13398,9 +13407,49 @@ if (typeof module !== 'undefined') {
   }
   (function () { var f = drChordPaint; drChordPaint = function () { var r = f.apply(this, arguments); drPadPaint(); return r; }; })();
   /* ---------- modo avançado e melodia ---------- */
-  var PQ_TXT = { h: 'Cada acorde soa inteiro até a próxima troca.', p: 'O acorde volta a soar em colcheias, com o suingue da grade.', a: 'As notas do acorde uma a uma, de baixo para cima.' };
+  var PQ_TXT = { h: 'Cada acorde soa inteiro até a próxima troca.', p: 'O acorde volta a soar em colcheias, com o suingue da grade.', a: 'As notas do acorde uma a uma, de baixo para cima.', d: 'As notas do acorde uma a uma, de cima para baixo.', u: 'Sobe e desce pelas notas do acorde.' };
+  var PQ_OPTS = [['h', 'Segurar'], ['p', 'Pulso'], ['a', 'Arpejo \u2191'], ['d', 'Arpejo \u2193'], ['u', 'Arpejo \u2191\u2193']];
+  function dArpIx(s0, L, q) { if (L < 2) return 0; if (q === 'd') return L - 1 - s0 % L; if (q === 'u') { var p = s0 % (2 * L - 2); return p < L ? p : 2 * L - 2 - p; } return s0 % L; }
+  /* acorde do pad: o da linha de cima, ou uma variação escolhida para aquele trecho */
+  function dPadChord(st) { var D = S.dr, v = D.chords[st], q = D.pc && D.pc[st]; return v && q && QUALITY_BY_ID[q] ? v.split(':')[0] + ':' + q : v; }
+  function dPadVars(q) {
+    var H = ['dim', 'm7b5', 'dim7'], Dm = ['7', '9', '13', '7sus4', '7b9', '7#9', '7#11', '7b13', '7b5', '7#5'];
+    var l = H.indexOf(q) >= 0 ? H : q === 'aug' ? ['aug', '7#5'] : Dm.indexOf(q) >= 0 ? ['maj', '7', '9', '7sus4', 'sus4'] : /^m(?!aj)/.test(q) ? ['min', 'm7', 'm9', 'm6', 'sus4'] : ['maj', 'maj7', '6', 'add9', 'sus2', 'sus4'];
+    return l.filter(function (x) { return QUALITY_BY_ID[x]; });
+  }
+  var dPmEl = null;
+  function drPadMenuClose() { if (dPmEl) { dPmEl.remove(); dPmEl = null; document.removeEventListener('pointerdown', drPadMenuOut, true); document.removeEventListener('keydown', drPadMenuKey, true); } }
+  function drPadMenuOut(e) { if (dPmEl && !dPmEl.contains(e.target)) drPadMenuClose(); }
+  function drPadMenuKey(e) { if (e.key === 'Escape') { e.stopPropagation(); drPadMenuClose(); } }
+  /* botão direito num trecho do pad: as mesmas opções da janela, mais a troca do acorde daquele trecho */
+  function drPadMenu(st, x, y) {
+    drPadMenuClose();
+    var D = S.dr, v = D.chords[st]; if (!v) return;
+    var q0 = v.split(':')[1], cur = (D.pc && D.pc[st]) || '', m = hx('div', 'st-hv pd-cx'); m.setAttribute('role', 'menu');
+    function sec(t) { m.appendChild(hx('span', 'cx-h', t)); }
+    function item(label, on, fn, cls) { var b = hx('button', 'b hv-b' + (cls ? ' ' + cls : ''), label); b.type = 'button'; b.setAttribute('role', 'menuitemradio'); b.setAttribute('aria-checked', String(!!on)); b.addEventListener('click', fn); m.appendChild(b); return b; }
+    var mt = !!D.pm[st];
+    item(mt ? 'Religar o pad neste acorde' : 'Silenciar o pad neste acorde', false, function () { if (D.pm[st]) delete D.pm[st]; else D.pm[st] = 1; drSave(); drPadPaint(); drPadMenuClose(); });
+    sec('Acorde do pad');
+    var row = hx('div', 'cx-g'); m.appendChild(row);
+    function chip(q, label) {
+      var b = hx('button', 'b cx-c', label); b.type = 'button'; b.setAttribute('aria-pressed', String((cur || q0) === q && (q !== q0 || !cur)));
+      b.addEventListener('click', function () { D.pc = D.pc || {}; if (q === q0) delete D.pc[st]; else D.pc[st] = q; drSave(); drPadPaint(); drPadHear(dPadChord(st), st); row.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); }); });
+      row.appendChild(b);
+    }
+    var y0 = drChordSym(v); chip(q0, 'Igual: ' + y0.r + y0.s);
+    dPadVars(q0).forEach(function (q) { if (q !== q0) chip(q, y0.r + QUALITY_BY_ID[q].sfx); });
+    sec('Toque (todo o pad)');
+    var rq = hx('div', 'cx-g'); m.appendChild(rq);
+    PQ_OPTS.forEach(function (o) { var b = hx('button', 'b cx-c', o[1]); b.type = 'button'; b.setAttribute('aria-pressed', String(D.pq === o[0])); b.addEventListener('click', function () { D.pq = o[0]; drSave(); rq.querySelectorAll('button').forEach(function (z) { z.setAttribute('aria-pressed', String(z === b)); }); }); rq.appendChild(b); });
+    document.body.appendChild(m); dPmEl = m;
+    var w = m.offsetWidth, h = m.offsetHeight;
+    m.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, x)) + 'px';
+    m.style.top = Math.max(8, Math.min(window.innerHeight - h - 8, y)) + 'px';
+    setTimeout(function () { document.addEventListener('pointerdown', drPadMenuOut, true); document.addEventListener('keydown', drPadMenuKey, true); var f = m.querySelector('button'); if (f) f.focus(); }, 0);
+  }
   var ML_INSTS = ['rhodes', 'piano', 'flute', 'guitar', 'nylon', 'organ'], ML_NN = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
-  S.dr.pq = ['h', 'p', 'a'].indexOf(S.dr.pq) >= 0 ? S.dr.pq : 'h';
+  S.dr.pq = ['h', 'p', 'a', 'd', 'u'].indexOf(S.dr.pq) >= 0 ? S.dr.pq : 'h'; if (!S.dr.pc || typeof S.dr.pc !== 'object') S.dr.pc = {};
   S.dr.mo = !!S.dr.mo; S.dr.mi = ML_INSTS.indexOf(S.dr.mi) >= 0 ? S.dr.mi : 'rhodes';
   if (!S.dr.ml || typeof S.dr.ml !== 'object') S.dr.ml = {};
   if (S.dr.adv === undefined) S.dr.adv = !!S.dr.pd;
@@ -13493,13 +13542,15 @@ if (typeof module !== 'undefined') {
     },
     clr: function () { return {}; },
     root: function (o, b, n, lo) { var r = {}, j, last = null; for (j = 0; j < n; j++) { var k = b * n + j, v = dChordAt(k); if (v && (dPadStart(k) || j === 0) && v !== last) { r[j] = { m: mlNear(+v.split(':')[0], lo), l: 0 }; last = v; } } return r; },
-    arp: function (o, b, n, lo) {
+    arpd: function (o, b, n, lo) { return ML_OPS.arp(o, b, n, lo, 'd'); },
+    arpu: function (o, b, n, lo) { return ML_OPS.arp(o, b, n, lo, 'u'); },
+    arp: function (o, b, n, lo, dir) {
       var r = {}, M = DM[S.dr.m], iv = M.sp >= 4 ? 2 : 1, j, i = 0, cs = -2;
       for (j = 0; j < n; j += iv) {
         var k = b * n + j, st = dChordStart(k), v = st >= 0 ? S.dr.chords[st] : null; if (!v) continue;
         if (st !== cs) { cs = st; i = 0; }
         var q = v.split(':'), root = mlNear(+q[0], lo), qi = QUALITY_BY_ID[q[1]].iv, ivs = (qi.indexOf(0) >= 0 ? qi.slice() : [0].concat(qi)).sort(function (x, y) { return x - y; });
-        r[j] = { m: root + ivs[i % ivs.length] + (i >= ivs.length ? 12 : 0), l: iv }; i = (i + 1) % (ivs.length * 2);
+        var tn = ivs.concat([12]), ix = dArpIx(i, tn.length, dir || 'a'); r[j] = { m: root + tn[ix], l: iv }; i++;
       }
       return r;
     }
@@ -13561,7 +13612,7 @@ if (typeof module !== 'undefined') {
         return d;
       }
       bar.appendChild(nav); bar.appendChild(lg); bar.appendChild(oc);
-      bar.appendChild(menu('Ideias', [['root', 'Tônicas dos acordes'], ['arp', 'Arpejo dos acordes']]));
+      bar.appendChild(menu('Ideias', [['root', 'Tônicas dos acordes'], ['arp', 'Arpejo subindo'], ['arpd', 'Arpejo descendo'], ['arpu', 'Arpejo sobe e desce']]));
       bar.appendChild(menu('Variar', [['up', 'Oitava acima'], ['down', 'Oitava abaixo'], ['dbl', 'Dobrar'], ['half', 'Meio tempo'], ['vary', 'Trocar algumas notas'], ['clr', 'Limpar o compasso']]));
       bx.appendChild(bar);
       var wr = hx('div', 'rl-wrap'); grid = hx('div', 'rl-g'); wr.appendChild(grid); bx.appendChild(wr);
