@@ -3473,6 +3473,7 @@ html[data-theme="dark"] .rl-ch { color: oklch(0.86 0.08 292); }
 .snd-w { display: grid; grid-template-columns: repeat(4, 1fr); flex: none; } .snd-w .rl-b { padding: 0; } .snd-w .rl-b svg { width: 22px; height: 22px; }
 .snd-s { display: grid; grid-template-columns: 88px minmax(0, 1fr) 62px; align-items: center; gap: 10px; min-height: 42px; font-size: 14px; } .snd-s.pan .rng { background: linear-gradient(rgba(var(--ov), .42), rgba(var(--ov), .42)) center / 2px 28px no-repeat; }
 .kn-w + .kn-w.kn-map { margin-left: 16px; }
+.dr-box:focus { outline: none; }
 /* modo Mapear: tudo acinzenta e só o que pode ir para um knob fica aceso */
 #btn-map[hidden] { display: none; }
 #btn-map[aria-pressed="true"] { background: #143065; color: #fff; }
@@ -4137,7 +4138,7 @@ html body .trk-r button.b.tgl.sw { background: transparent; box-shadow: none; mi
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.54.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.54.1 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -15910,7 +15911,16 @@ if (typeof module !== 'undefined') {
     drBoxDrag(bx, bg);
     dBx = { bg: bg, bx: bx, esc: function (e) { if (e.key === 'Escape') drBoxClose(); } };
     document.addEventListener('keydown', dBx.esc);
-    var f = bx.querySelector('input, button'); if (f) setTimeout(function () { f.focus(); }, 0);
+    /* o foco vai para o campo de texto ou para a própria janela, nunca para o Fechar: senão o espaço fecharia tudo */
+    var f = bx.querySelector('input[type=text], textarea'); bx.tabIndex = -1; setTimeout(function () { (f || bx).focus({ preventScroll: true }); }, 0);
+    /* espaço toca e para, como em todo editor de música; botão alcançado pelo Tab continua respondendo ao espaço */
+    var porTab = false; bx.addEventListener('keydown', function (e) { if (e.key === 'Tab') porTab = true; }); bx.addEventListener('pointerdown', function () { porTab = false; });
+    function tocar(e) {
+      var t = e.target, p = bx.querySelector('.rl-b.play');
+      if (e.code !== 'Space' || !p || e.ctrlKey || e.metaKey || e.altKey || (t.closest && t.closest('input:not([type=range]), textarea, select, [contenteditable="true"]')) || (porTab && t.tagName === 'BUTTON')) return;
+      e.preventDefault(); e.stopPropagation(); if (e.type === 'keydown' && !e.repeat) p.click();
+    }
+    bx.addEventListener('keydown', tocar); bx.addEventListener('keyup', tocar);
   }
   function drChInstLbl() {
     var b = $('d-chi'); if (!b) return;

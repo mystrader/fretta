@@ -2,6 +2,9 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.54.1 (25/12/2026)
+- **Espaço** toca e para dentro das janelas (Melodia, Baixo, Acordes, som). Antes ele fechava a janela, porque o foco ficava no botão Fechar.
+
 ## 0.54.0 (25/12/2026)
 - **Modo Mapear** (botão no topo ou Ctrl+M): a tela fica acinzentada e os controles deslizantes acendem. Clique em um e gire o knob que vai mandar nele.
 - A atribuição fica guardada no navegador e vale com a janela fechada, então dá para mexer no som enquanto a música toca ou enquanto grava. Um aviso curto mostra o que está mudando.
