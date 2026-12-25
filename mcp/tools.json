@@ -923,7 +923,7 @@
   },
   {
     "name": "setMelody",
-    "description": "Linha de melodia (uma nota por vez). notes: [{bar, step, note: 'E5' ou número MIDI, length: casas (0 = até a próxima nota ou o fim do compasso; -1 apaga)}]. idea gera a partir dos acordes; variation transforma o que já existe. bar limita idea/variation a um compasso.",
+    "description": "Linha de melodia (uma nota por vez). notes: [{bar, step, note: 'E5' ou número MIDI, length: casas (0 = até a próxima nota ou o fim do compasso; -1 apaga)}]. idea gera uma frase nova (calma, cantada, agitada, riff) ou um desenho dos acordes; variation transforma o que já existe (preencher completa só os vazios, embaralhar mantém o ritmo). bar limita idea/variation a um compasso.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -985,6 +985,10 @@
         "idea": {
           "type": "string",
           "enum": [
+            "calma",
+            "cantada",
+            "agitada",
+            "riff",
             "tonicas",
             "arpejo",
             "arpejo-desce",
@@ -994,6 +998,8 @@
         "variation": {
           "type": "string",
           "enum": [
+            "preencher",
+            "embaralhar",
             "oitava+",
             "oitava-",
             "dobrar",

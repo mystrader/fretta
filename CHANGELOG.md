@@ -2,6 +2,14 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.38.0 (25/12/2026)
+- Melodia em dois modos: Guiado mostra só as notas da escala da música e dos acordes; Livre mostra todas. Uma nota fora da escala que já exista continua à vista no Guiado.
+- Gerar: cria uma frase nova no compasso, em quatro jeitos (calma, cantada, agitada e riff). Nos tempos e na última nota usa notas do acorde; entre eles, notas da escala, com saltos curtos. Dá para gerar em todos os compassos de uma vez.
+- Ajustar: preencher os vazios, sem mexer no que está escrito, e embaralhar as notas mantendo o ritmo.
+- Pintar: arrastar pela grade cria várias notas; começando em cima de uma nota, apaga. Vale no celular.
+- Piano na lateral, com a tônica em azul. Toque numa tecla para ouvir.
+- MCP: `setMelody` aceita `idea` calma, cantada, agitada e riff, e `variation` preencher e embaralhar.
+
 ## 0.37.0 (25/12/2026)
 - O arquivo .mid exportado passa a levar o pad e a melodia, cada um na sua trilha, no canal escolhido em Saída do som. Antes só saíam no som e no MIDI ao vivo.
 - MCP: `setBatChord` e `setBatBass` ganharam `arpeggio` (sobe, desce, sobe-desce ou nenhum), e `gridState` informa o arpejo de cada casa. Reinicie o cliente MCP para ver o parâmetro.
