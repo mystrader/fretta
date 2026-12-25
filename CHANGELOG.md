@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.35.2 (25/12/2026)
+- MCP: 11 ferramentas novas (34 no total): setParts (ir, criar, excluir partes), setOrder, setFill (viradas), setLoop (repetir trecho e subir o andamento), setMeter, setMix (volume, mudo e solo de qualquer canal), setPad, setMelody (notas, ideias e variações), setOutput (site/FM-1 e canais MIDI), setInstruments e playFrom (tocar a partir de um compasso).
+- gridState também devolve modo avançado, pad, melodia, volumes, saída e instrumentos.
+- Depois de atualizar, reinicie os clientes MCP para o catálogo novo aparecer.
+
 ## 0.35.1 (25/12/2026)
 - Pad: toque com Arpejo subindo, descendo e sobe e desce.
 - Pad: botão direito num trecho abre um menu com silenciar, troca do acorde do pad só naquele trecho (tríade, 6, add9, sus2, sus4… conforme o acorde) e o toque. A linha de acordes não muda.

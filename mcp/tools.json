@@ -604,6 +604,487 @@
     "signature": "setLevada(levada, voicing)"
   },
   {
+    "name": "setParts",
+    "description": "Partes da música (A, B, C…): ir para uma parte, criar uma nova (copiando a aberta ou vazia) ou excluir.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "goto",
+            "new",
+            "delete"
+          ]
+        },
+        "part": {
+          "type": "string",
+          "description": "nome da parte, ex.: 'B' (para goto e delete)"
+        },
+        "copy": {
+          "type": "boolean",
+          "description": "new: copiar a parte aberta (padrão) ou começar vazia"
+        }
+      },
+      "required": [
+        "action"
+      ]
+    },
+    "returns": "{ok, current, parts, order, fills}",
+    "signature": "setParts(action, part, copy)"
+  },
+  {
+    "name": "setOrder",
+    "description": "Ordem em que as partes tocam. Ex.: 'A A B A' ou [{part:'A', times:2}, {part:'B'}].",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "order": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "part": {
+                    "type": "string"
+                  },
+                  "times": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 8
+                  }
+                },
+                "required": [
+                  "part"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "order"
+      ]
+    },
+    "returns": "{ok, parts, order, fills}",
+    "signature": "setOrder(order)"
+  },
+  {
+    "name": "setFill",
+    "description": "Virada no fim de um compasso, por cima da batida. type: Caixa, Caixa e tons, Tons descendo, Mãos e bumbo, ou nenhuma para tirar.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "bar": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "type": {
+          "type": "string"
+        },
+        "beats": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "tempos (ou grupos) que a virada ocupa no fim do compasso"
+        },
+        "when": {
+          "type": "string",
+          "enum": [
+            "sempre",
+            "ultima"
+          ],
+          "description": "com repetição: sempre ou só na última vez"
+        },
+        "crash": {
+          "type": "boolean",
+          "description": "prato no compasso seguinte"
+        }
+      },
+      "required": [
+        "bar"
+      ]
+    },
+    "returns": "{ok, parts, order, fills}",
+    "signature": "setFill(bar, type, beats, when, crash)"
+  },
+  {
+    "name": "setLoop",
+    "description": "Repetir só um trecho de compassos, com opção de subir o andamento a cada volta.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "on": {
+          "type": "boolean"
+        },
+        "from": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "to": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "speedUp": {
+          "type": "boolean"
+        },
+        "step": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10,
+          "description": "BPM a mais por volta"
+        },
+        "upTo": {
+          "type": "integer",
+          "minimum": 40,
+          "maximum": 240
+        }
+      },
+      "required": []
+    },
+    "returns": "{ok, loop}",
+    "signature": "setLoop(on, from, to, speedUp, step, upTo)"
+  },
+  {
+    "name": "setMeter",
+    "description": "Compasso da música toda (apaga a grade e começa de um estilo pronto daquele compasso). 7/8 aceita os grupos, ex.: 223.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "meter": {
+          "type": "string",
+          "enum": [
+            "24",
+            "34",
+            "44",
+            "54",
+            "68",
+            "78",
+            "98",
+            "128",
+            "44t"
+          ]
+        },
+        "groups": {
+          "type": "string",
+          "description": "7/8: 223, 232 ou 322"
+        },
+        "keepGrid": {
+          "type": "boolean",
+          "description": "true: grade vazia, sem estilo pronto"
+        }
+      },
+      "required": [
+        "meter"
+      ]
+    },
+    "returns": "{ok, style, bpm, meter, bars}",
+    "signature": "setMeter(meter, groups, keepGrid)"
+  },
+  {
+    "name": "setMix",
+    "description": "Mixer: volume (0 a 100, 80 é o normal), mudo e solo de um canal: geral, acordes, baixo, pad, melodia ou uma peça da bateria.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "channel": {
+          "type": "string"
+        },
+        "volume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "mute": {
+          "type": "boolean"
+        },
+        "solo": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "channel"
+      ]
+    },
+    "returns": "{ok, channel, volume, mute, solo}",
+    "signature": "setMix(channel, volume, mute, solo)"
+  },
+  {
+    "name": "setPad",
+    "description": "Linha de pad: notas longas que seguem os acordes da linha de cima. Ligar liga o modo avançado. mute/unmute e variants apontam um ponto ({bar, step}) dentro do acorde; variants troca só a qualidade do acorde do pad (ex.: add9, sus4, 6).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "on": {
+          "type": "boolean"
+        },
+        "timbre": {
+          "type": "string",
+          "enum": [
+            "Cordas",
+            "Órgão",
+            "Flauta"
+          ]
+        },
+        "touch": {
+          "type": "string",
+          "enum": [
+            "segurar",
+            "pulso",
+            "arpejo",
+            "arpejo-desce",
+            "sobe-desce"
+          ]
+        },
+        "mute": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "bar": {
+                "type": "integer"
+              },
+              "step": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "bar"
+            ]
+          }
+        },
+        "unmute": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "bar": {
+                "type": "integer"
+              },
+              "step": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "bar"
+            ]
+          }
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "bar": {
+                "type": "integer"
+              },
+              "step": {
+                "type": "integer"
+              },
+              "quality": {
+                "type": "string",
+                "description": "id da qualidade (maj, min, 6, add9, sus2, sus4, 7, 9, m7…) ou 'igual'"
+              }
+            },
+            "required": [
+              "bar",
+              "quality"
+            ]
+          }
+        }
+      },
+      "required": []
+    },
+    "returns": "{ok, on, timbre, touch, muted, variants}",
+    "signature": "setPad(on, timbre, touch, mute, unmute, variants)"
+  },
+  {
+    "name": "setMelody",
+    "description": "Linha de melodia (uma nota por vez). notes: [{bar, step, note: 'E5' ou número MIDI, length: casas (0 = até a próxima nota ou o fim do compasso; -1 apaga)}]. idea gera a partir dos acordes; variation transforma o que já existe. bar limita idea/variation a um compasso. Ligar liga o modo avançado.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "on": {
+          "type": "boolean"
+        },
+        "timbre": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "bar": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "step": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "note": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              "length": {
+                "type": "integer",
+                "minimum": -1,
+                "maximum": 64
+              }
+            },
+            "required": [
+              "bar",
+              "step",
+              "note"
+            ]
+          }
+        },
+        "clear": {
+          "oneOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "all"
+              ]
+            }
+          ]
+        },
+        "idea": {
+          "type": "string",
+          "enum": [
+            "tonicas",
+            "arpejo",
+            "arpejo-desce",
+            "sobe-desce"
+          ]
+        },
+        "variation": {
+          "type": "string",
+          "enum": [
+            "oitava+",
+            "oitava-",
+            "dobrar",
+            "meio-tempo",
+            "variar",
+            "limpar"
+          ]
+        },
+        "bar": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "octave": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 5,
+          "description": "oitava de partida das ideias (4 = a partir do Dó central)"
+        }
+      },
+      "required": []
+    },
+    "returns": "{ok, on, timbre, notes}",
+    "signature": "setMelody(on, timbre, notes, clear, idea, variation, bar, octave)"
+  },
+  {
+    "name": "setOutput",
+    "description": "Saída do som: site, fm1 (MIDI) ou both, e os canais MIDI (1 a 16) de notas, baixo, pad, melodia e bateria.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "out": {
+          "type": "string",
+          "enum": [
+            "site",
+            "fm1",
+            "both"
+          ]
+        },
+        "notes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "bass": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "pad": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "melody": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "drums": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        }
+      },
+      "required": []
+    },
+    "returns": "{ok, connected, out, channels}",
+    "signature": "setOutput(out, notes, bass, pad, melody, drums)"
+  },
+  {
+    "name": "setInstruments",
+    "description": "Instrumento dos acordes (e um segundo somado, ou nenhum) e timbre do baixo na Bateria.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "chords": {
+          "type": "string",
+          "description": "Guitarra, Piano, Órgão, Cordas, Flauta, Piano elétrico, Violão de nylon"
+        },
+        "chords2": {
+          "type": "string"
+        },
+        "bass": {
+          "type": "string",
+          "description": "Redondo, Firme, Rasgado, Acústico"
+        }
+      },
+      "required": []
+    },
+    "returns": "{ok, chords, chords2, bass}",
+    "signature": "setInstruments(chords, chords2, bass)"
+  },
+  {
+    "name": "playFrom",
+    "description": "Toca a Bateria a partir de um compasso.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "bar": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "bar"
+      ]
+    },
+    "returns": "{ok, from, style, bpm, playing}",
+    "signature": "playFrom(bar)"
+  },
+  {
     "name": "gridState",
     "description": "Grade da Bateria: peças com batidas, subdivisões (tercina, sextina...), acordes (com ghost), baixo e o som atual. Use para ler antes de editar.",
     "inputSchema": {
@@ -611,7 +1092,7 @@
       "properties": {},
       "required": []
     },
-    "returns": "{bars, meter, stepsPerBar, stepsPerBeat, rows, subdivisions, chords, bass, sound}",
+    "returns": "{bars, meter, stepsPerBar, stepsPerBeat, rows, subdivisions, chords, bass, sound, parts, order, fills, advanced, pad, melody, volumes, output, instruments}",
     "signature": "gridState()"
   },
   {
