@@ -3962,7 +3962,7 @@ html body .trk-r button.b.tgl.sw { background: transparent; box-shadow: none; mi
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.38.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.38.1 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -14722,12 +14722,13 @@ if (typeof module !== 'undefined') {
   function drClearDo(k) {
     var D = S.dr, was = Dru.isOn(); if (was) Dru.stop();
     if (k === 'rows' || k === 'all') { D.rows = {}; D.sub = {}; D.fl = {}; D.pre = ''; }
-    if (k === 'chords' || k === 'all') { D.chords = {}; D.cv = {}; D.cx = {}; D.ar = {}; D.lv = ''; }
+    if (k === 'chords' || k === 'all') { D.chords = {}; D.cv = {}; D.cx = {}; D.ar = {}; D.lv = ''; D.pm = {}; D.pc = {}; }
+    if (k === 'mel' || k === 'all') D.ml = {};
     if (k === 'bass' || k === 'all') { D.bass = {}; D.bv = {}; D.bx = {}; D.ab = {}; }
     drBoxClose(); drFull();
   }
   function drClearConfirm(k, name) {
-    drBox('Limpar ' + (k === 'all' ? 'tudo' : name.toLowerCase()) + '?', 'Isso não dá para desfazer.', function () {}, function (row) {
+    drBox('Limpar ' + (k === 'all' ? 'tudo' : name.toLowerCase()) + '?', 'Se mudar de ideia, use Desfazer na barra da Bateria.', function () {}, function (row) {
       var c = hx('button', 'b', 'Cancelar'); c.type = 'button'; c.addEventListener('click', drBoxClose);
       var d = hx('button', 'b dr-danger', 'Limpar'); d.type = 'button'; d.addEventListener('click', function () { drClearDo(k); });
       row.appendChild(c); row.appendChild(d);
@@ -14739,11 +14740,12 @@ if (typeof module !== 'undefined') {
     var has = {
       rows: Object.keys(D.rows || {}).some(function (l) { return /[^.]/.test(D.rows[l] || ''); }) || Object.keys(D.fl).length > 0,
       chords: Object.keys(D.chords || {}).length + Object.keys(D.cx || {}).length > 0,
-      bass: Object.keys(D.bass || {}).length + Object.keys(D.bx || {}).length > 0
+      bass: Object.keys(D.bass || {}).length + Object.keys(D.bx || {}).length > 0,
+      mel: Object.keys(dMl()).length > 0
     };
     drBox('Limpar o padrão', 'O que você quer apagar?', function (bx) {
       var g = hx('div', 'dr-pick clr');
-      [['rows', 'Bateria', has.rows], ['chords', 'Acordes', has.chords], ['bass', 'Baixo', has.bass], ['all', 'Tudo', has.rows || has.chords || has.bass]].forEach(function (it) {
+      [['rows', 'Bateria', has.rows], ['chords', 'Acordes', has.chords], ['bass', 'Baixo', has.bass]].concat(dMlOn() || has.mel ? [['mel', 'Melodia', has.mel]] : [], [['all', 'Tudo', has.rows || has.chords || has.bass || has.mel]]).forEach(function (it) {
         var b = hx('button', 'b', it[1]); b.type = 'button'; b.disabled = !it[2];
         b.addEventListener('click', function () { drClearConfirm(it[0], it[1]); });
         g.appendChild(b);

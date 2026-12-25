@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.38.1 (25/12/2026)
+- Limpar o padrão: "Tudo" passa a apagar também a melodia, e há a opção de limpar só ela.
+- O aviso de Limpar dizia que não dava para desfazer. Dá: use Desfazer na barra da Bateria.
+
 ## 0.38.0 (25/12/2026)
 - Melodia em dois modos: Guiado mostra só as notas da escala da música e dos acordes; Livre mostra todas. Uma nota fora da escala que já exista continua à vista no Guiado.
 - Gerar: cria uma frase nova no compasso, em quatro jeitos (calma, cantada, agitada e riff). Nos tempos e na última nota usa notas do acorde; entre eles, notas da escala, com saltos curtos. Dá para gerar em todos os compassos de uma vez.
