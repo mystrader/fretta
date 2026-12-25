@@ -3402,6 +3402,9 @@ html body .dr-box.crd .dr-pick.pr.nt { display: grid; grid-template-columns: rep
 .rl-n span { position: relative; display: block; text-align: right; padding-right: 7px; font-size: 11px; line-height: 1; color: #4a4f60; } .rl-n.bk span { text-align: left; padding-left: 8px; color: #fff; }
 .rl-n.tn i { background: #cfdcf5; } .rl-n.tn span { font-weight: 700; } .rl-n.tn:not(.bk) span { color: #1f3a68; }
 .rl-n:hover i { filter: brightness(.94); }
+.rl-n.meia { align-self: start; justify-self: start; width: 64%; height: calc(var(--rh) * .64); margin-top: calc(var(--rh) * -.32 - 1px); padding: 0; background: none; }
+.rl-n.meia i { inset: 0; border-radius: 0 5px 5px 0; background: #2b2e3a; box-shadow: 0 1px 2px rgba(20, 24, 40, .28); }
+.rl-n.meia span { text-align: left; padding: 0 0 0 8px; font-size: 10px; line-height: calc(var(--rh) * .64); color: #fff; }
 /* tecla soando: âmbar suave, com um leve afundar no começo de cada nota */
 .rl-n i { transition: background-color .35s ease-out, box-shadow .35s ease-out; } .rl-n.bk i::after { transition: background-color .35s ease-out; }
 .rl-g .rl-n.tc:not(#_) i { background: oklch(0.87 0.078 70); box-shadow: inset 0 0 0 1px oklch(0.7 0.095 58), inset -4px 0 0 oklch(0.71 0.115 55); transition-duration: .05s; }
@@ -3409,6 +3412,8 @@ html body .dr-box.crd .dr-pick.pr.nt { display: grid; grid-template-columns: rep
 .rl-g .rl-n.tc:not(#_) span { color: #3d2408; font-weight: 700; } .rl-g .rl-n.tc.bk:not(#_) span { color: #fff; }
 html[data-theme="dark"] .rl-g .rl-n.dg.tc:not(#_) i { background: oklch(0.49 0.07 58); box-shadow: inset -4px 0 0 oklch(0.76 0.11 62); } html[data-theme="dark"] .rl-g .rl-n.dg.tc:not(#_) span { color: #fff; }
 .rl-g .rl-n.bate i { animation: rl-bate .26s ease-out; }
+.rl-g .rl-n.tc.meia:not(#_) i { background: oklch(0.6 0.098 52); box-shadow: none; } .rl-g .rl-n.tc.meia:not(#_) span { color: #fff; }
+html[data-theme="dark"] .rl-n.meia:not(.dg) i { background: #26262c; } html[data-theme="dark"] .rl-g .rl-n.tc.meia:not(#_) i { background: oklch(0.6 0.098 52); }
 @keyframes rl-bate { 35% { transform: translateX(-3px); } }
 @media (prefers-reduced-motion: reduce) { .rl-g .rl-n.bate i { animation: none; } } .rl-n:focus-visible { outline: 2px solid var(--q); outline-offset: -2px; }
 .rl-g.gd { --rh: 30px; } .rl-g.pnt, .rl-g.pnt .rl-c, .rl-g.pnt .rl-no { touch-action: none; cursor: crosshair; } .rl-g.pnt .rl-hd { pointer-events: none; }
@@ -4197,7 +4202,7 @@ html body .trk-r button.b.tgl.sw { background: transparent; box-shadow: none; mi
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.60.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.61.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -15052,7 +15057,7 @@ if (typeof module !== 'undefined') {
     var tx = hx('div', 'mm-tx'); tx.setAttribute('role', 'status');
     var ePad = MM.alvo && MM.alvo.k.indexOf('pad:') === 0;
     tx.appendChild(hx('strong', '', MM.alvo ? (ePad ? 'Agora bata no pad' : 'Agora gire o knob') : 'Modo Mapear'));
-    tx.appendChild(hx('span', '', MM.alvo ? MM.alvo.n : knTem() ? 'Clique num controle aceso e gire um knob, ou no nome de uma peça e bata num pad.' : 'Ligue o teclado MIDI por USB para atribuir.'));
+    tx.appendChild(hx('span', '', MM.alvo ? MM.alvo.n : PD.aviso ? 'Este pad está no canal das teclas: a tecla com a mesma nota também toca a peça. Mude os pads para o canal 10 no MPK mini Editor.' : knTem() ? 'Clique num controle aceso e gire um knob, ou no nome de uma peça e bata num pad.' : 'Ligue o teclado MIDI por USB para atribuir.'));
     b.appendChild(tx);
     var ch = hx('div', 'mm-chs');
     Object.keys(MM.m).forEach(function (c) {
@@ -15131,13 +15136,15 @@ if (typeof module !== 'undefined') {
     if (MIDI.out !== 'site' && MIDI.dev && ev.target && ev.target.name === MIDI.dev.name) return false;
     on = st === 0x90 && d[2] > 0;
     if (MM.on && MM.alvo && MM.alvo.k.indexOf('pad:') === 0) { if (on) padPrende(key, MM.alvo.k.slice(4)); return true; }
+    /* editor de notas aberto: fora do canal 10 é tecla tocando nota, mesmo que um pad use o mesmo número */
+    if (REC.ed && cn !== 9) return false;
     id = PD.m[key] || (cn === 9 ? padGM(d[1]) : '');
     if (!id || !padL(id)) return cn === 9;
     if (on) padBate(id, d[2], ev.timeStamp);
     return true;
   }
   function padPrende(key, id) {
-    Object.keys(PD.m).forEach(function (k) { if (PD.m[k] === id) delete PD.m[k]; }); PD.m[key] = id; MM.alvo = null; padSave(); mmBarra(); mmPinta(); padBate(id, 100, 0);
+    Object.keys(PD.m).forEach(function (k) { if (PD.m[k] === id) delete PD.m[k]; }); PD.m[key] = id; MM.alvo = null; PD.aviso = key.split(':')[0] !== '9'; padSave(); mmBarra(); mmPinta(); padBate(id, 100, 0);
   }
   function padBate(id, v, ts) {
     var L = padL(id), ch = v >= 104 ? 'X' : v < 48 ? 'o' : 'x', lb;
@@ -15430,7 +15437,7 @@ if (typeof module !== 'undefined') {
       hd = q > 1 ? 2 : 1; ttl.textContent = rlTtl(b, q);
       rng.textContent = mlName(dRoll.lo) + ' a ' + mlName(dRoll.lo + 24);
       var sc = mlScale(); setRows();
-      sub.textContent = (dRoll.gd ? 'Só as notas de ' + sc.nm + ' e dos acordes; sustenidos e bemóis de fora ficam no Livre. ' : 'Todas as notas. ') + 'Toque para criar, arraste para mover, puxe as bordas para esticar. ' + (window.matchMedia('(hover: hover)').matches ? 'Botão direito apaga.' : 'Segurar apaga.');
+      sub.textContent = (dRoll.gd ? 'Só as notas de ' + sc.nm + ' e dos acordes. As teclas pretas soam para ouvir; para escrevê-las, use o Livre. ' : 'Todas as notas. ') + 'Toque para criar, arraste para mover, puxe as bordas para esticar. ' + (window.matchMedia('(hover: hover)').matches ? 'Botão direito apaga.' : 'Segurar apaga.');
       sub.classList.remove('av'); if (REC.on) sub.textContent = recTxt();
       grid.classList.toggle('gd', dRoll.gd);
       grid.textContent = ''; grid.style.setProperty('--n', n);
@@ -15447,6 +15454,10 @@ if (typeof module !== 'undefined') {
       for (var ri = 0; ri < rows.length; ri++) {
         m = rows[ri]; var bk = [1, 3, 6, 8, 10].indexOf(m % 12) >= 0; el = put(hx('button', 'rl-n' + (bk ? ' bk' : '') + (m % 12 === sc.t ? ' tn' : ''), ''), String(rowOf(m)), '1');
         el.type = 'button'; el.tabIndex = -1; el.dataset.m = m; el.appendChild(hx('i', '', '')); el.appendChild(hx('span', '', mlName(m))); el.title = 'Ouvir ' + mlName(m) + (m % 12 === sc.t ? ' (tônica)' : ''); el.setAttribute('aria-label', el.title);
+        /* Guiado: a preta que ficou sem linha vai sobre a divisa das duas brancas; soa e acende, mas não escreve na grade */
+        if (dRoll.gd && ri && rows[ri - 1] - m === 2 && [1, 3, 6, 8, 10].indexOf((m + 1) % 12) >= 0) {
+          var pk = put(hx('button', 'rl-n meia', ''), String(rowOf(m)), '1'); pk.type = 'button'; pk.tabIndex = -1; pk.dataset.m = m + 1; pk.appendChild(hx('i', '', '')); pk.appendChild(hx('span', '', mlName(m + 1))); pk.title = 'Ouvir ' + mlName(m + 1) + ' (para escrever, use o Livre)'; pk.setAttribute('aria-label', pk.title);
+        }
         for (j = 0; j < n; j++) {
           v = tns[j];
           c = hx('button', 'rl-c' + (bk ? ' bk' : '') + (j && j % bn === 0 ? ' b1' : drG0(j % bn) && j ? ' b0' : '') + (v && v.indexOf(m % 12) >= 0 ? ' ct' : ''), ''); c.type = 'button'; c.tabIndex = -1; c.dataset.m = m; c.dataset.j = j;

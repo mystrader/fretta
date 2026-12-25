@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.61.0 (25/12/2026)
+
+- Melodia, modo Guiado: o piano lateral mostra as teclas pretas. As que não têm linha na grade soam e acendem, mas não escrevem.
+- Pads e teclas no editor de notas aberto: só o canal 10 toca bateria; o resto toca nota.
+- Modo Mapear: aviso quando o pad atribuído usa o mesmo canal das teclas.
+
 ## 0.60.0 (25/12/2026)
 
 - Baixo com técnicas de mão esquerda, na janela da nota (botão direito ou segurar), linha Técnica:
