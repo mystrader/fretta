@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.47.0 (25/12/2026)
+- **Gerar batida**, ao lado do seletor de estilo: leve, reta, com suingue ou cheia, em qualquer compasso. Dá para gerar só o bumbo, a caixa ou os pratos.
+- Mexer na batida atual: variar, pôr notas fantasma ou simplificar.
+- Com o loop ligado, só os compassos dele mudam. Acordes, baixo e melodia ficam.
+- MCP: nova ferramenta `createDrums`.
+
 ## 0.46.0 (25/12/2026)
 - **Loop** por tempo, com uma faixa em cima dos compassos: arrastar marca o trecho, as pontas esticam, o meio move e um toque liga ou desliga. Fica no mapa da Bateria, na Melodia, no Baixo e nas Cadências.
 - Botão **Loop** nas quatro telas. Desligado, o trecho fica marcado em cinza. Ligar, desligar ou esticar não para a música.

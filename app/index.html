@@ -3430,6 +3430,9 @@ html[data-theme="dark"] .rl-ch { color: oklch(0.86 0.08 292); }
 .cb .bn { top: 17px; } .cb .tks { top: 26px; } span.ph { top: 38px; } .cb.lp .bn { background: rgba(31, 58, 104, .12); color: #1f3a68; } html[data-theme="dark"] .cb.lp .bn { background: rgba(169, 194, 245, .2); color: #a9c2f5; }
 #cad-lp[aria-pressed="true"] { background: #1f3a68; border-color: #1f3a68; color: #fff; } html[data-theme="dark"] #cad-lp[aria-pressed="true"] { background: #a9c2f5; border-color: #a9c2f5; color: #10213f; }
 @media (max-width: 720px) { .dr-box.roll:not(.bs) .rl-len { flex: 1 1 0; } .dr-box.roll:not(.bs) .rl-len .rl-b svg { display: none; } .rl-b.rl-pt { order: 5; } .lp-n { flex: 1 1 100%; } .rl-g { --lh: 22px; } .dr-bkw > .lpf { --lg: 6px; } .lpf::after { inset: -8px 0 -4px; } #panel-cad .cb > .lpf { height: 14px; top: 5px; } #panel-cad .cb > .lpf .lpr.seg { --lg: 22px; } .cb { padding-top: 46px; } .cb .bn { top: 21px; } .cb .tks { top: 30px; } span.ph { top: 42px; } }
+#d-gen { flex: none; } #d-gen .rl-b, #d-gen .rl-m > summary { height: 44px; } #d-gen .rl-mp { right: auto; left: 0; z-index: 40; width: 348px; max-width: calc(100vw - 32px); box-sizing: border-box; grid-template-columns: repeat(3, minmax(0, 1fr)); } #d-gen .rl-mp :is(h4, [data-dg]) { grid-column: 1 / -1; } #d-gen .rl-mp button:not([data-dg]) { flex-direction: column; justify-content: center; gap: 5px; min-height: 58px; padding: 6px 4px; font-size: 12.5px; background: rgba(var(--ov), .045); } #d-gen .rl-mp button:not([data-dg]):hover { background: rgba(var(--ov), .1); }
+@media (min-width: 721px) and (max-width: 1180px) { #d-gen .rl-b.go span { display: none; } #d-gen .rl-b.go { padding: 0 12px; } }
+@media (max-width: 720px) { #d-gen { order: 0; position: relative; } .st-top { grid-template-columns: minmax(0, 1fr) auto; } .st-top > :not(#d-pbtn):not(#d-gen) { grid-column: 1 / -1; } #d-gen .rl-b, #d-gen .rl-m > summary { height: 48px; } #d-gen .rl-mp { left: auto; right: 0; width: 322px; scroll-margin-bottom: 152px; } #d-gen .rl-mp button { min-height: 44px; } }
 .dr-box.roll > .sub.av { color: var(--ink, inherit); font-weight: 600; }
 .rl-b.rec svg, html[data-theme="dark"] .rl-b.rec svg { color: oklch(0.58 0.2 25); } html[data-theme="dark"] .rl-b.rec svg { color: oklch(0.72 0.17 25); }
 .rl-b.rec[aria-pressed="true"] svg { color: oklch(0.74 0.16 25); } html[data-theme="dark"] .rl-b.rec[aria-pressed="true"] svg { color: oklch(0.52 0.2 25); }
@@ -4056,7 +4059,7 @@ html body .trk-r button.b.tgl.sw { background: transparent; box-shadow: none; mi
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.46.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.47.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -12495,8 +12498,8 @@ if (typeof module !== 'undefined') {
   function drStPlace() {
     var card = document.querySelector('#panel-dru .dr-card'), row = card.querySelector('.dr-stl'), top = $('d-top'), m = window.matchMedia('(max-width: 720px)');
     function go() {
-      if (m.matches) { top.appendChild($('d-pbtn')); top.appendChild($('d-ord')); top.appendChild($('d-tls')); top.appendChild($('d-rp')); }
-      else { $('d-bar').insertBefore($('d-pbtn'), $('d-psel')); card.insertBefore($('d-ord'), row); row.appendChild($('d-tls')); card.insertBefore($('d-rp'), row.nextSibling); }
+      if (m.matches) { top.appendChild($('d-pbtn')); top.appendChild($('d-gen')); top.appendChild($('d-ord')); top.appendChild($('d-tls')); top.appendChild($('d-rp')); }
+      else { $('d-bar').insertBefore($('d-pbtn'), $('d-psel')); $('d-bar').insertBefore($('d-gen'), $('d-psel')); card.insertBefore($('d-ord'), row); row.appendChild($('d-tls')); card.insertBefore($('d-rp'), row.nextSibling); }
       top.hidden = !m.matches;
     }
     go(); if (m.addEventListener) m.addEventListener('change', go); else m.addListener(go);
@@ -12802,6 +12805,100 @@ if (typeof module !== 'undefined') {
       if (mudou) D.rows[L.id] = r.join('');
     });
     delete D.fl[b]; D.pre = ''; drFull();
+  }
+  /* ---------- gerar batida ----------
+     A batida nasce de um compasso (A) e de uma variação do bumbo (A') que se alternam, para soar como música e não como sorteio.
+     Bumbo no 1, caixa no contratempo do compasso e pratos regulares; o jeito muda a densidade.
+     k = chance do bumbo por posição no tempo [cabeça, 2ª, 3ª, 4ª casa]; g = notas fantasma; p = casas dos pratos por tempo */
+  var DG = {
+    leve: { n: 'Leve', d: 'Poucos golpes, deixa espaço', ic: 'calma', k: [0.35, 0, 0.2, 0], g: 0, p: ['x.x.', 'x...', 'X.o.'], q: ['x..', 'x.x'], mx: 2 },
+    reta: { n: 'Reta', d: 'Colcheias firmes, rock e pop', ic: 'free', k: [0.7, 0, 0.45, 0], g: 0, p: ['X.x.'], q: ['Xxx', 'X.x'], mx: 4 },
+    suingada: { n: 'Com suingue', d: 'Bumbo sincopado, notas fantasma', ic: 'cantada', k: [0.35, 0.05, 0.5, 0.4], g: 2, p: ['X.x.', 'Xoxo'], q: ['Xox', 'X.x'], mx: 5 },
+    cheia: { n: 'Cheia', d: 'Muitos golpes, para o refrão', ic: 'agitada', k: [0.75, 0.15, 0.6, 0.35], g: 3, p: ['Xoxo', 'X.X.'], q: ['Xxx'], mx: 7 }
+  }, dGen = { st: 'reta' };
+  try { var dgv = localStorage.getItem('fretta_dgen'); if (DG[dgv]) dGen.st = dgv; } catch (e) { /* ok */ }
+  function dgUm(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function dgPoe(r, j, c) { return r.substr(0, j) + c + r.substr(j + 1); }
+  /* começo de cada tempo; no 7/8, de cada grupo */
+  function dgTs() { var t = 0; return drGs().map(function (g) { t += g; return t - g; }); }
+  /* tempos da caixa: 2 e 4 no 4/4, segunda metade no 6/8, último grupo no 3/4, 7/8 e 9/8 */
+  function dgCx(st) {
+    var T = dgTs(), m = S.dr.m; if (T.length === 4) return st === 'leve' && Math.random() < 0.35 ? [T[2]] : [T[1], T[3]];
+    if (T.length === 2) return [T[1]]; if (T.length === 5) return [T[1], T[3]]; return m === '34' && Math.random() < 0.5 ? [T[1], T[2]] : [T[T.length - 1]];
+  }
+  function dgBumbo(st, cx) {
+    var J = DG[st], M = DM[S.dr.m], T = dgTs(), r = drBlank(M.n), n = 0, js = [], i;
+    for (i = 1; i < M.n; i++) js.push(i); js.sort(function () { return Math.random() - 0.5; }); r = dgPoe(r, 0, 'X');
+    js.forEach(function (j) {
+      var g = drGi(j), o = j - T[g], q = M.sp === 4 ? o : M.sp === 3 ? [0, 1, 2][o % 3] : (o % 2) * 2, p = J.k[q] * (M.sp === 3 && o ? 0.6 : 1);
+      if (n >= J.mx || cx.indexOf(j) >= 0 || (r.charAt(j - 1) !== '.' && r.charAt(j - 2) !== '.' && j > 1)) return;
+      if (Math.random() < p) { r = dgPoe(r, j, o ? 'x' : 'X'); n++; }
+    });
+    return r;
+  }
+  function dgCaixa(st, cx) {
+    var n = DM[S.dr.m].n, r = drBlank(n), q = DG[st].g, js = [], i; cx.forEach(function (j) { r = dgPoe(r, j, 'X'); });
+    for (i = 1; i < n; i++) if (r.charAt(i) === '.' && cx.indexOf(i + 1) < 0) js.push(i);
+    while (q-- > 0 && js.length) { i = js.splice(Math.floor(Math.random() * js.length), 1)[0]; r = dgPoe(r, i, 'o'); } return r;
+  }
+  /* pratos: o desenho de um tempo se repete no compasso; fica no prato que a batida já usa. ab = chimbal aberto numa colcheia de fora */
+  function dgPrato(st) {
+    var M = DM[S.dr.m], J = DG[st], T = dgTs(), d = M.sp === 4 ? dgUm(J.p) : M.sp === 3 ? dgUm(J.q) : st === 'leve' ? 'x.' : 'Xx', r = '', a = drBlank(M.n), j;
+    for (j = 0; j < M.n; j++) { var o = j - T[drGi(j)]; r += d.charAt(o % d.length); }
+    if (st !== 'leve' && Math.random() < 0.5) { j = M.n - (M.sp === 4 ? 2 : 1); r = dgPoe(r, j, '.'); a = dgPoe(a, j, 'x'); }
+    return { r: r, a: a };
+  }
+  /* compassos que mudam: o loop ligado nesta parte ou a parte inteira */
+  function dgBars() { var P = drPartNow(), R = S.dr.rp; return R && R.on && R.a >= P.a && R.b < P.z ? drSeqBars(R.a, R.b + 1) : drSeqBars(P.a, P.z); }
+  function dgSet(id, b, r) {
+    var D = S.dr, n = DM[D.m].n, s = drRow(id), k; s = s.substr(0, b * n) + r + s.substr((b + 1) * n); if (/[xXo]/.test(s)) D.rows[id] = s; else delete D.rows[id];
+    for (k = b * n; k < (b + 1) * n; k++) if (D.sub[id] && D.sub[id][k]) drSubSet(id, k, null);
+  }
+  function dgGet(id, b) { var n = DM[S.dr.m].n; return drRow(id).substr(b * n, n); }
+  /* so: '' tudo, 'k' bumbo, 's' caixa, 'h' pratos */
+  function dgGera(st, so, bs) {
+    var D = S.dr, vz = drBlank(DM[D.m].n), tem = function (id) { return bs.some(function (b) { return /[xXo]/.test(dgGet(id, b)); }); }, pr = tem('rd') && !tem('h') ? 'rd' : 'h', ar = tem('x') && !tem('s') && st === 'leve' ? 'x' : 's', cx, H, A, B, C, i;
+    if (so === 'k') { cx = []; ['s', 'x'].forEach(function (id) { dgGet(id, bs[0]).split('').forEach(function (c, j) { if (/[xX]/.test(c)) cx.push(j); }); }); } else cx = dgCx(st);
+    H = dgPrato(st); C = dgCaixa(st, cx); A = dgBumbo(st, cx); B = A; for (i = 0; i < 6 && B === A; i++) B = dgBumbo(st, cx);
+    bs.forEach(function (b, i) {
+      if (!so) DRL.forEach(function (L) { dgSet(L.id, b, vz); });
+      if (!so || so === 'k') dgSet('k', b, i % 2 ? B : A);
+      if (!so || so === 's') { ['s', 'x', 'fl', 'ru'].forEach(function (id) { dgSet(id, b, vz); }); dgSet(ar, b, C); }
+      if (!so || so === 'h') { ['h', 'hm', 'a', 'rd', 'rb', 'p', 'ab'].forEach(function (id) { dgSet(id, b, vz); }); dgSet(pr, b, H.r); if (/x/.test(H.a)) dgSet('a', b, H.a); }
+    });
+    if (!so && st === 'cheia') dgSet('c', bs[0], dgPoe(vz, 0, 'X'));
+  }
+  var DG_AJ = {
+    /* troca um golpe de bumbo ou de fantasma em cada compasso; o 1 e a caixa principal ficam */
+    variar: function (b) {
+      var n = DM[S.dr.m].n, k = dgGet('k', b), s = dgGet('s', b), x = dgGet('x', b), on = [], off = [], j;
+      for (j = 1; j < n; j++) { if (/[xXo]/.test(k.charAt(j))) on.push(j); else if (!/[xX]/.test(s.charAt(j) + x.charAt(j)) && (DM[S.dr.m].sp !== 4 || j % 2 === 0 || Math.random() < 0.35)) off.push(j); }
+      if (on.length && (Math.random() < 0.6 || on.length > 4)) k = dgPoe(k, dgUm(on), '.'); if (off.length) k = dgPoe(k, dgUm(off), 'x'); dgSet('k', b, k);
+    },
+    simples: function (b) {
+      var M = DM[S.dr.m], T = dgTs(); DRL.forEach(function (L) { var r = dgGet(L.id, b); if (!/[xXo]/.test(r)) return; r = r.replace(/o/g, '.'); if (L.id === 'k') r = r.replace(/./g, function (c, j) { var o = j - T[drGi(j)]; return M.sp === 4 && o % 2 || M.sp === 3 && o ? '.' : c; }); dgSet(L.id, b, r); });
+    },
+    fantasma: function (b) {
+      var n = DM[S.dr.m].n, s = dgGet('s', b), k = dgGet('k', b), js = [], q = 2, j; for (j = 1; j < n; j++) if (s.charAt(j) === '.' && k.charAt(j) === '.' && !/[xX]/.test(s.charAt(j + 1) || '')) js.push(j);
+      while (q-- && js.length) s = dgPoe(s, js.splice(Math.floor(Math.random() * js.length), 1)[0], 'o'); dgSet('s', b, s);
+    }
+  };
+  function dgFaz(st, so, aj) {
+    var bs = dgBars(); if (aj) bs.forEach(DG_AJ[aj]); else dgGera(st, so || '', bs);
+    S.dr.pre = ''; drFull();
+  }
+  function dgBtn() {
+    var g = hx('div', 'rl-gen', ''), m; g.id = 'd-gen';
+    g.appendChild(rlBtn('go', rlIc('gen'), 'Gerar', 'Gerar uma batida nova. Com o loop ligado, só nele', function () { dgFaz(dGen.st); }));
+    function marca() { m.querySelectorAll('button[data-dg]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.dg === dGen.st)); }); }
+    m = rlMenu('Escolher o jeito da batida', '', 'm0', ['Jeito da batida'].concat(Object.keys(DG).map(function (k) { return [k, DG[k].n, DG[k].ic, DG[k].d]; }), ['Gerar só', ['.k', 'Bumbo', 'bmb'], ['.s', 'Caixa', 'root'], ['.h', 'Pratos', 'agitada'], 'Mexer na batida atual', ['+variar', 'Variar', 'vary'], ['+fantasma', 'Fantasmas', 'acento'], ['+simples', 'Simplificar', 'calma']]), function (id) {
+      if (DG[id]) { dGen.st = id; try { localStorage.setItem('fretta_dgen', id); } catch (e) { /* ok */ } marca(); dgFaz(id); } else if (id.charAt(0) === '.') dgFaz(dGen.st, id.charAt(1)); else dgFaz('', '', id.substr(1));
+    });
+    [].slice.call(m.querySelectorAll('.rl-mp button'), 0, Object.keys(DG).length).forEach(function (b, i) { b.dataset.dg = Object.keys(DG)[i]; });
+    g.appendChild(m); marca(); $('d-pbtn').insertAdjacentElement('afterend', g);
+    m.addEventListener('toggle', function () { if (m.open) m.lastChild.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+    document.addEventListener('pointerdown', function (e) { if (m.open && !m.contains(e.target)) m.open = false; }, true);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m.open) { m.open = false; m.firstChild.focus(); } });
   }
   function drRpTgl() { var P = drPartNow(), n = DM[S.dr.m].n, p = S.dr.page || 0; drLpTgl(P.a * n, P.z * n, p * n, (p + 1) * n); }
   function drRpUI(foco) {
@@ -15952,6 +16049,7 @@ if (typeof module !== 'undefined') {
         { name: 'setRow', description: 'Padrão inteiro de uma peça da Bateria: . pausa, x normal, X acento, o fantasma. Informe as casas de um compasso (repete nos demais) ou de todos. Também ajusta volume, mudo e solo da peça.', inputSchema: obj({ piece: { type: 'string', description: 'id ou nome da peça (ver gridState)' }, pattern: { type: 'string', description: "ex.: 'x.x.x.x.' em casas de colcheia" }, volume: { type: 'number', minimum: 0, maximum: 100 }, mute: { type: 'boolean' }, solo: { type: 'boolean' } }, ['piece']), returns: '{ok, piece, pattern, volume, mute, solo}' },
         { name: 'setBatChord', description: "Acorde numa casa da linha de acordes da Bateria (chord vazio apaga). Com ghost: true o acorde fica só como guia: o baixo o segue, mas ele não toca. touch faz corte seco ou pausa; figure divide o tempo em tercina ou sextina.", inputSchema: obj({ bar: { type: 'integer', minimum: 1 }, step: { type: 'integer', minimum: 1, description: 'casa dentro do compasso (1 = primeira)' }, chord: { type: 'string', description: "ex.: 'Dm7'; vazio apaga" }, ghost: { type: 'boolean', description: 'só guia do baixo, sem tocar' }, touch: { type: 'string', enum: ['toca', 'corte', 'pausa'], description: 'corte abafa logo; pausa silencia até a próxima nota e dispensa chord' }, figure: { type: 'string', enum: ['tercina', 'sextina'], description: 'divide o tempo inteiro; use na casa que abre o tempo' }, pattern: { type: 'string', description: "uma letra por parte da figura: x toca, c corte, l liga, . pausa, ex.: 'x.c'" }, force: { type: 'string', enum: ['leve', 'normal', 'forte'] }, arpeggio: { type: 'string', enum: ['sobe', 'desce', 'sobe-desce', 'nenhum'], description: 'toca as notas uma a uma nesta casa; sozinho, altera o que já está nela' } }, ['step']), returns: 'gridState' },
         { name: 'setBatBass', description: "Notas do baixo numa casa da Bateria, relativas ao acorde vigente: R tônica, 3, 5, 7 e 8 oitava, juntas (ex.: 'R5'). Vazio apaga. touch faz corte seco ou pausa; figure divide o tempo em tercina ou sextina.", inputSchema: obj({ bar: { type: 'integer', minimum: 1 }, step: { type: 'integer', minimum: 1 }, notes: { type: 'string', description: "ex.: 'R', 'R5', '3'; vazio apaga" }, touch: { type: 'string', enum: ['toca', 'corte', 'pausa'], description: 'corte abafa logo; pausa silencia até a próxima nota e dispensa notes' }, figure: { type: 'string', enum: ['tercina', 'sextina'], description: 'divide o tempo inteiro; use na casa que abre o tempo' }, pattern: { type: 'string', description: "uma nota por parte da figura, ex.: 'R 5 8'; c no fim faz corte (Rc), l liga, . pausa" }, force: { type: 'string', enum: ['leve', 'normal', 'forte'] }, velocity: { type: 'integer', minimum: 10, maximum: 100, description: 'intensidade em %; 75 é o normal e vale no lugar de force' }, arpeggio: { type: 'string', enum: ['sobe', 'desce', 'sobe-desce', 'nenhum'], description: 'toca as notas uma a uma nesta casa; sozinho, altera o que já está nela' } }, ['step']), returns: 'gridState' },
+        { name: 'createDrums', description: 'Gera uma batida nova na grade da Bateria, no compasso atual, para a parte aberta (ou só no loop, se estiver ligado). Acordes, baixo e melodia não mudam. Com adjust, mexe na batida que já existe em vez de gerar outra.', inputSchema: obj({ feel: { type: 'string', enum: ['leve', 'reta', 'suingada', 'cheia'] }, only: { type: 'string', enum: ['bumbo', 'caixa', 'pratos'], description: 'gera só essa peça' }, adjust: { type: 'string', enum: ['variar', 'simplificar', 'fantasma'] } }), returns: '{ok, feel, bars, rows}' },
         { name: 'createChords', description: 'Gera uma progressão na grade da Bateria, por tom e clima, e substitui os acordes da parte. Baixo e pad acompanham; a melodia escrita não muda. Sem key e mode, usa o último tom escolhido.', inputSchema: obj({ mood: { type: 'string', enum: ['pop', 'rock', 'balada', 'soul', 'jazz', 'bossa', 'blues', 'sombrio'] }, key: { type: 'string', description: "tônica: 'C', 'F#', 'Bb'" }, mode: { type: 'string', enum: ['maior', 'menor'] }, changes: { type: 'number', enum: [0.5, 1, 2], description: 'trocas por compasso; 0.5 = uma a cada dois' }, rich: { type: 'boolean', description: 'true usa sétimas e nonas' }, part: { type: 'string', description: 'A, B...; sem ela, a parte aberta' } }), returns: '{ok, key, mode, mood, chords}' },
         { name: 'setBassLine', description: 'Baixo guiado: gera uma linha de baixo a partir dos acordes da grade, ou ajusta a que existe. Os graus seguem o acorde: se ele mudar, o baixo acompanha. bar limita a um compasso; sem bar vale para todos.', inputSchema: obj({ style: { type: 'string', enum: ['caminhando', 'reto', 'bossa', 'funk', 'bumbo'], description: 'bumbo toca onde o bumbo da grade toca' }, variation: { type: 'string', enum: ['chegada', 'variar', 'tonicas', 'curtas', 'acentuar', 'igualar', 'limpar'], description: 'chegada põe meio tom antes de cada troca de acorde' }, bar: { type: 'integer', minimum: 1 } }), returns: '{ok, bass}' },
         { name: 'setLevada', description: 'Levada (ritmo) dos acordes da Bateria e montagem. A levada repete os acordes marcados na grade; marque só as trocas. As opções dependem do compasso (4/4: A cada tempo, Pop e balada, Colcheias, Bossa nova, Reggae, Contratempo, Funk, Charleston); options no retorno lista as do compasso atual. voicing proxima usa posições vizinhas e inversões; fundamental parte da tônica.', inputSchema: obj({ levada: { type: 'string', description: "nome da levada ou 'Segurar' para tirar" }, voicing: { type: 'string', enum: ['proxima', 'fundamental'] } }), returns: '{ok, levada, voicing, options}' },
@@ -16122,6 +16220,11 @@ if (typeof module !== 'undefined') {
         if (ap !== null) arpPut(D.ar, c.k, ap);
       }
       D.pre = ''; drFull(); return Object.assign({ ok: true }, gridState());
+    }
+    function createDrums(o) {
+      o = o || {}; var st = o.feel == null ? dGen.st : nrm(o.feel), so = { bumbo: 'k', caixa: 's', pratos: 'h' }[nrm(o.only || '')] || '', aj = { variar: 'variar', simplificar: 'simples', fantasma: 'fantasma' }[nrm(o.adjust || '')] || '', bs = dgBars();
+      if (!DG[st]) return { ok: false, error: 'feel: ' + Object.keys(DG).join(', ') }; if (o.only != null && !so) return { ok: false, error: 'only: bumbo, caixa ou pratos' }; if (o.adjust != null && !aj) return { ok: false, error: 'adjust: variar, simplificar ou fantasma' };
+      dgFaz(st, so, aj); return { ok: true, feel: st, bars: [bs[0] + 1, bs[bs.length - 1] + 1], rows: Object.assign({}, S.dr.rows) };
     }
     function createChords(o) {
       o = o || {}; var st = o.mood == null ? dHc.st : nrm(o.mood), P = o.part == null ? drPartNow() : partBy(o.part), m = /^([a-gA-G])([#b]?)$/.exec(String(o.key == null ? '' : o.key).trim());
@@ -16337,7 +16440,7 @@ if (typeof module !== 'undefined') {
       return Object.assign({ ok: true, from: b + 1 }, state());
     }
     return {
-      setParts: setParts, setOrder: setOrder, setFill: setFill, setLoop: setLoop, setMeter: setMeter, setMix: setMix, createChords: createChords, setPad: setPad, setMelody: setMelody, setOutput: setOutput, setInstruments: setInstruments, playFrom: playFrom,
+      setParts: setParts, setOrder: setOrder, setFill: setFill, setLoop: setLoop, setMeter: setMeter, setMix: setMix, createDrums: createDrums, createChords: createChords, setPad: setPad, setMelody: setMelody, setOutput: setOutput, setInstruments: setInstruments, playFrom: playFrom,
       styles: function () { return DPRE.map(function (x) { return { id: x.id, name: x.n, group: x.g, bpm: x.bpm, meter: x.m }; }); },
       setStyle: function (q) { var pr = find(q); if (!pr) return { ok: false, error: 'estilo não encontrado: ' + q }; drPick(pr.id, true); return Object.assign({ ok: true }, state()); },
       setBpm: function (v) { v = Number(v); if (!isFinite(v)) return { ok: false, error: 'bpm inválido' }; setBpm(v); return Object.assign({ ok: true }, state()); },
@@ -16634,7 +16737,7 @@ if (typeof module !== 'undefined') {
   $('d-minus').addEventListener('click', function () { setBpm(S.m.bpm - 1); });
   $('d-plus').addEventListener('click', function () { setBpm(S.m.bpm + 1); });
   $('d-range').addEventListener('input', function (e) { setBpm(+e.target.value); });
-  drMixBuild(); drBuild(); drSync(); drStPlace(); drStUI(); $('d-pbtn').addEventListener('click', drMenu);
+  drMixBuild(); drBuild(); drSync(); dgBtn(); drStPlace(); drStUI(); $('d-pbtn').addEventListener('click', drMenu);
 
   /* =====================================================================
      INTERVALOS: treino de ouvido

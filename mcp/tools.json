@@ -607,6 +607,44 @@
     "signature": "setBatBass(bar, step, notes, touch, figure, pattern, force, velocity, arpeggio)"
   },
   {
+    "name": "createDrums",
+    "description": "Gera uma batida nova na grade da Bateria, no compasso atual, para a parte aberta (ou só no loop, se estiver ligado). Acordes, baixo e melodia não mudam. Com adjust, mexe na batida que já existe em vez de gerar outra.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "feel": {
+          "type": "string",
+          "enum": [
+            "leve",
+            "reta",
+            "suingada",
+            "cheia"
+          ]
+        },
+        "only": {
+          "type": "string",
+          "enum": [
+            "bumbo",
+            "caixa",
+            "pratos"
+          ],
+          "description": "gera só essa peça"
+        },
+        "adjust": {
+          "type": "string",
+          "enum": [
+            "variar",
+            "simplificar",
+            "fantasma"
+          ]
+        }
+      },
+      "required": []
+    },
+    "returns": "{ok, feel, bars, rows}",
+    "signature": "createDrums(feel, only, adjust)"
+  },
+  {
     "name": "createChords",
     "description": "Gera uma progressão na grade da Bateria, por tom e clima, e substitui os acordes da parte. Baixo e pad acompanham; a melodia escrita não muda. Sem key e mode, usa o último tom escolhido.",
     "inputSchema": {
