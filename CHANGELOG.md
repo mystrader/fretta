@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.35.3 (25/12/2026)
+- Movimento: passada de suavidade em todo o app, com três durações (120, 180 e 240 ms) e uma curva só. Notas que surgem no braço crescem de leve e as que continuam ficam paradas; troca de aba, troca de compasso, linhas novas e menus entram suaves; casas e botões afundam um pouco ao toque.
+- Nada anda junto com o som (cursor, casas acendendo, metrônomo), e tudo respeita a opção "reduzir movimento" do aparelho.
+
 ## 0.35.2 (25/12/2026)
 - MCP: 11 ferramentas novas (34 no total): setParts (ir, criar, excluir partes), setOrder, setFill (viradas), setLoop (repetir trecho e subir o andamento), setMeter, setMix (volume, mudo e solo de qualquer canal), setPad, setMelody (notas, ideias e variações), setOutput (site/FM-1 e canais MIDI), setInstruments e playFrom (tocar a partir de um compasso).
 - gridState também devolve modo avançado, pad, melodia, volumes, saída e instrumentos.

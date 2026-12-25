@@ -3325,6 +3325,45 @@ html[data-theme="dark"] .rl-c:hover { background: oklch(0.4 0.06 60); } html[dat
 .pd-cx .cx-g { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 4px 4px; }
 .pd-cx .cx-c { min-height: 34px; padding: 0 10px; font-size: 13px; }
 </style>
+<style id="m-motion">
+:root { --mo1: 120ms; --mo2: 180ms; --mo3: 240ms; --moe: cubic-bezier(.2, .8, .2, 1); }
+@media (prefers-reduced-motion: no-preference) {
+  /* braço: a nota que surge cresce um pouco; as que continuam não se mexem */
+  g.pos .dot { transform-box: fill-box; transform-origin: center; transition: opacity .25s, fill .25s, stroke .25s, transform var(--mo2) var(--moe); }
+  g.pos[class="pos"] .dot { transform: scale(.6); }
+  /* painel que aparece ao trocar de aba */
+  section.controls.mo-in { animation: moFade var(--mo2) var(--moe); }
+  /* grade: troca de compasso ou parte, parada */
+  #d-grid.mo-pg > :not(.dr-lw):not(.off) { animation: moFade var(--mo1) var(--moe); }
+  /* linhas novas (pad, melodia, modo avançado) */
+  #d-grid.mo-ln[data-lane="pd"] > .dr-pd:not(.dr-ml), #d-grid.mo-ln[data-lane="ml"] > .dr-ml,
+  #d-grid.mo-ln[data-lane="all"] > .dr-pd, #d-grid.mo-ln[data-lane="pd"] > .dr-lwrap[data-id="pd"], #d-grid.mo-ln[data-lane="ml"] > .dr-lwrap[data-id="ml"],
+  #d-grid.mo-ln[data-lane="all"] > .dr-lwrap[data-id="pd"], #d-grid.mo-ln[data-lane="all"] > .dr-lwrap[data-id="ml"] { animation: moLane var(--mo3) var(--moe); }
+  /* menus e blocos que abrem */
+  .dr-adv .adv-x:not([hidden]), .rl-m[open] > .rl-mp, details[open] > :not(summary) { animation: moFade var(--mo2) var(--moe); }
+  /* retorno ao tocar: casas da grade e opções afundam um pouco */
+  .dr-k, .dr-ch, .dr-bs, .dr-pd, .rl-c, .st-o, .st-c, .st-i, .st-gp { transition-property: background-color, box-shadow, color, opacity, transform; transition-duration: .2s, .2s, .2s, .2s, var(--mo1); }
+  :is(.dr-k, .dr-ch, .dr-bs, .dr-pd, .rl-c, .st-o, .st-c, .st-i):active:not(:disabled) { transform: scale(.95); }
+}
+@keyframes moFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes moLane { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+</style>
+<script id="fretta-motion">
+/* movimento: três durações e uma curva; nada que ande junto com o som */
+(function () {
+  var rm = matchMedia('(prefers-reduced-motion: reduce)');
+  window.moPulse = function (el, cls) { if (!el || rm.matches) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); clearTimeout(el['__' + cls]); el['__' + cls] = setTimeout(function () { el.classList.remove(cls); }, 400); };
+  window.moLane = function (w) { var g = document.getElementById('d-grid'); if (g) { g.dataset.lane = w; moPulse(g, 'mo-ln'); } };
+  /* troca de aba: o painel que aparece esmaece para dentro */
+  function watch() {
+    var mo = new MutationObserver(function (ms) {
+      ms.forEach(function (m) { var el = m.target; if (m.attributeName === 'hidden' && !el.hidden && el.matches('section.controls')) moPulse(el, 'mo-in'); });
+    });
+    document.querySelectorAll('section.controls').forEach(function (el) { mo.observe(el, { attributes: true, attributeFilter: ['hidden'] }); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+})();
+</script>
 </head>
 <body>
 <div id="boot" aria-hidden="true"><div class="bt-bg"></div><div class="bt-logo"><b>Fretta</b></div></div>
@@ -3820,7 +3859,7 @@ html[data-theme="dark"] .rl-c:hover { background: oklch(0.4 0.06 60); } html[dat
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.35.2 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.35.3 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -11921,8 +11960,11 @@ if (typeof module !== 'undefined') {
   var DFAV = drLoadList(DFAV_KEY).filter(function (x) { return typeof x === 'string' && (DPRE_BY[x] !== undefined); });
   S.dr = { pre: 'rock8', gtab: 'Rock', m: '44', bars: 1, kit: 'es', rc: 0.4, rb: 0.4, sw: 50, hum: true, hl: 1, ring: 'n', bi: 'bass', room: 'room', rv: 0.5, click: false, all: false, rows: {}, vol: {}, mute: {}, solo: {}, chords: {}, bass: {}, sub: {}, cv: {}, bv: {}, cx: {}, bx: {}, lv: '', vp: 'near', ci: 'piano', c2: '', pt: [], od: [], fl: {}, gr: '223', rp: null, hs: '', hmy: true };
   var dCols = [], dHead = [];
+  var dPgLast = -1;
   function drPage() {
     var D = S.dr, n = DM[D.m].n, p = Math.min(Math.max(0, D.page || 0), D.bars - 1), k, tot = drTot();
+    if (dPgLast >= 0 && p !== dPgLast && !Dru.isOn()) moPulse($('d-grid'), 'mo-pg');
+    dPgLast = p;
     D.page = p;
     for (k = 0; k < tot; k++) { var on = Math.floor(k / n) === p; (dCols[k] || []).forEach(function (e) { e.classList.toggle('off', !on); }); }
     $('d-grid').style.setProperty('--n', n);
@@ -13380,7 +13422,7 @@ if (typeof module !== 'undefined') {
     drPadPaint();
   }
   function drPadHear(v, ck) { try { ctxOk(); sampWarm(S.dr.pi); var t = actx.currentTime + 0.03; drPadPlay(v || '0:maj7', t, 1.6, ck, false); } catch (e) { /* ok */ } }
-  function drPadSet(on) { S.dr.pd = !!on; drSave(); if (on) sampWarm(S.dr.pi); drBuild(); drMixBuild(); drAdvPaint(); }
+  function drPadSet(on) { S.dr.pd = !!on; drSave(); if (on) sampWarm(S.dr.pi); drBuild(); moLane('pd'); drMixBuild(); drAdvPaint(); }
   function drPadBox() {
     drBox('Pad', 'Notas longas que seguem os acordes. Toque num trecho da linha para silenciar ou religar.', function (bx) {
       bx.classList.add('deck');
@@ -13504,7 +13546,7 @@ if (typeof module !== 'undefined') {
     }
     mlPaint();
   }
-  function drMlSet(on) { S.dr.mo = !!on; drSave(); if (on) sampWarm(S.dr.mi); drBuild(); drMixBuild(); drAdvPaint(); }
+  function drMlSet(on) { S.dr.mo = !!on; drSave(); if (on) sampWarm(S.dr.mi); drBuild(); moLane('ml'); drMixBuild(); drAdvPaint(); }
   function drMlInstBox() {
     drBox('Melodia', 'Timbre da linha de melodia. Toque nas casas da linha para escrever as notas.', function (bx) {
       bx.classList.add('deck');
@@ -13641,7 +13683,7 @@ if (typeof module !== 'undefined') {
     var w = hx('section', 'dr-adv');
     w.innerHTML = '<div class="adv-r"><div><h4>Modo avançado</h4><p>Faixas extras na grade. Desligado, a grade fica só com acordes, baixo e bateria.</p></div><button type="button" class="b tgl sw adv-sw" aria-label="Modo avançado"></button></div>'
       + '<div class="adv-x"><button type="button" class="b tgl sw adv-pd">Pad</button><p>Notas longas que seguem os acordes.</p><button type="button" class="b tgl sw adv-ml">Melodia</button><p>Uma linha de notas, com editor, ideias e variações.</p></div>';
-    w.querySelector('.adv-sw').addEventListener('click', function () { S.dr.adv = !S.dr.adv; drSave(); drBuild(); drMixBuild(); drAdvPaint(); });
+    w.querySelector('.adv-sw').addEventListener('click', function () { S.dr.adv = !S.dr.adv; drSave(); drBuild(); moLane('all'); drMixBuild(); drAdvPaint(); });
     w.querySelector('.adv-pd').addEventListener('click', function () { drPadSet(!S.dr.pd); });
     w.querySelector('.adv-ml').addEventListener('click', function () { drMlSet(!S.dr.mo); });
     dAdvEl = w; drAdvPaint(); return w;
