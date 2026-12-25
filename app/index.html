@@ -4103,7 +4103,7 @@ html body .trk-r button.b.tgl.sw { background: transparent; box-shadow: none; mi
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.53.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.53.1 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -15635,7 +15635,7 @@ if (typeof module !== 'undefined') {
       try { navigator.permissions.query({ name: 'midi' }).then(function (p) { if (p.state === 'granted') midiEnsure(); }, function () { /* ok */ }); } catch (e) { /* ok */ }
       sampWarm(id); pinta();
     }, function (row) {
-      var z = hx('button', 'b', 'Voltar ao original'), p = rlBtn('play', RL_PLAY, 'Ouvir', 'Ouvir este som', function () { sndOuve(tk); }), d = drOkBtn(); z.type = 'button';
+      var z = hx('button', 'b', ''), p = rlBtn('play', RL_PLAY, 'Ouvir', 'Ouvir este som', function () { sndOuve(tk); }), d = drOkBtn(); z.type = 'button'; z.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;flex:none"><path d="M7.5 5 4 8.5 7.5 12"/><path d="M4 8.5h7a4.5 4.5 0 0 1 0 9H8"/></svg><span>Voltar ao original</span>';
       z.addEventListener('click', function () { delete sy[key]; P = Object.assign({}, syIni(tk, id)); drSave(); syVivo(tk, P); pinta(); sndOuve(tk); });
       d.addEventListener('click', function () { drBoxClose(); if (volta) volta(); }); row.appendChild(z); row.appendChild(p); row.appendChild(d);
     });
@@ -16051,7 +16051,7 @@ if (typeof module !== 'undefined') {
       if (!L.fx) knLiga(bx, ['vo', 'af', 'du', 'br', 'la', 'dl', 'db', 'df'].map(function (k) { return { i: rows[k].i, l: rows[k].l }; }));
     }, function (row) {
       var d = drOkBtn(); d.addEventListener('click', drBoxClose);
-      if (!L.fx) { var z = hx('button', 'b', 'Voltar ao original'); z.type = 'button'; z.addEventListener('click', function () { P = Object.assign({}, PX0); guarda(); pinta(); drAudition(L); }); row.appendChild(z); row.appendChild(rlBtn('play', RL_PLAY, 'Ouvir', 'Ouvir esta peça', function () { drAudition(L); })); }
+      if (!L.fx) { var z = hx('button', 'b', ''); z.type = 'button'; z.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;flex:none"><path d="M7.5 5 4 8.5 7.5 12"/><path d="M4 8.5h7a4.5 4.5 0 0 1 0 9H8"/></svg><span>Voltar ao original</span>'; z.addEventListener('click', function () { P = Object.assign({}, PX0); guarda(); pinta(); drAudition(L); }); row.appendChild(z); row.appendChild(rlBtn('play', RL_PLAY, 'Ouvir', 'Ouvir esta peça', function () { drAudition(L); })); }
       row.appendChild(d);
     });
   }

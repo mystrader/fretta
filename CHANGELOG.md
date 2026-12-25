@@ -2,6 +2,9 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.53.1 (25/12/2026)
+- **Voltar ao original** nas peças da bateria ganhou o ícone de desfazer, como o Desfazer da cadência.
+
 ## 0.53.0 (25/12/2026)
 - **Som de cada peça da bateria**: clicando no nome da peça, além do volume, dá para mudar Afinação (até uma oitava para cada lado), Duração, Brilho, Lado e Delay. O intervalo e as repetições do delay valem para o kit todo.
 - Os knobs do teclado MIDI também funcionam nessa janela, que no celular abre como gaveta.
