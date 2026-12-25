@@ -5,8 +5,8 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 ## Estado atual
 
 - App em um único arquivo: `app/index.html` (~1,2 MB, com CSS, JavaScript e a biblioteca SMPLR minificada na linha 3273).
-- Service worker: `app/sw.js`, com `VERSION` e a lista `SHELL` de arquivos em cache. Versão atual: `fretta-v221`.
-- Versão exibida: 0.44.0 (rodapé e `CHANGELOG.md`). Subir a versão a cada rodada de mudanças.
+- Service worker: `app/sw.js`, com `VERSION` e a lista `SHELL` de arquivos em cache. Versão atual: `fretta-v222`.
+- Versão exibida: 0.45.0 (rodapé e `CHANGELOG.md`). Subir a versão a cada rodada de mudanças.
 - Análise de escalas (0.25.0): `cmAna` em `app/index.html` é o motor único, usado pelo mapa (`cadMap`) e pelo `suggestScale`. Papéis em `cmRole`, tom do momento em `cmKeys`.
 - Digitações de acorde (0.25.0): tabela `VOICINGS`; pestanas em `barresOf`.
 - Grafia das notas (0.26.0): `chRoot` (acorde solto), `scRoot` (escala), `degRoot` (acorde no tom). Não usar `ROOT_BY_PC[...].sym` direto em texto de tela.
@@ -33,6 +33,7 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 - Linha de reprodução (0.41.3): `rlLinha(grid, wr)`, comum à melodia e ao baixo. Acerta a posição a cada casa (`dRoll.vis`) e desliza por `requestAnimationFrame` durante `dStp()`. Com movimento reduzido, anda de casa em casa. A rolagem automática para por 2,5 s depois de um toque na grade.
 - Força por nota (0.42.0): `rlForca(grid, o)`, comum à melodia e ao baixo. Guarda em `ml[k].v` e `bv[k]` um número de 10 a 100 (75 = normal, não é gravado). `bv` ainda aceita os antigos `l` e `f`. `dVm` dá o ganho, `dVp` a porcentagem e `dVc` a faixa leve/normal/forte.
 - Criar acordes (0.43.0): `drHcBox()`, frases em `HC`, gerador `hcGera`, troca de um só em `hcTroca`. O acorde simples sai do rico por `HC_SIM`. `S.dr.tk` guarda o tom escolhido e só vale enquanto os acordes forem os mesmos (`tk.js`) e a música tiver uma parte só; fora disso, `drKeyNow` deduz.
+- Gravar por MIDI (0.45.0): objeto `REC`. O relógio da Bateria anota a hora e a casa de cada passo em `REC.map` (`recTick`); a tecla espera em `REC.fila` até existir um passo depois dela e vai para a casa mais próxima (`recCasa`), então mudança de andamento, suingue e troca de compasso não tiram a nota do lugar. A hora da tecla sai de `getOutputTimestamp` (`recAt`). Cada editor registra `toca`, `poe` e `fim` em `recBtn`. O canal 10 (pads) é ignorado.
 - Timbres do Pad (0.44.0): `PAD_X` lista os que só existem no Pad (`synth`, `choir`, `bell`). Os `.bin` são estéreo; no sintetizador e no sino, todas as parciais cabem um número inteiro de vezes na repetição, por isso não há emenda. Volumes em `BVOL`, medidos para igualar as Cordas.
 - Ideia em aberto: um "Ajustar" para a bateria (variar, simplificar, notas fantasma).
 - Pendente: ícones que às vezes encolhem demais na tela cheia da Bateria e no celular (relatado em 25/12/2026, ainda não investigado). Primeira suspeita: ícone sem `flex: none` ou `min-width` dentro de botão que aperta.

@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.45.0 (25/12/2026)
+- **Gravar pelo teclado MIDI** (MPK mini e outros) na Melodia e no Baixo: contagem de um compasso, metrônomo e gravação em repetição. Cada nota entra na casa mais próxima, com a duração e a força tocadas. A tomada inteira sai com um Desfazer.
+- No baixo, a nota tocada vira o grau do acorde. Com o editor aberto, o teclado soa mesmo sem gravar.
+- Melodia: botão direito apaga a nota; no celular, segurar apaga.
+- Um teclado ligado não toma mais o lugar do FM-1 como saída preferida.
+
 ## 0.44.0 (25/12/2026)
 - Pad: três timbres novos, **Sintetizador**, **Coral** (vozes reais) e **Sino**, em estéreo e no mesmo volume das Cordas.
 - Janela do Pad em três colunas, com uma linha dizendo para que cada timbre serve.
