@@ -3476,7 +3476,7 @@ html[data-theme="dark"] .rl-ch { color: oklch(0.86 0.08 292); }
 .cb .bn { top: 17px; } .cb .tks { top: 26px; } span.ph { top: 38px; } .cb.lp .bn { background: rgba(31, 58, 104, .12); color: #1f3a68; } html[data-theme="dark"] .cb.lp .bn { background: rgba(169, 194, 245, .2); color: #a9c2f5; }
 #cad-lp[aria-pressed="true"] { background: #1f3a68; border-color: #1f3a68; color: #fff; } html[data-theme="dark"] #cad-lp[aria-pressed="true"] { background: #a9c2f5; border-color: #a9c2f5; color: #10213f; }
 @media (max-width: 720px) { .dr-box.roll:not(.bs) .rl-len { flex: 1 1 0; } .dr-box.roll:not(.bs) .rl-len .rl-b svg { display: none; } .rl-b.rl-pt { order: 5; } .lp-n { flex: 1 1 100%; } .rl-g { --lh: 22px; } .dr-bkw > .lpf { --lg: 6px; } .lpf::after { inset: -8px 0 -4px; } #panel-cad .cb > .lpf { height: 14px; top: 5px; } #panel-cad .cb > .lpf .lpr.seg { --lg: 22px; } .cb { padding-top: 46px; } .cb .bn { top: 21px; } .cb .tks { top: 30px; } span.ph { top: 42px; } }
-@media (min-width: 1181px) { .dr-bar { column-gap: 16px; } .dr-bar .rng { flex: 1 1 70px; min-width: 60px; } .dr-bar .mg-b { max-width: 190px; } }
+@media (min-width: 1181px) { .dr-bar { column-gap: 11px; } .dr-bar .rng { flex: 1 1 70px; min-width: 60px; } .dr-bar .mg-b { max-width: 190px; } }
 #d-gen { flex: none; } #d-gen .rl-b, #d-gen .rl-m > summary { height: 44px; } #d-gen .rl-mp { right: auto; left: 0; z-index: 40; width: 348px; max-width: calc(100vw - 32px); box-sizing: border-box; grid-template-columns: repeat(3, minmax(0, 1fr)); } #d-gen .rl-mp :is(h4, [data-dg]) { grid-column: 1 / -1; } #d-gen .rl-mp button:not([data-dg]) { flex-direction: column; justify-content: center; gap: 5px; min-height: 58px; padding: 6px 4px; font-size: 12.5px; background: rgba(var(--ov), .045); } #d-gen .rl-mp button:not([data-dg]):hover { background: rgba(var(--ov), .1); }
 @media (min-width: 721px) and (max-width: 1340px) { #d-gen .rl-b.go span { display: none; } #d-gen .rl-b.go { padding: 0 12px; } }
 @media (max-width: 720px) { #d-gen { order: 0; position: relative; } .st-top { grid-template-columns: minmax(0, 1fr) auto; } .st-top > :not(#d-pbtn):not(#d-gen) { grid-column: 1 / -1; } #d-gen .rl-b, #d-gen .rl-m > summary { height: 48px; } #d-gen .rl-mp { left: auto; right: 0; width: 322px; scroll-margin-bottom: 152px; } #d-gen .rl-mp button { min-height: 44px; } }
@@ -3487,7 +3487,7 @@ html[data-theme="dark"] .dr-box .rl-b.snd { color: #c3d4f8; box-shadow: inset 0 
 .snd-p { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 14px 0 14px; } .snd-p button { appearance: none; border: 0; font: inherit; font-size: 13.5px; min-height: 44px; padding: 0 6px; border-radius: 12px; background: rgba(var(--ov), .055); color: var(--ink); cursor: pointer; } .snd-p button:hover { background: rgba(var(--ov), .1); }
 .snd-p button[aria-pressed="true"] { background: #1f3a68; color: #fff; } html[data-theme="dark"] .snd-p button[aria-pressed="true"] { background: #a9c2f5; color: #10213f; } .snd-p button:focus-visible { outline: 2px solid var(--q); outline-offset: 2px; }
 .dr-bar .dr-tools #d-new { width: auto; min-width: 0; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px; } .dr-bar #d-new svg { width: 18px; height: 18px; flex: none; } .dr-bar #d-new span { font-size: 13.5px; }
-@media (min-width: 721px) { .dr-bar .rng { flex-basis: 90px; } }
+@media (min-width: 721px) { .dr-bar .rng { flex: 1 1 40px; min-width: 40px; max-width: 110px; } }
 @media (min-width: 721px) and (max-width: 1500px) { .dr-bar .dr-tools #d-new { width: 40px; padding: 0; justify-content: center; } .dr-bar #d-new span { display: none; } }
 /* janela estreita no computador: Tocar fica na primeira linha, à direita; os ícones descem */
 @media (min-width: 721px) and (max-width: 1340px) { body:not(.dr-fs) #d-bar .dr-tools { order: 9; flex: 1 0 100%; justify-content: flex-end; } body:not(.dr-fs) #d-bar #d-play { margin-left: auto; } }
@@ -3920,7 +3920,7 @@ html body .trk-r button.b.tgl.sw { background: transparent; box-shadow: none; mi
       <div class="row"><span class="lbl">Reverb baixo</span><div class="rvl"><input type="range" class="rng" id="g-drb" min="0" max="100" step="1" aria-label="Reverb do baixo"><output id="g-drbv"></output></div></div>
       <div class="row"><span class="lbl">Humanizar</span><div class="seg ink" role="group" aria-label="Variação de força e de tempo" id="g-dhum"></div></div>
       <div class="row"><span class="lbl">Opções</span><div class="seg" role="group" aria-label="Opções" id="g-dopt"></div></div>
-      <div class="row"><span class="lbl">Padrão</span><div class="seg"><button type="button" class="b" id="d-reset">Restaurar estilo</button><button type="button" class="b" id="d-clear">Limpar</button><button type="button" class="b" id="d-midi" title="Exportar o padrão como arquivo MIDI">Exportar .mid</button></div></div>
+      <div class="row"><span class="lbl">Padrão</span><div class="seg"><button type="button" class="b" id="d-reset">Restaurar estilo</button><button type="button" class="b" id="d-clear">Limpar</button><button type="button" class="b" id="d-midi" title="Exportar o padrão como arquivo MIDI">Exportar .mid</button><button type="button" class="b" id="d-midin" title="Importar um .mid exportado pelo Fretta: bateria e melodia">Importar .mid</button></div></div>
     </div>
     <details class="dr-mix"><summary>Mixer</summary><div id="d-mix"></div></details>
     <p class="dr-cred" id="d-src"></p>
@@ -4203,7 +4203,7 @@ html body .trk-r button.b.tgl.sw { background: transparent; box-shadow: none; mi
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.61.1 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.62.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -14273,7 +14273,7 @@ if (typeof module !== 'undefined') {
   var PAD_INSTS = ['pad', 'syn', 'synth', 'choir', 'bell', 'organ', 'flute'], PAD_TXT = { syn: 'Você monta o som em Ajustar som.', pad: 'Naipe de cordas: serve para quase tudo.', synth: 'Quente e redondo: pop, balada e soul.', choir: 'Vozes reais em “ah”: balada e climas sombrios.', bell: 'Batida de sino com fundo de vidro: soul e pop.', organ: 'Firme, sem ataque: gospel, blues e reggae.', flute: 'Leve e agudo: bossa e temas calmos.' };
   S.dr.pd = !!S.dr.pd; S.dr.pi = PAD_INSTS.indexOf(S.dr.pi) >= 0 ? S.dr.pi : 'pad'; S.dr.pm = S.dr.pm && typeof S.dr.pm === 'object' ? S.dr.pm : {};
   var dPad = {}, dPadG = [];
-  function dPadStart(k) { var D = S.dr; return D.chords[k] !== undefined && D.cv[k] !== 'g'; }
+  function dPadStart(k) { return S.dr.chords[k] !== undefined; } /* acorde "Só guia" também conta: o pad segue, como o baixo */
   function dPadBreak(k) { var D = S.dr; return D.cx[k] === '-' && D.chords[k] === undefined; }
   /* passos até a próxima troca, seguindo a ordem da música quando ela está tocando */
   function dPadLen(k, lim) {
@@ -17806,6 +17806,72 @@ if (typeof module !== 'undefined') {
     return fn;
   }
   $('d-midi').addEventListener('click', drMidi);
+  /* importar: lê o .mid exportado pelo Fretta. Bateria (pelo nome da faixa) e Melodia voltam para a grade; acordes, baixo e pad não têm como ser desfeitos com segurança e ficam de fora */
+  function midRead(u8) {
+    var p = 0, i, hl, nt, div, out = { div: 480, tempo: 0, ts: null, tracks: [] };
+    function rd32() { var v = ((u8[p] << 24) | (u8[p + 1] << 16) | (u8[p + 2] << 8) | u8[p + 3]) >>> 0; p += 4; return v; }
+    function rd16() { var v = (u8[p] << 8) | u8[p + 1]; p += 2; return v; }
+    function vl() { var v = 0, b; do { b = u8[p++]; v = (v << 7) | (b & 127); } while (b & 128); return v; }
+    if (u8[0] !== 0x4d || u8[1] !== 0x54 || u8[2] !== 0x68 || u8[3] !== 0x64) throw new Error('não é MIDI');
+    p = 4; hl = rd32(); p += 2; nt = rd16(); div = rd16(); out.div = div; p = 8 + hl;
+    for (i = 0; i < nt && p + 8 <= u8.length; i++) {
+      if (u8[p] !== 0x4d || u8[p + 1] !== 0x54 || u8[p + 2] !== 0x72 || u8[p + 3] !== 0x6b) break;
+      p += 4; var len = rd32(), end = p + len, tick = 0, st = 0, name = '', notes = [], on = {};
+      while (p < end) {
+        tick += vl(); var sb = u8[p];
+        if (sb === 0xff) { var ty = u8[p + 1]; p += 2; var l = vl(), d = p; p += l;
+          if (ty === 3) name = String.fromCharCode.apply(null, u8.subarray(d, d + l));
+          else if (ty === 0x51 && !out.tempo) out.tempo = (u8[d] << 16) | (u8[d + 1] << 8) | u8[d + 2];
+          else if (ty === 0x58 && !out.ts) out.ts = [u8[d], 1 << u8[d + 1]];
+          continue; }
+        if (sb === 0xf0 || sb === 0xf7) { p++; p += vl(); continue; }
+        if (sb & 0x80) { st = sb; p++; }
+        var type = st & 0xf0, ch = st & 15, a = u8[p++], b2 = (type === 0xc0 || type === 0xd0) ? 0 : u8[p++];
+        if (type === 0x90 && b2 > 0) { on[ch + ':' + a] = notes.length; notes.push({ t: tick, ch: ch, m: a, v: b2, d: 0 }); }
+        else if (type === 0x80 || type === 0x90) { var ix = on[ch + ':' + a]; if (ix !== undefined) { notes[ix].d = tick - notes[ix].t; delete on[ch + ':' + a]; } }
+      }
+      p = end; out.tracks.push({ name: name, notes: notes });
+    }
+    return out;
+  }
+  var DGM_INV = { 49: 'c', 51: 'rd', 53: 'rb', 42: 'h', 46: 'a', 44: 'p', 48: 't', 45: 'u', 38: 's', 37: 'x', 36: 'k' };
+  function drMidiAsk(o) {
+    var mesmo = !!(S.dr.mo || Object.keys(S.dr.rows || {}).length || Object.keys(dMl()).length);
+    var tem = o.tracks.some(function (t) { return t.name === 'Bateria' || t.name === 'Melodia'; });
+    if (!tem) { drBox('Nada para importar', 'Este .mid não tem as faixas Bateria nem Melodia do Fretta.', function () {}, function (row) { var ok = hx('button', 'b prim', 'Fechar'); ok.type = 'button'; ok.addEventListener('click', drBoxClose); row.appendChild(ok); }); return; }
+    drBox('Importar o arquivo?', (mesmo ? 'A bateria e a melodia da grade são trocadas pelas do arquivo. ' : '') + 'Acordes, baixo e pad do arquivo não entram. Desfazer traz a grade de volta.', function () {}, function (row) {
+      var c = hx('button', 'b', 'Cancelar'), ok = hx('button', 'b prim', 'Importar'); c.type = ok.type = 'button';
+      c.addEventListener('click', drBoxClose); ok.addEventListener('click', function () { drBoxClose(); drMidiApply(o); }); row.appendChild(c); row.appendChild(ok);
+    });
+  }
+  function drMidiApply(o) {
+    var D = S.dr, ts = o.ts || [4, 4], mk = { '4-4': '44', '3-4': '34', '2-4': '24', '5-4': '54', '6-8': '68', '7-8': '78', '9-8': '98', '12-8': '128' }[ts[0] + '-' + ts[1]] || D.m;
+    var M = DM[mk], tp = (M.st || 480 / M.sp) * o.div / 480, maxT = 0, bars, tot, dr = null, ml = null;
+    o.tracks.forEach(function (t) { t.notes.forEach(function (n) { if (n.t > maxT) maxT = n.t; }); if (t.name === 'Bateria') dr = t; if (t.name === 'Melodia') ml = t; });
+    bars = Math.max(1, Math.min(DR_MAXB, Math.ceil((maxT + 1) / (M.n * tp)))); tot = M.n * bars;
+    if (Dru.isOn()) Dru.stop();
+    D.m = mk; D.bars = bars; D.pre = ''; D.page = 0; D.rp = null;
+    D.rows = {}; D.ml = {};
+    if (dr) dr.notes.forEach(function (n) {
+      var id = DGM_INV[n.m], k = Math.round(n.t / tp); if (!id || k >= tot) return;
+      var r = D.rows[id] || drBlank(tot), c = n.v >= 104 ? 'X' : n.v < 60 ? 'o' : 'x';
+      D.rows[id] = r.substr(0, k) + c + r.substr(k + 1);
+    });
+    if (ml) { D.mo = true; ml.notes.forEach(function (n) { var k = Math.round(n.t / tp); if (k < tot) D.ml[k] = { m: n.m, l: Math.max(1, Math.round(n.d / tp)) }; }); }
+    if (o.tempo) setBpm(Math.round(60000000 / o.tempo / (M.qf || 1)));
+    drStruct(); drFull(); drMixLbl(); drMixBuild(); drSave();
+  }
+  var midIn = document.createElement('input'); midIn.type = 'file'; midIn.accept = '.mid,.midi,audio/midi'; midIn.hidden = true; document.body.appendChild(midIn);
+  midIn.addEventListener('change', function () {
+    var f = midIn.files[0]; midIn.value = ''; if (!f) return;
+    f.arrayBuffer().then(function (buf) {
+      var o;
+      try { o = midRead(new Uint8Array(buf)); }
+      catch (e) { drBox('Arquivo não lido', 'Este não é um .mid que o Fretta entenda. Use um arquivo exportado por aqui.', function () {}, function (row) { var ok = hx('button', 'b prim', 'Fechar'); ok.type = 'button'; ok.addEventListener('click', drBoxClose); row.appendChild(ok); }); return; }
+      drMidiAsk(o);
+    });
+  });
+  $('d-midin').addEventListener('click', function () { midIn.click(); });
   $('d-minus').addEventListener('click', function () { setBpm(S.m.bpm - 1); });
   $('d-plus').addEventListener('click', function () { setBpm(S.m.bpm + 1); });
   $('d-range').addEventListener('input', function (e) { setBpm(+e.target.value); });

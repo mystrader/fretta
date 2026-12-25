@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.62.0 (25/12/2026)
+
+- Importar .mid: ao lado de Exportar, traz de volta a bateria, a melodia, o compasso e o andamento de um arquivo exportado pelo Fretta. Acordes, baixo e pad não entram. Pede confirmação e Desfazer traz a grade anterior.
+- Pad: passa a seguir também os acordes marcados como Só guia.
+- Barra da Bateria: controle de andamento mais curto, para o play não cair para a linha de baixo.
+
 ## 0.61.1 (25/12/2026)
 
 - Pad: casa sem acorde mostra + e abre a escolha do acorde. Antes o clique não fazia nada.
