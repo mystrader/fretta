@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.42.0 (25/12/2026)
+- Melodia e Baixo: faixa **Força** embaixo da grade, com uma barra por nota. Arraste para cima ou para baixo para mudar a intensidade; arrastando de lado, desenha a curva inteira. Dois cliques voltam ao normal.
+- Em Ajustar: "Acentuar os tempos" e "Igualar a força". A melodia gerada já vem com acentos.
+- A força vale também no arquivo .mid, na saída MIDI e no MCP (`velocity` em `setMelody` e `setBatBass`; `acentuar` e `igualar` em `setMelody` e `setBassLine`).
+- Janela do Baixo: "Escrever o baixo" deixou de ficar colado nos timbres.
+
 ## 0.41.3 (25/12/2026)
 - Melodia e Baixo: ao tocar, uma linha vertical corre pela grade no andamento, no lugar da coluna verde que pulava de casa em casa.
 - No celular, a grade acompanha a linha; se você tocar ou rolar a grade, ela espera um pouco antes de voltar a acompanhar.

@@ -582,6 +582,12 @@
             "forte"
           ]
         },
+        "velocity": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 100,
+          "description": "intensidade em %; 75 é o normal e vale no lugar de force"
+        },
         "arpeggio": {
           "type": "string",
           "enum": [
@@ -598,7 +604,7 @@
       ]
     },
     "returns": "gridState",
-    "signature": "setBatBass(bar, step, notes, touch, figure, pattern, force, arpeggio)"
+    "signature": "setBatBass(bar, step, notes, touch, figure, pattern, force, velocity, arpeggio)"
   },
   {
     "name": "setBassLine",
@@ -624,6 +630,8 @@
             "variar",
             "tonicas",
             "curtas",
+            "acentuar",
+            "igualar",
             "limpar"
           ],
           "description": "chegada põe meio tom antes de cada troca de acorde"
@@ -998,6 +1006,12 @@
                 "type": "integer",
                 "minimum": -1,
                 "maximum": 64
+              },
+              "velocity": {
+                "type": "integer",
+                "minimum": 10,
+                "maximum": 100,
+                "description": "intensidade em %; 75 é o normal"
               }
             },
             "required": [
@@ -1043,6 +1057,8 @@
             "dobrar",
             "meio-tempo",
             "variar",
+            "acentuar",
+            "igualar",
             "limpar"
           ]
         },
