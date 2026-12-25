@@ -187,3 +187,7 @@ Itens que **ainda não existem** e não devem ser prometidos:
 - O ijexá é uma versão simplificada.
 
 Créditos de samples (CC0 e licenças com atribuição) ficam no arquivo `CREDITS.md` do projeto.
+
+## Modo Mapear (MIDI)
+- Botão no topo ou Ctrl+M: clicar num controle aceso e girar um knob prende o CC a ele. Vale com a janela fechada (som das faixas, peças, volumes e andamento).
+- A atribuição feita aqui vale mais que a ordem dos 8 knobs das janelas. O movimento não é gravado na música.

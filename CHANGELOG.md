@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.54.0 (25/12/2026)
+- **Modo Mapear** (botão no topo ou Ctrl+M): a tela fica acinzentada e os controles deslizantes acendem. Clique em um e gire o knob que vai mandar nele.
+- A atribuição fica guardada no navegador e vale com a janela fechada, então dá para mexer no som enquanto a música toca ou enquanto grava. Um aviso curto mostra o que está mudando.
+- O movimento do knob não é gravado na música: a gravação continua sendo só das notas.
+- A marca do centro no Pan agora aparece atrás da bolinha.
+
 ## 0.53.2 (25/12/2026)
 - **Pan** nas peças da bateria (antes Lado), com a marca do centro na barra.
 - Cada peça tem um ícone ao lado do nome, alinhado ao título e à descrição.
