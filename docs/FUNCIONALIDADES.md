@@ -1,6 +1,6 @@
 # Fretta: funcionalidades e diferenciais
 
-Versão de referência: **0.39.1** (25/12/2026). Documento de apoio para apresentação e venda do produto.
+Versão de referência: **0.40.0** (25/12/2026). Documento de apoio para apresentação e venda do produto.
 
 > **Fretta** é um estúdio de guitarra no navegador. Funciona no computador e no celular, instala como app (PWA) e não exige cadastro para usar. Une teoria, braço interativo, treino de ouvido, bateria completa e acompanhamento que toca sozinho, tudo no mesmo sistema.
 
@@ -74,6 +74,11 @@ A parte mais completa do produto.
 - Em cada acorde ou nota do baixo dá para escolher **sobe, desce ou sobe e desce**. Segue o andamento, respeita o Mixer e sai no MIDI ao vivo e no .mid.
 - No baixo, uma nota só vira tônica, terça, quinta e oitava. Com duas ou mais marcadas, são elas que se alternam.
 
+**Baixo guiado**
+- **Gerar baixo** com um toque, em cinco jeitos: caminhando (jazz), reto, bossa, funk ou junto com o bumbo.
+- A linha é escrita por função no acorde: se a pessoa troca um acorde, o baixo acompanha sozinho.
+- Notas de chegada, meio tom antes do próximo acorde, como fazem os baixistas de jazz.
+
 **Faixas extras: Melodia e Pad**
 - O botão **Faixas**, ao lado de "Nova parte", liga cada uma. Desligadas, a grade fica só com acordes, baixo e bateria.
 - **Editor de melodia (rolo de notas):** criar com um toque, arrastar para mover, puxar a borda direita para esticar. Notas do acorde pintadas e acordes escritos em cima dos tempos.
@@ -137,7 +142,7 @@ A parte mais completa do produto.
 
 ## 9. Integração com IA (MCP)
 
-- Servidor MCP local com **34 ferramentas**, que se conecta ao Claude Desktop e ao Claude Code.
+- Servidor MCP local com **35 ferramentas**, que se conecta ao Claude Desktop e ao Claude Code.
 - A IA lê e altera o app: montar batida e linhas, trocar estilo e andamento, definir acordes e baixo, tocar e parar, sugerir escala e próximo acorde.
 - Também controla a estrutura: partes, ordem, viradas, repetição de trecho, compasso, mixer, pad, melodia, instrumentos e saída de som.
 - Permite usar frases como "faça um rock cadenciado a 90 bpm com acordes em Lá menor" e o app executa.

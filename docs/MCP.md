@@ -1,6 +1,6 @@
 # MCP do Fretta: comandos
 
-Referência das 24 ferramentas que uma IA usa para controlar o Fretta aberto no navegador. Fonte: `mcp/server.mjs` e `mcp/tools.json`. Instalação e erros comuns: `mcp/README.md` e `.claude/skills/fretta-mcp-local/SKILL.md`.
+Referência das ferramentas que uma IA usa para controlar o Fretta aberto no navegador. Fonte: `mcp/server.mjs` e `mcp/tools.json`. Instalação e erros comuns: `mcp/README.md` e `.claude/skills/fretta-mcp-local/SKILL.md`.
 
 ## Como funciona
 
@@ -55,6 +55,7 @@ Pareamento (uma vez por navegador): rode `node mcp/server.mjs --codigo` e abra o
 | `setDivision` | Divisão rítmica de um tempo de uma peça: semínima (1), colcheias (2), tercina (3), semicolcheias (4), quintina (5) ou sextina (6). Opcionalmente já define a força de cada nota com pattern (. pausa, x normal, X acento, o fantasma). | `piece`*, `bar`, `beat`*, `figure`*, `pattern` | “Tercina no chimbal no tempo 4” | `{"piece":"h","beat":4,"figure":"tercina","pattern":"xxX"}` |
 | `setBatChord` | Acorde numa casa da linha de acordes da Bateria (chord vazio apaga). Com ghost: true o acorde fica só como guia: o baixo o segue, mas ele não toca. `touch` faz corte seco ou pausa; `figure` divide o tempo em tercina ou sextina, com `pattern` (x toca, c corte, l liga, . pausa). `arpeggio` (sobe, desce, sobe-desce, nenhum) toca as notas uma a uma. | `bar`, `step`*, `chord`, `ghost`, `touch`, `figure`, `pattern`, `force`, `arpeggio` | “Sol com sétima só como guia no tempo 3” | `{"bar":1,"step":9,"chord":"G7","ghost":true}` |
 | `setBatBass` | Notas do baixo numa casa da Bateria, relativas ao acorde vigente: R tônica, 3, 5, 7 e 8 oitava, juntas (ex.: 'R5'). Vazio apaga. `touch` faz corte seco ou pausa; `figure` divide o tempo em tercina ou sextina, com `pattern` de uma nota por parte ('R 5 8'). `arpeggio` (sobe, desce, sobe-desce, nenhum) toca as notas uma a uma. | `bar`, `step`*, `notes`, `touch`, `figure`, `pattern`, `force`, `arpeggio` | “Baixo forte com tônica e quinta no tempo 1” | `{"step":1,"notes":"R5","force":"forte"}` |
+| `setBassLine` | Baixo guiado: gera uma linha a partir dos acordes (`style`: caminhando, reto, bossa, funk, bumbo) ou ajusta a que existe (`variation`: chegada, variar, tonicas, curtas, limpar). Sem `bar`, vale para todos os compassos. | `style`, `variation`, `bar` | “Faz um walking bass nessa harmonia” | `{"style":"caminhando"}` |
 | `batChords` | Acordes e baixo espelhados na grade da Bateria. | nenhum | “Mostra acordes e baixo da grade” | `{}` |
 | `setSound` | Som da Bateria, todos os campos opcionais: reverb (seca, room, plate, hall, spring), nível do reverb de 0 a 100, timbre do baixo, humanização (desligado, leve, media, solta) e quanto os pratos soam (curto, normal, longo). `swing` vai de 50 (reto) a 75. | `reverb`, `reverbLevel`, `bassTimbre`, `humanize`, `ring`, `swing` | “Reverb plate, pouco, com humanização leve” | `{"reverb":"plate","reverbLevel":35,"humanize":"leve"}` |
 

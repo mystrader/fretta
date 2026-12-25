@@ -601,6 +601,44 @@
     "signature": "setBatBass(bar, step, notes, touch, figure, pattern, force, arpeggio)"
   },
   {
+    "name": "setBassLine",
+    "description": "Baixo guiado: gera uma linha de baixo a partir dos acordes da grade, ou ajusta a que existe. Os graus seguem o acorde: se ele mudar, o baixo acompanha. bar limita a um compasso; sem bar vale para todos.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "style": {
+          "type": "string",
+          "enum": [
+            "caminhando",
+            "reto",
+            "bossa",
+            "funk",
+            "bumbo"
+          ],
+          "description": "bumbo toca onde o bumbo da grade toca"
+        },
+        "variation": {
+          "type": "string",
+          "enum": [
+            "chegada",
+            "variar",
+            "tonicas",
+            "curtas",
+            "limpar"
+          ],
+          "description": "chegada põe meio tom antes de cada troca de acorde"
+        },
+        "bar": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": []
+    },
+    "returns": "{ok, bass}",
+    "signature": "setBassLine(style, variation, bar)"
+  },
+  {
     "name": "setLevada",
     "description": "Levada (ritmo) dos acordes da Bateria e montagem. A levada repete os acordes marcados na grade; marque só as trocas. As opções dependem do compasso (4/4: A cada tempo, Pop e balada, Colcheias, Bossa nova, Reggae, Contratempo, Funk, Charleston); options no retorno lista as do compasso atual. voicing proxima usa posições vizinhas e inversões; fundamental parte da tônica.",
     "inputSchema": {

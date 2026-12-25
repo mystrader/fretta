@@ -2,6 +2,14 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.40.0 (25/12/2026)
+- Baixo guiado: editor próprio, por função no acorde (tônica, 3ª, 5ª, 7ª, oitava e pausa). Se o acorde muda, o baixo acompanha.
+- Gerar baixo em cinco jeitos: caminhando, reto, bossa, funk e junto com o bumbo. Toda troca de acorde começa na tônica.
+- Notas novas: meio tom abaixo ou acima da tônica do próximo acorde, para chegar nele. Valem também na janela da casa.
+- O editor abre pela janela da casa, pelo nome Baixo na grade ou por Faixas.
+- Faixas: as chaves de Pad e Melodia abriam sempre desligadas, mesmo com a linha ligada.
+- MCP: ferramenta nova `setBassLine`; `setBatBass` aceita A e V em `notes`.
+
 ## 0.39.1 (25/12/2026)
 - Bateria: o Tocar foi para a ponta direita da barra, maior, e a lixeira ficou junto do Desfazer, longe dele. Vale também na tela cheia do celular.
 - Player de baixo (computador): Tocar à direita, ao lado de fechar, com o andamento e o estilo à esquerda.
