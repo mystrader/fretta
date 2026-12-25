@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.37.0 (25/12/2026)
+- O arquivo .mid exportado passa a levar o pad e a melodia, cada um na sua trilha, no canal escolhido em Saída do som. Antes só saíam no som e no MIDI ao vivo.
+- MCP: `setBatChord` e `setBatBass` ganharam `arpeggio` (sobe, desce, sobe-desce ou nenhum), e `gridState` informa o arpejo de cada casa. Reinicie o cliente MCP para ver o parâmetro.
+
 ## 0.36.2 (25/12/2026)
 - Mixer com o aparelho deitado: M, S e ouvir voltam a ficar na tela. Num iPhone grande, a mesa de som escondia esses botões abaixo da borda; em aparelhos menores, a lista passa a ter duas colunas.
 - Tela cheia da Bateria: a barra e a grade respeitam o notch e a barra de início.

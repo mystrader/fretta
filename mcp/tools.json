@@ -516,6 +516,16 @@
             "normal",
             "forte"
           ]
+        },
+        "arpeggio": {
+          "type": "string",
+          "enum": [
+            "sobe",
+            "desce",
+            "sobe-desce",
+            "nenhum"
+          ],
+          "description": "toca as notas uma a uma nesta casa; sozinho, altera o que já está nela"
         }
       },
       "required": [
@@ -523,7 +533,7 @@
       ]
     },
     "returns": "gridState",
-    "signature": "setBatChord(bar, step, chord, ghost, touch, figure, pattern, force)"
+    "signature": "setBatChord(bar, step, chord, ghost, touch, figure, pattern, force, arpeggio)"
   },
   {
     "name": "setBatBass",
@@ -571,6 +581,16 @@
             "normal",
             "forte"
           ]
+        },
+        "arpeggio": {
+          "type": "string",
+          "enum": [
+            "sobe",
+            "desce",
+            "sobe-desce",
+            "nenhum"
+          ],
+          "description": "toca as notas uma a uma nesta casa; sozinho, altera o que já está nela"
         }
       },
       "required": [
@@ -578,7 +598,7 @@
       ]
     },
     "returns": "gridState",
-    "signature": "setBatBass(bar, step, notes, touch, figure, pattern, force)"
+    "signature": "setBatBass(bar, step, notes, touch, figure, pattern, force, arpeggio)"
   },
   {
     "name": "setLevada",

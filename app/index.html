@@ -3946,7 +3946,7 @@ html body .trk-r button.b.tgl.sw { background: transparent; box-shadow: none; mi
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.36.2 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.37.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -14885,8 +14885,8 @@ if (typeof module !== 'undefined') {
         { name: 'setSound', description: 'Som da Bateria, todos os campos opcionais: reverb (seca, room, plate, hall, spring), nível do reverb de 0 a 100, timbre do baixo, humanização (desligado, leve, media, solta), quanto os pratos soam (curto, normal, longo) e suingue de 50 a 75.', inputSchema: obj({ reverb: { type: 'string', enum: ['seca', 'room', 'plate', 'hall', 'spring'] }, reverbLevel: { type: 'number', minimum: 0, maximum: 100, description: 'quantidade de reverb (50 = padrão)' }, bassTimbre: { type: 'string', enum: BS_INSTS.map(function (I) { return I.short.toLowerCase(); }), description: 'redondo (grave e macio), firme (mais corpo), rasgado (brilhante) ou acústico (contrabaixo)' }, humanize: { type: 'string', enum: ['desligado', 'leve', 'media', 'solta'] }, ring: { type: 'string', enum: ['curto', 'normal', 'longo'], description: 'quanto pratos e chimbal aberto soam' }, swing: { type: 'number', minimum: 50, maximum: 75, description: 'onde cai a segunda colcheia, em % do tempo: 50 reto, 67 tercina, 75 forte' } }), returns: '{ok, reverb, reverbLevel, bassTimbre, humanize, ring, swing}' },
         { name: 'setDivision', description: 'Divisão rítmica de um tempo de uma peça: semínima (1), colcheias (2), tercina (3), semicolcheias (4), quintina (5) ou sextina (6). Opcionalmente já define a força de cada nota com pattern (. pausa, x normal, X acento, o fantasma).', inputSchema: obj({ piece: { type: 'string', enum: DRL.filter(function (L) { return !L.fx; }).map(function (L) { return L.id; }), description: 'peça (ver gridState): k bumbo, s caixa, h chimbal, rd condução, c prato de ataque...' }, bar: { type: 'integer', minimum: 1, description: 'compasso (padrão 1)' }, beat: { type: 'integer', minimum: 1, description: 'tempo dentro do compasso (1 = primeiro)' }, figure: { oneOf: [{ type: 'integer', minimum: 1, maximum: 6 }, { type: 'string', enum: DFIG.map(function (f) { return f.l.toLowerCase(); }) }] }, pattern: { type: 'string', description: "uma letra por nota da figura, ex.: 'xxXxxo' numa sextina" } }, ['piece', 'beat', 'figure']), returns: '{ok, piece, name, bar, beat, figure, pattern}' },
         { name: 'setRow', description: 'Padrão inteiro de uma peça da Bateria: . pausa, x normal, X acento, o fantasma. Informe as casas de um compasso (repete nos demais) ou de todos. Também ajusta volume, mudo e solo da peça.', inputSchema: obj({ piece: { type: 'string', description: 'id ou nome da peça (ver gridState)' }, pattern: { type: 'string', description: "ex.: 'x.x.x.x.' em casas de colcheia" }, volume: { type: 'number', minimum: 0, maximum: 100 }, mute: { type: 'boolean' }, solo: { type: 'boolean' } }, ['piece']), returns: '{ok, piece, pattern, volume, mute, solo}' },
-        { name: 'setBatChord', description: "Acorde numa casa da linha de acordes da Bateria (chord vazio apaga). Com ghost: true o acorde fica só como guia: o baixo o segue, mas ele não toca. touch faz corte seco ou pausa; figure divide o tempo em tercina ou sextina.", inputSchema: obj({ bar: { type: 'integer', minimum: 1 }, step: { type: 'integer', minimum: 1, description: 'casa dentro do compasso (1 = primeira)' }, chord: { type: 'string', description: "ex.: 'Dm7'; vazio apaga" }, ghost: { type: 'boolean', description: 'só guia do baixo, sem tocar' }, touch: { type: 'string', enum: ['toca', 'corte', 'pausa'], description: 'corte abafa logo; pausa silencia até a próxima nota e dispensa chord' }, figure: { type: 'string', enum: ['tercina', 'sextina'], description: 'divide o tempo inteiro; use na casa que abre o tempo' }, pattern: { type: 'string', description: "uma letra por parte da figura: x toca, c corte, l liga, . pausa, ex.: 'x.c'" }, force: { type: 'string', enum: ['leve', 'normal', 'forte'] } }, ['step']), returns: 'gridState' },
-        { name: 'setBatBass', description: "Notas do baixo numa casa da Bateria, relativas ao acorde vigente: R tônica, 3, 5, 7 e 8 oitava, juntas (ex.: 'R5'). Vazio apaga. touch faz corte seco ou pausa; figure divide o tempo em tercina ou sextina.", inputSchema: obj({ bar: { type: 'integer', minimum: 1 }, step: { type: 'integer', minimum: 1 }, notes: { type: 'string', description: "ex.: 'R', 'R5', '3'; vazio apaga" }, touch: { type: 'string', enum: ['toca', 'corte', 'pausa'], description: 'corte abafa logo; pausa silencia até a próxima nota e dispensa notes' }, figure: { type: 'string', enum: ['tercina', 'sextina'], description: 'divide o tempo inteiro; use na casa que abre o tempo' }, pattern: { type: 'string', description: "uma nota por parte da figura, ex.: 'R 5 8'; c no fim faz corte (Rc), l liga, . pausa" }, force: { type: 'string', enum: ['leve', 'normal', 'forte'] } }, ['step']), returns: 'gridState' },
+        { name: 'setBatChord', description: "Acorde numa casa da linha de acordes da Bateria (chord vazio apaga). Com ghost: true o acorde fica só como guia: o baixo o segue, mas ele não toca. touch faz corte seco ou pausa; figure divide o tempo em tercina ou sextina.", inputSchema: obj({ bar: { type: 'integer', minimum: 1 }, step: { type: 'integer', minimum: 1, description: 'casa dentro do compasso (1 = primeira)' }, chord: { type: 'string', description: "ex.: 'Dm7'; vazio apaga" }, ghost: { type: 'boolean', description: 'só guia do baixo, sem tocar' }, touch: { type: 'string', enum: ['toca', 'corte', 'pausa'], description: 'corte abafa logo; pausa silencia até a próxima nota e dispensa chord' }, figure: { type: 'string', enum: ['tercina', 'sextina'], description: 'divide o tempo inteiro; use na casa que abre o tempo' }, pattern: { type: 'string', description: "uma letra por parte da figura: x toca, c corte, l liga, . pausa, ex.: 'x.c'" }, force: { type: 'string', enum: ['leve', 'normal', 'forte'] }, arpeggio: { type: 'string', enum: ['sobe', 'desce', 'sobe-desce', 'nenhum'], description: 'toca as notas uma a uma nesta casa; sozinho, altera o que já está nela' } }, ['step']), returns: 'gridState' },
+        { name: 'setBatBass', description: "Notas do baixo numa casa da Bateria, relativas ao acorde vigente: R tônica, 3, 5, 7 e 8 oitava, juntas (ex.: 'R5'). Vazio apaga. touch faz corte seco ou pausa; figure divide o tempo em tercina ou sextina.", inputSchema: obj({ bar: { type: 'integer', minimum: 1 }, step: { type: 'integer', minimum: 1 }, notes: { type: 'string', description: "ex.: 'R', 'R5', '3'; vazio apaga" }, touch: { type: 'string', enum: ['toca', 'corte', 'pausa'], description: 'corte abafa logo; pausa silencia até a próxima nota e dispensa notes' }, figure: { type: 'string', enum: ['tercina', 'sextina'], description: 'divide o tempo inteiro; use na casa que abre o tempo' }, pattern: { type: 'string', description: "uma nota por parte da figura, ex.: 'R 5 8'; c no fim faz corte (Rc), l liga, . pausa" }, force: { type: 'string', enum: ['leve', 'normal', 'forte'] }, arpeggio: { type: 'string', enum: ['sobe', 'desce', 'sobe-desce', 'nenhum'], description: 'toca as notas uma a uma nesta casa; sozinho, altera o que já está nela' } }, ['step']), returns: 'gridState' },
         { name: 'setLevada', description: 'Levada (ritmo) dos acordes da Bateria e montagem. A levada repete os acordes marcados na grade; marque só as trocas. As opções dependem do compasso (4/4: A cada tempo, Pop e balada, Colcheias, Bossa nova, Reggae, Contratempo, Funk, Charleston); options no retorno lista as do compasso atual. voicing proxima usa posições vizinhas e inversões; fundamental parte da tônica.', inputSchema: obj({ levada: { type: 'string', description: "nome da levada ou 'Segurar' para tirar" }, voicing: { type: 'string', enum: ['proxima', 'fundamental'] } }), returns: '{ok, levada, voicing, options}' },
         { name: 'setParts', description: "Partes da música (A, B, C…): ir para uma parte, criar uma nova (copiando a aberta ou vazia) ou excluir.", inputSchema: obj({ action: { type: 'string', enum: ['goto', 'new', 'delete'] }, part: { type: 'string', description: "nome da parte, ex.: 'B' (para goto e delete)" }, copy: { type: 'boolean', description: 'new: copiar a parte aberta (padrão) ou começar vazia' } }, ['action']), returns: '{ok, current, parts, order, fills}' },
         { name: 'setOrder', description: "Ordem em que as partes tocam. Ex.: 'A A B A' ou [{part:'A', times:2}, {part:'B'}].", inputSchema: obj({ order: { oneOf: [{ type: 'string' }, { type: 'array', items: obj({ part: { type: 'string' }, times: { type: 'integer', minimum: 1, maximum: 8 } }, ['part']) }] } }, ['order']), returns: '{ok, parts, order, fills}' },
@@ -15029,9 +15029,21 @@ if (typeof module !== 'undefined') {
     }
     function dFigClear(k, w) { var D = S.dr, i; for (i = 1; i < DM[D.m].sp; i++) (w === 'c' ? ['chords', 'cv', 'cx'] : ['bass', 'bv', 'bx']).forEach(function (m) { delete D[m][k + i]; }); }
     function dTell(x) { var a = dFig(x); return a ? { touch: 'figura', figure: drFigL(DFIG[a.length - 1]).toLowerCase(), pattern: x.replace(/,/g, ' ') } : { touch: x === 'c' ? 'corte' : x === '-' ? 'pausa' : 'toca' }; }
+    /* arpejo por casa: '' tira, 'a' sobe, 'd' desce, 'u' sobe e desce; null = valor inválido */
+    function arpCode(v) { var x = nrm(v).replace(/[^a-z]/g, ''); return { sobe: 'a', desce: 'd', sobedesce: 'u', sobeedesce: 'u', nao: '', nenhum: '' }.hasOwnProperty(x) ? { sobe: 'a', desce: 'd', sobedesce: 'u', sobeedesce: 'u', nao: '', nenhum: '' }[x] : null; }
+    function arpPut(map, k, a) { if (a) map[k] = a; else delete map[k]; }
+    function arpName(a) { return { a: 'sobe', d: 'desce', u: 'sobe-desce' }[a]; }
     function setBatChord(o) {
-      o = o || {}; var D = S.dr, c = dStep(o.bar, o.step, false), q, v;
+      o = o || {}; var D = S.dr, c = dStep(o.bar, o.step, false), q, v, ap = null;
       if (c.error) return { ok: false, error: c.error };
+      if (o.arpeggio != null) {
+        ap = arpCode(o.arpeggio); if (ap === null) return { ok: false, error: 'arpeggio usa sobe, desce, sobe-desce ou nenhum' };
+        /* só o arpejo num acorde que já está na casa */
+        if (o.chord == null && o.touch == null && o.figure == null) {
+          if (D.chords[c.k] === undefined) return { ok: false, error: 'não há acorde nesta casa; informe chord' };
+          arpPut(D.ar, c.k, ap); D.pre = ''; drFull(); return Object.assign({ ok: true }, gridState());
+        }
+      }
       var bz = dBusy(c.k, 'c'), as = dAsk(o, c.k, 'c'); if (bz || as.error) return { ok: false, error: bz || as.error };
       if (as.x === '-' || o.chord == null || o.chord === '') { delete D.chords[c.k]; delete D.cv[c.k]; delete D.cx[c.k]; delete D.ar[c.k]; if (as.x === '-') D.cx[c.k] = '-'; }
       else {
@@ -15040,12 +15052,20 @@ if (typeof module !== 'undefined') {
         if (as.fig) dFigClear(c.k, 'c'); if (as.x && o.ghost !== true) D.cx[c.k] = as.x; else delete D.cx[c.k];
         D.chords[c.k] = v; var fc = o.ghost === true ? 'g' : forceCode(o.force);
         if (fc) D.cv[c.k] = fc; else delete D.cv[c.k];
+        if (ap !== null) arpPut(D.ar, c.k, ap);
       }
       D.pre = ''; drFull(); return Object.assign({ ok: true }, gridState());
     }
     function setBatBass(o) {
-      o = o || {}; var D = S.dr, c = dStep(o.bar, o.step, false), nt;
+      o = o || {}; var D = S.dr, c = dStep(o.bar, o.step, false), nt, ap = null;
       if (c.error) return { ok: false, error: c.error };
+      if (o.arpeggio != null) {
+        ap = arpCode(o.arpeggio); if (ap === null) return { ok: false, error: 'arpeggio usa sobe, desce, sobe-desce ou nenhum' };
+        if (o.notes == null && o.touch == null && o.figure == null) {
+          if (D.bass[c.k] === undefined) return { ok: false, error: 'não há nota de baixo nesta casa; informe notes' };
+          arpPut(D.ab, c.k, ap); D.pre = ''; drFull(); return Object.assign({ ok: true }, gridState());
+        }
+      }
       var bz = dBusy(c.k, 'b'), as = dAsk(o, c.k, 'b'); if (bz || as.error) return { ok: false, error: bz || as.error };
       if (as.x === '-' || ((o.notes == null || o.notes === '') && !as.fig)) { delete D.bass[c.k]; delete D.bv[c.k]; delete D.bx[c.k]; delete D.ab[c.k]; if (as.x === '-') D.bx[c.k] = '-'; }
       else {
@@ -15053,15 +15073,18 @@ if (typeof module !== 'undefined') {
         if (!nt || !drBassOk(nt)) return { ok: false, error: "notes usa R (tônica), 3, 5, 7 e 8 (oitava), ex.: 'R', 'R5'" };
         if (as.fig) dFigClear(c.k, 'b'); if (as.x) D.bx[c.k] = as.x; else delete D.bx[c.k];
         D.bass[c.k] = nt; var fb = forceCode(o.force); if (fb) D.bv[c.k] = fb; else delete D.bv[c.k];
+        if (ap !== null) arpPut(D.ab, c.k, ap);
       }
       D.pre = ''; drFull(); return Object.assign({ ok: true }, gridState());
     }
     function gridState() {
       var D = S.dr, M = DM[D.m], rows = {}, ch = {}, bs = {};
+      var arps = function (map, out) { Object.keys(map || {}).forEach(function (k) { if (out[k]) out[k].arpeggio = arpName(map[k]); }); };
       DRL.forEach(function (L) { if (!L.fx && /[xXo]/.test(drRow(L.id))) rows[L.id] = { name: L.n, pattern: drRow(L.id) }; });
       Object.keys(D.chords).forEach(function (k) { var y = drChordSym(D.chords[k]); ch[k] = Object.assign({ chord: y.r + y.s, ghost: D.cv[k] === 'g', force: D.cv[k] === 'l' ? 'leve' : (D.cv[k] === 'f' ? 'forte' : 'normal') }, dTell(D.cx[k])); });
       [[D.cx, ch], [D.bx, bs]].forEach(function (w) { Object.keys(w[0]).forEach(function (k) { if (w[0][k] === '-') w[1][k] = { touch: 'pausa' }; }); });
       Object.keys(D.bass).forEach(function (k) { bs[k] = Object.assign({ notes: D.bass[k], force: D.bv[k] === 'l' ? 'leve' : (D.bv[k] === 'f' ? 'forte' : 'normal') }, dTell(D.bx[k])); });
+      arps(D.ar, ch); arps(D.ab, bs);
       return { bars: D.bars, meter: D.m, stepsPerBar: M.n, stepsPerBeat: M.sp, rows: rows, subdivisions: JSON.parse(JSON.stringify(D.sub)), chords: ch, bass: bs, levada: lvState(), sound: soundState(), parts: drPtTell().parts, order: drPtTell().order, fills: drPtTell().fills, advanced: advTell().advanced, pad: advTell().pad, melody: advTell().melody, volumes: advTell().volumes, output: advTell().output, instruments: advTell().instruments };
     }
     /* ---------- controles novos para o MCP (0.35.2) ---------- */
@@ -15431,7 +15454,7 @@ if (typeof module !== 'undefined') {
   /* exporta o padrão como arquivo MIDI (formato 1: andamento, bateria no canal 10 GM, acordes no 1 e baixo no 2), pronto para o Logic */
   var DGM = { c: 49, rd: 51, rb: 53, h: 42, hm: 46, a: 46, p: 44, t: 48, u: 45, s: 38, fl: 38, ru: 38, x: 37, k: 36 };
   function drMidiBytes() {
-    var D = S.dr, M = DM[D.m], PPQ = 480, sq = drSeq(false), tot = sq.length * M.n, st = M.st || PPQ / M.sp, bt = st * M.sp, tps = bt * (M.f || 1) * S.m.bpm / 60, end = tot * st, dr = [], ac = [], bx = [], k;
+    var D = S.dr, M = DM[D.m], PPQ = 480, sq = drSeq(false), tot = sq.length * M.n, st = M.st || PPQ / M.sp, bt = st * M.sp, tps = bt * (M.f || 1) * S.m.bpm / 60, end = tot * st, dr = [], ac = [], bx = [], pd = [], ml = [], k;
     function nota(l, t0, dur, ch, n, v) { t0 = Math.max(0, Math.round(t0)); l.push([t0, 1, ch, n, Math.max(1, Math.min(127, Math.round(v)))], [Math.max(t0 + 1, Math.round(t0 + dur)), 0, ch, n, 0]); }
     [['c', ac, 0], ['b', bx, 1]].forEach(function (w) {
       var evs = drEvs(w[0]).filter(function (e) { return !e.r; });
@@ -15461,6 +15484,37 @@ if (typeof module !== 'undefined') {
         });
       });
     }
+    /* melodia e pad: o mesmo cálculo de quem toca ao vivo, andando pela ordem da música */
+    (function () {
+      var seq = [], i, j, q;
+      sq.forEach(function (Q) { for (j = 0; j < M.n; j++) seq.push(Q.b * M.n + j); });
+      var sw = function (i) { return drSwOff(i % M.n) * PPQ; };
+      if (dMlOn()) seq.forEach(function (kk, i) {
+        var e = dMl()[kk]; if (!e || kk >= drTot()) return;
+        var t0 = i * st + sw(i);
+        nota(ml, t0, Math.min(mlLen(kk) * st * 0.96, end - t0), MIDI.mch, e.m, 96);
+      });
+      if (!dPdOn()) return;
+      function toca(ns, t0, dur) { ns.forEach(function (n) { nota(pd, t0, Math.min(dur, end - t0), MIDI.pch, n, 62); }); }
+      function voz(cs) { return drVoiced(dPadChord(cs), D.pi, cs).map(function (n) { return n.m; }).sort(function (a, b) { return a - b; }); }
+      var iv = M.sp >= 4 ? 2 : 1;
+      for (i = 0; i < seq.length; i++) {
+        var kk = seq[i];
+        if (D.pq !== 'h') {
+          var cs = dChordStart(kk); if (cs < 0 || D.pm[cs] || (kk % M.n) % iv) continue;
+          var ns = voz(cs), t1 = i * st + sw(i);
+          if (D.pq === 'p') toca(ns, t1, iv * st * 0.85);
+          else toca([ns[dArpIx(Math.floor((kk - cs) / iv), ns.length, D.pq)]], t1, iv * st * 1.8);
+          continue;
+        }
+        var s0 = -1;
+        if (dPadStart(kk)) s0 = kk;
+        else if (i === 0) { for (q = kk - 1; q >= 0; q--) { if (dPadBreak(q)) break; if (dPadStart(q)) { s0 = q; break; } } }
+        if (s0 < 0 || D.pm[s0]) continue;
+        for (q = i + 1; q < seq.length && !dPadBreak(seq[q]) && !dPadStart(seq[q]); q++);
+        toca(voz(s0), i * st, (q - i) * st);
+      }
+    })();
     function vlq(n) { var b = [n & 0x7f]; while ((n >>= 7)) b.unshift((n & 0x7f) | 0x80); return b; }
     function txt(s) { return s.split('').map(function (c) { c = c.charCodeAt(0); return c < 128 ? c : 63; }); }
     function trilha(nome, ini, ev) {
@@ -15474,7 +15528,9 @@ if (typeof module !== 'undefined') {
     var tr = [trilha((DPRE_BY[D.pre] ? DPRE_BY[D.pre].n : 'Padrao') + ' - Fretta', [0, 0xff, 0x51, 3, (us >> 16) & 255, (us >> 8) & 255, us & 255, 0, 0xff, 0x58, 4, M.ts ? M.ts[0] : M.bt, M.ts ? M.ts[1] : 2, 24, 8], []), trilha('Bateria', [], dr)];
     if (ac.length) tr.push(trilha('Acordes', [], ac));
     if (bx.length) tr.push(trilha('Baixo', [], bx));
-    return [0x4d, 0x54, 0x68, 0x64, 0, 0, 0, 6, 0, 1, 0, tr.length, PPQ >> 8, PPQ & 255].concat(tr[0], tr[1], tr[2] || [], tr[3] || []);
+    if (pd.length) tr.push(trilha('Pad', [], pd));
+    if (ml.length) tr.push(trilha('Melodia', [], ml));
+    return tr.reduce(function (o, t) { return o.concat(t); }, [0x4d, 0x54, 0x68, 0x64, 0, 0, 0, 6, 0, 1, 0, tr.length, PPQ >> 8, PPQ & 255]);
   }
   function drMidi() {
     var D = S.dr;

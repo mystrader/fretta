@@ -1,6 +1,6 @@
 # Fretta: funcionalidades e diferenciais
 
-Versão de referência: **0.36.1** (25/12/2026). Documento de apoio para apresentação e venda do produto.
+Versão de referência: **0.37.0** (25/12/2026). Documento de apoio para apresentação e venda do produto.
 
 > **Fretta** é um estúdio de guitarra no navegador. Funciona no computador e no celular, instala como app (PWA) e não exige cadastro para usar. Une teoria, braço interativo, treino de ouvido, bateria completa e acompanhamento que toca sozinho, tudo no mesmo sistema.
 
@@ -96,7 +96,7 @@ A parte mais completa do produto.
 
 **Mixer e exportação**
 - Mixer com faders no estilo de mesa digital: volume, mudo e solo por canal, com volume próprio para acordes, baixo e geral.
-- **Exporta .mid** com bateria, acordes e baixo, seguindo a ordem das partes, viradas, tercinas, sextinas e suingue.
+- **Exporta .mid** com bateria, acordes, baixo, pad e melodia, seguindo a ordem das partes, viradas, tercinas, sextinas e suingue.
 - Envio de MIDI em tempo real para equipamentos externos, com canal separado por faixa.
 - Salvar padrões próprios, favoritos e grupos.
 
@@ -163,8 +163,6 @@ Itens que **ainda não existem** e não devem ser prometidos:
 - Login, planos pagos e cobrança (previstos no roteiro).
 - MCP público (hoje roda no computador da pessoa).
 - Busca no acervo de cifras com IA (em estudo; o acervo é de uso pessoal e não será distribuído).
-- Melodia e pad **no arquivo .mid exportado** (hoje saem só no som e no MIDI ao vivo).
-- Arpejo por casa pelo MCP (hoje só na tela).
 - Partitura e tablatura das faixas (ideia para o futuro).
 - O ijexá é uma versão simplificada.
 
