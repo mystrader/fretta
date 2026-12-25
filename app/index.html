@@ -3152,6 +3152,75 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
 }
 @media (prefers-reduced-motion: reduce) { .msheet > *, .msheet em { animation: none !important; } }
 </style>
+<style id="spk-css">
+.spk-row { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 4px 0 14px; }
+.spk-row .ohint { margin: 0; }
+.spk-row .spk-sw { box-sizing: border-box; max-width: 100%; white-space: normal; text-align: left; }
+.dr-box.mix #d-mix .dr-mr[data-id="mx"] { background: oklch(0.92 0.035 255); }
+html[data-theme="dark"] .dr-box.mix #d-mix .dr-mr[data-id="mx"] { background: oklch(0.32 0.05 255); }
+#d-mix .dr-mr[data-id="mx"] .dr-mt { font-weight: 600; }
+.dr-mxi { display: inline-flex; color: var(--ink); } .dr-mxi svg { display: block; width: 22px; height: 22px; }
+@media (max-width: 720px) { #d-mix .dr-mr[data-id="mx"] { padding-bottom: 10px; margin-bottom: 6px; border-bottom: 1px solid rgba(var(--ov), .12); } }
+</style>
+<script id="fretta-swipe">
+/* cortina: puxar para baixo fecha, em qualquer ponto, se o conteúdo estiver no topo; segue o dedo,
+   decide pela distância e pela velocidade, volta com mola se não for fechar */
+window.frettaSwipe = function (sh, o) {
+  var mode = 0, x0 = 0, y0 = 0, dy = 0, sc = null, top = false, pts = [], H = 0;
+  var scrim = o.scrim || null, mq = o.mq ? matchMedia(o.mq) : null;
+  function scroller(n) {
+    for (; n && n !== document.body; n = n.parentElement) {
+      if (n.scrollHeight > n.clientHeight + 1) { var y = getComputedStyle(n).overflowY; if (y === 'auto' || y === 'scroll') return n; }
+      if (n === sh) break;
+    }
+    return null;
+  }
+  function put(d) {
+    var v = d < 0 ? -Math.min(28, Math.sqrt(-d) * 3) : d;
+    sh.style.transform = 'translateY(' + v + 'px)';
+    if (scrim) scrim.style.opacity = String(Math.max(0, 1 - Math.max(0, d) / (H * 1.1)));
+  }
+  function reset() { sh.style.transition = ''; sh.style.transform = ''; if (scrim) { scrim.style.transition = ''; scrim.style.opacity = ''; } }
+  function finish() {
+    var n = pts.length, v = 0;
+    if (n > 1) { var a = pts[0], b = pts[n - 1], dt = b[0] - a[0]; if (dt > 0) v = (b[1] - a[1]) / dt; }
+    var shut = dy > H * 0.5 || dy + v * 240 > Math.min(H * 0.42, 260) || (v > 0.65 && dy > 12);
+    var ease = 'cubic-bezier(.32,.72,0,1)';
+    if (shut) {
+      var ms = Math.max(160, Math.min(300, (H - dy) / Math.max(1.2, v)));
+      sh.style.transition = 'transform ' + ms + 'ms ' + ease; sh.style.transform = 'translateY(' + (H + 40) + 'px)';
+      if (scrim) { scrim.style.transition = 'opacity ' + ms + 'ms linear'; scrim.style.opacity = '0'; }
+      setTimeout(function () { o.close(); setTimeout(reset, 360); }, ms);
+    } else {
+      sh.style.transition = 'transform .42s ' + ease; sh.style.transform = 'translateY(0)';
+      if (scrim) { scrim.style.transition = 'opacity .3s ease'; scrim.style.opacity = ''; }
+      setTimeout(function () { if (mode !== 1) reset(); }, 440);
+    }
+  }
+  sh.addEventListener('touchstart', function (e) {
+    mode = 0;
+    if (e.touches.length !== 1 || (mq && !mq.matches)) { mode = -1; return; }
+    if (e.target.closest && e.target.closest('input[type=range], textarea, select, [data-noswipe]')) { mode = -1; return; }
+    var t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; dy = 0; pts = [[e.timeStamp, y0]];
+    sc = scroller(e.target); top = y0 - sh.getBoundingClientRect().top < 64; H = sh.offsetHeight;
+  }, { passive: true });
+  sh.addEventListener('touchmove', function (e) {
+    if (mode < 0) return;
+    var t = e.touches[0], ddx = t.clientX - x0, ddy = t.clientY - y0, atTop = top || !sc || sc.scrollTop <= 0;
+    if (mode === 0) {
+      if (Math.abs(ddx) < 7 && Math.abs(ddy) < 7) { if (ddy > 0 && atTop && Math.abs(ddy) >= Math.abs(ddx) && e.cancelable) e.preventDefault(); return; }
+      if (Math.abs(ddx) > Math.abs(ddy)) { mode = -1; return; }
+      if ((ddy > 0 && atTop) || (ddy < 0 && top)) { mode = 1; y0 = t.clientY; sh.style.transition = 'none'; if (scrim) scrim.style.transition = 'none'; }
+      else { mode = -1; return; }
+    }
+    if (e.cancelable) e.preventDefault();
+    dy = t.clientY - y0; put(dy);
+    pts.push([e.timeStamp, t.clientY]); while (pts.length > 2 && e.timeStamp - pts[0][0] > 90) pts.shift();
+  }, { passive: false });
+  function up() { if (mode === 1) { mode = 2; finish(); } else mode = 0; }
+  sh.addEventListener('touchend', up); sh.addEventListener('touchcancel', up);
+};
+</script>
 </head>
 <body>
 <div id="boot" aria-hidden="true"><div class="bt-bg"></div><div class="bt-logo"><b>Fretta</b></div></div>
@@ -3644,7 +3713,7 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.33.2 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.33.3 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -4977,12 +5046,14 @@ if (typeof module !== 'undefined') {
       var nd = navigator.mediaDevices;
       if (!nd || !nd.getUserMedia) { $('tn-msg').textContent = 'Este navegador não permite usar o microfone.'; return; }
       $('tn-go').disabled = true; $('tn-msg').textContent = 'Aguardando permissão do microfone…';
+      audioSess('auto');
       nd.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(function (st) {
         ctxOk(); T.stream = st; T.src = actx.createMediaStreamSource(st);
         T.an = actx.createAnalyser(); T.an.fftSize = 4096; T.buf = new Float32Array(T.an.fftSize); T.src.connect(T.an);
         T.on = true; T.hist = []; T.quiet = 0; $('tn-go').disabled = false; $('tn-go').textContent = 'Desligar microfone';
         $('tn-msg').textContent = 'Toque uma corda perto do microfone.'; T.raf = requestAnimationFrame(loop);
       }, function (err) {
+        audioSess('playback');
         $('tn-go').disabled = false;
         $('tn-msg').textContent = (err && err.name === 'NotAllowedError') ? 'Microfone bloqueado. Libere o acesso no cadeado da barra de endereço e tente de novo.' : 'Não foi possível abrir o microfone neste aparelho.';
       });
@@ -4992,7 +5063,7 @@ if (typeof module !== 'undefined') {
       T.on = false; cancelAnimationFrame(T.raf);
       try { if (T.src) T.src.disconnect(); } catch (e) { /* ok */ }
       if (T.stream) T.stream.getTracks().forEach(function (tr) { tr.stop(); });
-      T.stream = T.src = T.an = null; $('tn-go').textContent = 'Ligar microfone'; $('tn-go').disabled = false; show(null);
+      T.stream = T.src = T.an = null; audioSess('playback'); $('tn-go').textContent = 'Ligar microfone'; $('tn-go').disabled = false; show(null);
       $('tn-msg').textContent = 'Microfone desligado.';
     }
     buildSeg('g-tun', TUNS.map(function (x) { return { id: x.id, text: x.text }; }), function (id) { T.tun = id; save(); buildStr(); mark('g-tun', id); });
@@ -8326,11 +8397,60 @@ if (typeof module !== 'undefined') {
   var hitT = [];
   function clearHits() { hitT.forEach(clearTimeout); hitT = []; }
   function ctxOk() {
-    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (!actx) { actx = new (window.AudioContext || window.webkitAudioContext)(); audioSess('playback'); spkWire(actx); }
     if (actx.state === 'suspended') actx.resume();
     if (!actx.__aoDone) { actx.__aoDone = true; aoApply(); }
     return actx;
   }
+  /* iOS: trata o som como música (toca mesmo com a chave de silencioso) */
+  function audioSess(t) { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch (e) { /* ok */ } }
+  /* reforço de grave para alto-falante pequeno: tudo passa por um barramento; desligado, vai direto para a saída */
+  var SPK = false;
+  try { SPK = localStorage.getItem('fretta_spk') === '1'; } catch (e) { /* ok */ }
+  function spkWire(c) {
+    try {
+      var real = c.destination, bus = c.createGain();
+      Object.defineProperty(c, 'destination', { configurable: true, get: function () { return bus; } });
+      c.__bus = bus; c.__real = real; spkRoute(c);
+    } catch (e) { /* sem reforço neste navegador */ }
+  }
+  function spkChain(c) {
+    if (c.__spk) return c.__spk;
+    var f = function (type, hz, q, g) { var n = c.createBiquadFilter(); n.type = type; n.frequency.value = hz; n.Q.value = q || 0.7; if (g) n.gain.value = g; return n; };
+    /* o que o falante não toca sai; no lugar entram harmônicos, que o ouvido lê como grave */
+    var cut = f('highpass', 75), low = f('lowpass', 160), drive = c.createGain(), ws = c.createWaveShaper(), h1 = f('highpass', 140), h2 = f('lowpass', 1100), hg = c.createGain();
+    var cur = new Float32Array(2048);
+    for (var i = 0; i < 2048; i++) { var x = i / 1023.5 - 1; cur[i] = Math.tanh(2.2 * x) * 0.7 + Math.abs(x) * 0.45; }
+    ws.curve = cur; ws.oversample = '2x'; drive.gain.value = 2.4; hg.gain.value = 0.6;
+    var body = f('peaking', 220, 0.9, 3), pres = f('peaking', 2600, 0.8, 2), lim = c.createDynamicsCompressor();
+    lim.threshold.value = -9; lim.knee.value = 6; lim.ratio.value = 8; lim.attack.value = 0.003; lim.release.value = 0.16;
+    var trim = c.createGain(); trim.gain.value = 1;
+    cut.connect(body); low.connect(drive); drive.connect(ws); ws.connect(h1); h1.connect(h2); h2.connect(hg); hg.connect(body);
+    body.connect(pres); pres.connect(lim); lim.connect(trim); trim.connect(c.__real);
+    c.__spk = [cut, low];
+    return c.__spk;
+  }
+  function spkRoute(c) {
+    if (!c || !c.__bus) return;
+    try {
+      c.__bus.disconnect();
+      if (SPK) spkChain(c).forEach(function (n) { c.__bus.connect(n); }); else c.__bus.connect(c.__real);
+    } catch (e) { try { c.__bus.connect(c.__real); } catch (x) { /* ok */ } }
+  }
+  function spkPaint() { document.querySelectorAll('.spk-sw').forEach(function (b) { b.setAttribute('aria-pressed', String(SPK)); }); }
+  function spkBtn() {
+    var w = document.createElement('div'); w.className = 'spk-row';
+    w.innerHTML = '<button type="button" class="b tgl sw spk-sw">Reforço de grave para alto-falante</button><p class="ohint">Para celular ou tablet sem fone. Desligue ao usar fone ou caixa de som. Vale só neste aparelho.</p>';
+    var b = w.firstChild;
+    b.addEventListener('click', function () {
+      SPK = !SPK; try { localStorage.setItem('fretta_spk', SPK ? '1' : '0'); } catch (e) { /* ok */ }
+      if (actx) spkRoute(actx);
+      spkPaint();
+    });
+    b.setAttribute('aria-pressed', String(SPK));
+    return w;
+  }
+  (function () { var h = document.getElementById('g-cadout'); if (h) h.parentNode.insertBefore(spkBtn(), h); })();
   /* placa de som: só pelo seletor do próprio navegador (selectAudioOutput); qualquer falha volta ao padrão */
   var AO = { id: '', name: '' };
   try { localStorage.removeItem('fretta_ao'); localStorage.removeItem('fretta_aoname'); AO.id = localStorage.getItem('fretta_ao2') || ''; AO.name = localStorage.getItem('fretta_ao2n') || ''; } catch (e) { /* ok */ }
@@ -12302,7 +12422,10 @@ if (typeof module !== 'undefined') {
     var V = S.dr.vp === 'near' && ck !== undefined && S.dr.chords[ck] === v && drVoices(), o = V && (inst === 'guitar' || inst === 'nylon' ? V.g : V.p)[ck];
     return o || drChordNotes(v).map(function (m) { return { m: m }; });
   }
+  /* volume do mixer: 80 é o nível de sempre; 100 sobe um pouco */
+  function dMv(id) { return drVol(id) / 0.8; }
   function drChordPlay(v, t, dur, vel, ck, up) {
+    vel = (vel || 0.55) * dMv('ch') * dMv('mx');
     var old = Au.inst, ns, ins = [[S.dr.ci, 1]];
     if (S.dr.c2 && S.dr.c2 !== S.dr.ci) ins.push([S.dr.c2, 0.7]);
     ins.forEach(function (x) {
@@ -12424,6 +12547,7 @@ if (typeof module !== 'undefined') {
     return out;
   }
   function drBassHit(ns, t, dur, vel) {
+    vel = vel * dMv('bs') * dMv('mx');
     var old = Au.inst;
     try {
       if (cadSiteOn()) { Au.inst = S.dr.bi; ns.forEach(function (m, i) { pluckSite(m, t + i * 0.004, vel, dur); }); }
@@ -12768,6 +12892,10 @@ if (typeof module !== 'undefined') {
           if (dsv.vol && typeof dsv.vol[L.id] === 'number' && dsv.vol[L.id] >= 0 && dsv.vol[L.id] <= 1) S.dr.vol[L.id] = dsv.vol[L.id];
           if (dsv.mute && dsv.mute[L.id] === true) S.dr.mute[L.id] = true;
         });
+        ['mx', 'ch', 'bs'].forEach(function (id) {
+          if (dsv.vol && typeof dsv.vol[id] === 'number' && dsv.vol[id] >= 0 && dsv.vol[id] <= 1) S.dr.vol[id] = dsv.vol[id];
+          if (id !== 'mx' && dsv.mute && dsv.mute[id] === true) S.dr.mute[id] = true;
+        });
       }
     }
   } catch (e) { /* ok */ }
@@ -12848,7 +12976,7 @@ if (typeof module !== 'undefined') {
     if (dOpen) drChoke(t);
   }
   function drHit(L, ch, t, gain) {
-    gain = gain || 1;
+    gain = (gain || 1) * dMv('mx');
     if (L.id === 'ab') { if (cadSiteOn()) drChokeAll(t, ch); return; }
     if (L.id === 'fl') { drPlay(L, 'o', Math.max(actx.currentTime, t - 0.034), gain * 0.9); drPlay(L, ch, t, gain); return; }
     if (L.id === 'ru') {
@@ -13205,6 +13333,7 @@ if (typeof module !== 'undefined') {
     var row = hx('div', 'acts'); acts(row); bx.appendChild(row);
     bx.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); drBoxClose(); } });
     document.body.appendChild(bg); document.body.appendChild(bx);
+    if (bx.classList.contains('deck') && window.frettaSwipe) frettaSwipe(bx, { scrim: bg, mq: '(max-width: 720px)', close: function () { if (dBx && dBx.bx === bx) { if (out) out(); drBoxClose(); } } });
     dBx = { bg: bg, bx: bx, esc: function (e) { if (e.key === 'Escape') drBoxClose(); } };
     document.addEventListener('keydown', dBx.esc);
     var f = bx.querySelector('input, button'); if (f) setTimeout(function () { f.focus(); }, 0);
@@ -13486,15 +13615,17 @@ if (typeof module !== 'undefined') {
   function drMixBuild() {
     var host = $('d-mix'); host.textContent = '';
     var rows = [
-      { id: 'ch', n: 'Acordes', ic: 'ch', vol: false, play: function () { try { ctxOk(); sampWarm(S.dr.ci); drChordPlay('0:maj7', actx.currentTime + 0.02, 1.2, 0.55); } catch (e) { /* ok */ } } },
-      { id: 'bs', n: 'Baixo', ic: 'bs', vol: false, play: function () { try { ctxOk(); drBassHit(drBassNotes(0, 'R35'), actx.currentTime + 0.02, 1, 0.8); } catch (e) { /* ok */ } } }
+      { id: 'mx', n: 'Geral', vol: true, svg: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 4v16M12 4v16M18 4v16"/><rect x="4" y="13" width="4" height="3" rx="1" fill="currentColor"/><rect x="10" y="7" width="4" height="3" rx="1" fill="currentColor"/><rect x="16" y="11" width="4" height="3" rx="1" fill="currentColor"/></svg>', play: function () { try { ctxOk(); sampWarm(S.dr.ci); auDrums().gain.value = 0.9; drWarm(false); var t = actx.currentTime + 0.02, K = DRL.filter(function (L) { return L.id === 'k'; })[0]; if (K) { drFetch(drKey(K, false)); drHit(K, 'X', t, 1); } drChordPlay('0:maj7', t, 1.2, 0.55); drBassHit(drBassNotes(0, 'R'), t, 1, 0.8); } catch (e) { /* ok */ } } },
+      { id: 'ch', n: 'Acordes', ic: 'ch', vol: true, play: function () { try { ctxOk(); sampWarm(S.dr.ci); drChordPlay('0:maj7', actx.currentTime + 0.02, 1.2, 0.55); } catch (e) { /* ok */ } } },
+      { id: 'bs', n: 'Baixo', ic: 'bs', vol: true, play: function () { try { ctxOk(); drBassHit(drBassNotes(0, 'R35'), actx.currentTime + 0.02, 1, 0.8); } catch (e) { /* ok */ } } }
     ].concat(DRL.map(function (L) { return { id: L.id, n: L.n, vol: !L.fx, play: function () { drAudition(L); } }; }));
     rows.forEach(function (it) {
       var r = hx('div', 'dr-mr' + (it.vol ? '' : ' nov')); r.dataset.id = it.id; var nm = hx('span', 'dr-mn', ''), tx = hx('span', 'dr-mt', it.n), m = hx('button', 'b dr-mb', 'M'), so = hx('button', 'b dr-mb', 'S'), ou = hx('button', 'b dr-mb dr-ou', ''); ou.innerHTML = ICO_OU;
       m.type = 'button'; m.title = 'Silenciar'; m.setAttribute('aria-label', 'Silenciar ' + it.n); m.setAttribute('aria-pressed', String(!!S.dr.mute[it.id]));
       so.type = 'button'; so.title = 'Tocar só esta'; so.setAttribute('aria-label', 'Tocar só ' + it.n); so.setAttribute('aria-pressed', String(!!S.dr.solo[it.id]));
       ou.type = 'button'; ou.title = 'Ouvir'; ou.setAttribute('aria-label', 'Ouvir ' + it.n);
-      nm.appendChild(it.ic ? drIcn24(it.ic) : drIcnSpan(it.id)); nm.appendChild(tx);
+      if (it.svg) { var ic0 = hx('span', 'dr-mxi', ''); ic0.innerHTML = it.svg; nm.appendChild(ic0); } else nm.appendChild(it.ic ? drIcn24(it.ic) : drIcnSpan(it.id)); nm.appendChild(tx);
+      if (it.id === 'mx') [m, so].forEach(function (x) { x.style.visibility = 'hidden'; x.tabIndex = -1; x.setAttribute('aria-hidden', 'true'); });
       r.appendChild(nm);
       if (it.vol) {
         var rg = document.createElement('input');
@@ -13502,7 +13633,7 @@ if (typeof module !== 'undefined') {
         var vv = document.createElement('input');
         vv.type = 'number'; vv.className = 'dr-vv'; vv.min = '0'; vv.max = '100'; vv.value = rg.value; vv.setAttribute('inputmode', 'numeric'); vv.setAttribute('aria-label', 'Volume em número: ' + it.n); vv.title = 'Digite um valor de 0 a 100';
         var fill = function () { rg.style.setProperty('--p', 'calc(8px + (100% - 16px) * ' + (+rg.value / 100) + ')'); };
-        var done = function () { drSave(); drAudition({ id: it.id, n: it.n, smp: null }); };
+        var done = function () { drSave(); if (it.id === 'mx' || it.id === 'ch' || it.id === 'bs') it.play(); else drAudition({ id: it.id, n: it.n, smp: null }); };
         fill();
         rg.addEventListener('input', function () { S.dr.vol[it.id] = +rg.value / 100; vv.value = rg.value; fill(); });
         rg.addEventListener('change', done);
@@ -13598,6 +13729,7 @@ if (typeof module !== 'undefined') {
       if (dMixOn) { drBoxClose(); return; }
       drBox('Mixer', 'Volume, mudo e solo de cada instrumento', function (bx) {
         bx.classList.add('mix');
+        bx.appendChild(spkBtn());
         var m = $('d-mix'); if (m) bx.appendChild(m);
         dMixOn = true; b.setAttribute('aria-expanded', 'true');
       }, function (row) {
@@ -15629,11 +15761,9 @@ html[data-theme="dark"] .cad-ed .sg-l button.b em { color: oklch(0.8 0.12 calc(v
   }
   fab.addEventListener('click', open); scrim.addEventListener('click', close);
   addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-  var g = sh.querySelector('.tg'), y0 = 0, dy = 0, dr = false;
-  g.addEventListener('pointerdown', function (e) { dr = true; y0 = e.clientY; dy = 0; sh.classList.add('drag'); try { g.setPointerCapture(e.pointerId); } catch (x) { /* ok */ } });
-  g.addEventListener('pointermove', function (e) { if (!dr) return; dy = Math.max(0, e.clientY - y0); sh.style.transform = 'translateY(' + dy + 'px)'; });
-  function end() { if (!dr) return; dr = false; sh.classList.remove('drag'); if (dy > 60 || dy < 4) close(); else sh.style.transform = ''; }
-  g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+  var g = sh.querySelector('.tg');
+  g.addEventListener('click', function () { close(); });
+  frettaSwipe(sh, { scrim: document.getElementById(sh.id.replace('sheet', 'scrim')), close: function () { close(); } });
 })();
 </script>
 <style id="m-mob2">
@@ -15702,11 +15832,9 @@ html[data-theme="dark"] .cad-ed .sg-l button.b em { color: oklch(0.8 0.12 calc(v
   inner.addEventListener('click', function (e) { if (e.target.closest('.mrow')) setTimeout(function () { close(); }, 120); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   new MutationObserver(function () { if (document.body.dataset.tab !== 'scales') close(true); }).observe(document.body, { attributes: true, attributeFilter: ['data-tab'] });
-  var g = sh.querySelector('.tg'), y0 = 0, dy = 0, dr = false;
-  g.addEventListener('pointerdown', function (e) { dr = true; y0 = e.clientY; dy = 0; sh.classList.add('drag'); try { g.setPointerCapture(e.pointerId); } catch (x) { /* ok */ } });
-  g.addEventListener('pointermove', function (e) { if (!dr) return; dy = Math.max(0, e.clientY - y0); sh.style.transform = 'translateY(' + dy + 'px)'; });
-  function end() { if (!dr) return; dr = false; sh.classList.remove('drag'); if (dy > 60 || dy < 4) close(); else sh.style.transform = ''; }
-  g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+  var g = sh.querySelector('.tg');
+  g.addEventListener('click', function () { close(); });
+  frettaSwipe(sh, { scrim: document.getElementById(sh.id.replace('sheet', 'scrim')), close: function () { close(); } });
 })();
 </script>
 <style id="m-dic">
@@ -15758,11 +15886,9 @@ html[data-theme="dark"] .cad-ed .sg-l button.b em { color: oklch(0.8 0.12 calc(v
   bar.addEventListener('click', function () { sh.classList.contains('in') ? close() : open(); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   new MutationObserver(function () { if (document.body.dataset.tab !== 'dic') close(true); }).observe(document.body, { attributes: true, attributeFilter: ['data-tab'] });
-  var g = sh.querySelector('.tg'), y0 = 0, dy = 0, dr = false;
-  g.addEventListener('pointerdown', function (e) { dr = true; y0 = e.clientY; dy = 0; sh.classList.add('drag'); try { g.setPointerCapture(e.pointerId); } catch (x) { /* ok */ } });
-  g.addEventListener('pointermove', function (e) { if (!dr) return; dy = Math.max(0, e.clientY - y0); sh.style.transform = 'translateY(' + dy + 'px)'; });
-  function end() { if (!dr) return; dr = false; sh.classList.remove('drag'); if (dy > 60 || dy < 4) close(); else sh.style.transform = ''; }
-  g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+  var g = sh.querySelector('.tg');
+  g.addEventListener('click', function () { close(); });
+  frettaSwipe(sh, { scrim: document.getElementById(sh.id.replace('sheet', 'scrim')), close: function () { close(); } });
 })();
 </script>
 <style id="m-etapas">
@@ -15822,7 +15948,7 @@ html[data-theme="dark"] .cad-ed .sg-l button.b em { color: oklch(0.8 0.12 calc(v
   ['tips-sheet', 'mod-sheet', 'dic-sheet'].forEach(function (id) {
     var sh = document.getElementById(id); if (!sh) return; var g = sh.querySelector('.tg');
     /* mesmo caminho do toque na alça */
-    x(sh, function () { g.dispatchEvent(new PointerEvent('pointerdown', { clientY: 0 })); g.dispatchEvent(new PointerEvent('pointerup', { clientY: 0 })); });
+    x(sh, function () { g.click(); });
   });
   ['out-pop', 'lib-pop', 'hlp-pan'].forEach(function (id) {
     var el = document.getElementById(id); x(el, function () { el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); if (!el.hidden) el.hidden = true; });
@@ -16420,7 +16546,8 @@ html[data-theme="dark"] :is(.st-c, .st-p):not([aria-pressed="true"]) { backgroun
   html body .pl-foot { justify-content: center; }
   .dr-bk .vt { display: none; } .dr-bk.vf, .dr-bk.vf[data-st="idle"][aria-pressed="true"] { background: oklch(0.88 0.12 88); color: #3a2a00; }
   .dr-box.deck { left: 0; right: 0; top: auto; bottom: 0; width: 100%; box-sizing: border-box; transform: none; border-radius: 22px 22px 0 0; padding: 26px 16px calc(env(safe-area-inset-bottom) + 18px); animation: stUp .22s ease-out; }
-  .dr-box.deck::before { content: ''; position: absolute; left: 50%; top: 9px; width: 42px; height: 5px; margin-left: -21px; border-radius: 3px; background: rgba(var(--ov), .18); }
+  .dr-box.deck::before { content: ''; position: absolute; left: 50%; top: 9px; width: 42px; height: 5px; margin-left: -21px; border-radius: 3px; background: rgba(var(--ov), .22); }
+  .dr-box.deck { touch-action: pan-y; will-change: transform; }
   body.dr-fs .st-top { display: none !important; }
 }
 @keyframes stUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }

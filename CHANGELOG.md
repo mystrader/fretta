@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.33.3 (25/12/2026)
+- Cortinas no celular (janelas da Bateria, Dicas, Escalas e Dicionário) agora arrastam como no iPhone: puxar para baixo em qualquer ponto fecha, desde que a lista esteja no topo; a cortina segue o dedo, fecha com um puxão rápido ou longo e volta com mola se for pouco. Rolagem da lista e chips na horizontal continuam funcionando.
+- Mixer da Bateria: volume para Acordes, Baixo e um canal Geral (80 é o nível de sempre; 100 sobe um pouco). Os volumes ficam salvos.
+- Reforço de grave para alto-falante: chave em Saída do som e no Mixer, desligada por padrão e lembrada por aparelho. Para celular ou tablet sem fone; desligue ao usar fone ou caixa.
+- iPhone: o som toca mesmo com a chave de silencioso (sessão de áudio como música); o afinador volta ao modo automático enquanto usa o microfone.
+
 ## 0.33.2 (25/12/2026)
 - Bateria: o play começa no compasso marcado (com ou sem contagem) e segue até o fim; depois volta ao começo. Ao parar, a marcação volta para o compasso de onde partiu.
 - Com partes, começa na primeira vez que o compasso aparece na ordem. Com Repetir trecho ligado e o compasso fora do trecho, começa no início do trecho.
