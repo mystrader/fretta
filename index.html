@@ -188,6 +188,19 @@ a.btn.ink[aria-busy="true"] svg { animation: openspin .8s linear infinite; }
 .hero p{max-width:56ch;margin:20px auto 0;color:#3E434B;font-size:18px}
 .hero .cta{display:flex;gap:18px;justify-content:center;margin-top:30px;flex-wrap:wrap}
 .hero .frame{margin-top:56px;padding-bottom:8px}
+.film{position:relative;aspect-ratio:16/9;overflow:hidden;background:#E9EDF6}
+.film video{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.film-b{position:absolute;inset:0;border:0;padding:0;background:none;cursor:pointer;color:#fff;font:500 16px 'Manrope',sans-serif;display:grid;place-content:center;justify-items:center}
+.film-b i{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#1b7443;box-shadow:0 14px 34px -8px #0b3a1fb3;transition:transform .25s,background .25s}
+.film-b:hover i{background:#155c35;transform:scale(1.05)}.film-b svg{width:36px;height:36px}.film-b .pl{margin-left:3px}.film-b .so{display:none}
+.film-b span{margin-top:14px;padding:8px 16px;border-radius:12px;background:#143065;box-shadow:0 8px 22px -8px #14306599}
+.film-b:focus-visible{outline:none}.film-b:focus-visible i{outline:3px solid #fff;outline-offset:3px}
+/* tocando sem som: o botão vira um convite no canto */
+.film.mudo .film-b{inset:auto 18px 18px auto;grid-auto-flow:column;align-items:center;gap:8px;height:44px;padding:0 16px 0 12px;border-radius:12px;background:#143065;box-shadow:0 8px 22px -8px #14306599;transition:background .25s}
+.film.mudo .film-b:hover{background:#1E3A8A}.film.mudo .film-b i{width:24px;height:24px;background:none;box-shadow:none;transform:none}.film.mudo .film-b svg{width:22px;height:22px}.film.mudo .film-b .pl{display:none}.film.mudo .film-b .so{display:block}
+.film.mudo .film-b span{margin:0;padding:0;background:none;box-shadow:none}.film.mudo .film-b:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.film.som .film-b{display:none}
+@media (max-width:720px){.film{border-radius:14px}.film-b i{width:64px;height:64px}.film-b svg{width:28px;height:28px}.film-b span{margin-top:10px;font-size:14.5px;padding:7px 13px}}
 .hero .shot{filter:brightness(1.06) saturate(1.02);box-shadow:0 1px 2px #15171B14,0 24px 60px -18px #15171B40}
 </style>
 <div class="top" id="top"><div class="bg" id="bg" aria-hidden="true"></div>
@@ -208,9 +221,32 @@ a.btn.ink[aria-busy="true"] svg { animation: openspin .8s linear infinite; }
     <a class="btn ghost" href="#modulos">Ver o que ele faz<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5"/></svg></a>
   </div>
   <p class="aviso">Piano e ukulele, por enquanto, só no Dicionário de acordes.</p>
-  <div class="frame"><img class="shot" src="assets/hero.webp" width="1500" height="505" alt="Tela de Progressões do Fretta: a sequência ii, V, I em Dó com o braço da guitarra mostrando as notas do acorde Dm7"></div>
+  <div class="frame"><div class="shot film" id="film">
+    <video id="film-v" src="assets/fretta-30s.mp4" poster="assets/fretta-30s.webp" width="1280" height="720" preload="none" playsinline aria-label="Vídeo de 30 segundos do Fretta: a escala que combina com cada acorde, a bateria com vários estilos, os modos, a sugestão do próximo acorde, os planos de estudo e a ligação com o sintetizador FM-1"></video>
+    <button type="button" class="film-b" id="film-b"><i aria-hidden="true"><svg class="pl" viewBox="0 0 24 24"><path d="M8 5.300v13.400a.8.8 0 0 0 1.200.700l11-6.700a.8.8 0 0 0 0-1.400l-11-6.700A.8.8 0 0 0 8 5.300z" fill="currentColor"/></svg><svg class="so" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/></svg></i><span>Ver o vídeo de 30 segundos</span></button>
+  </div></div>
 </header>
 </div>
+<script>
+/* vídeo do topo: no computador passa sem som ao aparecer na tela; o clique recomeça com som. No celular, com economia de dados ou menos movimento, só baixa no toque */
+(function(){
+  var f=document.getElementById("film"),v=document.getElementById("film-v"),b=document.getElementById("film-b"),t=b.querySelector("span"),c=navigator.connection||{},vis=false;
+  function m(q){return window.matchMedia&&matchMedia(q).matches}
+  var auto=!m("(prefers-reduced-motion:reduce)")&&m("(min-width:861px) and (hover:hover)")&&!c.saveData&&!/2g|3g/.test(c.effectiveType||"");
+  function est(k){f.classList.remove("mudo","som");if(k)f.classList.add(k);t.textContent=k==="mudo"?"Ouvir com som":"Ver o vídeo de 30 segundos"}
+  b.addEventListener("click",function(){
+    auto=false;v.muted=false;v.loop=false;v.controls=true;try{v.currentTime=0}catch(e){}
+    est("som");var p=v.play();if(p)p.catch(function(){v.controls=false;est("")});v.focus({preventScroll:true});
+  });
+  v.addEventListener("ended",function(){v.controls=false;v.load();est("");b.focus({preventScroll:true})});
+  if(!("IntersectionObserver" in window))return;
+  new IntersectionObserver(function(e){
+    vis=e[0].isIntersecting;if(!auto){if(!vis&&!v.paused)v.pause();return}
+    if(!vis){v.pause();return}
+    v.muted=true;v.loop=true;var p=v.play();if(p)p.then(function(){if(auto)est("mudo")},function(){});
+  },{threshold:.4}).observe(f);
+})();
+</script>
 <script>
 (function(){
 var n=["guitarra","violao","piano","ukulele"],bg=document.getElementById("bg"),k=-1;
