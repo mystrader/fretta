@@ -1,6 +1,6 @@
 # Fretta: funcionalidades e diferenciais
 
-Versão de referência: **0.41.1** (25/12/2026). Documento de apoio para apresentação e venda do produto.
+Versão de referência: **0.41.2** (25/12/2026). Documento de apoio para apresentação e venda do produto.
 
 > **Fretta** é um estúdio de guitarra no navegador. Funciona no computador e no celular, instala como app (PWA) e não exige cadastro para usar. Une teoria, braço interativo, treino de ouvido, bateria completa e acompanhamento que toca sozinho, tudo no mesmo sistema.
 

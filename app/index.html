@@ -3403,6 +3403,8 @@ html[data-theme="dark"] .rl-ch { color: oklch(0.86 0.08 292); }
   .rl-bar + .rl-bar > .rl-sp { display: none; } .rl-g2 .rl-b.ic { width: 38px; } .rl-t { min-width: 50px; padding: 0 2px; }
   .rl-b.play { min-width: 52px; padding: 0; } .rl-b.play span { display: none; } .rl-b.tg { width: 44px; padding: 0; } .rl-b.tg span { display: none; }
 }
+/* telas de 360 px: a lixeira fica na primeira linha, ao lado do Desfazer */
+@media (max-width: 380px) { .rl-tools { gap: 8px 6px; } .rl-bar > .rl-sp { display: none; } .rl-b.play { min-width: 48px; } .rl-bar > .rl-b.ic, .rl-bar > .rl-b.tg:not(.pnt) { width: 42px; } .rl-bar > .rl-b.ic:not(.del):not(.pnt) { margin-left: auto; } .dr-box.roll:has(.rl-vb) .rl-g2 .rl-b.ic { width: 32px; } }
 /* janelas: no computador, o cabeçalho arrasta; dois cliques nele voltam ao centro */
 @media (min-width: 721px) and (hover: hover) and (pointer: fine) {
   .dr-box.dgb { translate: var(--dx, 0px) var(--dy, 0px); }
@@ -3991,7 +3993,7 @@ html body .trk-r button.b.tgl.sw { background: transparent; box-shadow: none; mi
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.41.1 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.41.2 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>

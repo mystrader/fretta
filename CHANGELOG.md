@@ -2,6 +2,9 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.41.2 (25/12/2026)
+- Melodia e Baixo: em celulares de 360 px, a lixeira fica na primeira linha, ao lado do Desfazer.
+
 ## 0.41.1 (25/12/2026)
 - Melodia: as teclas pretas do piano lateral ganham cantos arredondados na ponta e um respiro em volta.
 
