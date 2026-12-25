@@ -5,8 +5,8 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 ## Estado atual
 
 - App em um único arquivo: `app/index.html` (~1,2 MB, com CSS, JavaScript e a biblioteca SMPLR minificada na linha 3273).
-- Service worker: `app/sw.js`, com `VERSION` e a lista `SHELL` de arquivos em cache. Versão atual: `fretta-v224`.
-- Versão exibida: 0.47.0 (rodapé e `CHANGELOG.md`). Subir a versão a cada rodada de mudanças.
+- Service worker: `app/sw.js`, com `VERSION` e a lista `SHELL` de arquivos em cache. Versão atual: `fretta-v225`.
+- Versão exibida: 0.48.0 (rodapé e `CHANGELOG.md`). Subir a versão a cada rodada de mudanças.
 - Análise de escalas (0.25.0): `cmAna` em `app/index.html` é o motor único, usado pelo mapa (`cadMap`) e pelo `suggestScale`. Papéis em `cmRole`, tom do momento em `cmKeys`.
 - Digitações de acorde (0.25.0): tabela `VOICINGS`; pestanas em `barresOf`.
 - Grafia das notas (0.26.0): `chRoot` (acorde solto), `scRoot` (escala), `degRoot` (acorde no tom). Não usar `ROOT_BY_PC[...].sym` direto em texto de tela.
@@ -36,7 +36,7 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 - Gerar batida (0.47.0): jeitos em `DG`, gerador `dgGera(st, so, compassos)`, ajustes em `DG_AJ`. Nasce um compasso e uma variação do bumbo, que se alternam. `dgBars()` devolve os compassos do loop ligado ou da parte aberta.
 - Loop (0.46.0): `S.dr.rp` guarda `a`/`b` (compassos) e `i`/`f` (casa em que começa e em que acaba; 0 = inteiro). `rpLo`, `rpHi` e `rpSet` convertem para casas. O relógio lê `dRp()`: com um editor aberto (`dRoll.rg`), vale o loop dentro da tela dele. Loop no meio do compasso anda casa a casa em `drStep` (`DQ.par`, `DQ.lk`). A faixa é `lpFaixa(cels, c)`, a mesma nas quatro telas. Nas Cadências, `S.cad.lp` = `[a, b, tempo inicial, tempo final]` e `S.cad.lz` lembra o trecho desligado.
 - Gravar por MIDI (0.45.0): objeto `REC`. O relógio da Bateria anota a hora e a casa de cada passo em `REC.map` (`recTick`); a tecla espera em `REC.fila` até existir um passo depois dela e vai para a casa mais próxima (`recCasa`), então mudança de andamento, suingue e troca de compasso não tiram a nota do lugar. A hora da tecla sai de `getOutputTimestamp` (`recAt`). Cada editor registra `toca`, `poe` e `fim` em `recBtn`. O canal 10 (pads) é ignorado.
-- Timbres do Pad (0.44.0): `PAD_X` lista os que só existem no Pad (`synth`, `choir`, `bell`). Os `.bin` são estéreo; no sintetizador e no sino, todas as parciais cabem um número inteiro de vezes na repetição, por isso não há emenda. Volumes em `BVOL`, medidos para igualar as Cordas.
+- Timbres do Pad (0.44.0): desde a 0.48.0 ficam em `CH_INSTS` e valem no app todo (`synth`, `choir`, `bell`); `cheio()` mede o ataque de cada gravação e notas curtas ou de melodia (`Au.vivo`) começam dali. Os `.bin` são estéreo; no sintetizador e no sino, todas as parciais cabem um número inteiro de vezes na repetição, por isso não há emenda. Volumes em `BVOL`, medidos para igualar as Cordas.
 - Pendente: ícones que às vezes encolhem demais na tela cheia da Bateria e no celular (relatado em 25/12/2026, ainda não investigado). Primeira suspeita: ícone sem `flex: none` ou `min-width` dentro de botão que aperta.
 - Janelas da Bateria (0.36.1): `drBoxDrag(bx, bg)` arrasta pelo cabeçalho só com mouse e a partir de 721 px; usa a propriedade `translate` (`--dx`, `--dy`), sem mexer no `transform` da janela.
 - Próximo na Bateria: viradas, partes A/B, repetição de trecho e compassos novos (rascunho de tela antes).

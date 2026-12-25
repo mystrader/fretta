@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.48.0 (25/12/2026)
+- **Sintetizador, Coral e Sino** em todo o app: Acordes, Melodia, Cadências e o pad das Progressões, não só no Pad da Bateria.
+- Em notas curtas, o Sintetizador e o Coral entram já cheios, sem perder o começo.
+- Janela do timbre da melodia em três colunas, também no celular.
+
 ## 0.47.0 (25/12/2026)
 - **Gerar batida**, ao lado do seletor de estilo: leve, reta, com suingue ou cheia, em qualquer compasso. Dá para gerar só o bumbo, a caixa ou os pratos.
 - Mexer na batida atual: variar, pôr notas fantasma ou simplificar.

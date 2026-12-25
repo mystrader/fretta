@@ -1233,7 +1233,7 @@
       "properties": {
         "chords": {
           "type": "string",
-          "description": "Guitarra, Piano, Órgão, Cordas, Flauta, Piano elétrico, Violão de nylon"
+          "description": "Guitarra, Piano, Órgão, Cordas, Flauta, Piano elétrico, Violão de nylon, Sintetizador, Coral, Sino"
         },
         "chords2": {
           "type": "string"
