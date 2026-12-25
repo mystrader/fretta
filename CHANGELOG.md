@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.36.1 (25/12/2026)
+- Bateria no computador: as janelas arrastam pelo cabeçalho e o fundo clareia, para ver a grade atrás. Dois cliques no cabeçalho voltam ao centro.
+- Cadências no computador: "Mapa de escalas" e as ferramentas da barra ficam na altura do Tocar, com letra maior.
+- Melodia: num compasso sem acorde, a grade não aparece mais por cima da linha dos tempos.
+
 ## 0.36.0 (25/12/2026)
 - Melodia: editor de notas refeito. Arrastar a nota move, puxar a borda direita estica, um toque apaga; no computador, clicar e arrastar numa casa vazia já desenha a nota no tamanho. Setas, Shift e setas e Delete fazem o mesmo no teclado.
 - Melodia: botão Ouvir toca o compasso aberto em repetição, com o cursor andando e a edição ao vivo. "Só a melodia" cala o resto.
