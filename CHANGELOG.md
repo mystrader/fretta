@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.59.0 (25/12/2026)
+
+- Mixer: cada peça da bateria tem um interruptor. Desligada, ela sai da grade e fica em silêncio, sem perder as notas; ligada, aparece mesmo vazia. Vale para todos os padrões e fica salvo.
+- Kit básico de 8 peças, uma por pad do teclado MIDI: prato de ataque, prato de condução, chimbal, chimbal aberto, tom agudo, tom grave, caixa e bumbo. São as que aparecem num padrão Novo; as outras surgem quando um estilo ou uma virada usa.
+- Mixer no celular: nomes e botões com mais espaço.
+
 ## 0.58.0 (25/12/2026)
 
 - Viradas: de 4 para 12, em páginas de 4 que deslizam, com setas e pontos.

@@ -3197,6 +3197,11 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
 html[data-theme="dark"] .dr-box.mix #d-mix .dr-mr[data-id="mx"] { background: oklch(0.32 0.05 255); }
 #d-mix .dr-mr:is([data-id="mx"], [data-id="dm"]) .dr-mt { font-weight: 600; }
 .dr-box.mix #d-mix .dr-mr[data-id="dm"] { background: oklch(0.93 0.032 350); } html[data-theme="dark"] .dr-box.mix #d-mix .dr-mr[data-id="dm"] { background: oklch(0.32 0.045 350); }
+.swi.sm { width: 36px; height: 22px; padding: 2px; border-radius: 11px; } .swi.sm i { width: 18px; height: 18px; border-radius: 9px; } .swi.sm[aria-checked="true"] i { transform: translateX(14px); }
+#d-mix .dr-mr.off > :not(.dr-on) { opacity: .38; }
+.dr-box #d-mix .dr-mr { grid-template-columns: minmax(96px, 1.1fr) minmax(48px, 1fr) 32px 32px 32px 38px; gap: 5px; }
+.dr-box #d-mix .dr-mr > .dr-mb { min-width: 0; padding: 0; } .dr-box #d-mix .dr-mn { font-size: 12.5px; line-height: 1.2; } .dr-box #d-mix .dr-ou svg { width: 12px; height: 12px; }
+@media (min-width: 900px) { .dr-box.mix #d-mix .dr-on { order: 0; margin-bottom: 2px; } .dr-box.mix #d-mix .dr-mr:not(:has(.dr-on))::before { content: ''; order: 0; height: 22px; margin-bottom: 2px; } }
 .dr-mxi { display: inline-flex; color: var(--ink); } .dr-mxi svg { display: block; width: 22px; height: 22px; }
 @media (max-width: 720px) { #d-mix .dr-mr[data-id="mx"] { padding-bottom: 10px; margin-bottom: 6px; border-bottom: 1px solid rgba(var(--ov), .12); } }
 .dr-pl { position: sticky; left: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; box-sizing: border-box; width: calc(100% - 8px); min-height: 36px; margin: 0; padding: 3px 8px; border-radius: 10px; border: 1.5px solid oklch(0.5 0.1 250 / .36); background: var(--surf); text-align: left; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -4190,7 +4195,7 @@ html body .trk-r button.b.tgl.sw { background: transparent; box-shadow: none; mi
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.58.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.59.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -12406,7 +12411,8 @@ if (typeof module !== 'undefined') {
     { id: 'x', n: 'Aro (cross-stick)', smp: 'sidestick', syn: 'r' },
     { id: 'k', n: 'Bumbo', smp: 'kick', syn: 'k' }
   ];
-  var DRCORE = { rd: 1, h: 1, s: 1, k: 1 };
+  /* as oito peças de um kit básico, uma para cada pad do teclado MIDI: aparecem mesmo vazias */
+  var DRCORE = { c: 1, rd: 1, h: 1, a: 1, t: 1, u: 1, s: 1, k: 1 };
   var DRTRIM = { c: 0.6, rd: 0.7, rb: 0.7, h: 0.7, hm: 0.6, a: 0.6, p: 0.7, t: 0.95, u: 0.95, s: 1, fl: 1, ru: 0.95, x: 0.95, k: 1.05 };
   /* pratos que soam: curto corta cedo, normal é o natural, longo ganha cauda de sala */
   var DRING = { c: 1, rd: 1, rb: 1, a: 1 }, DCY = {};
@@ -12563,7 +12569,7 @@ if (typeof module !== 'undefined') {
   var DUSR = drLoadList(DUSR_KEY).filter(function (p) { return p && typeof p.id === 'string' && typeof p.n === 'string' && typeof p.m === 'string' && p.raw; });
   DUSR.forEach(function (p) { DPRE.push(p); DPRE_BY[p.id] = p; });
   var DFAV = drLoadList(DFAV_KEY).filter(function (x) { return typeof x === 'string' && (DPRE_BY[x] !== undefined); });
-  S.dr = { pre: 'rock8', gtab: 'Rock', m: '44', bars: 1, kit: 'es', rc: 0.4, rb: 0.4, sw: 50, hum: true, hl: 1, ring: 'n', bi: 'bass', room: 'room', rv: 0.5, click: false, all: false, rows: {}, vol: {}, mute: {}, solo: {}, chords: {}, bass: {}, sub: {}, cv: {}, bv: {}, cx: {}, bx: {}, ar: {}, ab: {}, lv: '', vp: 'near', ci: 'piano', c2: '', pt: [], od: [], fl: {}, gr: '223', rp: null, hs: '', hmy: true };
+  S.dr = { pre: 'rock8', gtab: 'Rock', m: '44', bars: 1, kit: 'es', rc: 0.4, rb: 0.4, sw: 50, hum: true, hl: 1, ring: 'n', bi: 'bass', room: 'room', rv: 0.5, click: false, all: false, rows: {}, vol: {}, mute: {}, solo: {}, chords: {}, bass: {}, sub: {}, cv: {}, bv: {}, cx: {}, bx: {}, ar: {}, ab: {}, lv: '', vp: 'near', ci: 'piano', c2: '', pt: [], od: [], fl: {}, gr: '223', rp: null, hs: '', hmy: true, vis: {} };
   var dCols = [], dHead = [];
   var dPgLast = -1;
   function drPage() {
@@ -13912,7 +13918,7 @@ if (typeof module !== 'undefined') {
   function drSave() {
     var D = S.dr;
     if (drH.last !== null) drHist();
-    try { localStorage.setItem('fretta_dru', JSON.stringify({ pre: D.pre, gtab: D.gtab, m: D.m, bars: D.bars, kit: D.kit, kv: 1, rc: D.rc, rb: D.rb, sw: D.sw, hum: D.hl > 0, hl: D.hl, ring: D.ring, bi: D.bi, room: D.room, rv: D.rv, click: D.click, cnt: D.cnt, all: D.all, rows: D.rows, vol: D.vol, mute: D.mute, chords: D.chords, bass: D.bass, sub: D.sub, cv: D.cv, bv: D.bv, cx: D.cx, bx: D.bx, lv: D.lv, pt: D.pt, od: D.od, fl: D.fl, gr: D.gr, hs: D.hs, hmy: D.hmy, vp: D.vp, ci: D.ci, c2: D.c2, pd: D.pd, pi: D.pi, pm: D.pm, pq: D.pq, pc: D.pc, ar: D.ar, ab: D.ab, adv: D.adv, mo: D.mo, mi: D.mi, ml: D.ml, tk: D.tk, sy: D.sy, px: D.px, dd: D.dd })); } catch (e) { /* ok */ }
+    try { localStorage.setItem('fretta_dru', JSON.stringify({ pre: D.pre, gtab: D.gtab, m: D.m, bars: D.bars, kit: D.kit, kv: 1, rc: D.rc, rb: D.rb, sw: D.sw, hum: D.hl > 0, hl: D.hl, ring: D.ring, bi: D.bi, room: D.room, rv: D.rv, click: D.click, cnt: D.cnt, all: D.all, rows: D.rows, vol: D.vol, mute: D.mute, chords: D.chords, bass: D.bass, sub: D.sub, cv: D.cv, bv: D.bv, cx: D.cx, bx: D.bx, lv: D.lv, pt: D.pt, od: D.od, fl: D.fl, gr: D.gr, hs: D.hs, hmy: D.hmy, vp: D.vp, ci: D.ci, c2: D.c2, pd: D.pd, pi: D.pi, pm: D.pm, pq: D.pq, pc: D.pc, ar: D.ar, ab: D.ab, adv: D.adv, mo: D.mo, mi: D.mi, ml: D.ml, tk: D.tk, sy: D.sy, vis: D.vis, px: D.px, dd: D.dd })); } catch (e) { /* ok */ }
   }
   drApply(DPRE_BY.rock8);
   try {
@@ -13946,6 +13952,7 @@ if (typeof module !== 'undefined') {
           if (dsv.vol && typeof dsv.vol[L.id] === 'number' && dsv.vol[L.id] >= 0 && dsv.vol[L.id] <= 1) S.dr.vol[L.id] = dsv.vol[L.id];
           if (dsv.mute && dsv.mute[L.id] === true) S.dr.mute[L.id] = true;
         });
+        S.dr.vis = {}; if (dsv.vis && typeof dsv.vis === 'object') DRL.forEach(function (L) { var v = dsv.vis[L.id]; if (v === 0 || v === 1) S.dr.vis[L.id] = v; });
         S.dr.pd = dsv.pd === true; if (['pad', 'organ', 'flute', 'syn', 'synth', 'choir', 'bell'].indexOf(dsv.pi) >= 0) S.dr.pi = dsv.pi;
         S.dr.pm = {}; if (dsv.pm && typeof dsv.pm === 'object') Object.keys(dsv.pm).forEach(function (k) { if (/^\d+$/.test(k) && +k < dn && dsv.pm[k]) S.dr.pm[k] = 1; });
         if (['h', 'p', 'a', 'd', 'u'].indexOf(dsv.pq) >= 0) S.dr.pq = dsv.pq;
@@ -13981,6 +13988,8 @@ if (typeof module !== 'undefined') {
     var any = DRL.some(function (L) { return S.dr.solo[L.id]; }) || !!S.dr.solo.ch || !!S.dr.solo.bs || (dPdOn() && !!S.dr.solo.pd) || (dMlOn() && !!S.dr.solo.ml) || !!S.dr.solo.dm;
     /* 'dm' é o canal Bateria: o mudo e o solo dele valem para todas as peças */
     var pc = !!DR_ISPC[id];
+    /* peça desligada no mixer: some da grade e não toca */
+    if (pc && S.dr.vis && S.dr.vis[id] === 0) return false;
     if (any) return !!S.dr.solo[id] || (pc && !!S.dr.solo.dm && !S.dr.mute[id]);
     return !S.dr.mute[id] && !(pc && S.dr.mute.dm);
   }
@@ -14178,7 +14187,7 @@ if (typeof module !== 'undefined') {
     if (r === 0) return String(b);
     return M.sp === 4 ? ['', 'e', '&', 'a'][r] : ['', 'la', 'li'][r];
   }
-  function drShow(L) { return S.dr.all || DRCORE[L.id] || /[xXo]/.test(drRow(L.id)) || drFlUse(L.id); }
+  function drShow(L) { var v = S.dr.vis && S.dr.vis[L.id]; if (v === 0) return false; if (v === 1) return true; return S.dr.all || DRCORE[L.id] || /[xXo]/.test(drRow(L.id)) || drFlUse(L.id); }
   var DVAL = { '.': '0', x: '1', X: '2', o: '3' };
   /* pad: segura cada acorde da linha de cima até a próxima troca; um toque no trecho silencia ou religa */
   var PAD_INSTS = ['pad', 'syn', 'synth', 'choir', 'bell', 'organ', 'flute'], PAD_TXT = { syn: 'Você monta o som em Ajustar som.', pad: 'Naipe de cordas: serve para quase tudo.', synth: 'Quente e redondo: pop, balada e soul.', choir: 'Vozes reais em “ah”: balada e climas sombrios.', bell: 'Batida de sino com fundo de vidro: soul e pop.', organ: 'Firme, sem ataque: gospel, blues e reggae.', flute: 'Leve e agudo: bossa e temas calmos.' };
@@ -16617,7 +16626,16 @@ if (typeof module !== 'undefined') {
       m.addEventListener('click', function () { S.dr.mute[it.id] = !S.dr.mute[it.id]; m.setAttribute('aria-pressed', String(!!S.dr.mute[it.id])); drMixLbl(); drSave(); });
       so.addEventListener('click', function () { S.dr.solo[it.id] = !S.dr.solo[it.id]; so.setAttribute('aria-pressed', String(!!S.dr.solo[it.id])); drMixLbl(); drMixBuild(); });
       ou.addEventListener('click', it.play);
-      r.appendChild(m); r.appendChild(so); r.appendChild(ou); host.appendChild(r);
+      r.appendChild(m); r.appendChild(so); r.appendChild(ou);
+      /* liga e desliga a peça: desligada, sai da grade e fica em silêncio, sem perder as notas */
+      if (DR_ISPC[it.id]) {
+        var L = DRL.filter(function (x) { return x.id === it.id; })[0], on = !!drShow(L), sw = hx('button', 'swi sm dr-on', '');
+        sw.type = 'button'; sw.setAttribute('role', 'switch'); sw.setAttribute('aria-checked', String(on)); sw.setAttribute('aria-label', 'Mostrar ' + it.n + ' na grade'); sw.title = on ? 'Na grade. Toque para tirar' : 'Fora da grade. Toque para mostrar'; sw.appendChild(hx('i', ''));
+        r.classList.toggle('off', !on);
+        sw.addEventListener('click', function () { var v = sw.getAttribute('aria-checked') !== 'true'; S.dr.vis[it.id] = v ? 1 : 0; sw.setAttribute('aria-checked', String(v)); sw.title = v ? 'Na grade. Toque para tirar' : 'Fora da grade. Toque para mostrar'; r.classList.toggle('off', !v); drBuild(); drMixLbl(); drSave(); });
+        r.appendChild(sw);
+      }
+      host.appendChild(r);
     });
   }
   /* tela cheia da grade: o topo (barra e grade) ocupa a tela; o mesmo botão volta ao normal */
@@ -16690,9 +16708,9 @@ if (typeof module !== 'undefined') {
   /* novo: padrão em branco, 4/4, um compasso. Kit, timbres e volumes ficam como estão */
   function drNew() {
     var D = S.dr, was = Dru.isOn(); if (was) Dru.stop();
-    ['rows', 'chords', 'bass', 'sub', 'cv', 'bv', 'cx', 'bx', 'ar', 'ab', 'pm', 'pc', 'ml', 'fl', 'mute', 'solo'].forEach(function (k) { D[k] = {}; });
+    ['rows', 'chords', 'bass', 'sub', 'cv', 'bv', 'cx', 'bx', 'ar', 'ab', 'pm', 'pc', 'ml', 'fl', 'mute', 'solo', 'vis'].forEach(function (k) { D[k] = {}; }); D.all = false;
     D.pre = ''; D.m = '44'; D.bars = 1; D.sw = 50; D.lv = ''; D.hs = ''; D.pt = []; D.od = []; D.gr = '223'; D.rp = null; D.page = 0; D.p0 = null;
-    drStruct(); setBpm(100); drBoxClose(); drFull(); drMixLbl();
+    drStruct(); setBpm(100); drBoxClose(); drFull(); drMixLbl(); drMixBuild();
   }
   function drNewAsk() {
     var D = S.dr, tem = Object.keys(D.rows).some(function (l) { return /[^.]/.test(D.rows[l] || ''); }) || ['chords', 'cx', 'bass', 'bx', 'fl'].some(function (k) { return Object.keys(D[k] || {}).length; }) || Object.keys(dMl()).length || drMulti();
