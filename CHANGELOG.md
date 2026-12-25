@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.40.2 (25/12/2026)
+- Baixo com partes: a nota de chegada segue a ordem da música. No fim da A, ela puxa para o acorde que vem de fato: o começo da A quando ela repete, o da B na última vez. Vale também no .mid.
+- Baixo: se o acorde não muda até o próximo compasso, a chegada resolve na tônica do próprio acorde.
+
 ## 0.40.1 (25/12/2026)
 - Melodia: a nota estica por cima das outras e continua soando junto. Só outra nota da mesma altura a corta.
 - Melodia: dá para puxar também pela borda esquerda.

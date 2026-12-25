@@ -3981,7 +3981,7 @@ html body .trk-r button.b.tgl.sw { background: transparent; box-shadow: none; mi
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.40.1 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.40.2 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -12916,10 +12916,22 @@ if (typeof module !== 'undefined') {
   function drBassOk(v) { return typeof v === 'string' && v.length > 0 && v.length <= 5 && /^([R3578]+|[AV])$/.test(v); }
   /* notas de chegada: A = meio tom abaixo da tônica do próximo acorde, V = meio tom acima. Ficam sozinhas na casa */
   function drBsX(v) { return v === 'A' || v === 'V'; }
-  /* próximo acorde diferente, dentro da parte, dando a volta no fim; sem outro acorde, o próprio */
+  /* próximo acorde diferente na ordem em que a música toca, até o começo do compasso seguinte.
+     Tocando, segue o compasso que vem de fato (A repete antes de ir para B); parado ou ouvindo um trecho, vale a saída da parte. BSQ: posição usada ao exportar o .mid */
+  var BSQ = null;
   function drBsNext(k) {
-    var n = DM[S.dr.m].n, P = drPartOf(Math.floor(k / n)), a = P.a * n, z = P.z * n, v = drChordAt(k), i, x;
-    for (i = 1; i < z - a; i++) { x = drChordAt(a + (k - a + i) % (z - a)); if (x !== v) return { v: x, d: i }; }
+    var D = S.dr, n = DM[D.m].n, b = Math.floor(k / n), v = drChordAt(k), s, p = -1, i, j, kk, x;
+    if (BSQ) { s = BSQ.s; p = BSQ.p; }
+    else if (Dru && Dru.isOn() && DQ.s && DQ.e && DQ.e.b === b && !(D.rp && D.rp.on)) { s = DQ.s; p = DQ.p; }
+    else {
+      s = drSeq(false); for (i = s.length - 1; i >= 0 && p < 0; i--) if (s[i].b === b) p = i;
+      if (p < 0) { var P = drPartOf(b); s = drSeqBars(P.a, P.z).map(function (q) { return { b: q }; }); p = b - P.a; }
+    }
+    /* até a virada do compasso: se o acorde não mudou, a chegada resolve na tônica dele mesmo */
+    for (j = k % n + 1; j <= n; j++) {
+      kk = j < n ? b * n + j : s[(p + 1) % s.length].b * n; if (j < n && D.chords[kk] === undefined) continue;
+      x = drChordAt(kk); if (x !== v) return { v: x, d: j - k % n };
+    }
     return { v: v, d: 0 };
   }
   function drChordAt(k) {
@@ -15902,7 +15914,7 @@ if (typeof module !== 'undefined') {
     function nota(l, t0, dur, ch, n, v) { t0 = Math.max(0, Math.round(t0)); l.push([t0, 1, ch, n, Math.max(1, Math.min(127, Math.round(v)))], [Math.max(t0 + 1, Math.round(t0 + dur)), 0, ch, n, 0]); }
     [['c', ac, 0], ['b', bx, 1]].forEach(function (w) {
       var evs = drEvs(w[0]).filter(function (e) { return !e.r; });
-      sq.forEach(function (Q, p) { evs.forEach(function (e) {
+      sq.forEach(function (Q, p) { BSQ = { s: sq, p: p }; evs.forEach(function (e) {
         if (Math.floor(e.k / M.n) !== Q.b) return;
         var c = w[0] === 'c', t1 = (e.at + (p - Q.b) * M.n) * st, dur = Math.min(dEvDur(e, st / tps) * tps, end - t1);
         var aq = c ? drArpOf('c', e.ck) : e.f || e.cut ? '' : drArpOf('b', e.k);
@@ -15912,7 +15924,7 @@ if (typeof module !== 'undefined') {
           return;
         }
         (c ? drVoiced(e.n, D.ci, e.ck).map(function (n) { return n.m; }) : drBassNotes(e.k, e.n)).forEach(function (n) { nota(w[1], t1, c ? dur : Math.min(2.5 * tps, dur), w[2], n, c ? 80 * (e.vm || 1) * dVm(D.cv[e.ck]) : 88 * dVm(D.bv[e.k])); });
-      }); });
+      }); }); BSQ = null;
     });
     for (k = 0; k < tot; k++) {
       var t0 = k * st + drSwOff(k % M.n) * PPQ, qp = Math.floor(k / M.n), Q = sq[qp], fl = drFlOn(Q.b, Q.last), ant = qp && drFlOn(sq[qp - 1].b, sq[qp - 1].last), kg = Q.b * M.n + k % M.n;
