@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.39.1 (25/12/2026)
+- Bateria: o Tocar foi para a ponta direita da barra, maior, e a lixeira ficou junto do Desfazer, longe dele. Vale também na tela cheia do celular.
+- Player de baixo (computador): Tocar à direita, ao lado de fechar, com o andamento e o estilo à esquerda.
+- Dicas da Bateria: as peças citadas ganham um peso um pouco maior.
+- Mixer: o ouvir continua verde ao passar o mouse, e nomes compridos não quebram no meio.
+
 ## 0.39.0 (25/12/2026)
 - Mixer: canal Bateria, ao lado de Melodia. Sobe e desce todas as peças juntas sem mexer no equilíbrio entre elas, com mudo, solo e ouvir.
 - MCP: `setMix` aceita `bateria` como canal.
