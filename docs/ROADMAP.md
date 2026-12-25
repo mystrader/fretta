@@ -5,8 +5,8 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 ## Estado atual
 
 - App em um único arquivo: `app/index.html` (~1,2 MB, com CSS, JavaScript e a biblioteca SMPLR minificada na linha 3273).
-- Service worker: `app/sw.js`, com `VERSION` e a lista `SHELL` de arquivos em cache. Versão atual: `fretta-v211`.
-- Versão exibida: 0.40.0 (rodapé e `CHANGELOG.md`). Subir a versão a cada rodada de mudanças.
+- Service worker: `app/sw.js`, com `VERSION` e a lista `SHELL` de arquivos em cache. Versão atual: `fretta-v212`.
+- Versão exibida: 0.40.1 (rodapé e `CHANGELOG.md`). Subir a versão a cada rodada de mudanças.
 - Análise de escalas (0.25.0): `cmAna` em `app/index.html` é o motor único, usado pelo mapa (`cadMap`) e pelo `suggestScale`. Papéis em `cmRole`, tom do momento em `cmKeys`.
 - Digitações de acorde (0.25.0): tabela `VOICINGS`; pestanas em `barresOf`.
 - Grafia das notas (0.26.0): `chRoot` (acorde solto), `scRoot` (escala), `degRoot` (acorde no tom). Não usar `ROOT_BY_PC[...].sym` direto em texto de tela.
@@ -22,7 +22,7 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 - Cortinas (0.33.3): `window.frettaSwipe(el, {close, scrim, mq})` no <head> é o gesto único de arrastar para fechar (eventos de toque, decide pela direção, distância e velocidade). Usado em `drBox` quando a janela tem `.deck` e nas cortinas de Dicas, Escalas e Dicionário.
 - Saída de áudio (0.33.3): `ctxOk` cria um barramento (`actx.destination` aponta para ele); `spkRoute` liga direto à saída ou passa pelo reforço de grave (`SPK`, `fretta_spk`). `audioSess` define `navigator.audioSession.type`. Mixer: `dMv(id)` com `S.dr.vol.mx/ch/bs` (0,8 = nível normal).
 - Pad (0.34.0): `S.dr.pd` (linha ligada), `S.dr.pi` (pad/organ/flute), `S.dr.pm` (acordes silenciados, chave = passo do acorde). `drPadTick` no tick do relógio, `dPadLen` mede até a próxima troca seguindo `DQ.s`; `drPadStop` no fim. MIDI no canal `MIDI.pch` (padrão 2 = canal 3). No .mid desde a 0.37.0.
-- Avançado e melodia (0.35.0): `S.dr.adv` liga as faixas extras (`dPdOn`, `dMlOn`). Melodia em `S.dr.ml` ({passo: {m, l}}; l=0 vai até a próxima nota ou o fim do compasso), `mlTick`, editor `drRollBox(b)`, operações em `ML_OPS`. Pad com toque `S.dr.pq` (h, p, a). MIDI da melodia em `MIDI.mch`. Progressões: `S.p.pad` e `progPad`.
+- Avançado e melodia (0.35.0): `S.dr.adv` liga as faixas extras (`dPdOn`, `dMlOn`). Melodia em `S.dr.ml` ({passo: {m, l, o}}; l=0 vai até a próxima nota ou o fim do compasso; o=1, nota esticada por cima das outras, desde a 0.40.1), `mlTick`, editor `drRollBox(b)`, operações em `ML_OPS`. Pad com toque `S.dr.pq` (h, p, a). MIDI da melodia em `MIDI.mch`. Progressões: `S.p.pad` e `progPad`.
 - Movimento (0.35.3): CSS `#m-motion` (`--mo1/2/3`, `--moe`) e script `#fretta-motion` (`moPulse`, `moLane`). Só opacidade e posição; nada que ande com o som.
 - Arpejo por casa (0.35.4): `S.dr.ar` (acordes) e `S.dr.ab` (baixo), chave = passo, valor a/d/u. `drArpHits` devolve [nota, atraso, duração] e serve ao som, ao MIDI ao vivo e ao .mid. No MCP (0.37.0): `arpeggio` em setBatChord/setBatBass.
 - Editor de melodia (0.36.0): `drRollBox(b)`, estado em `dRoll` (`len`, `lo`, `on`, `solo`, `vis`, `end`). Notas são elementos `.rl-no` sobre a grade; arrasto por pointer events. Ouvir usa `Dru` com um `S.dr.rp` temporário, devolvido no fim. Faixas: `drTrkBox`. `S.dr.adv` ficou só para migrar quem usou o modo avançado (0.35.x).

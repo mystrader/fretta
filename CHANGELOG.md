@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.40.1 (25/12/2026)
+- Melodia: a nota estica por cima das outras e continua soando junto. Só outra nota da mesma altura a corta.
+- Melodia: dá para puxar também pela borda esquerda.
+- Melodia: no Guiado, o texto avisa que sustenidos e bemóis de fora da escala ficam no Livre.
+
 ## 0.40.0 (25/12/2026)
 - Baixo guiado: editor próprio, por função no acorde (tônica, 3ª, 5ª, 7ª, oitava e pausa). Se o acorde muda, o baixo acompanha.
 - Gerar baixo em cinco jeitos: caminhando, reto, bossa, funk e junto com o bumbo. Toda troca de acorde começa na tônica.
