@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.46.0 (25/12/2026)
+- **Loop** por tempo, com uma faixa em cima dos compassos: arrastar marca o trecho, as pontas esticam, o meio move e um toque liga ou desliga. Fica no mapa da Bateria, na Melodia, no Baixo e nas Cadências.
+- Botão **Loop** nas quatro telas. Desligado, o trecho fica marcado em cinza. Ligar, desligar ou esticar não para a música.
+- Editor de melodia no celular com uma linha de botões a menos.
+- MCP: `setLoop` aceita `fromBeat` e `toBeat`.
+
 ## 0.45.0 (25/12/2026)
 - **Gravar pelo teclado MIDI** (MPK mini e outros) na Melodia e no Baixo: contagem de um compasso, metrônomo e gravação em repetição. Cada nota entra na casa mais próxima, com a duração e a força tocadas. A tomada inteira sai com um Desfazer.
 - No baixo, a nota tocada vira o grau do acorde. Com o editor aberto, o teclado soa mesmo sem gravar.

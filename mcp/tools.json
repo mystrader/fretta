@@ -832,7 +832,7 @@
   },
   {
     "name": "setLoop",
-    "description": "Repetir só um trecho de compassos, com opção de subir o andamento a cada volta.",
+    "description": "Loop: repetir só um trecho, em compassos (from, to) e, se quiser, em tempos (fromBeat no primeiro compasso, toBeat no último), com opção de subir o andamento a cada volta.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -844,6 +844,14 @@
           "minimum": 1
         },
         "to": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fromBeat": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "toBeat": {
           "type": "integer",
           "minimum": 1
         },
@@ -865,7 +873,7 @@
       "required": []
     },
     "returns": "{ok, loop}",
-    "signature": "setLoop(on, from, to, speedUp, step, upTo)"
+    "signature": "setLoop(on, from, to, fromBeat, toBeat, speedUp, step, upTo)"
   },
   {
     "name": "setMeter",
