@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.50.1 (25/12/2026)
+- Cadências no celular: **Minhas progressões** abre como gaveta, inteira na tela. Antes aparecia cortada dentro da barra de ferramentas.
+- Cadências no celular: o ícone de ver a cadência inteira volta ao tamanho dos outros.
+
 ## 0.50.0 (25/12/2026)
 - Melodia e Baixo: o teclado em pé toca o timbre da faixa (no mouse, deslizando entre as teclas) e as teclas acendem em tom quente durante a reprodução, a gravação MIDI e a criação de notas.
 - Acordes: o cartão do acorde que está soando acende, e há um botão de **Ajustar som** na barra.

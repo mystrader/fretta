@@ -2428,6 +2428,13 @@ html[data-theme="dark"] .cx-i i { background: color-mix(in oklab, oklch(0.66 0.1
 .libw { position: relative; display: inline-block; }
 .libpop { position: absolute; z-index: 70; right: 0; top: calc(100% + 8px); width: min(400px, calc(100vw - 32px)); background: var(--surf); border-radius: 18px; padding: 14px; box-shadow: 0 14px 40px rgba(var(--shd), .2); }
 .libpop[hidden] { display: none; }
+#cad-all svg { width: 19px; height: 19px; flex: none; }
+.lib-scr { position: fixed; inset: 0; z-index: 88; background: rgba(12, 18, 32, .38); }
+/* celular: a barra de ferramentas rola e cortaria a janela, então ela abre como gaveta, fora da barra */
+.libpop.deck { position: fixed; z-index: 89; left: 0; right: 0 !important; top: auto; bottom: 0; width: auto; max-height: 82vh; overflow: auto; border-radius: 24px 24px 0 0; padding: 14px 16px calc(20px + env(safe-area-inset-bottom)); }
+.libpop.deck .lib-save input { height: 46px; font-size: 16px; background: rgba(var(--ov), .06); }
+.libpop.deck .b:not(.mx) { min-height: 44px; }
+.libpop.deck .lib-list { max-height: 40vh; }
 .lib-save { display: flex; gap: 8px; }
 .lib-save input { flex: 1; min-width: 0; font: inherit; font-size: 14px; padding: 9px 12px; border: 0; border-radius: 12px; background: var(--ctl); color: var(--ink); }
 .lib-save input:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
@@ -4091,7 +4098,7 @@ html body .trk-r button.b.tgl.sw { background: transparent; box-shadow: none; mi
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.50.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.50.1 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -11015,14 +11022,21 @@ if (typeof module !== 'undefined') {
       pop.style.right = '0px'; var r = pop.getBoundingClientRect(), over = 12 - r.left;
       if (over > 0) pop.style.right = -over + 'px';
     }
+    var casa = pop.parentNode, mqL = matchMedia('(max-width: 720px)'), scr = document.createElement('div');
+    scr.className = 'lib-scr'; scr.addEventListener('click', function () { open(false); });
     function open(v) {
+      var dk = v && mqL.matches;
+      pop.classList.toggle('deck', dk);
+      if (dk) { document.body.appendChild(scr); document.body.appendChild(pop); } else { scr.remove(); if (pop.parentNode !== casa) casa.appendChild(pop); }
       pop.hidden = !v; btn.setAttribute('aria-expanded', String(v));
-      if (v) { say(''); render(); place(); nm.focus(); }
+      if (v) { say(''); render(); if (dk) pop.style.right = ''; else { place(); nm.focus(); } }
     }
+    if (window.frettaSwipe) frettaSwipe(pop, { scrim: scr, mq: '(max-width: 720px)', close: function () { open(false); } });
+    mqL.addEventListener('change', function () { if (!pop.hidden) open(false); });
     btn.addEventListener('click', function () { open(pop.hidden); });
-    document.addEventListener('pointerdown', function (e) { if (!pop.hidden && e.target.closest && !e.target.closest('.libw')) open(false); }, true);
+    document.addEventListener('pointerdown', function (e) { if (!pop.hidden && !pop.classList.contains('deck') && e.target.closest && !e.target.closest('.libw')) open(false); }, true);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { open(false); btn.focus(); } });
-    window.addEventListener('resize', function () { if (!pop.hidden) place(); });
+    window.addEventListener('resize', function () { if (!pop.hidden && !pop.classList.contains('deck')) place(); });
     function saveNow() {
       var name = nm.value.trim(); if (!name) { say('Escreva um nome para a progressão.', true); nm.focus(); return; }
       var a = load(), hit = null; a.forEach(function (x) { if (x.name.toLowerCase() === name.toLowerCase()) hit = x; });
