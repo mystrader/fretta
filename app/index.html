@@ -4138,7 +4138,7 @@ html body .trk-r button.b.tgl.sw { background: transparent; box-shadow: none; mi
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.54.1 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.54.2 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -13273,16 +13273,16 @@ if (typeof module !== 'undefined') {
   /* volume do mixer: 80 é o nível de sempre; 100 sobe um pouco */
   function dMv(id) { return drVol(id) / 0.8; }
   function drChordPlay(v, t, dur, vel, ck, up) {
-    vel = (vel || 0.55) * dMv('ch') * dMv('mx');
+    vel = (vel || 0.55) * dMv('ch') * dMv('mx'); if (vel === 0) return;
     var old = Au.inst, ns, ins = [[S.dr.ci, 1]];
     if (S.dr.c2 && S.dr.c2 !== S.dr.ci) ins.push([S.dr.c2, 0.7]);
     ins.forEach(function (x) {
-      var cd = x[0] === 'guitar' || x[0] === 'nylon', gap = cd ? 0.016 : 0.006, g = (vel || 0.55) * x[1];
+      var cd = x[0] === 'guitar' || x[0] === 'nylon', gap = cd ? 0.016 : 0.006, g = vel * x[1];
       ns = drVoiced(v, x[0], ck); if (cd && up) ns = ns.slice(-4).reverse();
       Au.inst = x[0]; Au.trk = 'ch';
       try { if (cadSiteOn()) ns.forEach(function (n, i) { pluckSite(n.m, t + i * gap, g, dur, n.s); }); } catch (e) { /* ok */ } finally { Au.inst = old; Au.trk = ''; }
     });
-    if (cadMidiOn()) drVoiced(v, S.dr.ci, ck).forEach(function (n, i) { midiNote(n.m, t + i * (S.dr.ci === 'guitar' || S.dr.ci === 'nylon' ? 0.016 : 0.006), vel || 0.55, Math.min(dur, 8), MIDI.ch); });
+    if (cadMidiOn()) drVoiced(v, S.dr.ci, ck).forEach(function (n, i) { midiNote(n.m, t + i * (S.dr.ci === 'guitar' || S.dr.ci === 'nylon' ? 0.016 : 0.006), vel, Math.min(dur, 8), MIDI.ch); });
   }
   /* toque de cada casa em D.cx (acordes) e D.bx (baixo): '-' pausa, 'c' corte seco ou uma figura do tempo inteiro.
      figura do acorde: x toca, c corte, l liga, . pausa ('x.c'); do baixo, uma nota por parte ('R,5c,l') */
@@ -13417,7 +13417,7 @@ if (typeof module !== 'undefined') {
     return out;
   }
   function drBassHit(ns, t, dur, vel) {
-    vel = vel * dMv('bs') * dMv('mx');
+    vel = vel * dMv('bs') * dMv('mx'); if (vel === 0) return;
     var old = Au.inst;
     try {
       if (cadSiteOn()) { Au.inst = S.dr.bi; ns.forEach(function (m, i) { pluckSite(m, t + i * 0.004, vel, dur); }); }
@@ -13889,8 +13889,9 @@ if (typeof module !== 'undefined') {
     if (dOpen) drChoke(t);
   }
   function drHit(L, ch, t, gain) {
-    gain = (gain || 1) * dMv('mx') * dMv('dm');
+    gain = (gain === undefined ? 1 : gain) * dMv('mx') * dMv('dm');
     if (L.id === 'ab') { if (cadSiteOn()) drChokeAll(t, ch); return; }
+    if (gain === 0) return; /* volume em zero: não toca nem manda MIDI */
     if (L.id === 'fl') { drPlay(L, 'o', Math.max(actx.currentTime, t - 0.034), gain * 0.9); drPlay(L, ch, t, gain); return; }
     if (L.id === 'ru') {
       var sd = dStp(), n = Math.max(3, Math.round(sd / 0.042)), i, f, a, cx;
@@ -13919,11 +13920,11 @@ if (typeof module !== 'undefined') {
   function drPlay(L, ch, t, gain) {
     if (cadMidiOn()) {
       var mn = MIDI.map[DRMIDI[L.id]], mv = ch === 'X' ? 1 : ch === 'x' ? 0.74 : ch === 'o' ? 0.42 : 0.95;
-      if (mn >= 0 && mn < 128) { midiRaw(t, [0x90 | MIDI.dch, mn, Math.max(1, Math.min(127, Math.round(mv * (gain || 1) * 118)))]); midiRaw(t + 0.1, [0x80 | MIDI.dch, mn, 0]); }
+      if (mn >= 0 && mn < 128) { midiRaw(t, [0x90 | MIDI.dch, mn, Math.max(1, Math.min(127, Math.round(mv * (gain === undefined ? 1 : gain) * 118)))]); midiRaw(t + 0.1, [0x80 | MIDI.dch, mn, 0]); }
     }
     if (!cadSiteOn()) return;
     var soft = ch === 'o', key = drKey(L, soft), buf = DRB[key], vol = drVol(L.id), v = ch === 'X' ? 1 : ch === 'x' ? 0.74 : 0.95;
-    gain = gain || 1;
+    if (gain === undefined) gain = 1;
     if (L.id === 'h' || L.id === 'hm' || L.id === 'p') drChoke(t);
     if (buf) {
       var src = actx.createBufferSource(), g = actx.createGain();
@@ -14033,6 +14034,7 @@ if (typeof module !== 'undefined') {
   function drPadNotes(ms, t, dur, gap) { drPadPlay(null, t, dur, undefined, false, ms.map(function (m) { return { m: m }; }), gap); }
   function drPadPlay(v, t, dur, ck, prev, ns0, gap0) {
     var D = S.dr, vel = 0.42 * dMv('pd') * dMv('mx'), ns = ns0 || drVoiced(v, D.pi, ck), old = Au.inst, gp = gap0 === undefined ? 0.012 : gap0;
+    if (vel === 0) return;
     if (cadSiteOn()) {
       var g = null;
       try { g = actx.createGain(); g.gain.value = 1; g.connect(auMus()); dPadG.push(g); if (dPadG.length > 24) dPadG.shift(); } catch (e) { g = null; }
@@ -14188,6 +14190,7 @@ if (typeof module !== 'undefined') {
   }
   function mlPlay(m, t, dur, noMidi, v) {
     var vel = 0.62 * dVm(v) * dMv('ml') * dMv('mx'), old = Au.inst;
+    if (vel === 0) return;
     if (cadSiteOn()) { Au.inst = S.dr.mi; Au.trk = 'ml'; Au.vivo = true; try { pluckSite(m, t, vel, dur); } catch (e) { /* ok */ } finally { Au.inst = old; Au.trk = ''; Au.vivo = false; } }
     if (cadMidiOn() && !noMidi) midiNote(m, t, vel, dur, MIDI.mch);
   }

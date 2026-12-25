@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.54.2 (25/12/2026)
+
+- Correção: com o volume em 0 (Bateria, Geral ou Acordes) o som saía no máximo. Zero agora é silêncio, em todos os canais.
+
 ## 0.54.1 (25/12/2026)
 - **Espaço** toca e para dentro das janelas (Melodia, Baixo, Acordes, som). Antes ele fechava a janela, porque o foco ficava no botão Fechar.
 
