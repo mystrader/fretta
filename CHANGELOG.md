@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.39.0 (25/12/2026)
+- Mixer: canal Bateria, ao lado de Melodia. Sobe e desce todas as peças juntas sem mexer no equilíbrio entre elas, com mudo, solo e ouvir.
+- MCP: `setMix` aceita `bateria` como canal.
+
 ## 0.38.1 (25/12/2026)
 - Limpar o padrão: "Tudo" passa a apagar também a melodia, e há a opção de limpar só ela.
 - O aviso de Limpar dizia que não dava para desfazer. Dá: use Desfazer na barra da Bateria.

@@ -5,8 +5,8 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 ## Estado atual
 
 - App em um único arquivo: `app/index.html` (~1,2 MB, com CSS, JavaScript e a biblioteca SMPLR minificada na linha 3273).
-- Service worker: `app/sw.js`, com `VERSION` e a lista `SHELL` de arquivos em cache. Versão atual: `fretta-v208`.
-- Versão exibida: 0.38.1 (rodapé e `CHANGELOG.md`). Subir a versão a cada rodada de mudanças.
+- Service worker: `app/sw.js`, com `VERSION` e a lista `SHELL` de arquivos em cache. Versão atual: `fretta-v209`.
+- Versão exibida: 0.39.0 (rodapé e `CHANGELOG.md`). Subir a versão a cada rodada de mudanças.
 - Análise de escalas (0.25.0): `cmAna` em `app/index.html` é o motor único, usado pelo mapa (`cadMap`) e pelo `suggestScale`. Papéis em `cmRole`, tom do momento em `cmKeys`.
 - Digitações de acorde (0.25.0): tabela `VOICINGS`; pestanas em `barresOf`.
 - Grafia das notas (0.26.0): `chRoot` (acorde solto), `scRoot` (escala), `degRoot` (acorde no tom). Não usar `ROOT_BY_PC[...].sym` direto em texto de tela.
@@ -27,6 +27,7 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 - Arpejo por casa (0.35.4): `S.dr.ar` (acordes) e `S.dr.ab` (baixo), chave = passo, valor a/d/u. `drArpHits` devolve [nota, atraso, duração] e serve ao som, ao MIDI ao vivo e ao .mid. No MCP (0.37.0): `arpeggio` em setBatChord/setBatBass.
 - Editor de melodia (0.36.0): `drRollBox(b)`, estado em `dRoll` (`len`, `lo`, `on`, `solo`, `vis`, `end`). Notas são elementos `.rl-no` sobre a grade; arrasto por pointer events. Ouvir usa `Dru` com um `S.dr.rp` temporário, devolvido no fim. Faixas: `drTrkBox`. `S.dr.adv` ficou só para migrar quem usou o modo avançado (0.35.x).
 - Melodia guiada (0.38.0): `dRoll.gd` (guiado ou livre), linhas em `rows` (`setRows`), escala da música em `mlScale` (tom de `sgKey`), notas que servem por passo em `mlFit`, sorteio em `mlPick`, gerador `mlGen(jeito, compasso, casas, oitava)` com os jeitos em `ML_JEITO`. Modo e jeito ficam em `fretta_roll` no aparelho. A seguir: baixo guiado e vários compassos na mesma tela.
+- Canal Bateria (0.39.0): id `dm` em `S.dr.vol`, `mute` e `solo`. O ganho entra em `drHit`; mudo e solo valem para as peças em `drAudible` (`DR_ISPC`).
 - Janelas da Bateria (0.36.1): `drBoxDrag(bx, bg)` arrasta pelo cabeçalho só com mouse e a partir de 721 px; usa a propriedade `translate` (`--dx`, `--dy`), sem mexer no `transform` da janela.
 - Próximo na Bateria: viradas, partes A/B, repetição de trecho e compassos novos (rascunho de tela antes).
 - Guitarra (0.27.0): `gSampler`, `gAmpNode` e `gtrUI` em `app/index.html`; arquivos em `app/sounds/guitar/`. Arquivo de som novo pede nome novo, porque o cache de áudio não muda com a versão.

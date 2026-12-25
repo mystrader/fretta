@@ -806,7 +806,7 @@
   },
   {
     "name": "setMix",
-    "description": "Mixer: volume (0 a 100, 80 é o normal), mudo e solo de um canal: geral, acordes, baixo, pad, melodia ou uma peça da bateria.",
+    "description": "Mixer: volume (0 a 100, 80 é o normal), mudo e solo de um canal: geral, acordes, baixo, pad, melodia, bateria (todas as peças juntas) ou uma peça da bateria.",
     "inputSchema": {
       "type": "object",
       "properties": {
