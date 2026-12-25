@@ -2,6 +2,9 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.55.1 (25/12/2026)
+- O botão de Mapear ganha uma bolinha laranja quando há algum knob MIDI atribuído.
+
 ## 0.55.0 (25/12/2026)
 - **Meus timbres**: na janela de som, "+ Salvar timbre" guarda o ajuste atual com um nome. Timbre do Synth aparece em todas as faixas; dos outros, só no mesmo instrumento. Excluir pede confirmação.
 - **Aba Efeitos**: Chorus, Phaser, Tremolo e Slice. Tremolo e Slice seguem o andamento, com escolha da figura. Os knobs MIDI também mexem neles.

@@ -3481,6 +3481,7 @@ html[data-theme="dark"] .snd-m .snd-mc .x.ok { color: #ff8a80; } html[data-theme
 .dr-box:focus { outline: none; }
 /* modo Mapear: tudo acinzenta e só o que pode ir para um knob fica aceso */
 #btn-map[hidden] { display: none; }
+#btn-map { position: relative; } #btn-map.tem::before { content: ''; position: absolute; top: 3px; right: 3px; width: 9px; height: 9px; border-radius: 50%; background: #f28c28; box-shadow: 0 0 0 2px var(--bg, #fff); pointer-events: none; }
 #btn-map[aria-pressed="true"] { background: #143065; color: #fff; }
 .mm-layer { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; background: rgba(58, 62, 74, .42); }
 .mm-box { position: absolute; pointer-events: auto; box-sizing: border-box; padding: 0; border: 2px solid #3f6fd8; border-radius: 9px; background: rgba(94, 142, 240, .30); cursor: pointer; }
@@ -4143,7 +4144,7 @@ html body .trk-r button.b.tgl.sw { background: transparent; box-shadow: none; mi
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.55.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.55.1 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -14821,7 +14822,9 @@ if (typeof module !== 'undefined') {
   var MM_OK = /^(snd|pc|vol|el):[\w:\-]+$/;
   var MM_P = { c: 'Brilho', q: 'Ressonância', a: 'Ataque', r: 'Soltura', u: 'Largura', m2: 'Segunda onda', gl: 'Glide', dr: 'Drive', ld: 'Quantidade do LFO', lr: 'Velocidade do LFO', dl: 'Delay', df: 'Repetições', dt: 'Tempo do delay', vo: 'Volume', af: 'Afinação', du: 'Duração', br: 'Brilho', la: 'Pan', db: 'Intervalo do delay', ch: 'Chorus', ph: 'Phaser', tr: 'Tremolo', sl: 'Slice' };
   try { var mmv = JSON.parse(localStorage.getItem('fretta_midimap') || 'null'); if (mmv) Object.keys(mmv).forEach(function (c) { var x = mmv[c]; if (+c >= 0 && +c < 128 && x && MM_OK.test(x.k)) MM.m[+c] = { k: String(x.k), n: String(x.n || x.k) }; }); } catch (e) { /* ok */ }
-  function mmSave() { try { localStorage.setItem('fretta_midimap', JSON.stringify(MM.m)); } catch (e) { /* ok */ } }
+  function mmSave() { try { localStorage.setItem('fretta_midimap', JSON.stringify(MM.m)); } catch (e) { /* ok */ } mmPonto(); }
+  /* bolinha laranja no botão quando há algum knob atribuído */
+  function mmPonto() { var b = $('btn-map'), n = Object.keys(MM.m).length; if (!b) return; b.classList.toggle('tem', !!n); b.setAttribute('aria-label', 'Mapear knobs MIDI' + (n ? ' (' + n + (n > 1 ? ' atribuídos)' : ' atribuído)') : '')); }
   function mmCC(k) { for (var c in MM.m) if (MM.m[c].k === k) return +c; return -1; }
   function mmKey(i) { var k = i.dataset.map || (i.id ? 'el:' + i.id : ''); return MM_OK.test(k) ? k : ''; }
   function mmEl(k) { return k.slice(0, 3) === 'el:' ? $(k.slice(3)) : document.querySelector('input[data-map="' + k + '"]'); }
@@ -14909,7 +14912,7 @@ if (typeof module !== 'undefined') {
   (function () {
     if (!navigator.requestMIDIAccess) return;
     var b = $('btn-map'), fino = matchMedia('(pointer: fine)').matches;
-    if (b) { b.addEventListener('click', mmLiga); b.hidden = !fino; }
+    if (b) { b.addEventListener('click', mmLiga); b.hidden = !fino; mmPonto(); }
     window.addEventListener('keydown', function (e) {
       if (MM.on && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); mmSai(); }
       else if (e.ctrlKey && !e.metaKey && !e.altKey && (e.key || '').toLowerCase() === 'm') { e.preventDefault(); mmLiga(); }
