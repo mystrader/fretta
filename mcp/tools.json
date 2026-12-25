@@ -328,7 +328,8 @@
             "redondo",
             "firme",
             "rasgado",
-            "acústico"
+            "acústico",
+            "synth"
           ],
           "description": "redondo (grave e macio), firme (mais corpo), rasgado (brilhante) ou acústico (contrabaixo)"
         },
@@ -643,6 +644,78 @@
     },
     "returns": "{ok, feel, bars, rows}",
     "signature": "createDrums(feel, only, adjust)"
+  },
+  {
+    "name": "shapeSound",
+    "description": "Ajusta o som de uma faixa da Bateria. No timbre Synth, todos os campos; nas gravações, só brightness, attack e release (piano e violão sem attack). preset troca a faixa para o Synth. reset volta ao original.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "track": {
+          "type": "string",
+          "enum": [
+            "melodia",
+            "baixo",
+            "pad",
+            "acordes"
+          ]
+        },
+        "preset": {
+          "type": "string",
+          "enum": [
+            "lead",
+            "baixo",
+            "pad",
+            "pluck",
+            "orgao"
+          ]
+        },
+        "wave": {
+          "type": "string",
+          "enum": [
+            "senoidal",
+            "triangular",
+            "serra",
+            "quadrada"
+          ]
+        },
+        "brightness": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "resonance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "attack": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000,
+          "description": "ms"
+        },
+        "release": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4000,
+          "description": "ms"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "reset": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "track"
+      ]
+    },
+    "returns": "{ok, track, timbre, sound}",
+    "signature": "shapeSound(track, preset, wave, brightness, resonance, attack, release, width, reset)"
   },
   {
     "name": "createChords",
@@ -990,7 +1063,8 @@
           "type": "string",
           "enum": [
             "Cordas",
-            "Sintetizador",
+            "Synth",
+            "Synth suave",
             "Coral",
             "Sino",
             "Órgão",
@@ -1233,14 +1307,14 @@
       "properties": {
         "chords": {
           "type": "string",
-          "description": "Guitarra, Piano, Órgão, Cordas, Flauta, Piano elétrico, Violão de nylon, Sintetizador, Coral, Sino"
+          "description": "Guitarra, Piano, Órgão, Cordas, Flauta, Piano elétrico, Violão de nylon, Synth, Synth suave, Coral, Sino"
         },
         "chords2": {
           "type": "string"
         },
         "bass": {
           "type": "string",
-          "description": "Redondo, Firme, Rasgado, Acústico"
+          "description": "Redondo, Firme, Rasgado, Acústico, Synth"
         }
       },
       "required": []

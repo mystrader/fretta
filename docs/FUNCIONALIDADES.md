@@ -1,6 +1,6 @@
 # Fretta: funcionalidades e diferenciais
 
-Versão de referência: **0.48.0** (25/12/2026). Documento de apoio para apresentação e venda do produto.
+Versão de referência: **0.49.0** (25/12/2026). Documento de apoio para apresentação e venda do produto.
 
 > **Fretta** é um estúdio de guitarra no navegador. Funciona no computador e no celular, instala como app (PWA) e não exige cadastro para usar. Une teoria, braço interativo, treino de ouvido, bateria completa e acompanhamento que toca sozinho, tudo no mesmo sistema.
 
@@ -94,7 +94,8 @@ A parte mais completa do produto.
 - **1, 2 ou 4 compassos na mesma tela**, na melodia e no baixo, com notas que atravessam de um compasso para o outro.
 - **Ouvir** repete o trecho da tela com uma linha correndo pela grade no andamento e aceita edição ao vivo. **Só a melodia** cala o resto.
 - **Ideias** (tônicas e arpejos) e **Variar** (oitava, dobrar, meio tempo, trocar algumas notas) para não começar do zero.
-- **Pad** de cordas, sintetizador, coral, sino, órgão ou flauta, com toque segurar, pulso ou arpejo. O botão direito num trecho silencia ou troca o acorde do pad só ali.
+- **Synth** gerado na hora, com cinco sons prontos, e a janela **Ajustar som**: onda, brilho, ressonância, ataque, soltura e largura. Os sons gravados têm brilho, ataque e soltura; piano e violão, só brilho e soltura.
+- **Pad** de cordas, synth, synth suave, coral, sino, órgão ou flauta, com toque segurar, pulso ou arpejo. O botão direito num trecho silencia ou troca o acorde do pad só ali.
 
 **Compassos**
 - 4/4, 3/4, 2/4, 6/8, 5/4, **7/8** (2+2+3, 2+3+2, 3+2+2), **9/8** e **12/8**, com batidas prontas.
@@ -150,7 +151,7 @@ A parte mais completa do produto.
 
 ## 9. Integração com IA (MCP)
 
-- Servidor MCP local com **37 ferramentas**, que se conecta ao Claude Desktop e ao Claude Code.
+- Servidor MCP local com **38 ferramentas**, que se conecta ao Claude Desktop e ao Claude Code.
 - A IA lê e altera o app: montar batida e linhas, trocar estilo e andamento, definir acordes e baixo, tocar e parar, sugerir escala e próximo acorde.
 - Também controla a estrutura: partes, ordem, viradas, repetição de trecho, compasso, mixer, pad, melodia, instrumentos e saída de som.
 - Permite usar frases como "faça um rock cadenciado a 90 bpm com acordes em Lá menor" e o app executa.
