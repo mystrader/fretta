@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.51.0 (25/12/2026)
+- **Synth, Avançado**: segunda onda (uma oitava abaixo, igual ou acima), oitava do som, Glide na melodia e no baixo, e Drive.
+- **Synth, LFO**: balança a altura (vibrato), o brilho ou o volume (tremolo), com quatro formas. A velocidade pode ser livre ou seguir o andamento, de 1/1 a 1/16.
+- A janela Ajustar som ganhou as abas Básico, Avançado e LFO. Um ponto verde mostra o que está ligado. Sons já salvos continuam iguais.
+- MCP: `shapeSound` aceita os ajustes novos (`octave`, `wave2`, `glide`, `drive`, `lfoTarget` e outros). Reinicie o cliente MCP para ver.
+
 ## 0.50.1 (25/12/2026)
 - Cadências no celular: **Minhas progressões** abre como gaveta, inteira na tela. Antes aparecia cortada dentro da barra de ferramentas.
 - Cadências no celular: o ícone de ver a cadência inteira volta ao tamanho dos outros.

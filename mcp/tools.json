@@ -706,6 +706,90 @@
           "minimum": 0,
           "maximum": 100
         },
+        "octave": {
+          "type": "integer",
+          "minimum": -2,
+          "maximum": 2
+        },
+        "wave2": {
+          "type": "string",
+          "enum": [
+            "senoidal",
+            "triangular",
+            "serra",
+            "quadrada"
+          ],
+          "description": "segunda onda, somada à primeira"
+        },
+        "wave2Level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "0 desliga"
+        },
+        "wave2Interval": {
+          "type": "integer",
+          "enum": [
+            -12,
+            0,
+            12
+          ],
+          "description": "semitons em relação à primeira"
+        },
+        "glide": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "ms; só melodia e baixo"
+        },
+        "drive": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "lfoTarget": {
+          "type": "string",
+          "enum": [
+            "nada",
+            "altura",
+            "brilho",
+            "volume"
+          ],
+          "description": "altura = vibrato, volume = tremolo"
+        },
+        "lfoWave": {
+          "type": "string",
+          "enum": [
+            "senoidal",
+            "triangular",
+            "serra",
+            "quadrada"
+          ]
+        },
+        "lfoRate": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 12,
+          "description": "Hz, quando não segue o andamento"
+        },
+        "lfoSync": {
+          "type": "string",
+          "enum": [
+            "livre",
+            "1/1",
+            "1/2",
+            "1/4",
+            "1/8",
+            "1/8T",
+            "1/16"
+          ],
+          "description": "segue o andamento da música"
+        },
+        "lfoDepth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
         "reset": {
           "type": "boolean"
         }
@@ -715,7 +799,7 @@
       ]
     },
     "returns": "{ok, track, timbre, sound}",
-    "signature": "shapeSound(track, preset, wave, brightness, resonance, attack, release, width, reset)"
+    "signature": "shapeSound(track, preset, wave, brightness, resonance, attack, release, width, octave, wave2, wave2Level, wave2Interval, glide, drive, lfoTarget, lfoWave, lfoRate, lfoSync, lfoDepth, reset)"
   },
   {
     "name": "createChords",
