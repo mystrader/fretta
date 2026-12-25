@@ -1831,6 +1831,7 @@ html[data-theme="dark"] .theme .rays { transform: rotate(60deg) scale(.4); opaci
 .tun-fl, .tun-sh { position: absolute; top: 8px; font-size: 16px; color: var(--mute); }
 .tun-fl { left: 12px; } .tun-sh { right: 12px; }
 .tun-go .b { min-width: 190px; }
+.tun-lv { width: min(560px, 100%); height: 4px; border-radius: 2px; background: rgba(var(--ov), .08); overflow: hidden; margin-top: -6px; } .tun-lv i { display: block; height: 100%; background: oklch(0.62 .14 150); transform-origin: 0 50%; transform: scaleX(0); transition: transform .08s linear; }
 .tun-str { display: flex; flex-wrap: wrap; gap: 8px; }
 .tun-str .b { min-width: 62px; flex-direction: column; line-height: 1.15; }
 .tun-str .b small { font-size: 11px; color: var(--mute); font-weight: 400; }
@@ -3969,6 +3970,7 @@ html body .trk-r button.b.tgl.sw { background: transparent; box-shadow: none; mi
         <div class="tun-needle" id="tn-needle"></div>
         <span class="tun-fl">♭</span><span class="tun-sh">♯</span>
       </div>
+      <div class="tun-lv" title="Sinal do microfone" aria-hidden="true"><i id="tn-lv"></i></div>
       <div class="tun-go"><button type="button" class="b prim" id="tn-go">Ligar microfone</button></div>
     </div>
     <div class="row"><span class="lbl">Afinação</span><div class="seg ink" role="group" aria-label="Afinação" id="g-tun"></div></div>
@@ -4195,7 +4197,7 @@ html body .trk-r button.b.tgl.sw { background: transparent; box-shadow: none; mi
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.59.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.59.1 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -5451,30 +5453,37 @@ if (typeof module !== 'undefined') {
     function cur() { for (var i = 0; i < TUNS.length; i++) if (TUNS[i].id === T.tun) return TUNS[i]; return TUNS[0]; }
     function nname(m) { return NM[((m % 12) + 12) % 12]; }
     function nfull(m) { return nname(m) + (Math.floor(m / 12) - 1); }
-    /* YIN: devolve a frequência em Hz, ou -1 sem sinal claro */
-    function yin(buf, sr) {
-      var tauMax = Math.min(Math.floor(sr / 60), (buf.length >> 1) - 1), tauMin = Math.max(2, Math.floor(sr / 1400));
-      var N = buf.length - tauMax - 1, d = new Float32Array(tauMax + 1), t, i, x, sum, run = 0, e = 0, best = -1;
+    /* YIN: devolve { hz, rms }, com hz = -1 sem sinal claro.
+       Antes: tira o DC, corta graves abaixo das cordas (ronco da rede) e agudos acima de 1,5 kHz.
+       Sem um vale abaixo de 0,15 usa o mais fundo, se for razoável; e confere a oitava, porque a metade do período engana quando o segundo harmônico é forte */
+    function vfun(a, i) { var p = a[i - 1], q = a[i], r = a[i + 1], den = p - 2 * q + r; return den > 0 ? Math.max(0, q - (p - r) * (p - r) / (8 * den)) : q; }
+    function yin(raw, sr, gate) {
+      var n = raw.length, buf = T.wk && T.wk.length === n ? T.wk : (T.wk = new Float32Array(n)), m = 0, i, t, x, sum, run = 0, e = 0, best = -1, lp = 0, hp = 0, px = 0;
+      var kl = 1 - Math.exp(-2 * Math.PI * 1500 / sr), kh = Math.exp(-2 * Math.PI * 55 / sr);
+      for (i = 0; i < n; i++) m += raw[i]; m /= n;
+      for (i = 0; i < n; i++) { lp += kl * (raw[i] - m - lp); hp = kh * (hp + lp - px); px = lp; buf[i] = hp; }
+      var tauMax = Math.min(Math.floor(sr / 68), (n >> 1) - 1), tauMin = Math.max(2, Math.floor(sr / 1400)), N = n - tauMax - 1, d = new Float32Array(tauMax + 2), dr = new Float32Array(tauMax + 2);
       for (i = 0; i < N; i++) e += buf[i] * buf[i];
-      if (Math.sqrt(e / N) < 0.008) return -1;
+      var rms = Math.sqrt(e / N); if (rms < (gate || 0.0015)) return { hz: -1, rms: rms };
       d[0] = 1;
-      for (t = 1; t <= tauMax; t++) { sum = 0; for (i = 0; i < N; i++) { x = buf[i] - buf[i + t]; sum += x * x; } run += sum; d[t] = run ? sum * t / run : 1; }
-      for (t = tauMin; t < tauMax; t++) {
-        if (d[t] < 0.12) { while (t + 1 < tauMax && d[t + 1] < d[t]) t++; best = t; break; }
-      }
-      if (best < 0) return -1;
-      var a = d[best - 1], b = d[best], c = d[best + 1 <= tauMax ? best + 1 : best], den = a - 2 * b + c;
-      var tau = den ? best + (a - c) / (2 * den) : best;
-      return sr / tau;
+      for (t = 1; t <= tauMax; t++) { sum = 0; for (i = 0; i < N; i++) { x = buf[i] - buf[i + t]; sum += x * x; } dr[t] = sum; run += sum; d[t] = run ? sum * t / run : 1; }
+      for (t = tauMin; t < tauMax; t++) if (d[t] < 0.15) { while (t + 1 < tauMax && d[t + 1] < d[t]) t++; best = t; break; }
+      if (best < 0) { var g = tauMin; for (t = tauMin + 1; t < tauMax; t++) if (d[t] < d[g]) g = t; if (d[g] < 0.35) best = g; }
+      if (best < 0) return { hz: -1, rms: rms };
+      var b2 = best * 2, j, lo; if (b2 + 2 < tauMax) { lo = b2 - 2; for (j = b2 - 1; j <= b2 + 2; j++) if (dr[j] < dr[lo]) lo = j; if (vfun(dr, lo) < vfun(dr, best) * 0.5) best = lo; }
+      var a = d[best - 1], bb = d[best], c = d[best + 1], den = a - 2 * bb + c;
+      return { hz: sr / (den ? best + (a - c) / (2 * den) : best), rms: rms, q: 1 - bb };
     }
     function mhzf(m) { return 440 * Math.pow(2, (m - 69) / 12); }
     function targetFor(hz) {
-      var f = 12 * Math.log(hz / 440) / Math.LN2 + 69, ms = cur().m, best = null, bd = 1e9, i, d;
+      var f0 = 12 * Math.log(hz / 440) / Math.LN2 + 69, ms = cur().m, best = null, bd = 1e9, f = f0, i, d;
       if (T.mode === 'str') {
-        for (i = 0; i < ms.length; i++) { d = Math.abs(f - ms[i]); if (d < bd) { bd = d; best = i; } }
-        if (bd <= 3.5) return { m: ms[best], idx: best, cents: (f - ms[best]) * 100 };
+        /* pelas cordas: se a leitura caiu uma oitava acima ou abaixo de uma corda, fica com a corda */
+        [0, -12, 12].forEach(function (o) { for (i = 0; i < ms.length; i++) { d = Math.abs(f0 + o - ms[i]) + (o ? 0.6 : 0); if (d < bd) { bd = d; best = i; f = f0 + o; } } });
+        if (bd <= 3.5 + (f !== f0 ? 0.6 : 0)) return { m: ms[best], idx: best, cents: (f - ms[best]) * 100, f: f };
+        f = f0;
       }
-      var r = Math.round(f); return { m: r, idx: -1, cents: (f - r) * 100 };
+      var r = Math.round(f); return { m: r, idx: -1, cents: (f - r) * 100, f: f };
     }
     function buildStr() {
       var host = $('g-tstr'); host.textContent = '';
@@ -5502,7 +5511,8 @@ if (typeof module !== 'undefined') {
         $('tn-needle').style.opacity = '.25'; root.dataset.ok = '0';
         return;
       }
-      var cents = Math.max(-50, Math.min(50, r.cents)), ok = Math.abs(r.cents) <= 5;
+      /* afinado entra com 4 cents e sai com 7: a cor não pisca no limite */
+      var cents = Math.max(-50, Math.min(50, r.cents)), ok = T.ok = Math.abs(r.cents) <= (T.ok ? 7 : 4);
       $('tn-n').textContent = nname(r.m); $('tn-o').textContent = String(Math.floor(r.m / 12) - 1);
       $('tn-needle').style.opacity = '1';
       $('tn-needle').style.transform = 'translateX(' + (cents * 5.4 * (Math.min($('tn-meter').clientWidth || 540, 560) / 540)) + 'px)';
@@ -5519,12 +5529,21 @@ if (typeof module !== 'undefined') {
       T.raf = requestAnimationFrame(loop);
       if (ts - T.last < 45) return; T.last = ts;
       T.an.getFloatTimeDomainData(T.buf);
-      var hz = yin(T.buf, actx.sampleRate);
-      if (hz > 0) {
-        T.quiet = 0; T.hist.push(hz); if (T.hist.length > 5) T.hist.shift();
-        var mh = median(T.hist), tg = targetFor(mh);
-        tg.hz = mh; show(tg);
-      } else if (++T.quiet > 14) { T.hist = []; show(null); $('tn-msg').textContent = 'Toque uma corda perto do microfone.'; }
+      var r = yin(T.buf, actx.sampleRate, Math.min(0.02, Math.max(0.0012, T.nf * 2))), lv = $('tn-lv');
+      /* ruído de fundo: segue o mínimo e sobe devagar, assim o corte acompanha a sala */
+      T.nf = Math.min(r.rms, (T.nf || 0.001) * 1.005);
+      if (lv) lv.style.transform = 'scaleX(' + Math.max(0, Math.min(1, (20 * Math.log10(r.rms + 1e-9) + 60) / 50)).toFixed(3) + ')';
+      if (r.hz > 0) {
+        var t0 = targetFor(r.hz), hz = 440 * Math.pow(2, (t0.f - 69) / 12), fm = t0.f;
+        T.quiet = 0;
+        /* leitura duvidosa no meio de uma nota estável é descartada; troca de nota só depois de três leituras seguidas que concordam entre si */
+        if (T.hist.length && r.q < 0.9 && Math.abs(fm - T.fm) <= 0.6) return;
+        if (T.hist.length && Math.abs(fm - T.fm) > 0.6) { if (T.cd != null && Math.abs(fm - T.cd) < 0.5) T.chg++; else { T.cd = fm; T.chg = 1; } if (T.chg < 3) return; T.hist = []; T.sm = null; }
+        T.chg = 0; T.cd = null; T.hist.push(hz); if (T.hist.length > 5) T.hist.shift();
+        var mh = median(T.hist), tg = targetFor(mh); T.fm = tg.f;
+        T.sm = T.sm == null || T.smm !== tg.m ? tg.cents : T.sm + 0.35 * (tg.cents - T.sm); T.smm = tg.m;
+        tg.cents = T.sm; tg.hz = mh; show(tg);
+      } else if (++T.quiet > 14) { T.hist = []; T.sm = null; T.ok = false; show(null); $('tn-msg').textContent = r.rms > T.nf * 1.6 && r.rms < 0.003 ? 'Sinal fraco: chegue o instrumento mais perto do microfone.' : 'Toque uma corda perto do microfone.'; }
     }
     function start() {
       var nd = navigator.mediaDevices;
@@ -5534,7 +5553,7 @@ if (typeof module !== 'undefined') {
       nd.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(function (st) {
         ctxOk(); T.stream = st; T.src = actx.createMediaStreamSource(st);
         T.an = actx.createAnalyser(); T.an.fftSize = 4096; T.buf = new Float32Array(T.an.fftSize); T.src.connect(T.an);
-        T.on = true; T.hist = []; T.quiet = 0; $('tn-go').disabled = false; $('tn-go').textContent = 'Desligar microfone';
+        T.on = true; T.hist = []; T.quiet = 0; T.nf = 0; T.sm = null; T.chg = 0; T.ok = false; $('tn-go').disabled = false; $('tn-go').textContent = 'Desligar microfone';
         $('tn-msg').textContent = 'Toque uma corda perto do microfone.'; T.raf = requestAnimationFrame(loop);
       }, function (err) {
         audioSess('playback');

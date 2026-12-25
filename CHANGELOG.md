@@ -2,6 +2,16 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.59.1 (25/12/2026)
+
+- Afinador mais preciso:
+  - Capta cordas mais longe do microfone (o corte de volume acompanha o ruído da sala).
+  - Não erra a oitava nas cordas graves e tira o ronco da rede elétrica.
+  - Não some quando o som não está perfeito.
+  - Agulha mais estável (média das últimas leituras e troca de nota só quando três leituras concordam).
+  - "Afinada" sem piscar no limite.
+- Barra de sinal do microfone abaixo do medidor, e aviso de sinal fraco.
+
 ## 0.59.0 (25/12/2026)
 
 - Mixer: cada peça da bateria tem um interruptor. Desligada, ela sai da grade e fica em silêncio, sem perder as notas; ligada, aparece mesmo vazia. Vale para todos os padrões e fica salvo.
