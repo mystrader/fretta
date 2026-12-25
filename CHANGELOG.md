@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.55.0 (25/12/2026)
+- **Meus timbres**: na janela de som, "+ Salvar timbre" guarda o ajuste atual com um nome. Timbre do Synth aparece em todas as faixas; dos outros, só no mesmo instrumento. Excluir pede confirmação.
+- **Aba Efeitos**: Chorus, Phaser, Tremolo e Slice. Tremolo e Slice seguem o andamento, com escolha da figura. Os knobs MIDI também mexem neles.
+- Não vale para a guitarra nem para as peças da bateria. No piano, violão e piano elétrico, duas faixas usando o mesmo instrumento ao mesmo tempo podem pegar o efeito uma da outra.
+
 ## 0.54.2 (25/12/2026)
 
 - Correção: com o volume em 0 (Bateria, Geral ou Acordes) o som saía no máximo. Zero agora é silêncio, em todos os canais.

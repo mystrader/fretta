@@ -853,6 +853,30 @@
           "type": "boolean",
           "description": "alterna esquerda e direita"
         },
+        "chorus": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "quantidade de chorus"
+        },
+        "phaser": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "quantidade de phaser"
+        },
+        "tremolo": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "volume balançando no andamento"
+        },
+        "slice": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "corta o som no andamento"
+        },
         "reset": {
           "type": "boolean"
         }
@@ -862,7 +886,7 @@
       ]
     },
     "returns": "{ok, track, timbre, sound}",
-    "signature": "shapeSound(track, preset, wave, brightness, resonance, attack, release, width, octave, wave2, wave2Level, wave2Interval, glide, drive, lfoTarget, lfoWave, lfoRate, lfoSync, lfoDepth, delay, delayRepeats, delaySync, delayTime, delayPingPong, reset)"
+    "signature": "shapeSound(track, preset, wave, brightness, resonance, attack, release, width, octave, wave2, wave2Level, wave2Interval, glide, drive, lfoTarget, lfoWave, lfoRate, lfoSync, lfoDepth, delay, delayRepeats, delaySync, delayTime, delayPingPong, chorus, phaser, tremolo, slice, reset)"
   },
   {
     "name": "createChords",
