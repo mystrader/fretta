@@ -2,6 +2,9 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.42.1 (25/12/2026)
+- Botões "Escrever o baixo" e "Escrever a melodia" agora se chamam **Criar baixo** e **Criar melodia**.
+
 ## 0.42.0 (25/12/2026)
 - Melodia e Baixo: faixa **Força** embaixo da grade, com uma barra por nota. Arraste para cima ou para baixo para mudar a intensidade; arrastando de lado, desenha a curva inteira. Dois cliques voltam ao normal.
 - Em Ajustar: "Acentuar os tempos" e "Igualar a força". A melodia gerada já vem com acentos.
