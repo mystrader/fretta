@@ -1087,7 +1087,7 @@
   },
   {
     "name": "setFill",
-    "description": "Virada no fim de um compasso, por cima da batida. type: Caixa, Caixa e tons, Tons descendo, Mãos e bumbo, ou nenhuma para tirar.",
+    "description": "Virada no fim de um compasso, por cima da batida. type: Caixa, Caixa e tons, Tons descendo, Mãos e bumbo, Tons subindo, Vai e volta, Linear em três, Caixa e bumbo, Sincopada, Tribal, Crescendo, Paradinha, ou nenhuma para tirar.",
     "inputSchema": {
       "type": "object",
       "properties": {

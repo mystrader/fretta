@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.58.0 (25/12/2026)
+
+- Viradas: de 4 para 12, em páginas de 4 que deslizam, com setas e pontos.
+- Novos estilos: Tribal (4/4) e Tribal 6/8.
+- Andamentos de partida mais calmos: os estilos rápidos agora começam entre 108 e 150 BPM. O BPM continua livre para subir.
+
 ## 0.57.0 (25/12/2026)
 
 - Bateria: botão Novo começa um padrão em branco (4/4, um compasso, 100 BPM). Kit, timbres e volumes ficam; Desfazer traz a música de volta.
