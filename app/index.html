@@ -3430,8 +3430,9 @@ html[data-theme="dark"] .rl-ch { color: oklch(0.86 0.08 292); }
 .cb .bn { top: 17px; } .cb .tks { top: 26px; } span.ph { top: 38px; } .cb.lp .bn { background: rgba(31, 58, 104, .12); color: #1f3a68; } html[data-theme="dark"] .cb.lp .bn { background: rgba(169, 194, 245, .2); color: #a9c2f5; }
 #cad-lp[aria-pressed="true"] { background: #1f3a68; border-color: #1f3a68; color: #fff; } html[data-theme="dark"] #cad-lp[aria-pressed="true"] { background: #a9c2f5; border-color: #a9c2f5; color: #10213f; }
 @media (max-width: 720px) { .dr-box.roll:not(.bs) .rl-len { flex: 1 1 0; } .dr-box.roll:not(.bs) .rl-len .rl-b svg { display: none; } .rl-b.rl-pt { order: 5; } .lp-n { flex: 1 1 100%; } .rl-g { --lh: 22px; } .dr-bkw > .lpf { --lg: 6px; } .lpf::after { inset: -8px 0 -4px; } #panel-cad .cb > .lpf { height: 14px; top: 5px; } #panel-cad .cb > .lpf .lpr.seg { --lg: 22px; } .cb { padding-top: 46px; } .cb .bn { top: 21px; } .cb .tks { top: 30px; } span.ph { top: 42px; } }
+@media (min-width: 1181px) { .dr-bar { column-gap: 16px; } .dr-bar .rng { flex: 1 1 70px; min-width: 60px; } .dr-bar .mg-b { max-width: 190px; } }
 #d-gen { flex: none; } #d-gen .rl-b, #d-gen .rl-m > summary { height: 44px; } #d-gen .rl-mp { right: auto; left: 0; z-index: 40; width: 348px; max-width: calc(100vw - 32px); box-sizing: border-box; grid-template-columns: repeat(3, minmax(0, 1fr)); } #d-gen .rl-mp :is(h4, [data-dg]) { grid-column: 1 / -1; } #d-gen .rl-mp button:not([data-dg]) { flex-direction: column; justify-content: center; gap: 5px; min-height: 58px; padding: 6px 4px; font-size: 12.5px; background: rgba(var(--ov), .045); } #d-gen .rl-mp button:not([data-dg]):hover { background: rgba(var(--ov), .1); }
-@media (min-width: 721px) and (max-width: 1180px) { #d-gen .rl-b.go span { display: none; } #d-gen .rl-b.go { padding: 0 12px; } }
+@media (min-width: 721px) and (max-width: 1340px) { #d-gen .rl-b.go span { display: none; } #d-gen .rl-b.go { padding: 0 12px; } }
 @media (max-width: 720px) { #d-gen { order: 0; position: relative; } .st-top { grid-template-columns: minmax(0, 1fr) auto; } .st-top > :not(#d-pbtn):not(#d-gen) { grid-column: 1 / -1; } #d-gen .rl-b, #d-gen .rl-m > summary { height: 48px; } #d-gen .rl-mp { left: auto; right: 0; width: 322px; scroll-margin-bottom: 152px; } #d-gen .rl-mp button { min-height: 44px; } }
 /* ajustar som: curva do filtro à esquerda, controles à direita; no celular, empilhados */
 .rl-b.snd { margin: 10px 0 4px; } @media (min-width: 721px) { .dr-box.snd.wide { width: min(440px, calc(100vw - 32px)); } .dr-box.snd.sy.wide { width: min(700px, calc(100vw - 32px)); } }
@@ -4072,7 +4073,7 @@ html body .trk-r button.b.tgl.sw { background: transparent; box-shadow: none; mi
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.49.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.49.1 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>

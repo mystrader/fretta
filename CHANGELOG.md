@@ -2,6 +2,9 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.49.1 (25/12/2026)
+- Barra da Bateria: o botão de tocar volta a ficar na mesma linha em telas a partir de 1366 px, também com nome de estilo comprido.
+
 ## 0.49.0 (25/12/2026)
 - **Synth**: timbre gerado na hora, na Melodia, no Baixo, no Pad e nos Acordes da Bateria. Cinco sons prontos: Lead, Baixo gordo, Pad quente, Pluck e Órgão.
 - **Ajustar som**: onda, brilho, ressonância, ataque, soltura e largura, com a curva do filtro para arrastar. Os sons gravados ganham brilho, ataque e soltura. Cada faixa guarda o seu ajuste.
