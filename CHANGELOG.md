@@ -2,6 +2,17 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.35.0 (25/12/2026)
+- Modo avançado (Opções do padrão): liga as faixas extras. Desligado, a grade fica só com acordes, baixo e bateria.
+- Linha de melodia com editor de notas (rolo) por compasso: tamanho da nota (curta, média, longa, até a próxima), oitavas, notas do acorde marcadas. Ideias (tônicas, arpejo) e Variar (oitava acima/abaixo, dobrar, meio tempo, trocar algumas notas, limpar). Timbre próprio, volume no Mixer e canal MIDI da melodia.
+- Pad: toque Segurar, Pulso ou Arpejo.
+- Progressões: opção de pad (cordas ou órgão) segurando cada acorde.
+- Ordem da música: arrastar pela alça à esquerda (setas do teclado também movem).
+- Abas das partes: no computador, parar o mouse em cima mostra Duplicar e Excluir (excluir pede confirmação).
+- Selo da parte ao lado do nome do estilo.
+- Correção: a primeira coluna da grade ficava mais estreita nas partes B e C.
+- Ícone do app instalado e da aba com o logotipo atual (fundo claro e nota laranja).
+
 ## 0.34.0 (25/12/2026)
 - Bateria: linha de pad. Liga em Acordes → Som → Linha de pad. Segura cada acorde da linha de cima até a próxima troca (segue a ordem da música); tocar num trecho silencia ou religa só aquele acorde. Timbres: cordas, órgão e flauta. Tem mudo, solo e volume no Mixer.
 - FM-1: canal do pad em Saída do som (padrão canal 3). Ordem padrão: notas 1, baixo 2, pad 3, bateria 10.
