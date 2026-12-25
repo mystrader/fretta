@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.53.2 (25/12/2026)
+- **Pan** nas peças da bateria (antes Lado), com a marca do centro na barra.
+- Cada peça tem um ícone ao lado do nome, alinhado ao título e à descrição.
+
 ## 0.53.1 (25/12/2026)
 - **Voltar ao original** nas peças da bateria ganhou o ícone de desfazer, como o Desfazer da cadência.
 

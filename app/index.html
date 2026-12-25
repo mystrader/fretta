@@ -3471,7 +3471,15 @@ html[data-theme="dark"] .rl-ch { color: oklch(0.86 0.08 292); }
 .snd-g[hidden] { display: none !important; } .snd-2 .snd-l { padding: 14px; border-radius: 14px; background: rgba(var(--ov), .035); } .snd-2 h4.dr-sub { margin: 0; } .snd-2 .snd-w .rl-b { min-height: 42px; font-size: 13px; } .snd-2 .offx { opacity: .42; } @media (min-width: 721px) { .snd.sy .snd-g { min-height: 236px; } } @media (max-width: 720px) { .snd.sy .snd-g { min-height: 424px; align-content: start; } }
 .snd-c span { position: absolute; bottom: 7px; left: 11px; font-size: 11.5px; color: var(--muted); pointer-events: none; } .snd-c span + span { left: auto; right: 11px; }
 .snd-w { display: grid; grid-template-columns: repeat(4, 1fr); flex: none; } .snd-w .rl-b { padding: 0; } .snd-w .rl-b svg { width: 22px; height: 22px; }
-.snd-s { display: grid; grid-template-columns: 88px minmax(0, 1fr) 62px; align-items: center; gap: 10px; min-height: 42px; font-size: 14px; } .snd-s output { text-align: right; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.snd-s { display: grid; grid-template-columns: 88px minmax(0, 1fr) 62px; align-items: center; gap: 10px; min-height: 42px; font-size: 14px; } .snd-s.pan .rng { background: linear-gradient(rgba(var(--ov), .42), rgba(var(--ov), .42)) center / 1.5px 14px no-repeat; }
+.dr-hd { display: flex; align-items: flex-start; gap: 12px; margin: 0 0 14px; }
+.dr-hd > .dr-ht { min-width: 0; }
+.dr-hd h3 { margin: 0 0 2px; }
+.dr-hd .sub { margin: 0; }
+.dr-ic { flex: none; display: grid; place-items: center; width: 36px; height: 36px; margin-top: 1px; border-radius: 10px; background: rgba(20, 48, 101, .08); color: #143065; }
+.dr-ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+html[data-theme="dark"] .dr-ic { background: rgba(143, 176, 238, .12); color: #8fb0ee; }
+.snd-s output { text-align: right; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .dr-box.snd .acts { align-items: center; } .dr-box.snd .acts > .b:first-child { margin-right: auto; } .dr-box.snd .acts .rl-b.play { height: 44px; }
 @media (max-width: 720px) { .snd.sy .snd-g { grid-template-columns: minmax(0, 1fr); } .snd-p { grid-template-columns: repeat(6, minmax(0, 1fr)); } .snd-p button { grid-column: span 2; } .snd-p button:nth-child(n+4) { grid-column: span 3; } .snd-c { min-height: 128px; } .dr-box.snd .acts .rl-b.play { min-width: 52px; } }
 #cbo-l { max-height: min(56vh, 420px); overflow-y: auto; overscroll-behavior: contain; }
@@ -4103,7 +4111,7 @@ html body .trk-r button.b.tgl.sw { background: transparent; box-shadow: none; mi
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.53.1 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.53.2 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -15749,7 +15757,7 @@ if (typeof module !== 'undefined') {
     bx.addEventListener('dblclick', function (e) { if (top(e)) put(0, 0); });
     mq.addEventListener && mq.addEventListener('change', function () { if (!mq.matches) put(0, 0); });
   }
-  function drBox(title, sub, body, acts, out) {
+  function drBox(title, sub, body, acts, out, ic) {
     drBoxClose();
     dBxFrom = document.activeElement;
     var bg = hx('div', 'dr-bg'), bx = hx('div', 'dr-box');
@@ -15758,8 +15766,8 @@ if (typeof module !== 'undefined') {
     var dxx = hx('button', 'dx-x', ''); dxx.type = 'button'; dxx.setAttribute('aria-label', 'Fechar');
     dxx.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>Fechar</span>';
     dxx.addEventListener('click', function () { drBoxClose(); }); bx.appendChild(dxx);
-    bx.appendChild(hx('h3', '', title));
-    if (sub) bx.appendChild(hx('p', 'sub', sub));
+    if (ic) { var hd = hx('div', 'dr-hd'), ico = hx('span', 'dr-ic', ''), tx = hx('div', 'dr-ht'); ico.setAttribute('aria-hidden', 'true'); ico.innerHTML = ic; tx.appendChild(hx('h3', '', title)); if (sub) tx.appendChild(hx('p', 'sub', sub)); hd.appendChild(ico); hd.appendChild(tx); bx.appendChild(hd); }
+    else { bx.appendChild(hx('h3', '', title)); if (sub) bx.appendChild(hx('p', 'sub', sub)); }
     body(bx);
     var row = hx('div', 'acts'); acts(row); bx.appendChild(row);
     bx.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); drBoxClose(); } });
@@ -16020,6 +16028,17 @@ if (typeof module !== 'undefined') {
     }, applyC);
     dLive = true;
   }
+  /* ícones das peças: bumbo, caixa, tons, pratos, chimbal e pedal, num traço só */
+  var DRIC = {
+    k: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.8"/></svg>',
+    s: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="8" rx="8" ry="2.6"/><path d="M4 8v7.500c0 1.500 3.600 2.700 8 2.700s8-1.200 8-2.700V8"/><path d="M7.500 12.500l1.500 1.300 1.500-1.300 1.500 1.300 1.500-1.300 1.500 1.300"/></svg>',
+    t: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="8" rx="8" ry="2.6"/><path d="M4 8v8c0 1.500 3.600 2.700 8 2.700s8-1.200 8-2.700V8"/></svg>',
+    c: '<svg viewBox="0 0 24 24"><path d="M3 10c3-3.500 15-3.500 18 0"/><path d="M12 10v9M8.500 20h7"/></svg>',
+    h: '<svg viewBox="0 0 24 24"><path d="M4 9.500h16M4 13h16"/><path d="M12 6v3M12 13v7"/></svg>',
+    p: '<svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M8 11l4 4 4-4"/><path d="M6 19.500h12"/></svg>'
+  };
+  var DRFAM = { k: 'k', s: 's', fl: 's', ru: 's', x: 's', t: 't', u: 't', c: 'c', rd: 'c', rb: 'c', ab: 'c', h: 'h', hm: 'h', a: 'h', p: 'p' };
+  function drIc(id) { return DRIC[DRFAM[id]] || ''; }
   function drInstBox(id) {
     var L = DRL.filter(function (x) { return x.id === id; })[0]; if (!L) return;
     var m = null, so = null;
@@ -16039,8 +16058,9 @@ if (typeof module !== 'undefined') {
         i.addEventListener('change', function () { drSave(); if (k === 'vo') drMixBuild(); if (!Dru.isOn()) drAudition(L); }); rows[k] = { i: i, o: o, l: l }; host.appendChild(l);
       }
       if (!L.fx) {
-        [['vo', 'Volume', 0, 100], ['af', 'Afinação', -12, 12], ['du', 'Duração', 0, 100], ['br', 'Brilho', 0, 100], ['la', 'Lado', -100, 100], ['dl', 'Delay', 0, 100]].forEach(function (x) { lin(gd, x[0], x[1], x[2], x[3]); }); bx.appendChild(gd);
+        [['vo', 'Volume', 0, 100], ['af', 'Afinação', -12, 12], ['du', 'Duração', 0, 100], ['br', 'Brilho', 0, 100], ['la', 'Pan', -100, 100], ['dl', 'Delay', 0, 100]].forEach(function (x) { lin(gd, x[0], x[1], x[2], x[3]); }); bx.appendChild(gd);
         h2 = hx('div', 'snd-dd'); h2.appendChild(hx('p', 'sub', 'Tempo do delay, igual para todas as peças')); lin(h2, 'db', 'Intervalo', 1, 7); lin(h2, 'df', 'Repetições', 0, 100); bx.appendChild(h2);
+        rows.la.l.classList.add('pan');
       }
       var r2 = hx('div', 'r');
       m = hx('button', 'b dr-mb', 'M'); so = hx('button', 'b dr-mb', 'S'); m.type = 'button'; so.type = 'button';
@@ -16053,7 +16073,7 @@ if (typeof module !== 'undefined') {
       var d = drOkBtn(); d.addEventListener('click', drBoxClose);
       if (!L.fx) { var z = hx('button', 'b', ''); z.type = 'button'; z.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;flex:none"><path d="M7.5 5 4 8.5 7.5 12"/><path d="M4 8.5h7a4.5 4.5 0 0 1 0 9H8"/></svg><span>Voltar ao original</span>'; z.addEventListener('click', function () { P = Object.assign({}, PX0); guarda(); pinta(); drAudition(L); }); row.appendChild(z); row.appendChild(rlBtn('play', RL_PLAY, 'Ouvir', 'Ouvir esta peça', function () { drAudition(L); })); }
       row.appendChild(d);
-    });
+    }, undefined, drIc(id));
   }
   /* mixer: volume, mudo e solo de cada peça */
   function drMixBuild() {
@@ -19450,7 +19470,7 @@ html[data-theme="dark"] .bub b { color: #10213f; }
   .dx-x span { display: none; }
   .dx-x svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
   .dx-x:active { background: rgba(var(--ov), .14); }
-  .dr-box > h3, .dr-box > p.sub { padding-right: 48px; }
+  .dr-box > h3, .dr-box > p.sub, .dr-box > .dr-hd { padding-right: 48px; }
 }
 </style>
 </body>
