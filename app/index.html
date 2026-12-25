@@ -3213,6 +3213,7 @@ html[data-theme="dark"] .dr-box.mix #d-mix .dr-mr[data-id="mx"] { background: ok
 .dr-pl .n { font-size: 13px; color: var(--ink); line-height: 1.2; } .dr-pl .v { font-size: 10.5px; color: oklch(0.48 0.12 250); line-height: 1.2; }
 .dr-pl.mute { opacity: .5; }
 .dr-pd { appearance: none; position: relative; height: 36px; min-width: 0; margin: 0; padding: 0 6px; border: 0; border-radius: 10px; background: rgba(var(--ov), .04); font: inherit; color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: flex-start; overflow: visible; }
+.dr-pd.vz { color: var(--muted); cursor: pointer; } .dr-pd.vz:hover { background: oklch(0.9 0.045 250 / .6); }
 .dr-pd.on { background: oklch(0.9 0.045 250); border-radius: 0; }
 .dr-pd.on.s { border-top-left-radius: 10px; border-bottom-left-radius: 10px; }
 .dr-pd.on.e { border-top-right-radius: 10px; border-bottom-right-radius: 10px; }
@@ -4202,7 +4203,7 @@ html body .trk-r button.b.tgl.sw { background: transparent; box-shadow: none; mi
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.61.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.61.1 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -12634,6 +12635,15 @@ if (typeof module !== 'undefined') {
     var D = S.dr, n = DM[D.m].n, inBar = function (k) { return +k >= b * n && +k < (b + 1) * n; };
     return DRL.some(function (L) { return /[xXo]/.test((D.rows[L.id] || '').substr(b * n, n)); }) || Object.keys(D.chords).some(inBar) || Object.keys(D.bass).some(inBar) || Object.keys(D.cx).some(inBar) || Object.keys(D.bx).some(inBar);
   }
+  function drAskLine(nome, txt, sim, volta) {
+    drBoxClose();
+    drBox('Tirar a linha ' + nome + '?', txt, function () {}, function (row) {
+      var c = hx('button', 'b', 'Cancelar'), ok = hx('button', 'b dr-danger', 'Tirar a linha'); c.type = ok.type = 'button';
+      c.addEventListener('click', function () { drBoxClose(); volta(); });
+      ok.addEventListener('click', function () { drBoxClose(); sim(); });
+      row.appendChild(c); row.appendChild(ok);
+    });
+  }
   function drAskRemove(b) {
     if (!drBarHas(b)) return drRemoveAt(b);
     drBox('Excluir o compasso ' + drBarL(b) + '?', 'As batidas, os acordes e o baixo deste compasso serão apagados.', function () {}, function (row) {
@@ -14323,7 +14333,7 @@ if (typeof module !== 'undefined') {
       var nx = k + 1 >= tot || dPadBreak(k + 1) || dPadStart(k + 1);
       el.className = 'dr-pd' + (el.classList.contains('off') ? ' off' : '') + (el.classList.contains('now') ? ' now' : '') + (D.bars > 1 && k % DM[D.m].n === 0 && k > 0 ? ' bar0' : '');
       el.textContent = ''; el.dataset.s = String(cur);
-      if (cur < 0) { el.title = 'Marque acordes na linha de cima'; el.setAttribute('aria-label', 'Pad: sem acorde'); continue; }
+      if (cur < 0) { el.classList.add('vz'); el.textContent = '+'; el.title = 'Pôr um acorde aqui: o pad segue os acordes'; el.setAttribute('aria-label', 'Pad sem acorde. Pôr um acorde aqui'); continue; }
       var y = drChordSym(dPadChord(cur)), mt = !!D.pm[cur];
       el.classList.add('on'); if (k === cur) el.classList.add('s'); if (nx) el.classList.add('e'); if (mt) el.classList.add('mt');
       if (k === cur) el.appendChild(hx('b', '', y.r + y.s));
@@ -14341,7 +14351,7 @@ if (typeof module !== 'undefined') {
     for (k = 0; k < tot; k++) {
       var c = document.createElement('button'); c.type = 'button'; c.className = 'dr-pd'; c.dataset.k = k;
       c.addEventListener('click', function () {
-        var s0 = +this.dataset.s; if (!(s0 >= 0)) return;
+        var s0 = +this.dataset.s; if (!(s0 >= 0)) { drChordBox(+this.dataset.k); return; }
         if (S.dr.pm[s0]) delete S.dr.pm[s0]; else S.dr.pm[s0] = 1;
         drSave(); drPadPaint();
         if (!S.dr.pm[s0] && !Dru.isOn()) drPadHear(dPadChord(s0), s0);
@@ -14373,7 +14383,7 @@ if (typeof module !== 'undefined') {
       bx.appendChild(hq); bx.appendChild(gq); bx.appendChild(nq);
       var n = hx('p', 'dr-sub-n', 'No FM-1, o pad sai no canal ' + (MIDI.pch + 1) + '. Dá para trocar em Saída do som.'); bx.appendChild(n);
     }, function (row) {
-      var rm = hx('button', 'b', 'Tirar a linha'); rm.type = 'button'; rm.addEventListener('click', function () { drBoxClose(); drPadSet(false); }); row.appendChild(rm);
+      var rm = hx('button', 'b dr-danger', 'Tirar a linha'); rm.type = 'button'; rm.addEventListener('click', function () { drAskLine('do pad', 'O pad sai da grade e para de tocar. Os acordes ficam, e os trechos silenciados voltam se você puser a linha de novo.', function () { drPadSet(false); }, drPadBox); }); row.appendChild(rm);
       var d = drOkBtn(); d.addEventListener('click', drBoxClose); row.appendChild(d);
     });
   }
@@ -14492,7 +14502,7 @@ if (typeof module !== 'undefined') {
       bx.appendChild(g); bx.appendChild(sndBtn('ml', bx, drMlInstBox));
       bx.appendChild(hx('p', 'dr-sub-n', 'No FM-1, a melodia sai no canal ' + (MIDI.mch + 1) + '. Dá para trocar em Saída do som.'));
     }, function (row) {
-      var rm = hx('button', 'b', 'Tirar a linha'); rm.type = 'button'; rm.addEventListener('click', function () { drBoxClose(); drMlSet(false); }); row.appendChild(rm);
+      var rm = hx('button', 'b dr-danger', 'Tirar a linha'); rm.type = 'button'; rm.addEventListener('click', function () { drAskLine('da melodia', 'A melodia sai da grade e para de tocar. As notas ficam guardadas e voltam se você puser a linha de novo.', function () { drMlSet(false); }, drMlInstBox); }); row.appendChild(rm);
       var d = drOkBtn(); d.addEventListener('click', drBoxClose); row.appendChild(d);
     });
   }

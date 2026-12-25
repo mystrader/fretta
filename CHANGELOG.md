@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.61.1 (25/12/2026)
+
+- Pad: casa sem acorde mostra + e abre a escolha do acorde. Antes o clique não fazia nada.
+- Pad e Melodia: "Tirar a linha" em vermelho e com confirmação.
+
 ## 0.61.0 (25/12/2026)
 
 - Melodia, modo Guiado: o piano lateral mostra as teclas pretas. As que não têm linha na grade soam e acendem, mas não escrevem.
