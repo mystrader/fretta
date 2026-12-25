@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.35.4 (25/12/2026)
+- Bateria: arpejo por casa nos acordes e no baixo (sobe, desce, sobe e desce), na mesma janela do acorde e do baixo. Segue o andamento, respeita o Mixer, sai no FM-1 e no .mid exportado, e a casa mostra uma seta.
+- No baixo, uma nota só vira tônica, terça, quinta e oitava; com duas ou mais marcadas, são elas que se alternam.
+- Janelas Acorde e Baixo mais largas e com respiro entre as linhas; nomes longos, como Bm7(b5), cabem no botão.
+- Correção: duplicar, inserir ou excluir compasso agora leva junto a melodia, o silêncio e a troca de acorde do pad. Desfazer também cobre o pad.
+
 ## 0.35.3 (25/12/2026)
 - Movimento: passada de suavidade em todo o app, com três durações (120, 180 e 240 ms) e uma curva só. Notas que surgem no braço crescem de leve e as que continuam ficam paradas; troca de aba, troca de compasso, linhas novas e menus entram suaves; casas e botões afundam um pouco ao toque.
 - Nada anda junto com o som (cursor, casas acendendo, metrônomo), e tudo respeita a opção "reduzir movimento" do aparelho.
