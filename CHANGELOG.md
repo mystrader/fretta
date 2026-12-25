@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.33.2 (25/12/2026)
+- Bateria: o play começa no compasso marcado (com ou sem contagem) e segue até o fim; depois volta ao começo. Ao parar, a marcação volta para o compasso de onde partiu.
+- Com partes, começa na primeira vez que o compasso aparece na ordem. Com Repetir trecho ligado e o compasso fora do trecho, começa no início do trecho.
+- Barra de espaço toca e para também depois de clicar num compasso.
+- Acorde que começou antes do compasso marcado entra segurado.
+
 ## 0.33.1 (25/12/2026)
 - Controle deslizante com a mesma cara em todo o app: linha fina e bola azul redonda; ao segurar aparece a gota com o número. No iPad e no iPhone a bola não fica mais achatada.
 - Toda janela tem o botão de fechar, também no celular (Opções, Mixer, Acordes, Estilos, Virada, Compasso, Ordem).

@@ -3644,7 +3644,7 @@ html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.33.1 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.33.2 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -11899,7 +11899,7 @@ if (typeof module !== 'undefined') {
       sig = JSON.stringify([D.bars, D.pt.map(function (p) { return p.b; }), D.od, R && R.on ? [R.a, R.b] : 0]);
       f = DQ.e && drFlOn(DQ.e.b, DQ.e.last); DQ.cr = !!(f && f.c);
       if (!DQ.s || sig !== DQ.sig) {
-        nx = DQ.s ? DQ.s[(DQ.p + 1) % DQ.s.length].b : -1; DQ.s = drSeq(true); DQ.sig = sig; DQ.p = 0;
+        nx = DQ.s ? DQ.s[(DQ.p + 1) % DQ.s.length].b : DQ.st >= 0 ? DQ.st : -1; DQ.s = drSeq(true); DQ.sig = sig; DQ.p = 0;
         for (x = 0; nx >= 0 && x < DQ.s.length; x++) if (DQ.s[x].b === nx) { DQ.p = x; break; }
         DQ.wrap = true;
       } else if (++DQ.p >= DQ.s.length) {
@@ -12895,7 +12895,7 @@ if (typeof module !== 'undefined') {
   var Dru = mkClock({
     dur: dStp,
     tick: function (i, t) {
-      if (i === 0) DQ = { km: {} };
+      if (i === 0) { DQ = { km: {}, st: S.dr.page || 0 }; S.dr.p0 = DQ.st; }
       if (i < (S.dr.pre_n || 0)) { var cm = DM[S.dr.m]; if (i % cm.sp === 0) metClick(t, i === 0 ? 2 : drG0(i) ? 1 : 0, S.m.snd, 0.9); return; }
       var i0 = i;
       i -= S.dr.pre_n || 0;
@@ -12904,12 +12904,12 @@ if (typeof module !== 'undefined') {
       sh = drSwOff(kb) * beat;
       if (D.click && kb % M.sp === 0) metClick(t, kb === 0 ? 2 : drG0(kb) ? 1 : 0, S.m.snd, 0.55);
       [['c', 'ch', D.chords], ['b', 'bs', D.bass]].forEach(function (w) {
-        if ((w[2][k] === undefined && !(w[0] === 'c' && dLv()) && !(lim < 1e9 && DQ.wrap)) || !drAudible(w[1])) return;
+        if ((w[2][k] === undefined && !(w[0] === 'c' && dLv()) && !((lim < 1e9 || DQ.st > 0) && DQ.wrap)) || !drAudible(w[1])) return;
         var stp = beat / M.sp;
         drEvs(w[0]).forEach(function (e) {
           if (e.r) return;
           /* o trecho começou no meio de um acorde: ele entra segurado */
-          if (lim < 1e9 && DQ.wrap && e.k < k && !e.cut && e.at + e.len > k + 0.01) { drEvPlay(w[0], Object.assign({}, e, { at: k, len: Math.min(e.at + e.len, lim) - k }), t, stp); return; }
+          if ((lim < 1e9 || DQ.st > 0) && DQ.wrap && e.k < k && !e.cut && e.at + e.len > k + 0.01) { drEvPlay(w[0], Object.assign({}, e, { at: k, len: Math.min(e.at + e.len, lim) - k }), t, stp); return; }
           if (e.k === k) drEvPlay(w[0], e.at + e.len > lim ? Object.assign({}, e, { len: lim - e.at }) : e, Math.max(actx.currentTime, t + (e.at - k) * stp + hj), stp);
         });
       });
@@ -12928,7 +12928,7 @@ if (typeof module !== 'undefined') {
       var q = DQ.km[i]; delete DQ.km[i]; DQ.vo = q ? q.o : -1; drVis(q ? q.k : -1);
     },
     begin: function () { var b = $('d-play'); b.setAttribute('aria-label', 'Parar'); b.title = 'Parar'; b.classList.add('on'); sampWarm(S.dr.ci); if (S.dr.c2) sampWarm(S.dr.c2); if (Object.keys(S.dr.bass || {}).length) sampWarm(S.dr.bi); try { auDrums().gain.value = 0.9; } catch (e) { /* ok */ } drWarm(false); },
-    end: function () { S.dr.pre_n = 0; var ct = $('d-cnt-t'); if (ct) ct.textContent = '1234'; var b = $('d-play'); b.setAttribute('aria-label', 'Tocar'); b.title = 'Tocar'; b.classList.remove('on'); drVis(-1); dOpen = null; DCY = {}; sampStop(); if (DQ.b0) { setBpm(DQ.b0); DQ.b0 = 0; } drStSync(); }
+    end: function () { if (S.dr.p0 != null && S.dr.bars > 1 && S.dr.p0 < S.dr.bars) { S.dr.page = S.dr.p0; setTimeout(drPage, 0); } S.dr.pre_n = 0; var ct = $('d-cnt-t'); if (ct) ct.textContent = '1234'; var b = $('d-play'); b.setAttribute('aria-label', 'Tocar'); b.title = 'Tocar'; b.classList.remove('on'); drVis(-1); dOpen = null; DCY = {}; sampStop(); if (DQ.b0) { setBpm(DQ.b0); DQ.b0 = 0; } drStSync(); }
   });
   function druToggle() { if (Dru.isOn()) Dru.stop(); else { hearStop(); if (Met.isOn()) Met.stop(); if (Rit.isOn()) Rit.stop(); S.dr.pre_n = S.dr.cnt ? DM[S.dr.m].n : 0; Dru.start(); } }
   function drVis(k) {
@@ -14726,7 +14726,7 @@ if (typeof module !== 'undefined') {
   /* inicialização das abas novas */
   setBpm(S.m.bpm); metSync(); ritChips(); drawRit(ritCur()); ritSync(); hearUI();
   document.addEventListener('keydown', function (e) {
-    if (e.code !== 'Space' || e.target.closest('input,select,textarea,button,[contenteditable="true"]')) return;
+    if (e.code !== 'Space' || (e.target.closest('input,select,textarea,button,[contenteditable="true"]') && !(S.tab === 'dru' && e.target.closest('.dr-bk')))) return;
     if (S.tab === 'met') { e.preventDefault(); metToggle(); } else if (S.tab === 'rit') { e.preventDefault(); ritToggle(); } else if (S.tab === 'dru') { e.preventDefault(); druToggle(); }
   });
   /* Cadências: espaço toca a partir do acorde selecionado (ou para) */

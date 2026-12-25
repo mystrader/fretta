@@ -5,8 +5,8 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 ## Estado atual
 
 - App em um único arquivo: `app/index.html` (~1,2 MB, com CSS, JavaScript e a biblioteca SMPLR minificada na linha 3273).
-- Service worker: `app/sw.js`, com `VERSION` e a lista `SHELL` de arquivos em cache. Versão atual: `fretta-v194`.
-- Versão exibida: 0.33.1 (rodapé e `CHANGELOG.md`). Subir a versão a cada rodada de mudanças.
+- Service worker: `app/sw.js`, com `VERSION` e a lista `SHELL` de arquivos em cache. Versão atual: `fretta-v195`.
+- Versão exibida: 0.33.2 (rodapé e `CHANGELOG.md`). Subir a versão a cada rodada de mudanças.
 - Análise de escalas (0.25.0): `cmAna` em `app/index.html` é o motor único, usado pelo mapa (`cadMap`) e pelo `suggestScale`. Papéis em `cmRole`, tom do momento em `cmKeys`.
 - Digitações de acorde (0.25.0): tabela `VOICINGS`; pestanas em `barresOf`.
 - Grafia das notas (0.26.0): `chRoot` (acorde solto), `scRoot` (escala), `degRoot` (acorde no tom). Não usar `ROOT_BY_PC[...].sym` direto em texto de tela.
@@ -18,6 +18,7 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 - Instrumento (0.30.1): trocar sempre por `instPick`, que atualiza todos os seletores e rótulos.
 - Telas de som: `gtrUI(..., junto)` recolhe amplificador e reverb; `bassUI` é o seletor de baixo comum à Bateria e a Cadências.
 - Controle deslizante (0.33.1): estilo único em `<style id="m-identidade">` (`--rgc`), preenchimento por `--p` calculado em todo `input[type=range]`; o mixer do computador (`.dr-fd`) tem o próprio. Toda janela da Bateria usa `drBox`, com `.dx-x` visível também no celular.
+- Início do toque (0.33.2): `DQ.st` guarda o compasso marcado ao tocar; `drStep` começa nele e `S.dr.p0` devolve a marcação ao parar.
 - Próximo na Bateria: viradas, partes A/B, repetição de trecho e compassos novos (rascunho de tela antes).
 - Guitarra (0.27.0): `gSampler`, `gAmpNode` e `gtrUI` em `app/index.html`; arquivos em `app/sounds/guitar/`. Arquivo de som novo pede nome novo, porque o cache de áudio não muda com a versão.
 - Centro da música em Cadências (0.26.0): `cadHome`; a escolha da pessoa fica em `S.cad.tn`.
