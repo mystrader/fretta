@@ -5,8 +5,8 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 ## Estado atual
 
 - App em um único arquivo: `app/index.html` (~1,2 MB, com CSS, JavaScript e a biblioteca SMPLR minificada na linha 3273).
-- Service worker: `app/sw.js`, com `VERSION` e a lista `SHELL` de arquivos em cache. Versão atual: `fretta-v219`.
-- Versão exibida: 0.42.1 (rodapé e `CHANGELOG.md`). Subir a versão a cada rodada de mudanças.
+- Service worker: `app/sw.js`, com `VERSION` e a lista `SHELL` de arquivos em cache. Versão atual: `fretta-v220`.
+- Versão exibida: 0.43.0 (rodapé e `CHANGELOG.md`). Subir a versão a cada rodada de mudanças.
 - Análise de escalas (0.25.0): `cmAna` em `app/index.html` é o motor único, usado pelo mapa (`cadMap`) e pelo `suggestScale`. Papéis em `cmRole`, tom do momento em `cmKeys`.
 - Digitações de acorde (0.25.0): tabela `VOICINGS`; pestanas em `barresOf`.
 - Grafia das notas (0.26.0): `chRoot` (acorde solto), `scRoot` (escala), `degRoot` (acorde no tom). Não usar `ROOT_BY_PC[...].sym` direto em texto de tela.
@@ -32,6 +32,8 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 - Vários compassos na tela (0.41.0): `dRoll.vb` (1, 2 ou 4), bloco à vista em `rlVista(b)`, sempre dentro de uma parte. Nos editores, `n` são as casas da tela e `bn` as de um compasso; `pega()` e `poe()` leem e gravam o trecho. `mlLen` corta no fim da parte.
 - Linha de reprodução (0.41.3): `rlLinha(grid, wr)`, comum à melodia e ao baixo. Acerta a posição a cada casa (`dRoll.vis`) e desliza por `requestAnimationFrame` durante `dStp()`. Com movimento reduzido, anda de casa em casa. A rolagem automática para por 2,5 s depois de um toque na grade.
 - Força por nota (0.42.0): `rlForca(grid, o)`, comum à melodia e ao baixo. Guarda em `ml[k].v` e `bv[k]` um número de 10 a 100 (75 = normal, não é gravado). `bv` ainda aceita os antigos `l` e `f`. `dVm` dá o ganho, `dVp` a porcentagem e `dVc` a faixa leve/normal/forte.
+- Criar acordes (0.43.0): `drHcBox()`, frases em `HC`, gerador `hcGera`, troca de um só em `hcTroca`. O acorde simples sai do rico por `HC_SIM`. `S.dr.tk` guarda o tom escolhido e só vale enquanto os acordes forem os mesmos (`tk.js`) e a música tiver uma parte só; fora disso, `drKeyNow` deduz.
+- Ideia em aberto: timbres de Pad (sintetizador quente, coral, sino) e um "Ajustar" para a bateria (variar, simplificar, notas fantasma).
 - Pendente: ícones que às vezes encolhem demais na tela cheia da Bateria e no celular (relatado em 25/12/2026, ainda não investigado). Primeira suspeita: ícone sem `flex: none` ou `min-width` dentro de botão que aperta.
 - Janelas da Bateria (0.36.1): `drBoxDrag(bx, bg)` arrasta pelo cabeçalho só com mouse e a partir de 721 px; usa a propriedade `translate` (`--dx`, `--dy`), sem mexer no `transform` da janela.
 - Próximo na Bateria: viradas, partes A/B, repetição de trecho e compassos novos (rascunho de tela antes).

@@ -607,6 +607,59 @@
     "signature": "setBatBass(bar, step, notes, touch, figure, pattern, force, velocity, arpeggio)"
   },
   {
+    "name": "createChords",
+    "description": "Gera uma progressão na grade da Bateria, por tom e clima, e substitui os acordes da parte. Baixo e pad acompanham; a melodia escrita não muda. Sem key e mode, usa o último tom escolhido.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "mood": {
+          "type": "string",
+          "enum": [
+            "pop",
+            "rock",
+            "balada",
+            "soul",
+            "jazz",
+            "bossa",
+            "blues",
+            "sombrio"
+          ]
+        },
+        "key": {
+          "type": "string",
+          "description": "tônica: 'C', 'F#', 'Bb'"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "maior",
+            "menor"
+          ]
+        },
+        "changes": {
+          "type": "number",
+          "enum": [
+            0.5,
+            1,
+            2
+          ],
+          "description": "trocas por compasso; 0.5 = uma a cada dois"
+        },
+        "rich": {
+          "type": "boolean",
+          "description": "true usa sétimas e nonas"
+        },
+        "part": {
+          "type": "string",
+          "description": "A, B...; sem ela, a parte aberta"
+        }
+      },
+      "required": []
+    },
+    "returns": "{ok, key, mode, mood, chords}",
+    "signature": "createChords(mood, key, mode, changes, rich, part)"
+  },
+  {
     "name": "setBassLine",
     "description": "Baixo guiado: gera uma linha de baixo a partir dos acordes da grade, ou ajusta a que existe. Os graus seguem o acorde: se ele mudar, o baixo acompanha. bar limita a um compasso; sem bar vale para todos.",
     "inputSchema": {

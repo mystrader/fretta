@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.43.0 (25/12/2026)
+- **Criar acordes**: gera uma progressão por tom e clima (pop, rock, balada, soul, jazz, bossa, blues, sombrio), em maior ou menor, com acordes simples ou ricos. Fica em Faixas e na janela da linha de acordes.
+- Dá para travar um acorde e gerar os outros, trocar um só, ou mudar o tom e transpor tudo. As cores mostram tônica, subdominante e dominante.
+- O tom escolhido passa a valer para a melodia guiada e as escalas, em vez de ser deduzido.
+- MCP: nova ferramenta `createChords`.
+
 ## 0.42.1 (25/12/2026)
 - Botões "Escrever o baixo" e "Escrever a melodia" agora se chamam **Criar baixo** e **Criar melodia**.
 
