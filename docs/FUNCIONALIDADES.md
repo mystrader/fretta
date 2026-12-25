@@ -1,6 +1,6 @@
 # Fretta: funcionalidades e diferenciais
 
-Versão de referência: **0.41.2** (25/12/2026). Documento de apoio para apresentação e venda do produto.
+Versão de referência: **0.41.3** (25/12/2026). Documento de apoio para apresentação e venda do produto.
 
 > **Fretta** é um estúdio de guitarra no navegador. Funciona no computador e no celular, instala como app (PWA) e não exige cadastro para usar. Une teoria, braço interativo, treino de ouvido, bateria completa e acompanhamento que toca sozinho, tudo no mesmo sistema.
 
@@ -86,7 +86,7 @@ A parte mais completa do produto.
 - **Gerar melodia** com um toque, em quatro jeitos: calma, cantada, agitada ou riff. Depois dá para preencher os vazios, embaralhar, variar, dobrar ou mudar de oitava.
 - **Pintar:** arrastar pela grade para criar várias notas de uma vez.
 - **1, 2 ou 4 compassos na mesma tela**, na melodia e no baixo, com notas que atravessam de um compasso para o outro.
-- **Ouvir** repete o compasso com o cursor andando e aceita edição ao vivo. **Só a melodia** cala o resto.
+- **Ouvir** repete o trecho da tela com uma linha correndo pela grade no andamento e aceita edição ao vivo. **Só a melodia** cala o resto.
 - **Ideias** (tônicas e arpejos) e **Variar** (oitava, dobrar, meio tempo, trocar algumas notas) para não começar do zero.
 - **Pad** de cordas, órgão ou flauta, com toque segurar, pulso ou arpejo. O botão direito num trecho silencia ou troca o acorde do pad só ali.
 

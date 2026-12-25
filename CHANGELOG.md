@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.41.3 (25/12/2026)
+- Melodia e Baixo: ao tocar, uma linha vertical corre pela grade no andamento, no lugar da coluna verde que pulava de casa em casa.
+- No celular, a grade acompanha a linha; se você tocar ou rolar a grade, ela espera um pouco antes de voltar a acompanhar.
+
 ## 0.41.2 (25/12/2026)
 - Melodia e Baixo: em celulares de 360 px, a lixeira fica na primeira linha, ao lado do Desfazer.
 

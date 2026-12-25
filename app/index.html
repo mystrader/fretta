@@ -3344,7 +3344,7 @@ html[data-theme="dark"] .dr-box.mix #d-mix .dr-mr[data-id="ml"] { background: ok
 .rl-h0 { top: 0; left: 0; z-index: 5; height: 50px; }
 .rl-ch { top: 0; display: flex; align-items: center; padding: 0 0 0 8px; overflow: hidden; font-size: 12px; font-weight: 600; white-space: nowrap; color: color-mix(in oklab, oklch(0.45 0.15 292) 88%, var(--ink)); }
 .rl-ch::before { content: ''; position: absolute; inset: 3px 1px 1px 0; border-radius: 6px; background: oklch(0.62 0.12 292 / .16); z-index: -1; }
-.rl-ch.vz::before { content: none; } .rl-ch { box-shadow: 2px 0 0 var(--surf); }
+.rl-ch.vz::before { content: none; } .rl-ch { box-shadow: 2px 0 0 var(--surf), 0 2px 0 var(--surf), 2px 2px 0 var(--surf); }
 .rl-sg .rl-b[aria-pressed="true"]:hover:not(:disabled), .rl-b.tg[aria-pressed="true"]:hover:not(:disabled) { background: #172c51; } html[data-theme="dark"] :is(.rl-sg .rl-b, .rl-b.tg)[aria-pressed="true"]:hover:not(:disabled) { background: #bed1f8; }
 .rl-h { top: 24px; display: flex; align-items: center; justify-content: center; font-size: 11.5px; line-height: 1; color: var(--muted); box-shadow: 0 2px 0 var(--surf), 2px 0 0 var(--surf); }
 .rl-h.hb { color: var(--ink); font-weight: 700; font-size: 13px; }
@@ -3357,14 +3357,14 @@ html body .dr-box.crd .dr-pick.pr.nt { display: grid; grid-template-columns: rep
 @media (min-width: 721px) and (pointer: fine) { .dr-box.roll:is([data-v="3"], [data-v="4"]) .rl-g { --cw: 18px; } .dr-box.roll:is([data-v="3"], [data-v="4"]) .rl-hd { width: 9px; } .dr-box.roll:is([data-v="3"], [data-v="4"]) .rl-hl { width: 8px; } }
 .rl-g.mb { grid-template-rows: 26px 24px 24px; grid-template-columns: var(--kw) repeat(var(--n, 16), minmax(var(--cw, 28px), 1fr)); min-width: calc(var(--kw) + var(--n, 16) * (var(--cw, 28px) + 2px)); }
 .rl-g.mb .rl-h0 { height: 76px; } .rl-g.mb .rl-ch { top: 26px; } .rl-g.mb .rl-h { top: 50px; }
-.rl-cb { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; padding-left: 8px; font-size: 12.5px; font-weight: 500; color: var(--ink); background: var(--surf); box-shadow: 2px 0 0 var(--surf); white-space: nowrap; }
+.rl-cb { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; padding-left: 8px; font-size: 12.5px; font-weight: 500; color: var(--ink); background: var(--surf); box-shadow: 2px 0 0 var(--surf), 0 2px 0 var(--surf), 2px 2px 0 var(--surf); white-space: nowrap; }
 .rl-c.b1 { box-shadow: -2px 0 0 0 rgba(31, 58, 104, .55); } html[data-theme="dark"] .rl-c.b1 { box-shadow: -2px 0 0 0 rgba(169, 194, 245, .6); }
 .rl-vb .rl-b { min-width: 38px; padding: 0 10px; }
 .rl-no.gh { opacity: .5; pointer-events: none; border-radius: 0 6px 6px 0; box-shadow: none; padding-left: 7px !important; } .rl-no.vz { border-radius: 6px 0 0 6px; }
 /* baixo guiado: linhas por função no acorde, em verde-azulado como a linha da grade */
 .rl-g.bs { --kw: 138px; --rh: 36px; } .rl-n.dg { cursor: pointer; } .rl-n.dg i { background: rgba(var(--ov), .045); box-shadow: none; border-radius: 0 7px 7px 0; inset: 0 5px 0 0; } .rl-n.dg span { font-size: 12.5px; color: var(--ink); padding-right: 12px; }
 .rl-n.dg.tn i { background: oklch(0.62 0.1 190 / .2); } .rl-n.dg.tn:not(.bk) span { color: var(--ink); }
-.rl-c.bs.ct { background: oklch(0.7 0.09 190 / .2); } .rl-c.bs:hover { background: oklch(0.7 0.09 190 / .42); } .rl-c.bs.now { background: oklch(0.62 0.14 150 / .2); }
+.rl-c.bs.ct { background: oklch(0.7 0.09 190 / .2); } .rl-c.bs:hover { background: oklch(0.7 0.09 190 / .42); }
 .rl-no.bs { background: oklch(0.72 0.09 190); color: #06302f; padding-right: 7px; } .rl-no.bs.now { background: oklch(0.82 0.1 188); } .rl-no.bs.ct { border-radius: 6px 14px 14px 6px; margin-right: 30%; } .rl-no.bs.ps { background: rgba(var(--ov), .3); }
 .rl-b.go2 { background: #1f3a68; color: #fff; } .rl-b.go2 svg { color: #fff; } .rl-b.go2:hover:not(:disabled) { background: #172c51; } html[data-theme="dark"] .rl-b.go2 { background: #a9c2f5; color: #10213f; } html[data-theme="dark"] .rl-b.go2 svg { color: #10213f; }
 /* piano lateral: teclas brancas com o nome, pretas mais curtas, tônica em azul */
@@ -3379,7 +3379,9 @@ html body .dr-box.crd .dr-pick.pr.nt { display: grid; grid-template-columns: rep
 .rl-c { appearance: none; min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 4px; background: rgba(var(--ov), .04); cursor: pointer; position: relative; }
 .rl-c.bk { background: rgba(var(--ov), .085); } .rl-c.b0 { box-shadow: -2px 0 0 -0.5px rgba(var(--ov), .2); }
 .rl-c.ct { background: oklch(0.75 0.11 65 / .2); } .rl-c.ct.bk { background: oklch(0.72 0.11 65 / .28); }
-.rl-c.now { background: oklch(0.62 0.14 150 / .2); }
+/* linha de reprodução: corre pela grade no andamento; fica atrás do piano e do cabeçalho */
+.rl-ph { position: absolute; left: 0; top: 0; bottom: 8px; width: 2px; margin-left: -1px; border-radius: 1px; background: #1b7443; z-index: 2; pointer-events: none; will-change: transform; } .rl-ph[hidden] { display: none; }
+html[data-theme="dark"] .rl-ph { background: oklch(0.8 0.17 150); }
 .rl-c:hover { background: oklch(0.75 0.12 65 / .5); }
 .rl-c:focus-visible { outline: 2px solid var(--q); outline-offset: 1px; z-index: 1; }
 .rl-no { appearance: none; position: relative; z-index: 2; min-width: 0; margin: 0; padding: 0 13px 0 7px; border: 0; border-radius: 6px; display: flex; align-items: center; font: inherit; font-size: 11px; font-weight: 700; color: #3a1f00; background: oklch(0.75 0.135 62); box-shadow: 0 1px 3px rgba(var(--shd), .3); cursor: grab; touch-action: none; text-align: left; }
@@ -3993,7 +3995,7 @@ html body .trk-r button.b.tgl.sw { background: transparent; box-shadow: none; mi
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.41.2 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.41.3 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -13933,6 +13935,23 @@ if (typeof module !== 'undefined') {
   }
 
   /* quantos compassos cabem na tela do editor: começa no bloco que contém b, sem sair da parte */
+  /* linha de reprodução dos editores: a cada casa ela acerta com o relógio e desliza até a próxima; no celular a grade acompanha, menos logo depois de um toque nela */
+  function rlLinha(grid, wr) {
+    var el = hx('span', 'rl-ph', ''), raf = 0, x0 = 0, w = 0, t0 = 0, ms = 1, toque = 0, calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.setAttribute('aria-hidden', 'true'); el.hidden = true;
+    ['pointerdown', 'wheel', 'touchmove'].forEach(function (ev) { wr.addEventListener(ev, function () { toque = performance.now(); }, { passive: true }); });
+    function anda() {
+      if (!el.isConnected) { raf = 0; return; }
+      el.style.transform = 'translateX(' + (x0 + (calmo ? 0 : w * Math.min(1, (performance.now() - t0) / ms))) + 'px)'; raf = calmo ? 0 : requestAnimationFrame(anda);
+    }
+    return function (j) {
+      cancelAnimationFrame(raf); raf = 0; var c = j < 0 ? null : grid.querySelector('.rl-h[data-j="' + j + '"]'); if (!c) { el.hidden = true; return; }
+      if (grid.lastChild !== el) grid.appendChild(el);
+      var kw = grid.querySelector('.rl-h0').offsetWidth; x0 = c.offsetLeft - 1; w = c.offsetWidth + 2; t0 = performance.now(); ms = Math.max(20, dStp() * 1000); el.hidden = false;
+      if (t0 - toque > 2500 && (x0 + w > wr.scrollLeft + wr.clientWidth || x0 < wr.scrollLeft + kw - 1)) wr.scrollLeft = Math.max(0, x0 - kw - 2);
+      anda();
+    };
+  }
   function rlVista(b) { var P = drPartOf(b), v = dRoll.vb, a = P.a + Math.floor((b - P.a) / v) * v; return { a: a, q: Math.min(v, P.z - a) }; }
   function rlVbs() { var mx = Math.max.apply(null, drParts().map(function (P) { return P.z - P.a; })); return [1, 2, 4].filter(function (v) { return v === 1 || v < mx * 2 && v <= S.dr.bars; }); }
   function rlVbSeg(fn) {
@@ -14020,6 +14039,7 @@ if (typeof module !== 'undefined') {
   };
   var BS_ROWS = [['V', 'Acima do próximo'], ['8', 'Oitava'], ['7', '7ª'], ['5', '5ª'], ['3', '3ª'], ['R', 'Tônica'], ['A', 'Abaixo do próximo'], ['-', 'Pausa']];
   function drBsBox(b) {
+    var linha = null;
     var D = S.dr, M = DM[D.m], bn = M.n, n = bn, q = 1, box = null, hd = 0, grid = null, wr = null, ttl = null, sub = null, pBtn = null, uBtn = null, u0 = drH.u.length, dg = null, rp0 = null, bar = null, tls = null, foi = 0;
     function k0() { return b * bn; }
     /* a tela mostra q compassos a partir de b; n = casas na tela, bn = casas de um compasso */
@@ -14150,8 +14170,8 @@ if (typeof module !== 'undefined') {
         poe(o); hear(j, BS_ROWS[i][0]); save(); x = grid.querySelector('.rl-no[data-j="' + j + '"]'); if (x) x.focus();
       });
       dRoll.vis = function (k) {
-        grid.querySelectorAll('.now').forEach(function (x) { x.classList.remove('now'); }); if (k < 0 || k < k0() || k >= k0() + n) return;
-        var j = k - k0(); grid.querySelectorAll('.rl-h[data-j="' + j + '"], .rl-c[data-j="' + j + '"]').forEach(function (x) { x.classList.add('now'); });
+        grid.querySelectorAll('.now').forEach(function (x) { x.classList.remove('now'); }); if (!linha) linha = rlLinha(grid, wr); if (k < 0 || k < k0() || k >= k0() + n) { linha(-1); return; } linha(k - k0());
+        var j = k - k0(); grid.querySelectorAll('.rl-h[data-j="' + j + '"]').forEach(function (x) { x.classList.add('now'); });
         grid.querySelectorAll('.rl-no').forEach(function (x) { if (+x.dataset.j <= j && j < +x.dataset.j + +x.dataset.l) x.classList.add('now'); });
       };
       dRoll.end = function () { if (rp0) { D.rp = rp0.r; rp0 = null; } dRoll.on = false; playUI(); dRoll.vis(-1); };
@@ -14163,6 +14183,7 @@ if (typeof module !== 'undefined') {
   try { var rlv = JSON.parse(localStorage.getItem('fretta_roll') || 'null'); if (rlv) { dRoll.gd = rlv.gd !== false; if (ML_JEITO[rlv.st]) dRoll.st = rlv.st; if (BS_JEITO[rlv.bst]) dRoll.bst = rlv.bst; if ([1, 2, 4].indexOf(rlv.vb) >= 0) dRoll.vb = rlv.vb; } } catch (e) { /* ok */ }
   function rlSave() { try { localStorage.setItem('fretta_roll', JSON.stringify({ gd: dRoll.gd, st: dRoll.st, bst: dRoll.bst, vb: dRoll.vb })); } catch (e) { /* ok */ } }
   function drRollBox(b) {
+    var linha = null;
     var D = S.dr, M = DM[D.m], bn = M.n, n = bn, q = 1, box = null, hd = 0, grid = null, wr = null, ttl = null, rng = null, pBtn = null, uBtn = null, u0 = drH.u.length, dg = null, mouseAt = 0, rp0 = null, bar = null, rows = [], sub = null, pn = null;
     function k0() { return b * bn; }
     /* a tela mostra q compassos a partir de b; n = casas na tela, bn = casas de um compasso */
@@ -14374,8 +14395,8 @@ if (typeof module !== 'undefined') {
         drSave(); paint(); x = noteEl(j); if (x) x.focus();
       });
     dRoll.vis = function (k) {
-      grid.querySelectorAll('.now').forEach(function (x) { x.classList.remove('now'); }); if (k < 0 || k < k0() || k >= k0() + n) return;
-      var j = k - k0(); grid.querySelectorAll('.rl-h[data-j="' + j + '"], .rl-c[data-j="' + j + '"]').forEach(function (x) { x.classList.add('now'); });
+      grid.querySelectorAll('.now').forEach(function (x) { x.classList.remove('now'); }); if (!linha) linha = rlLinha(grid, wr); if (k < 0 || k < k0() || k >= k0() + n) { linha(-1); return; } linha(k - k0());
+      var j = k - k0(); grid.querySelectorAll('.rl-h[data-j="' + j + '"]').forEach(function (x) { x.classList.add('now'); });
       grid.querySelectorAll('.rl-no').forEach(function (x) { if (+x.dataset.j <= j && j < +x.dataset.j + +x.dataset.l) x.classList.add('now'); });
     };
     dRoll.end = function () { if (rp0) { D.rp = rp0.r; rp0 = null; } dRoll.on = false; playUI(); dRoll.vis(-1); };
