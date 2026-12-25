@@ -2,6 +2,16 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.32.0 (24/12/2026)
+
+- Bateria em partes: crie a parte B (cópia ou vazia), monte a ordem da música com repetições e veja qual parte está tocando. Com partes, escolher um estilo troca só a batida da parte aberta.
+- Viradas prontas por compasso: quatro tipos, três tamanhos, prato no fim e opção de tocar só na última vez da parte. Ficam por cima da grade, sem apagar a batida, e podem passar para a grade.
+- Repetir trecho: do compasso X ao Y, com andamento que sobe a cada volta. Ao parar, volta ao andamento inicial.
+- Compassos novos: 7/8 (2+2+3, 2+3+2 e 3+2+2), 9/8 e 12/8, com batidas prontas. O compasso saiu das Opções e tem botão próprio na grade.
+- Estilos: Rock cadenciado, Rock cadenciado nos tons e Blues lento.
+- O arquivo .mid exportado segue a ordem das partes, com as viradas.
+- Plano: botões da apresentação e do histórico à direita no computador e ao centro no celular.
+
 ## 0.31.0 (24/12/2026)
 
 - Bateria: 32 padrões novos. No rock, frases de quatro compassos com variação de bumbo, notas fantasma, prato de ataque e virada no fim.
