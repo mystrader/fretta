@@ -3427,6 +3427,9 @@ html[data-theme="dark"] .rl-ch { color: oklch(0.86 0.08 292); }
   #panel-cad .cad-head #cm-tog { padding: 0 16px 0 14px; gap: 9px; border: 0; font-weight: 400; box-shadow: 0 1px 2px rgba(var(--shd), .08), 0 2px 6px rgba(var(--shd), .04); }
   #panel-cad .cad-head #cm-tog .cmi { width: 19px; height: 19px; }
 }
+/* janela do Pad: timbres e toques lado a lado */
+html body .dr-box.pdb > .dr-pick.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 6px; } .dr-box.pdb > .dr-pick.three .b { min-height: 46px; padding-inline: 4px; border: 0; border-radius: 12px; box-shadow: none; font-size: 14px; background: rgba(var(--ov), .055); }
+.dr-box.pdb > .dr-pick.three .b:hover { background: rgba(var(--ov), .11); } .dr-box.pdb > .dr-pick.three .b[aria-pressed="true"] { background: #1f3a68; color: #fff; } html[data-theme="dark"] .dr-box.pdb > .dr-pick.three .b[aria-pressed="true"] { background: #a9c2f5; color: #10213f; } .dr-box.pdb > p.dr-sub-n { margin: 8px 0 10px; }
 /* criar acordes: a progressão é a peça central; o resto fica quieto em volta */
 @media (min-width: 721px) { .dr-box.hc { width: min(860px, calc(100vw - 32px)); } }
 .hc-k label { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 6px 0 14px; font-size: 13.5px; color: var(--muted); }
@@ -4032,7 +4035,7 @@ html body .trk-r button.b.tgl.sw { background: transparent; box-shadow: none; mi
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.43.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.44.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -4046,6 +4049,8 @@ html body .trk-r button.b.tgl.sw { background: transparent; box-shadow: none; mi
       <li><b>Baixo rasgado</b>, Growlybass · Karoryfer Samples · CC0 1.0 · <a href="https://github.com/sfzinstruments/karoryfer.growlybass" target="_blank" rel="noopener">repositório</a></li>
       <li><b>Contrabaixo acústico</b>, Meatbass · Karoryfer Samples · CC0 1.0 · <a href="https://github.com/sfzinstruments/karoryfer.meatbass" target="_blank" rel="noopener">repositório</a></li>
       <li><b>Órgão, cordas e flauta</b>, VSCO 2 Community Edition · Versilian Studios (órgão gravado por Simon Dalzell, Ivy Audio) · CC0 1.0 · <a href="https://github.com/sgossner/VSCO-2-CE" target="_blank" rel="noopener">repositório</a></li>
+      <li><b>Coral</b>, vozes derivadas do VocalSet (Wilkins, Seetharaman, Wahl e Pardo, 2018), epic-choir por thepok · <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a>, com cortes, nivelamento e repetição · <a href="https://github.com/thepok/epic-choir" target="_blank" rel="noopener">repositório</a> · <a href="https://doi.org/10.5281/zenodo.1442513" target="_blank" rel="noopener">conjunto original</a></li>
+      <li><b>Sintetizador e sino</b>, gerados para o Fretta</li>
       <li>Os sons gerados pelo app são só reserva, enquanto uma gravação não baixa.</li>
     </ul>
   </details>
@@ -6525,7 +6530,9 @@ if (typeof module !== 'undefined') {
   ], BS_BY = {}, /* nomes de versões anteriores */ BS_OLD = { bassf: 'bass', bassv: 'bassu' }, BS_AKA = { eletrico: 'bass', dedos: 'bass', fretless: 'bass', palheta: 'bassp', slap: 'bassl', contrabaixo: 'bassu', pizzicato: 'bassu' };
   BS_INSTS.forEach(function (I) { BS_BY[I.id] = I; });
   function bsInst(id) { return BS_BY[id] || BS_INSTS[0]; }
-  function chInst(id) { for (var i = 0; i < CH_INSTS.length; i++) if (CH_INSTS[i].id === id) return CH_INSTS[i]; return CH_INSTS[0]; }
+  /* timbres só do Pad da Bateria */
+  var PAD_X = [{ id: 'synth', text: 'Sintetizador', sus: true }, { id: 'choir', text: 'Coral', sus: true }, { id: 'bell', text: 'Sino', sus: true }];
+  function chInst(id) { return CH_INSTS.concat(PAD_X).filter(function (I) { return I.id === id; })[0] || CH_INSTS[0]; }
   var ipPlay = null, ipTimer = 0;
   function syncStop() {
     var b = $('c-ipstop'); if (b) b.hidden = !ipPlay;
@@ -9354,7 +9361,7 @@ if (typeof module !== 'undefined') {
     GHOST.push(h); h.sync(); return el;
   }
   /* instrumentos com samples reais (smplr): carregam da rede; enquanto não carregam, vale o som sintetizado */
-  var BVOL = { bass: 0.49, bassp: 0.49, bassl: 0.42, bassu: 0.49, organ: 0.3, pad: 0.31, flute: 0.33 }; /* volume que iguala os timbres */
+  var BVOL = { bass: 0.49, bassp: 0.49, bassl: 0.42, bassu: 0.49, organ: 0.3, pad: 0.31, flute: 0.33, synth: 0.228, choir: 0.212, bell: 0.303 }; /* volume que iguala os timbres */
   var SAMP = {
     piano: { mk: function (c, d) { return SMPLR.SplendidGrandPiano(c, { destination: d, volume: 105 }); } },
     nylon: { mk: function (c, d) { return SMPLR.Soundfont(c, { instrument: 'acoustic_guitar_nylon', soundfont: 'MusyngKite', destination: d, volume: 100 }); } },
@@ -9363,7 +9370,7 @@ if (typeof module !== 'undefined') {
   ['epi', 'gre'].forEach(function (k) { SAMP['g_' + k] = { own: 1, gt: 1, mk: function (c, d) { return gSampler(c, d, 'guitar/' + GTR[k].f, { gt: 1, lv: 0.9, rel: 0.16 }); } }; });
   BS_INSTS.forEach(function (I) { SAMP[I.id] = { own: 1, mk: function (c, d) { return gSampler(c, d, 'bass/' + I.f, { mono: 1, lv: BVOL[I.id], rel: 0.09 }); } }; });
   /* sustentados: a gravação repete o miolo enquanto a nota durar */
-  [['organ', 'orgao-1', 0.14], ['pad', 'cordas-1', 0.4], ['flute', 'flauta-1', 0.18]].forEach(function (x) { SAMP[x[0]] = { own: 1, mk: function (c, d) { return gSampler(c, d, 'keys/' + x[1], { sus: 1, lv: BVOL[x[0]], rel: x[2] }); } }; });
+  [['organ', 'orgao-1', 0.14], ['pad', 'cordas-1', 0.4], ['flute', 'flauta-1', 0.18], ['synth', 'sintetizador-1', 0.5], ['choir', 'coral-1', 0.5], ['bell', 'sino-1', 0.9]].forEach(function (x) { SAMP[x[0]] = { own: 1, mk: function (c, d) { return gSampler(c, d, 'keys/' + x[1], { sus: 1, lv: BVOL[x[0]], rel: x[2] }); } }; });
   /* a internet voltou: tenta de novo o que falhou */
   window.addEventListener('online', function () { for (var k in SAMP) SAMP[k].fail = 0; });
   function sampGet(id) {
@@ -9447,18 +9454,18 @@ if (typeof module !== 'undefined') {
       [o, o2, bell].forEach(function (w) { w.start(t); w.stop(t + lenR + 0.05); });
       return;
     }
-    if (Au.inst === 'pad' || Au.inst === 'flute') {
+    if (/^(pad|flute|synth|choir|bell)$/.test(Au.inst)) {
       /* sustentados: pad de cordas (dente de serra desafinado) ou flauta (senoide suave) */
-      var endS = t + Math.max(dur, 0.5), relS = 0.4, lvl = (Au.inst === 'pad' ? 0.07 : 0.09) * vel;
+      var endS = t + Math.max(dur, 0.5), relS = 0.4, lvl = (Au.inst !== 'flute' ? 0.07 : 0.09) * vel;
       g = actx.createGain(); f = actx.createBiquadFilter();
-      f.type = 'lowpass'; f.frequency.value = Au.inst === 'pad' ? 1400 : 2600;
-      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(lvl, t + (Au.inst === 'pad' ? 0.35 : 0.12));
+      f.type = 'lowpass'; f.frequency.value = Au.inst !== 'flute' ? 1400 : 2600;
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(lvl, t + (Au.inst !== 'flute' ? 0.35 : 0.12));
       g.gain.setValueAtTime(lvl, endS); g.gain.linearRampToValueAtTime(0.0001, endS + relS);
       f.connect(g); g.connect(out);
-      var dets = Au.inst === 'pad' ? [-7, 0, 7] : [0];
+      var dets = Au.inst !== 'flute' ? [-7, 0, 7] : [0];
       dets.forEach(function (dc) {
         var w = actx.createOscillator(), wg = actx.createGain();
-        w.type = Au.inst === 'pad' ? 'sawtooth' : 'sine'; w.frequency.value = hz; w.detune.value = dc;
+        w.type = Au.inst !== 'flute' ? 'sawtooth' : 'sine'; w.frequency.value = hz; w.detune.value = dc;
         wg.gain.value = 1 / dets.length; w.connect(wg); wg.connect(f);
         w.start(t); w.stop(endS + relS + 0.05);
       });
@@ -13370,7 +13377,7 @@ if (typeof module !== 'undefined') {
           if (dsv.vol && typeof dsv.vol[L.id] === 'number' && dsv.vol[L.id] >= 0 && dsv.vol[L.id] <= 1) S.dr.vol[L.id] = dsv.vol[L.id];
           if (dsv.mute && dsv.mute[L.id] === true) S.dr.mute[L.id] = true;
         });
-        S.dr.pd = dsv.pd === true; if (['pad', 'organ', 'flute'].indexOf(dsv.pi) >= 0) S.dr.pi = dsv.pi;
+        S.dr.pd = dsv.pd === true; if (['pad', 'organ', 'flute', 'synth', 'choir', 'bell'].indexOf(dsv.pi) >= 0) S.dr.pi = dsv.pi;
         S.dr.pm = {}; if (dsv.pm && typeof dsv.pm === 'object') Object.keys(dsv.pm).forEach(function (k) { if (/^\d+$/.test(k) && +k < dn && dsv.pm[k]) S.dr.pm[k] = 1; });
         if (['h', 'p', 'a', 'd', 'u'].indexOf(dsv.pq) >= 0) S.dr.pq = dsv.pq;
         ['ar', 'ab'].forEach(function (f) { var o = dsv[f]; S.dr[f] = {}; if (o && typeof o === 'object') Object.keys(o).forEach(function (k) { if (/^\d+$/.test(k) && +k < dn && /^[adu]$/.test(o[k]) && (f === 'ar' ? S.dr.chords : S.dr.bass)[k]) S.dr[f][k] = o[k]; }); });
@@ -13586,7 +13593,7 @@ if (typeof module !== 'undefined') {
   function drShow(L) { return S.dr.all || DRCORE[L.id] || /[xXo]/.test(drRow(L.id)) || drFlUse(L.id); }
   var DVAL = { '.': '0', x: '1', X: '2', o: '3' };
   /* pad: segura cada acorde da linha de cima até a próxima troca; um toque no trecho silencia ou religa */
-  var PAD_INSTS = ['pad', 'organ', 'flute'];
+  var PAD_INSTS = ['pad', 'synth', 'choir', 'bell', 'organ', 'flute'], PAD_TXT = { pad: 'Naipe de cordas: serve para quase tudo.', synth: 'Quente e redondo: pop, balada e soul.', choir: 'Vozes reais em “ah”: balada e climas sombrios.', bell: 'Batida de sino com fundo de vidro: soul e pop.', organ: 'Firme, sem ataque: gospel, blues e reggae.', flute: 'Leve e agudo: bossa e temas calmos.' };
   S.dr.pd = !!S.dr.pd; S.dr.pi = PAD_INSTS.indexOf(S.dr.pi) >= 0 ? S.dr.pi : 'pad'; S.dr.pm = S.dr.pm && typeof S.dr.pm === 'object' ? S.dr.pm : {};
   var dPad = {}, dPadG = [];
   function dPadStart(k) { var D = S.dr; return D.chords[k] !== undefined && D.cv[k] !== 'g'; }
@@ -13680,14 +13687,14 @@ if (typeof module !== 'undefined') {
   function drPadSet(on) { S.dr.pd = !!on; drSave(); if (on) sampWarm(S.dr.pi); drBuild(); moLane('pd'); drMixBuild(); drAdvPaint(); }
   function drPadBox() {
     drBox('Pad', 'Notas longas que seguem os acordes. Toque num trecho da linha para silenciar ou religar.', function (bx) {
-      bx.classList.add('deck');
+      bx.classList.add('deck', 'wide', 'pdb');
       var g = hx('div', 'dr-pick three');
       PAD_INSTS.forEach(function (id) {
         var b = hx('button', 'b', chInst(id).text); b.type = 'button'; b.setAttribute('aria-pressed', String(S.dr.pi === id));
-        b.addEventListener('click', function () { S.dr.pi = id; drSave(); drPadLbl(); g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); sampThen(id, function () { drPadHear(); }); });
+        b.addEventListener('click', function () { S.dr.pi = id; drSave(); drPadLbl(); g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); nt.textContent = PAD_TXT[id]; sampThen(id, function () { drPadHear(); }); });
         g.appendChild(b);
       });
-      bx.appendChild(g);
+      var nt = hx('p', 'dr-sub-n', PAD_TXT[S.dr.pi]); nt.style.marginTop = '8px'; bx.appendChild(g); bx.appendChild(nt);
       var gq = hx('div', 'dr-pick three'), hq = hx('h4', 'dr-sub', 'Toque');
       PQ_OPTS.forEach(function (x) {
         var b = hx('button', 'b', x[1]); b.type = 'button'; b.setAttribute('aria-pressed', String(S.dr.pq === x[0]));
@@ -15700,7 +15707,7 @@ if (typeof module !== 'undefined') {
         { name: 'setLoop', description: 'Repetir só um trecho de compassos, com opção de subir o andamento a cada volta.', inputSchema: obj({ on: { type: 'boolean' }, from: { type: 'integer', minimum: 1 }, to: { type: 'integer', minimum: 1 }, speedUp: { type: 'boolean' }, step: { type: 'integer', minimum: 1, maximum: 10, description: 'BPM a mais por volta' }, upTo: { type: 'integer', minimum: 40, maximum: 240 } }), returns: '{ok, loop}' },
         { name: 'setMeter', description: 'Compasso da música toda (apaga a grade e começa de um estilo pronto daquele compasso). 7/8 aceita os grupos, ex.: 223.', inputSchema: obj({ meter: { type: 'string', enum: ['24', '34', '44', '54', '68', '78', '98', '128', '44t'] }, groups: { type: 'string', description: '7/8: 223, 232 ou 322' }, keepGrid: { type: 'boolean', description: 'true: grade vazia, sem estilo pronto' } }, ['meter']), returns: '{ok, style, bpm, meter, bars}' },
         { name: 'setMix', description: 'Mixer: volume (0 a 100, 80 é o normal), mudo e solo de um canal: geral, acordes, baixo, pad, melodia, bateria (todas as peças juntas) ou uma peça da bateria.', inputSchema: obj({ channel: { type: 'string' }, volume: { type: 'number', minimum: 0, maximum: 100 }, mute: { type: 'boolean' }, solo: { type: 'boolean' } }, ['channel']), returns: '{ok, channel, volume, mute, solo}' },
-        { name: 'setPad', description: "Linha de pad: notas longas que seguem os acordes da linha de cima. mute/unmute e variants apontam um ponto ({bar, step}) dentro do acorde; variants troca só a qualidade do acorde do pad (ex.: add9, sus4, 6).", inputSchema: obj({ on: { type: 'boolean' }, timbre: { type: 'string', enum: ['Cordas', 'Órgão', 'Flauta'] }, touch: { type: 'string', enum: ['segurar', 'pulso', 'arpejo', 'arpejo-desce', 'sobe-desce'] }, mute: { type: 'array', items: obj({ bar: { type: 'integer' }, step: { type: 'integer' } }, ['bar']) }, unmute: { type: 'array', items: obj({ bar: { type: 'integer' }, step: { type: 'integer' } }, ['bar']) }, variants: { type: 'array', items: obj({ bar: { type: 'integer' }, step: { type: 'integer' }, quality: { type: 'string', description: "id da qualidade (maj, min, 6, add9, sus2, sus4, 7, 9, m7…) ou 'igual'" } }, ['bar', 'quality']) } }), returns: '{ok, on, timbre, touch, muted, variants}' },
+        { name: 'setPad', description: "Linha de pad: notas longas que seguem os acordes da linha de cima. mute/unmute e variants apontam um ponto ({bar, step}) dentro do acorde; variants troca só a qualidade do acorde do pad (ex.: add9, sus4, 6).", inputSchema: obj({ on: { type: 'boolean' }, timbre: { type: 'string', enum: ['Cordas', 'Sintetizador', 'Coral', 'Sino', 'Órgão', 'Flauta'] }, touch: { type: 'string', enum: ['segurar', 'pulso', 'arpejo', 'arpejo-desce', 'sobe-desce'] }, mute: { type: 'array', items: obj({ bar: { type: 'integer' }, step: { type: 'integer' } }, ['bar']) }, unmute: { type: 'array', items: obj({ bar: { type: 'integer' }, step: { type: 'integer' } }, ['bar']) }, variants: { type: 'array', items: obj({ bar: { type: 'integer' }, step: { type: 'integer' }, quality: { type: 'string', description: "id da qualidade (maj, min, 6, add9, sus2, sus4, 7, 9, m7…) ou 'igual'" } }, ['bar', 'quality']) } }), returns: '{ok, on, timbre, touch, muted, variants}' },
         { name: 'setMelody', description: "Linha de melodia (uma nota por vez). notes: [{bar, step, note: 'E5' ou número MIDI, length: casas (0 = até a próxima nota ou o fim do compasso; -1 apaga)}]. idea gera uma frase nova (calma, cantada, agitada, riff) ou um desenho dos acordes; variation transforma o que já existe (preencher completa só os vazios, embaralhar mantém o ritmo). bar limita idea/variation a um compasso.", inputSchema: obj({ on: { type: 'boolean' }, timbre: { type: 'string' }, notes: { type: 'array', items: obj({ bar: { type: 'integer', minimum: 1 }, step: { type: 'integer', minimum: 1 }, note: { oneOf: [{ type: 'string' }, { type: 'integer' }] }, length: { type: 'integer', minimum: -1, maximum: 64 }, velocity: { type: 'integer', minimum: 10, maximum: 100, description: 'intensidade em %; 75 é o normal' } }, ['bar', 'step', 'note']) }, clear: { oneOf: [{ type: 'integer' }, { type: 'string', enum: ['all'] }] }, idea: { type: 'string', enum: ['calma', 'cantada', 'agitada', 'riff', 'tonicas', 'arpejo', 'arpejo-desce', 'sobe-desce'] }, variation: { type: 'string', enum: ['preencher', 'embaralhar', 'oitava+', 'oitava-', 'dobrar', 'meio-tempo', 'variar', 'acentuar', 'igualar', 'limpar'] }, bar: { type: 'integer', minimum: 1 }, octave: { type: 'integer', minimum: 2, maximum: 5, description: 'oitava de partida das ideias (4 = a partir do Dó central)' } }), returns: '{ok, on, timbre, notes}' },
         { name: 'setOutput', description: 'Saída do som: site, fm1 (MIDI) ou both, e os canais MIDI (1 a 16) de notas, baixo, pad, melodia e bateria.', inputSchema: obj({ out: { type: 'string', enum: ['site', 'fm1', 'both'] }, notes: { type: 'integer', minimum: 1, maximum: 16 }, bass: { type: 'integer', minimum: 1, maximum: 16 }, pad: { type: 'integer', minimum: 1, maximum: 16 }, melody: { type: 'integer', minimum: 1, maximum: 16 }, drums: { type: 'integer', minimum: 1, maximum: 16 } }), returns: '{ok, connected, out, channels}' },
         { name: 'setInstruments', description: 'Instrumento dos acordes (e um segundo somado, ou nenhum) e timbre do baixo na Bateria.', inputSchema: obj({ chords: { type: 'string', description: 'Guitarra, Piano, Órgão, Cordas, Flauta, Piano elétrico, Violão de nylon' }, chords2: { type: 'string' }, bass: { type: 'string', description: 'Redondo, Firme, Rasgado, Acústico' } }), returns: '{ok, chords, chords2, bass}' },
@@ -16009,7 +16016,7 @@ if (typeof module !== 'undefined') {
     function setPad(o) {
       o = o || {}; var D = S.dr;
       if (typeof o.on === 'boolean') { D.pd = o.on; }
-      if (o.timbre != null) { var I = instBy(CH_INSTS.filter(function (x) { return PAD_INSTS.indexOf(x.id) >= 0; }), o.timbre); if (!I) return { ok: false, error: 'timbre: Cordas, Órgão ou Flauta' }; D.pi = I.id; }
+      if (o.timbre != null) { var I = instBy(PAD_INSTS.map(chInst), o.timbre); if (!I) return { ok: false, error: 'timbre: ' + PAD_INSTS.map(function (x) { return chInst(x).text; }).join(', ') }; D.pi = I.id; }
       if (o.touch != null) { var q = PQ_IN[nrm(o.touch)]; if (!q) return { ok: false, error: 'touch: segurar, pulso, arpejo, arpejo-desce ou sobe-desce' }; D.pq = q; }
       var bad = [];
       (o.mute || []).concat(o.unmute || []).forEach(function (x, i) {

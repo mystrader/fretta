@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.44.0 (25/12/2026)
+- Pad: três timbres novos, **Sintetizador**, **Coral** (vozes reais) e **Sino**, em estéreo e no mesmo volume das Cordas.
+- Janela do Pad em três colunas, com uma linha dizendo para que cada timbre serve.
+- Créditos do coral (CC BY 4.0) no app e em `app/sounds/keys/CREDITS.md`.
+
 ## 0.43.0 (25/12/2026)
 - **Criar acordes**: gera uma progressão por tom e clima (pop, rock, balada, soul, jazz, bossa, blues, sombrio), em maior ou menor, com acordes simples ou ricos. Fica em Faixas e na janela da linha de acordes.
 - Dá para travar um acorde e gerar os outros, trocar um só, ou mudar o tom e transpor tudo. As cores mostram tônica, subdominante e dominante.

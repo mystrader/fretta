@@ -1,6 +1,6 @@
 # Fretta: funcionalidades e diferenciais
 
-Versão de referência: **0.43.0** (25/12/2026). Documento de apoio para apresentação e venda do produto.
+Versão de referência: **0.44.0** (25/12/2026). Documento de apoio para apresentação e venda do produto.
 
 > **Fretta** é um estúdio de guitarra no navegador. Funciona no computador e no celular, instala como app (PWA) e não exige cadastro para usar. Une teoria, braço interativo, treino de ouvido, bateria completa e acompanhamento que toca sozinho, tudo no mesmo sistema.
 
@@ -15,7 +15,7 @@ Versão de referência: **0.43.0** (25/12/2026). Documento de apoio para apresen
 1. **Tudo conversa entre si.** O acorde escolhido em uma aba aparece nas outras: escala sugerida, digitação, base de estudo, cifra e bateria usam o mesmo motor de análise.
 2. **Teoria explicada em linguagem de guitarrista.** O app diz por que uma escala serve, qual nota evitar e onde pousar, em frases curtas e com cores no braço.
 3. **Bateria de produtor, não de brinquedo.** Mais de 60 estilos, partes A/B, viradas, compassos ímpares, acordes, baixo, melodia e pad na mesma grade, exportando MIDI.
-4. **Sons gravados, não sintetizados.** Guitarra, baixo, piano, órgão, cordas, flauta e kit de bateria usam gravações reais.
+4. **Sons gravados, não sintetizados.** Guitarra, baixo, piano, órgão, cordas, flauta, coral e kit de bateria usam gravações reais. A exceção são dois timbres do Pad, sintetizador e sino, que são eletrônicos por natureza.
 5. **Funciona offline e é instalável.** Abre como app no celular e não depende de conta.
 6. **Controlável por IA (MCP).** Dá para pedir a um assistente para montar a batida, trocar o estilo ou sugerir a próxima escala, e o app executa.
 
@@ -93,7 +93,7 @@ A parte mais completa do produto.
 - **1, 2 ou 4 compassos na mesma tela**, na melodia e no baixo, com notas que atravessam de um compasso para o outro.
 - **Ouvir** repete o trecho da tela com uma linha correndo pela grade no andamento e aceita edição ao vivo. **Só a melodia** cala o resto.
 - **Ideias** (tônicas e arpejos) e **Variar** (oitava, dobrar, meio tempo, trocar algumas notas) para não começar do zero.
-- **Pad** de cordas, órgão ou flauta, com toque segurar, pulso ou arpejo. O botão direito num trecho silencia ou troca o acorde do pad só ali.
+- **Pad** de cordas, sintetizador, coral, sino, órgão ou flauta, com toque segurar, pulso ou arpejo. O botão direito num trecho silencia ou troca o acorde do pad só ali.
 
 **Compassos**
 - 4/4, 3/4, 2/4, 6/8, 5/4, **7/8** (2+2+3, 2+3+2, 3+2+2), **9/8** e **12/8**, com batidas prontas.

@@ -944,6 +944,9 @@
           "type": "string",
           "enum": [
             "Cordas",
+            "Sintetizador",
+            "Coral",
+            "Sino",
             "Órgão",
             "Flauta"
           ]
