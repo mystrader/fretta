@@ -647,7 +647,7 @@
   },
   {
     "name": "shapeSound",
-    "description": "Ajusta o som de uma faixa da Bateria. No timbre Synth, todos os campos; nas gravações, só brightness, attack e release (piano e violão sem attack). preset troca a faixa para o Synth. reset volta ao original.",
+    "description": "Ajusta o som de uma faixa da Bateria. No timbre Synth, todos os campos; nas gravações, só brightness, attack, release (piano e violão sem attack) e delay. preset troca a faixa para o Synth. reset volta ao original.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -790,6 +790,40 @@
           "minimum": 0,
           "maximum": 100
         },
+        "delay": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "volume do eco, em qualquer timbre; 0 desliga"
+        },
+        "delayRepeats": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "delaySync": {
+          "type": "string",
+          "enum": [
+            "1/2",
+            "1/4.",
+            "1/4",
+            "1/8.",
+            "1/8",
+            "1/8T",
+            "1/16"
+          ],
+          "description": "o ponto é figura pontuada"
+        },
+        "delayTime": {
+          "type": "integer",
+          "minimum": 40,
+          "maximum": 1200,
+          "description": "ms, quando não segue o andamento"
+        },
+        "delayPingPong": {
+          "type": "boolean",
+          "description": "alterna esquerda e direita"
+        },
         "reset": {
           "type": "boolean"
         }
@@ -799,7 +833,7 @@
       ]
     },
     "returns": "{ok, track, timbre, sound}",
-    "signature": "shapeSound(track, preset, wave, brightness, resonance, attack, release, width, octave, wave2, wave2Level, wave2Interval, glide, drive, lfoTarget, lfoWave, lfoRate, lfoSync, lfoDepth, reset)"
+    "signature": "shapeSound(track, preset, wave, brightness, resonance, attack, release, width, octave, wave2, wave2Level, wave2Interval, glide, drive, lfoTarget, lfoWave, lfoRate, lfoSync, lfoDepth, delay, delayRepeats, delaySync, delayTime, delayPingPong, reset)"
   },
   {
     "name": "createChords",

@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.52.0 (25/12/2026)
+- **Delay** na janela Ajustar som, para o Synth e também para os sons gravados (violão de nylon, piano, flauta, cordas, baixo e outros). O eco segue o andamento, de 1/2 a 1/16, ou fica livre de 40 a 1200 ms, e pode alternar os lados.
+- **Knobs do teclado MIDI**: os oito knobs do MPK mini mexem nos controles da janela, e a aba acompanha o que você gira. Clique no número ao lado do controle para trocar o knob.
+- MCP: `shapeSound` ganhou `delay`, `delayRepeats`, `delaySync`, `delayTime` e `delayPingPong`.
+
 ## 0.51.0 (25/12/2026)
 - **Synth, Avançado**: segunda onda (uma oitava abaixo, igual ou acima), oitava do som, Glide na melodia e no baixo, e Drive.
 - **Synth, LFO**: balança a altura (vibrato), o brilho ou o volume (tremolo), com quatro formas. A velocidade pode ser livre ou seguir o andamento, de 1/1 a 1/16.
