@@ -2,6 +2,13 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.57.0 (25/12/2026)
+
+- Bateria: botão Novo começa um padrão em branco (4/4, um compasso, 100 BPM). Kit, timbres e volumes ficam; Desfazer traz a música de volta.
+- Slice desenhado à mão, na aba Efeitos: 16 casas, a altura é o quanto o som passa. Arrastar desenha, botão direito corta, Selecionar (ou Shift) marca várias e Apagar corta todas.
+- Sons prontos do Synth ganharam o ícone de sintetizador.
+- Em janelas estreitas no computador, o Tocar continua na primeira linha, à direita.
+
 ## 0.56.0 (25/12/2026)
 - **Pads de bateria do teclado MIDI** (MPK mini e afins): no modo Mapear, clique no nome de uma peça e bata no pad. Sem atribuir nada, o canal 10 já segue o mapa General MIDI.
 - **Gravar pads**: botão vermelho ao lado do Tocar. Com ele ligado a música começa, e cada batida vai para a casa mais próxima da grade (forte vira acento, leve vira fantasma). Desfazer volta a gravação inteira.
