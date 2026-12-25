@@ -2,6 +2,9 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.41.1 (25/12/2026)
+- Melodia: as teclas pretas do piano lateral ganham cantos arredondados na ponta e um respiro em volta.
+
 ## 0.41.0 (25/12/2026)
 - Melodia e baixo: 1, 2 ou 4 compassos na mesma tela. Ouvir, Gerar, Ajustar e Limpar valem para o que está à vista.
 - Melodia: a nota estica de um compasso para o outro. Ela para no fim da parte.

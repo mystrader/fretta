@@ -3370,9 +3370,10 @@ html body .dr-box.crd .dr-pick.pr.nt { display: grid; grid-template-columns: rep
 /* piano lateral: teclas brancas com o nome, pretas mais curtas, tônica em azul */
 .rl-n { appearance: none; border: 0; margin: 0; padding: 0 5px 0 0; font: inherit; position: sticky; left: 0; z-index: 3; background: var(--surf); cursor: pointer; touch-action: pan-y; }
 .rl-n i { position: absolute; inset: -1px 5px -1px 0; border-radius: 0 5px 5px 0; background: #fff; box-shadow: inset 0 0 0 1px rgba(20, 24, 40, .2); }
-.rl-n.bk i { background: linear-gradient(90deg, #2b2e3a 62%, #fff 62%); }
+/* tecla preta: peça à parte sobre a branca, com respiro em cima e embaixo e os cantos da ponta arredondados */
+.rl-n.bk i::after { content: ''; position: absolute; left: 0; top: 3px; bottom: 3px; width: 62%; border-radius: 0 5px 5px 0; background: #2b2e3a; box-shadow: 0 1px 2px rgba(20, 24, 40, .28); }
 .rl-n span { position: relative; display: block; text-align: right; padding-right: 7px; font-size: 11px; line-height: 1; color: #4a4f60; } .rl-n.bk span { text-align: left; padding-left: 8px; color: #fff; }
-.rl-n.tn i { background: #cfdcf5; } .rl-n.bk.tn i { background: linear-gradient(90deg, #2b2e3a 62%, #cfdcf5 62%); } .rl-n.tn span { font-weight: 700; } .rl-n.tn:not(.bk) span { color: #1f3a68; }
+.rl-n.tn i { background: #cfdcf5; } .rl-n.tn span { font-weight: 700; } .rl-n.tn:not(.bk) span { color: #1f3a68; }
 .rl-n:hover i { filter: brightness(.94); } .rl-n:active i { filter: brightness(.86); } .rl-n:focus-visible { outline: 2px solid var(--q); outline-offset: -2px; }
 .rl-g.gd { --rh: 30px; } .rl-g.pnt, .rl-g.pnt .rl-c, .rl-g.pnt .rl-no { touch-action: none; cursor: crosshair; } .rl-g.pnt .rl-hd { pointer-events: none; }
 .rl-c { appearance: none; min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 4px; background: rgba(var(--ov), .04); cursor: pointer; position: relative; }
@@ -3393,7 +3394,7 @@ html body .dr-box.crd .dr-pick.pr.nt { display: grid; grid-template-columns: rep
 html[data-theme="dark"] :is(.rl-b, .rl-m > summary, .rl-mp button) svg { color: #9dbbf0; } html[data-theme="dark"] .rl-b.play svg { color: #fff; } html[data-theme="dark"] :is(.rl-b, .rl-mp button).del svg { color: oklch(0.74 0.16 25); }
 html[data-theme="dark"] :is(.rl-sg .rl-b, .rl-b.tg)[aria-pressed="true"], html[data-theme="dark"] .rl-gen :is(.rl-b.go, .rl-m > summary) { background: #a9c2f5; color: #10213f; } html[data-theme="dark"] :is(.rl-sg .rl-b, .rl-b.tg)[aria-pressed="true"] svg, html[data-theme="dark"] .rl-gen .rl-b.go svg { color: #10213f; }
 html[data-theme="dark"] .rl-tt { stroke: #9dbbf0; }
-html[data-theme="dark"] .rl-n:not(.dg) i { background: #dcdce2; } html[data-theme="dark"] .rl-n.bk i { background: linear-gradient(90deg, #26262c 62%, #dcdce2 62%); } html[data-theme="dark"] .rl-n.tn:not(.dg) i { background: #a9c2f5; } html[data-theme="dark"] .rl-n.bk.tn i { background: linear-gradient(90deg, #26262c 62%, #a9c2f5 62%); }
+html[data-theme="dark"] .rl-n:not(.dg) i { background: #dcdce2; } html[data-theme="dark"] .rl-n.bk i::after { background: #26262c; } html[data-theme="dark"] .rl-n.tn:not(.dg) i { background: #a9c2f5; }
 html[data-theme="dark"] .rl-ch { color: oklch(0.86 0.08 292); }
 @media (max-width: 720px) {
   .rl-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; } .rl-bar { display: contents; } .rl-b, .rl-m > summary { height: 44px; } .rl-b.ic { width: 44px; } .rl-wrap { max-height: 40dvh; } .rl-g { --rh: 28px; --kw: 52px; }
@@ -3990,7 +3991,7 @@ html body .trk-r button.b.tgl.sw { background: transparent; box-shadow: none; mi
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.41.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.41.1 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
