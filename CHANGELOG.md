@@ -2,6 +2,14 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.33.0 (24/12/2026)
+
+- Bateria: cada estilo entra com acordes, levada e linha de baixo próprios, em quatro compassos. O que a pessoa escreveu fica: acordes e baixo só são trocados se estiverem vazios ou iguais aos do estilo anterior. Rock cadenciado e Rock cadenciado nos tons são só bateria.
+- Opções: "Acordes e baixo do estilo" liga e desliga essa harmonia.
+- Menu de estilos novo: colunas por grupo no computador e gaveta no celular, com busca, andamento, compasso e botão de ouvir sem fechar.
+- No celular, o seletor de estilo fica acima da grade e a lista de estilos do fim da página saiu.
+- Balada 12/8 agora está no compasso 12/8.
+
 ## 0.32.0 (24/12/2026)
 
 - Bateria em partes: crie a parte B (cópia ou vazia), monte a ordem da música com repetições e veja qual parte está tocando. Com partes, escolher um estilo troca só a batida da parte aberta.
