@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.66.1 (26/12/2026)
+
+- Ícones que apareciam minúsculos na barra da Bateria (desfazer, refazer, limpar, mixer, escalas e opções) voltaram ao tamanho normal. Nenhum ícone encolhe mais dentro de botão.
+
 ## 0.66.0 (26/12/2026)
 
 - Dicionário: fixar acordes na tela (só no computador). Cada cartão ganha um alfinete; a janela pode ser arrastada e fechada, passa pelas outras formas e toca o acorde. Vale para violão, piano e ukulele, até 8 acordes.
