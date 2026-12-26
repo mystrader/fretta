@@ -4288,7 +4288,7 @@ html[data-theme="dark"] .pin-w > svg .rt circle { fill: #a9c2f5; } html[data-the
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.64.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.65.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -16487,6 +16487,51 @@ if (typeof module !== 'undefined') {
     bx.addEventListener('dblclick', function (e) { if (top(e)) put(0, 0); });
     mq.addEventListener && mq.addEventListener('change', function () { if (!mq.matches) put(0, 0); });
   }
+  /* todo botão de janela leva ícone: decidido pelo rótulo, num lugar só (vale também para o que for redesenhado).
+     Ficam sem ícone os que já são o próprio conteúdo: nomes de nota, cifras, compassos, M e S */
+  var DBI = (function () {
+    var P = {
+      lixo: DIC.lixo, check: DIC.check, x: 'M5 5l10 10M15 5L5 15', nada: 'M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM5 5l10 10',
+      toca: 'M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8.500 7.300v5.400l4.300-2.700z', corte: 'M5 7.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5 16.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM6.500 7L16 14.500M6.500 13L16 5.500',
+      pausa: 'M7.500 4.500v11M12.500 4.500v11', guia: DIC.guia, liga: 'M3 8c3 6 11 6 14 0', um: 'M8.500 15V5l5 2.500M8.500 15a2.200 1.800 0 1 1-4.400 0 2.200 1.800 0 0 1 4.400 0z',
+      tres: 'M4 7V4h12v3M5 15v-5M10 15v-5M15 15v-5', seis: 'M3 7V4h14v3M4 15v-5M6.400 15v-5M8.800 15v-5M11.200 15v-5M13.600 15v-5M16 15v-5',
+      sobe: 'M5 15L15 5M8 5h7v7', desce: 'M5 5l10 10M15 8v7H8', vaivem: 'M6.500 16V4M3.500 7l3-3 3 3M13.500 4v12M10.500 13l3 3 3-3',
+      fl: DIC.fl, fn: DIC.fn, ff: DIC.ff, levada: DIC.onda, som: DIC.som,
+      perto: 'M3 6h6M3 10h6M3 14h6M11 7.500h6M11 11.500h6M11 15.500h6', raiz: 'M4 16h12M10 12.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM10 12.500V16',
+      guit: 'M12.500 4l3.500 3.500M14 6l-4.500 4.500M9.500 8.500c-1.500-.500-3 0-3.500 1.500-2 0-3.500 1.500-3 3.500s2.500 4 4.500 4 3-1.500 3-3c1.500-.500 2.500-2 1.500-3.500z',
+      piano: 'M3 4h14v12H3zM7.700 4v12M12.300 4v12M6.500 4v7h2.400V4M11.100 4v7h2.400V4', ep: 'M3 7h14v8H3zM6 7V4M14 7V4M6.500 15v-4M10 15v-4M13.500 15v-4',
+      nylon: 'M13 3.500l3.500 3.500M14.700 5.300L10 10M7.500 17a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9zM7.500 14a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3z',
+      orgao: DIC.organ, cordas: DIC.pad, flauta: DIC.flute, coral: DIC.choir, sino: DIC.bell, syn: DIC.syn, synth: DIC.synth,
+      redondo: 'M2 10c2.700-7.500 5.300-7.500 8 0s5.300 7.500 8 0', firme: 'M2 14.500v-9h8v9h8v-9', rasgado: 'M2 15L10 5v10l8-10v10', madeira: 'M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM10 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+      amp: 'M3 4h14v12H3zM3 8h14M10 14.500a2.200 2.200 0 1 0 0-4.400 2.200 2.200 0 0 0 0 4.400zM6 6h.100M9 6h.100', sala: 'M3 17V8l7-5 7 5v9zM8 17v-5h4v5',
+      seco: 'M10 4v12M6 9v2M14 9v2', curto: DIC.p_, medio: 'M3 10h11M3 7v6M14 7v6', longo: DIC.h_,
+      baqueta: 'M4 17L14.500 6.500M16.500 5.500a1.700 1.700 0 1 1-3.400 0 1.700 1.700 0 0 1 3.400 0zM16 17L5.500 6.500M6.900 5.500a1.700 1.700 0 1 1-3.400 0 1.700 1.700 0 0 1 3.400 0z',
+      vassoura: 'M4 17l6-6M10 11l1-7M10 11l4-6M10 11l6-4M10 11l7-1', kit: 'M10 7c4 0 7-1 7-2.500S14 2 10 2 3 3 3 4.500 6 7 10 7zM3 4.500v9C3 15 6 16.500 10 16.500s7-1.500 7-3v-9',
+      grade: 'M3 4h14v12H3zM3 10h14M8 4v12M13 4v12', volta: 'M4 8h8.500a4 4 0 0 1 0 8H8M7 5L4 8l3 3', baixar: 'M10 3v9M6 8.500l4 4 4-4M4 16.500h12', subir: 'M10 12.500v-9M6 7.500l4-4 4 4M4 16.500h12'
+    };
+    var R = { 'Limpar': 'lixo', 'Tirar a linha': 'lixo', 'Aplicar': 'check', 'Começar': 'check', 'Fechar': 'x', 'Cancelar': 'x', 'Toca': 'toca', 'Corte': 'corte', 'Pausa': 'pausa', 'Só guia': 'guia', 'Liga': 'liga',
+      'Tercina': 'tres', 'Sextina': 'seis', 'Não': 'nada', 'Nenhum': 'nada', 'Nenhuma': 'nada', 'Sobe': 'sobe', 'Desce': 'desce', 'Sobe e desce': 'vaivem', 'Leve': 'fl', 'Forte': 'ff', 'Média': 'fn', 'Solta': 'ff', 'Desligado': 'nada',
+      'Levada': 'levada', 'Som': 'som', 'Próxima': 'perto', 'Fundamental': 'raiz', 'Guitarra': 'guit', 'Piano': 'piano', 'Piano elétrico': 'ep', 'Violão de nylon': 'nylon', 'Órgão': 'orgao', 'Cordas': 'cordas', 'Flauta': 'flauta',
+      'Coral': 'coral', 'Sino': 'sino', 'Synth': 'syn', 'Synth suave': 'synth', 'Redondo': 'redondo', 'Firme': 'firme', 'Rasgado': 'rasgado', 'Acústico': 'madeira',
+      'Encorpada': 'guit', 'Cristalina': 'guit', 'Limpo': 'amp', 'Crunch': 'amp', 'Drive': 'amp', 'Seco': 'seco', 'Seca': 'seco', 'Room': 'sala', 'Plate': 'sala', 'Hall': 'sala', 'Spring': 'sala',
+      'Curto': 'curto', 'Longo': 'longo', 'Baquetas': 'baqueta', 'Vassourinhas': 'vassoura', 'Estúdio': 'kit', 'Passar a levada para a grade': 'grade', 'Restaurar estilo': 'volta', 'Um tempo': 'curto', 'Meio compasso': 'medio', 'Compasso': 'longo' };
+    function nome(b) {
+      var t = b.querySelector(':scope > b, :scope > span'), r = (t ? t.textContent : b.textContent).trim();
+      if (r === 'Normal') return b.closest('.dr-vel') ? 'fn' : b.closest('.tq-r') ? 'um' : 'medio';
+      if (r === '.mid') return /import|abrir/i.test((b.title || '') + (b.getAttribute('aria-label') || '') + b.id) ? 'subir' : 'baixar';
+      if (/^Usar /.test(r)) return 'check';
+      return R.hasOwnProperty(r) ? R[r] : '';
+    }
+    return function (root) {
+      [].forEach.call(root.querySelectorAll('button'), function (b) {
+        if (b.querySelector('svg')) return; var k = nome(b); if (!k) return;
+        /* alguns botões já desenham o ícone pelo CSS */
+        if (getComputedStyle(b, '::before').content !== 'none' && getComputedStyle(b, '::before').content !== 'normal') return;
+        b.insertAdjacentHTML('afterbegin', '<svg class="dbi" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="' + P[k] + '"/></svg>');
+        b.classList.add('dbi-b');
+      });
+    };
+  })();
   function drBox(title, sub, body, acts, out, ic) {
     drBoxClose();
     dBxFrom = document.activeElement;
@@ -16503,6 +16548,7 @@ if (typeof module !== 'undefined') {
     bx.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); drBoxClose(); } });
     document.body.appendChild(bg); document.body.appendChild(bx);
     if (bx.classList.contains('deck') && window.frettaSwipe) frettaSwipe(bx, { scrim: bg, mq: '(max-width: 720px)', close: function () { if (dBx && dBx.bx === bx) { if (out) out(); drBoxClose(); } } });
+    DBI(bx); new MutationObserver(function () { DBI(bx); }).observe(bx, { childList: true, subtree: true });
     drBoxDrag(bx, bg);
     dBx = { bg: bg, bx: bx, esc: function (e) { if (e.key === 'Escape') drBoxClose(); } };
     document.addEventListener('keydown', dBx.esc);
@@ -20374,6 +20420,14 @@ html[data-theme="dark"] .lv-t button[aria-selected="true"] { background: #8fb0ea
 .lv-p > .gtx-b { margin-top: 12px; }
 @media (max-width: 959px) { .gtx-b, .lv-t button { min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .gtx-b svg { transition: none; } }
+/* ícones dos botões das janelas: ao lado do nome; em cima quando as colunas são estreitas */
+.dr-box button.dbi-b .dbi { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; }
+html body .dr-box button.dbi-b { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+html body .dr-box button.dbi-b[hidden] { display: none; }
+html body .dr-box .dr-pick.two.tr { grid-auto-rows: 1fr; }
+html body .dr-box :is(.tq-r, .dr-pick:not(.dr-vel)) button.dbi-b, html body .dr-box .g button.st-o.dbi-b { display: flex; flex-direction: column; gap: 3px; height: auto; min-height: 56px; padding-block: 7px; }
+html body .dr-box .bsx button.dbi-b { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 10px; row-gap: 2px; justify-content: start; text-align: left; }
+html body .dr-box .bsx button.dbi-b .dbi { grid-row: 1 / span 2; align-self: center; width: 20px; height: 20px; }
 </style>
 <style id="m-pestana">
 .pst rect { fill: var(--q); fill-opacity: .32; }

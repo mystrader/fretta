@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.65.0 (25/12/2026)
+
+- Ícones nos botões das janelas da Bateria: toque, tempo, arpejo, força, levada e som, montagem, instrumentos, timbres do baixo, kit, pratos, tamanho da virada, Limpar, Aplicar, Fechar e Cancelar.
+- No celular, os cartões de instrumento crescem para o nome caber.
+
 ## 0.64.0 (25/12/2026)
 
 - Escalas fixadas (no computador): o alfinete na varinha, ou "Fixar na tela" em Escalas, abre a escala numa janela solta. Dá para abrir várias, arrastar, alargar pelo canto e fechar. Cada uma tem tônica, escala, digitação, notas ou graus, posição e play, e volta no mesmo lugar ao recarregar.
