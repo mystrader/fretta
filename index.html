@@ -313,6 +313,7 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 .nota h2{font-size:clamp(30px,3.8vw,46px);letter-spacing:-.04em}
 .nota .head p{color:var(--mut);font-size:17px;margin:16px 0 0}
 .nota .stage{margin-top:40px;background:var(--surf);border-radius:24px;box-shadow:var(--shd);padding:20px 20px 24px}
+.nota .stage>picture{display:block}
 .nota .stage img{display:block;width:100%;height:auto;border-radius:14px;background:var(--bg)}
 .nota .strings{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}
 .nota .strings>span{color:var(--mut);font-size:14.5px;margin-right:6px}
@@ -532,13 +533,15 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
 <style>
 .nota.banda .bt img{display:block;background:#E9EDF6}
 .nota.banda .strings{margin:0 0 16px}
+.nota.banda .strings button{gap:8px;padding:0 14px}
+.nota.banda .strings button svg{flex:none}
 .ouca{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);align-items:center;gap:10px 24px;margin-top:12px;padding:12px 18px;border-radius:14px;background:var(--bg);font-size:15.5px}
 .ouca audio{display:block;width:100%;height:36px}
 @media (max-width:720px){.ouca{grid-template-columns:1fr}}
 .nota.banda .over{margin:16px 0 0;padding:14px 18px;border-radius:14px;background:var(--bg);color:var(--ink);font-size:15.5px}
 .nota.banda .bt:not([hidden]){animation:btin .3s cubic-bezier(.2,.7,.2,1)}
 @keyframes btin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media (max-width:720px){.nota.banda .stage{padding:14px}.nota.banda .strings{display:grid;grid-template-columns:1fr 1fr}.nota.banda .strings button{justify-content:center;height:44px;padding:0 8px}}
+@media (max-width:720px){.nota.banda .stage{padding:14px}.nota.banda .strings{display:grid;grid-template-columns:1fr 1fr}.nota.banda .strings button{justify-content:center;height:44px;padding:0 8px}.nota.banda .strings button:last-child{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.nota.banda .bt:not([hidden]){animation:none}}
 </style>
 <section class="wrap nota banda" id="bateria">
@@ -549,15 +552,21 @@ setInterval(function(){if(document.hidden)return;L[k].classList.remove("on");k=(
   </div>
   <div class="stage">
     <div class="strings" role="group" aria-label="Telas da Bateria">
-      <button type="button" data-v="grade" aria-pressed="true">Grade e loop</button>
-      <button type="button" data-v="gerar" aria-pressed="false">Gerar batida</button>
-      <button type="button" data-v="melodia" aria-pressed="false">Melodia</button>
-      <button type="button" data-v="synth" aria-pressed="false">Synth</button>
+      <button type="button" data-v="grade" aria-pressed="true"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h14v12H3zM3 10h14M8 4v12M13 4v12"/></svg>Grade e loop</button>
+      <button type="button" data-v="gerar" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="14" height="14" rx="3"/><path d="M7 7h.01M13 7h.01M10 10h.01M7 13h.01M13 13h.01" stroke-width="2.4"/></svg>Gerar batida</button>
+      <button type="button" data-v="melodia" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.500 15V5l8-2v10"/><circle cx="5.500" cy="15" r="2"/><circle cx="13.500" cy="13" r="2"/></svg>Melodia</button>
+      <button type="button" data-v="synth" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h14v12H3zM7.500 11v5M12.500 11v5M6.500 4v7h2V4M11.500 4v7h2V4"/></svg>Synth</button>
+      <button type="button" data-v="virada" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 16v-3M7.800 16v-6M12.200 16V8M16.500 16V4"/></svg>Virada</button>
+      <button type="button" data-v="mixer" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v14M10 3v14M15 3v14M3 12h4M8 7h4M13 11h4"/></svg>Mixer</button>
+      <button type="button" data-v="midi" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M10 10V5.500"/></svg>Mapear MIDI</button>
     </div>
     <div class="bt" data-v="grade"><picture><source media="(max-width:720px)" srcset="assets/bat-grade-m.webp" width="780" height="880"><img class="shot" src="assets/bat-grade.webp" width="1302" height="690" alt="Bateria do Fretta: grade com acordes, melodia, baixo e peças da bateria, e a faixa azul do loop sobre os compassos 2 e 3" loading="lazy"></picture><p class="over"><b>Repita só o que interessa.</b> Arraste a faixa azul em cima dos compassos e estude aquele trecho em loop, com o andamento subindo a cada volta se você quiser.</p></div>
     <div class="bt" data-v="gerar" hidden><picture><source media="(max-width:720px)" srcset="assets/bat-gerar-m.webp" width="780" height="880"><img class="shot" src="assets/bat-gerar.webp" width="1302" height="690" alt="Menu Gerar da Bateria, com os jeitos leve, reta, com suingue e cheia" loading="lazy"></picture><p class="over"><b>Sem ideia? Gere uma.</b> Leve, reta, com suingue ou cheia. Dá para gerar só o bumbo, a caixa ou os pratos, e variar a batida que já está na grade.</p></div>
     <div class="bt" data-v="melodia" hidden><picture><source media="(max-width:720px)" srcset="assets/bat-melodia-m.webp" width="780" height="880"><img class="shot" src="assets/bat-melodia.webp" width="1302" height="690" alt="Editor de melodia da Bateria, com as notas na grade e a faixa de força embaixo" loading="lazy"></picture><p class="over"><b>Desenhe ou grave.</b> Escreva as notas na grade ou toque num teclado MIDI: elas entram no tempo, com a duração e a força que você tocou. Para gravar, use o Chrome ou o Edge.</p></div>
     <div class="bt" data-v="synth" hidden><picture><source media="(max-width:720px)" srcset="assets/bat-synth-m.webp" width="780" height="880"><img class="shot" src="assets/bat-synth.webp" width="1302" height="690" alt="Janela de som do Synth, com cinco sons prontos, a curva do filtro e os controles" loading="lazy"></picture><p class="over"><b>Monte o seu som.</b> Escolha um ponto de partida e arraste a curva. Depois some uma segunda onda, ponha drive, LFO ou delay no andamento da música. Cada peça da bateria também tem os seus controles.</p></div>
+    <div class="bt" data-v="virada" hidden><picture><source media="(max-width:720px)" srcset="assets/bat-virada-m.webp" width="780" height="880"><img class="shot" src="assets/bat-virada.webp" width="1302" height="690" alt="Janela de virada, com os tipos, o tamanho e o prato no final" loading="lazy"></picture><p class="over"><b>Vire na hora certa.</b> Escolha o desenho e o tamanho, ouça antes e aplique no compasso, sem apagar a batida.</p></div>
+    <div class="bt" data-v="mixer" hidden><picture><source media="(max-width:720px)" srcset="assets/bat-mixer-m.webp" width="780" height="880"><img class="shot" src="assets/bat-mixer.webp" width="1302" height="690" alt="Mixer da Bateria, com volume, mudo e solo de cada instrumento" loading="lazy"></picture><p class="over"><b>Acerte o volume de cada um.</b> Fader, mudo e solo por instrumento e por peça, e reforço de grave para o alto-falante do celular.</p></div>
+    <div class="bt" data-v="midi" hidden><picture><source media="(max-width:720px)" srcset="assets/bat-midi-m.webp" width="780" height="880"><img class="shot" src="assets/bat-midi.webp" width="1302" height="690" alt="Modo Mapear, com controles presos a knobs e pads do teclado MIDI" loading="lazy"></picture><p class="over"><b>Use o seu controlador.</b> No computador, clique num controle, gire um knob ou bata num pad e pronto: ele fica preso ali.</p></div>
     <div class="ouca"><span><b>Ouça uma bossa nova feita no app:</b> guitarra, baixo acústico, cordas e bateria, tudo gravado.</span><audio class="amo" controls preload="none" src="assets/audio/banda.mp3" aria-label="Ouvir a banda completa em bossa nova"></audio></div>
   </div>
 </section>
