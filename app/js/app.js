@@ -397,7 +397,7 @@
   function setTab(t) {
     tabWarm(t);
     if (t !== 'scales') scBack = null;
-    S.tab = t; if (window.trainTabUI) window.trainTabUI(t);
+    S.tab = t; if (window.trainTabUI) window.trainTabUI(t); try { localStorage.setItem('fretta.tab', t); } catch (e) { /* ok */ }
     $('tab-plan').setAttribute('aria-selected', String(t === 'plan')); $('panel-plan').hidden = t !== 'plan'; if (window.Plan) Plan.onTab(t);
     $('tab-chords').setAttribute('aria-selected', String(t === 'chords'));
     $('tab-scales').setAttribute('aria-selected', String(t === 'scales'));
@@ -1270,7 +1270,7 @@
       if (e.target.closest && e.target.closest('#cad-play, #p-play, #m-play, #r-play, #d-play, #e-play, #f-play, #n-play, .mfab')) markDay();
     }, true);
     function renderG() {
-      var box = $('pl-g'); if (!box) return; box.textContent = '';
+      var box = $('pl-g'); if (!box) return; box.textContent = ''; box.hidden = !(st.g.steps > 0 || st.g.days.length || Object.keys(st.g.ach).length); if (box.hidden) return;
       var n = streak(), set = {}; st.g.days.forEach(function (x) { set[x] = 1; });
       var left = h('div', 'pl-st'), big = h('div', 'big'), fl = h('span', 'pl-fl' + (n ? ' on' : '')); fl.appendChild(svgI(ACH[9].ic, 24)); big.appendChild(fl);
       var tx = h('div'); tx.appendChild(h('b', '', plural(n, 'dia', 'dias'))); tx.appendChild(h('small', '', n ? 'seguidos estudando' : 'Estude hoje para começar')); big.appendChild(tx); left.appendChild(big);
@@ -1291,7 +1291,7 @@
         m.addEventListener('click', function () { gnote = a.t + ': ' + a.d; line.textContent = gnote; });
         grid.appendChild(m);
       });
-      right.appendChild(grid); right.appendChild(line); box.appendChild(right); fresh = {};
+      right.appendChild(grid); right.appendChild(line); if (st.g.steps > 0 || got) box.appendChild(right); fresh = {};
     }
     function dayList(steps, budget) { var d = 1, used = 0, out = []; steps.forEach(function (x) { if (used > 0 && used + x.min > budget) { d++; used = 0; } out.push(d); used += x.min; }); return out; }
     function done(p) { return st.done[p.id] || []; }
@@ -1385,6 +1385,7 @@
     function hit(text, words) { var f = fold(text); return words.every(function (w) { return f.indexOf(w) >= 0; }); }
     function search(q) {
       var words = fold(q).split(/\s+/).filter(function (w) { return w.length > 1 && ['de', 'no', 'na', 'em', 'um', 'como', 'o'].indexOf(w) < 0; }), out = [];
+      out = musica(q);
       if (!words.length) return out;
       PL.forEach(function (p) {
         var head = p.t + ' ' + (p.cat || '');
@@ -1401,9 +1402,9 @@
     }
     var found = [];
     function paintSearch() {
-      var q = $('pl-q').value.trim(), box = $('pl-res'), on = q.length > 1;
+      var q = $('pl-q').value.trim(), box = $('pl-res'), on = q.length > 1 || /^[a-g]$/i.test(q);
       [].forEach.call($('pl-tags').children, function (t) { t.setAttribute('aria-pressed', String(fold(t.textContent) === fold(q))); });
-      $('pl-home').classList.toggle('searching', on); box.hidden = !on; box.textContent = ''; found = on ? search(q) : [];
+      $('pl-home').classList.toggle('searching', on); $('pl-ini').classList.toggle('searching', on); box.hidden = !on; box.textContent = ''; found = on ? search(q) : [];
       if (!on) return;
       if (!found.length) {
         var vz = h('div', 'pl-vazio'), lupa = h('span', 'pl-vz-ic');
@@ -1426,8 +1427,8 @@
       var b = h('button', '', t); b.type = 'button'; b.addEventListener('click', function () { $('pl-q').value = fold($('pl-q').value) === fold(t) ? '' : t; paintSearch(); }); $('pl-tags').appendChild(b);
     });
     window.PlanBase = { som: function () { return chInst(Au.inst).text.toLowerCase() + ' e baixo'; }, stop: baseStop, btn: function (k, sh) { return baseBtn(sh ? k + ':' + sh : k); }, playing: function () { return baseKey; }, chord: function (pc, sfx, iv) { var bass = 40 + (pc + 8) % 12, a = iv.map(function (v) { return 52 + (pc + v + 8) % 12; }).sort(function (x, y) { return x - y; }), b2 = a.slice(1).concat([a[0] + 12]), sig = pc + sfx, novo = !BASES.cs || BASES.cs.sig !== sig; BASES.cs = { bass: bass, c: [a, b2], sig: sig }; BASE_CH.cs = [[0, sfx], [0, sfx]]; if (novo && baseKey === 'cs') { auKill(); baseBar = 0; baseAt = 0; } }, swap: function (k, sh) { var n = sh ? k + ':' + sh : k; if (baseKey && baseKey !== n) baseToggle(n); } };
-    function renderHome() {
-      var cont = $('pl-cont'), cards = $('pl-cards'); cards.textContent = ''; cont.textContent = ''; renderG(); paintSearch();
+    function paintCont(cont) {
+      cont.textContent = '';
       var p = byId(st.id), i = p ? next(p, st.cur[p.id] || 0) : -1;
       cont.hidden = !(p && i >= 0);
       if (p && i >= 0) {
@@ -1435,6 +1436,84 @@
         var sp = h('span', 'tx', 'Continuar: ' + p.t); sp.appendChild(h('small', '', 'Etapa ' + (i + 1) + ' de ' + p.steps.length + ': ' + p.steps[i].t));
         cont.appendChild(sp); cont.appendChild(btn('Continuar', 'b prim', function () { view = 'road'; go(i); }, 'go'));
       }
+    }
+    /* Início: uma pergunta, a busca e três portas. É a mesma aba do Plano, em outra vista (view = 'start') */
+    var INI_ART = {
+      ac: '<svg viewBox="0 0 120 64" aria-hidden="true"><path class="l" d="M36 12v44M46 12v44M56 12v44M66 12v44M76 12v44M86 12v44M36 26h50M36 41h50M36 56h50"/><path class="n" d="M35 12h52"/><circle class="p" cx="46" cy="48.500" r="4.600"/><circle class="p" cx="56" cy="33.500" r="4.600"/><circle class="p" cx="76" cy="19" r="4.600"/></svg>',
+      cad: '<svg viewBox="0 0 120 64" aria-hidden="true"><rect class="f on" x="4" y="16" width="26" height="32" rx="7"/><rect class="f" x="33" y="16" width="26" height="32" rx="7"/><rect class="f" x="62" y="16" width="26" height="32" rx="7"/><rect class="f" x="91" y="16" width="26" height="32" rx="7"/><text x="17" y="37">C</text><text x="46" y="37">G</text><text x="75" y="37">Am</text><text x="104" y="37">F</text></svg>',
+      dic: '<svg viewBox="0 0 120 64" aria-hidden="true"><rect class="k" x="18" y="12" width="84" height="42" rx="5"/><path class="l" d="M30 12v42M42 12v42M54 12v42M66 12v42M78 12v42M90 12v42"/><path class="b" d="M26.500 12h7v25h-7zM38.500 12h7v25h-7zM62.500 12h7v25h-7zM74.500 12h7v25h-7zM86.500 12h7v25h-7z"/><circle class="p" cx="24" cy="46" r="3.600"/><circle class="p" cx="48" cy="46" r="3.600"/><circle class="p" cx="72" cy="46" r="3.600"/></svg>'
+    };
+    function iniMove() {
+      var home = $('pl-home'), sb = document.querySelector('.pl-search'), rs = $('pl-res');
+      sb.classList.remove('aberta'); $('pl-q').placeholder = view === 'start' ? 'Am7, dórico, improvisar...' : 'O que você quer aprender?';
+      if (view === 'start') { $('ini-busca').appendChild(sb); $('ini-busca').appendChild(rs); }
+      else if (sb.parentNode !== home) { home.insertBefore(sb, $('pl-cont')); home.insertBefore(rs, $('pl-cont')); }
+    }
+    function porta(o) {
+      var b = h('button', 'ini-d'); b.type = 'button'; b.style.setProperty('--h', o.h);
+      var ar = h('span', 'art'); ar.innerHTML = INI_ART[o.art]; b.appendChild(ar);
+      var tx = h('span', 'tx'); tx.appendChild(h('b', '', o.t)); tx.appendChild(h('small', '', o.d)); b.appendChild(tx);
+      var g = h('span', o.play ? 'go play' : 'go'); g.appendChild(svgI(o.play ? '<path d="M7 4.800v10.400l8.400-5.200z" fill="currentColor" stroke="none"/>' : PIC.go, o.play ? 20 : 18)); b.appendChild(g);
+      b.addEventListener('click', o.go); return b;
+    }
+    function tocarPorCima() {
+      var C = S.cad, P0 = CAD_P[0].c, novo = C.dr === 'off' && C.bass === 'off' && C.key === 0 && C.meter === '4/4' && C.chords.length === P0.length && C.chords.every(function (c, i) { return c.pc === P0[i][0] && c.q === P0[i][1]; });
+      setTab('cad'); window.scrollTo({ top: 0, behavior: 'auto' });
+      /* cadência de fábrica, sem mudança: põe uma base completa. Quem já montou a sua ouve a dela */
+      if (novo) cadSet(function () { S.cad.key = 0; cadLoadPreset(CAD_P[1]); S.cad.dr = 'pop'; S.cad.bass = 'root'; });
+      if (!cmState().open) $('cm-tog').click();
+      if (!Cad.isOn()) cadToggle(false);
+      /* no celular a gaveta do acorde cobre a parte de baixo: sobe até o mapa de escalas */
+      if (window.innerWidth <= 720) setTimeout(function () { window.scrollTo({ top: $('cm-tog').getBoundingClientRect().top + window.pageYOffset - 12, behavior: 'auto' }); }, 60);
+    }
+    function renderIni() {
+      var ja = st.g.steps > 0 || !!st.id, bx = $('pl-ini'), ds = $('ini-doors'), tl = $('ini-tools'); ds.textContent = ''; tl.textContent = '';
+      bx.classList.toggle('volta', ja); paintSearch(); paintCont($('ini-cont'));
+      var n = streak(); if (n > 0 && !$('ini-cont').hidden) $('ini-cont').querySelector('.tx').appendChild(h('small', 'dias', plural(n, 'dia seguido', 'dias seguidos') + ' estudando'));
+      ds.appendChild(porta({ art: 'ac', h: 258, t: 'Estou começando', d: 'Os primeiros acordes, uma etapa por vez', go: function () { st.id = 'caged'; view = 'road'; var p = byId(st.id), i = next(p, st.cur[p.id] || 0); if (i < 0) { save(); show(); } else go(i); } }));
+      ds.appendChild(porta({ art: 'cad', h: 150, play: true, t: 'Quero tocar por cima', d: 'Uma base pronta e a escala que serve nela', go: tocarPorCima }));
+      ds.appendChild(porta({ art: 'dic', h: 75, t: 'Procuro um acorde', d: 'No braço, no piano ou no ukulele', go: function () { setTab('dic'); window.scrollTo({ top: 0, behavior: 'auto' }); } }));
+      TOOLS.forEach(function (x) {
+        var src = $('tab-' + x[0]), sv = src && src.querySelector('svg'), b = h('button', 'ini-t'); b.type = 'button';
+        if (sv) b.appendChild(sv.cloneNode(true)); b.appendChild(h('span', '', x[1]));
+        b.addEventListener('click', function () { setTab(x[0]); window.scrollTo({ top: 0, behavior: 'auto' }); }); tl.appendChild(b);
+      });
+    }
+    /* a busca também entende acordes e escalas: "Am7", "lá menor", "D dórico" */
+    var NOTA = { do: 0, re: 2, mi: 4, fa: 5, sol: 7, la: 9, si: 11, c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 };
+    function sufixo(t) {
+      t = t.replace(/M(?![a-zA-Z])/g, 'maj').toLowerCase().replace(/[()\s]/g, '').replace(/menor/g, 'm').replace(/^maior/, '').replace(/comsetimamaior/, '7maj').replace(/comsetima/, '7').replace(/diminuto|[°º]/, 'dim').replace(/aumentado/, 'aug').replace(/ø/, 'm7b5').replace(/^min|^-/, 'm');
+      return t.replace(/7maj|7\+|^maj7?(?=$|#)/, 'maj7').replace('maj79', 'maj9').replace(/^mmaj$/, 'mmaj7');
+    }
+    function musica(q) {
+      var out = [], t = String(q || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().replace(/^(acorde|escala)\s+(de\s+)?/i, ''), vis = {};
+      function ic(id) { var x = $('tab-' + id); return x && x.querySelector('svg'); }
+      function esc(sc, r, w) {
+        if (vis[sc.id + r]) return; vis[sc.id + r] = 1;
+        out.push({ w: w, svg: ic('scales'), hue: 300, t: scRoot(r, sc.id).sym + ' ' + sc.pt, s: 'Escala', go: function () { S.s.root = r; S.s.id = sc.id; S.s.derFrom = null; S.s.deg = 0; S.s.pos = 0; S.s.anchor = null; S.s.auto = true; if (sc.group === SG_PENT || sc.group === SG_JP) S.s.div = true; setTab('scales'); window.scrollTo({ top: 0, behavior: 'auto' }); } });
+      }
+      [/^(do|re|mi|fa|sol|la|si)(?![a-ln-z])\s*(#|b(?!l)|sustenido|bemol)?(.*)$/i, /^([a-g])(#|b(?!l))?(.*)$/i].some(function (re) {
+        var m = re.exec(t); if (!m) return false;
+        var ac = (m[2] || '').toLowerCase(), r = (NOTA[m[1].toLowerCase()] + (ac === '#' || ac === 'sustenido' ? 1 : ac ? 11 : 0)) % 12, sf = sufixo(m[3]), rest = m[3].toLowerCase().trim(), Q = null;
+        QUALITIES.forEach(function (x) { if (!Q && sufixo(x.sfx) === sf) Q = x; });
+        if (Q) out.push({ w: -2, svg: ic('dic'), hue: 262, t: chRoot(r, Q.id).sym + Q.sfx, s: 'Acorde ' + Q.pt, go: function () { S.d.root = r; S.d.q = Q.id; setTab('dic'); window.scrollTo({ top: 0, behavior: 'auto' }); } });
+        if (Q && Q.id === 'maj') esc(SCALE_BY_ID.maj, r, -1);
+        if (Q && Q.id === 'min') esc(SCALE_BY_ID.nat, r, -1);
+        if (!Q && rest.length > 2) SCALES.filter(function (x) { return fold(x.pt).indexOf(rest) === 0; }).slice(0, 3).forEach(function (x) { esc(x, r, -1); });
+        return out.length > 0;
+      });
+      if (!out.length && t.length > 2) SCALES.filter(function (x) { return fold(x.pt).indexOf(fold(t)) === 0; }).slice(0, 3).forEach(function (x) { esc(x, S.s.root, 0.6); });
+      return out;
+    }
+    $('pl-q').addEventListener('focus', function () { document.querySelector('.pl-search').classList.add('aberta'); });
+    $('ini-planos').addEventListener('click', function () { home(); });
+    $('ini-all').addEventListener('click', function () { var t = $('ini-tools'), v = t.hidden; t.hidden = !v; this.setAttribute('aria-expanded', String(v)); this.querySelector('span').textContent = v ? 'Esconder ferramentas' : 'Ver todas as ferramentas'; });
+    (function () {
+      var b = $('ini-ult'); try { b.setAttribute('aria-checked', String(localStorage.getItem('fretta.abrir') === 'ult')); } catch (e) { /* ok */ }
+      b.addEventListener('click', function () { var v = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', String(v)); try { localStorage.setItem('fretta.abrir', v ? 'ult' : 'ini'); } catch (e) { /* ok */ } });
+    })();
+    function renderHome() {
+      var cards = $('pl-cards'); cards.textContent = ''; renderG(); paintSearch(); paintCont($('pl-cont'));
       var mt0 = $('pl-mine-t'), mi0 = $('pl-mine-i'); if (mt0) mt0.textContent = st.mine.ids.length ? 'Editar meu plano' : 'Montar meu plano'; if (mi0) mi0.innerHTML = st.mine.ids.length ? PIC.pencil : '<path d="M4 6h8M4 10h6M4 14h4"/><path d="M15 5v6M12 8h6" />';
       if (st.mine.ids.length) {
         var mp = buildMine(), mb = band(0, 'Criado por mim'), mgrid = mb.lastChild;
@@ -1569,8 +1648,9 @@
       ac.appendChild(rd); bar.appendChild(ac);
     }
     function show() {
-      $('pl-home').hidden = view !== 'home'; $('pl-road').hidden = view !== 'road'; $('pl-build').hidden = view !== 'build';
-      if (view === 'road') renderRoad(); else if (view === 'build') renderBuild(); else renderHome();
+      var ini = view === 'start'; document.body.classList.toggle('no-inicio', ini && S.tab === 'plan'); $('tab-plan').setAttribute('aria-selected', String(S.tab === 'plan' && !ini));
+      iniMove(); $('pl-ini').hidden = view !== 'start'; $('pl-home').hidden = view !== 'home'; $('pl-road').hidden = view !== 'road'; $('pl-build').hidden = view !== 'build';
+      if (view === 'road') renderRoad(); else if (view === 'build') renderBuild(); else if (view === 'start') renderIni(); else renderHome();
       renderBar();
     }
     /* montar o próprio plano */
@@ -1775,15 +1855,21 @@
       }).observe(el, { childList: true, characterData: true, subtree: true });
     }
     function home() { view = 'home'; note = ''; setTab('plan'); window.scrollTo({ top: 0, behavior: 'auto' }); }
+    function inicio() { view = 'start'; note = ''; $('pl-q').value = ''; setTab('plan'); window.scrollTo({ top: 0, behavior: 'auto' }); }
     $('pl-free').addEventListener('click', function () { setTab('chords'); });
     $('tab-plan').addEventListener('click', function () { view = 'home'; note = ''; setTab('plan'); });
     var mk = document.querySelector('.top .mark');
-    if (mk) { mk.setAttribute('tabindex', '0'); mk.setAttribute('role', 'link'); function toLanding() { if (/\/app\/(index\.html)?$/.test(location.pathname)) location.href = '../'; else home(); }
+    if (mk) { mk.setAttribute('tabindex', '0'); mk.setAttribute('role', 'link'); function toLanding() { inicio(); }
       mk.addEventListener('click', toLanding); mk.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toLanding(); } }); }
     watch('e-score', 'ear'); watch('n-score', 'nt'); watch('f-score', 'fun');
-    function boot() { if (!location.hash || location.hash !== '#explorar') setTab('plan'); }
+    function boot() {
+      if (location.hash === '#explorar') return;
+      var ult = null; try { if (localStorage.getItem('fretta.abrir') === 'ult') ult = localStorage.getItem('fretta.tab'); } catch (e) { /* ok */ }
+      if (ult && ult !== 'plan' && $('panel-' + ult)) { setTab(ult); return; }
+      view = ult === 'plan' ? 'home' : 'start'; setTab('plan');
+    }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
-    return { onTab: function (t) { if (t === 'plan') show(); else renderBar(); } };
+    return { onTab: function (t) { if (t === 'plan') show(); else { document.body.classList.remove('no-inicio'); renderBar(); } } };
   })();
   $('btn-open').addEventListener('click', function () {
     var ch = currentScaleChord();

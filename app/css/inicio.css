@@ -1,0 +1,83 @@
+/* Início: a pergunta, a busca e as três portas (vista "start" da aba Plano) */
+body.no-inicio #ptitle { visibility: hidden; }
+#pl-g[hidden] { display: none; }
+.ini[hidden] { display: none; }
+.ini { padding: 26px 0 10px; }
+.ini-h { margin: 0; text-align: center; font-size: clamp(27px, 3.4vw, 42px); font-weight: 300; letter-spacing: -.035em; line-height: 1.12; text-wrap: balance; }
+.ini .pl-search { margin: 24px auto 28px; }
+.ini .pl-search:not(.aberta) .pl-tags { display: none; }
+.ini .pl-cont { max-width: 1040px; margin: 0 auto 16px; }
+.ini .pl-cont .dias { color: oklch(0.52 0.13 55); }
+.ini-doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 1040px; margin: 0 auto; }
+.ini-d { --a: oklch(0.42 0.11 var(--h)); --f: oklch(0.945 0.03 var(--h)); --m: oklch(0.86 0.06 var(--h)); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 22px 12px; padding: 24px 22px 20px; border: 0; border-radius: 24px; background: var(--f); color: var(--a); font: inherit; text-align: left; cursor: pointer; transition: background .18s ease-out; }
+.ini-d:hover { background: oklch(0.925 0.042 var(--h)); }
+.ini-d:focus-visible, .ini-t:focus-visible, .ini-sw:focus-visible { outline: 2px solid #143065; outline-offset: 3px; }
+.ini-d .art { grid-column: 1 / -1; display: block; }
+.ini-d .art svg { display: block; width: 100%; height: 104px; }
+.ini-d b { display: block; font-size: 20px; font-weight: 400; letter-spacing: -.02em; line-height: 1.2; }
+.ini-d .tx { align-self: start; }
+.ini-d small { display: block; text-wrap: balance; margin-top: 5px; font-size: 14px; font-weight: 300; line-height: 1.4; }
+.ini-d .go { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--m); }
+.ini-d .go svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ini-d .go.play { background: #1f7a43; color: #fff; }
+.ini-d .art .l { fill: none; stroke: var(--a); stroke-width: 1; opacity: .32; }
+.ini-d .art .n { fill: none; stroke: var(--a); stroke-width: 3; stroke-linecap: round; }
+.ini-d .art .p { fill: var(--a); }
+.ini-d .art .f { fill: var(--m); }
+.ini-d .art .f.on { fill: var(--a); }
+.ini-d .art .k { fill: color-mix(in oklab, var(--f) 35%, #fff); }
+.ini-d .art .b { fill: var(--a); opacity: .82; }
+.ini-d .art text { fill: var(--a); font-size: 12px; font-weight: 400; text-anchor: middle; }
+.ini-d .art .f.on ~ text:first-of-type { fill: #fff; }
+.ini-more { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 24px 0 0; }
+.ini-more .bi { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.ini-more .b { display: inline-flex; align-items: center; gap: 8px; }
+.ini-tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 8px; max-width: 1040px; margin: 18px auto 0; }
+.ini-tools[hidden] { display: none; }
+.ini-t { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border: 0; border-radius: 14px; background: var(--surf); color: var(--ink); font: inherit; font-size: 15px; font-weight: 300; text-align: left; cursor: pointer; }
+.ini-t:hover { background: color-mix(in oklab, #143065 7%, var(--surf)); }
+.ini-t svg { flex: none; width: 18px; height: 18px; fill: none; stroke: #143065; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.ini.searching > :not(.ini-h):not(#ini-busca) { display: none !important; }
+/* quem volta: as portas ficam menores, embaixo do Continuar */
+.ini.volta .ini-d { grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 14px 16px 14px 12px; border-radius: 20px; }
+.ini.volta .ini-d .art { grid-column: auto; }
+.ini.volta .ini-d .art svg { height: 44px; }
+.ini.volta .ini-d b { font-size: 16px; }
+.ini.volta .ini-d small { display: none; }
+.ini.volta .ini-d .tx { align-self: center; }
+.ini.volta .ini-d .go { width: 36px; height: 36px; }
+
+html[data-theme="dark"] .ini-d { --a: oklch(0.86 0.08 var(--h)); --f: oklch(0.285 0.035 var(--h)); --m: oklch(0.39 0.055 var(--h)); }
+html[data-theme="dark"] .ini-d:hover { background: oklch(0.325 0.045 var(--h)); }
+html[data-theme="dark"] .ini-d .art .k { fill: oklch(0.36 0.04 var(--h)); }
+html[data-theme="dark"] .ini-d .art .f.on ~ text:first-of-type { fill: #16181d; }
+html[data-theme="dark"] .ini-t svg { stroke: #a9c2f5; }
+html[data-theme="dark"] .ini-t:hover { background: color-mix(in oklab, #a9c2f5 12%, var(--surf)); }
+html[data-theme="dark"] .ini .pl-cont .dias { color: oklch(0.82 0.12 75); }
+html[data-theme="dark"] .ini-d:focus-visible, html[data-theme="dark"] .ini-t:focus-visible, html[data-theme="dark"] .ini-sw:focus-visible { outline-color: #a9c2f5; }
+
+/* interruptor: azul-escuro desligado, verde ligado */
+.ini-sw { flex: none; width: 48px; height: 28px; margin-left: auto; padding: 3px; border: 0; border-radius: 14px; background: #143065; cursor: pointer; transition: background .18s ease-out; }
+.ini-sw i { display: block; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .18s ease-out; }
+.ini-sw[aria-checked="true"] { background: #2f9e57; }
+.ini-sw[aria-checked="true"] i { transform: translateX(20px); }
+html[data-theme="dark"] .ini-sw[aria-checked="false"] { background: #2b4a8a; }
+
+@media (max-width: 720px) {
+  body.no-inicio #ptitle { display: none; }
+  body.no-inicio .top .tools { justify-content: flex-end; min-height: 46px; margin-top: 0; }
+}
+@media (max-width: 860px) {
+  .ini-d .tx { align-self: center; }
+  .ini { padding-top: 10px; }
+  .ini .pl-search { margin: 18px auto 20px; }
+  .ini-doors { grid-template-columns: 1fr; gap: 10px; }
+  .ini-d, .ini.volta .ini-d { grid-template-columns: 84px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 18px 16px 18px 12px; border-radius: 20px; }
+  .ini-d .art { grid-column: auto; }
+  .ini-d .art svg, .ini.volta .ini-d .art svg { height: 50px; }
+  .ini-d b, .ini.volta .ini-d b { font-size: 17px; }
+  .ini-d small { font-size: 13.5px; }
+  .ini-more .b { flex: 1 1 100%; justify-content: center; }
+  .ini-tools { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .ini-d, .ini-sw, .ini-sw i { transition: none; } }

@@ -2,6 +2,14 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.68.0 (26/12/2026)
+
+- Início: tela nova ao abrir o app, com uma pergunta, a busca e três caminhos (começar, tocar por cima, procurar um acorde). Para quem já estuda, mostra o Continuar com a etapa e os dias seguidos. O logo do Fretta volta para ela.
+- Busca: agora entende acordes e escalas, como "Am7", "lá menor" e "D dórico".
+- Quero tocar por cima: abre Cadências já tocando, com o mapa de escalas. A cadência que a pessoa montou é mantida.
+- Plano: continua completo na aba dele; dias seguidos e conquistas aparecem depois da primeira etapa.
+- Ajustes: opção de abrir o app na última aba usada.
+
 ## 0.67.1 (26/12/2026)
 
 - Escalas para esta harmonia, no tema escuro: a contagem de acordes, o nome do acorde e a seta agora são amarelos.
