@@ -48,3 +48,9 @@ html[data-theme="dark"] .bub b { color: #10213f; }
 button > svg { flex-shrink: 0; }
 #d-undo, #d-redo, #d-clrbtn, #d-mixbtn, #d-wandbtn, #d-optbtn { padding-left: 0; padding-right: 0; }
 #d-undo > svg, #d-redo > svg, #d-clrbtn > svg, #d-mixbtn > svg, #d-wandbtn > svg, #d-optbtn > svg { width: 20px; height: 20px; }
+
+/* escalas para a harmonia, tema escuro: contagem, acordes e seta em amarelo (o roxo sumia no fundo) */
+html[data-theme="dark"] .dr-box .dr-tab[aria-selected="true"] .tc,
+html[data-theme="dark"] .dr-box .dr-go .cs,
+html[data-theme="dark"] .dr-box .dr-scl:not(.fx) .dr-go svg { color: oklch(0.84 0.15 88); }
+html[data-theme="dark"] .dr-box .dr-scl:not(.fx) .dr-go.quiet svg { opacity: .6; }

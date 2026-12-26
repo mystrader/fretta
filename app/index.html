@@ -13,7 +13,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -4 40 40'%3E%3Cpath d='M20 6C31 6 38 11.5 38 18.5C38 21.5 36.8 23.4 35 24.6A6.6 6.6 0 0 0 26.4 33.2C24.7 34.7 22.8 35 21 35C10.6 35 2 28.5 2 19.6C2 11.4 10 6 20 6Z' fill='%239F6000' fill-opacity='.17'/%3E%3Cg fill='none' stroke='%23222' stroke-linecap='round'%3E%3Cpath d='M15.4 21V1.9M33 26.2V-0.2' stroke-width='2.2'/%3E%3Cpath d='M13.4 1.8L35 -0.4' stroke-width='3.6'/%3E%3C/g%3E%3Cellipse cx='11' cy='22' rx='4.6' ry='3.4' transform='rotate%28-22 11 22%29' fill='%23222'/%3E%3Cellipse cx='28.6' cy='27.2' rx='4.6' ry='3.4' transform='rotate%28-22 28.6 27.2%29' fill='%239F6000'/%3E%3C/svg%3E">
 <title>Fretta · o braço da guitarra, por dentro</title>
-<link rel="stylesheet" href="css/base.css?v=0.67.0">
+<link rel="stylesheet" href="css/base.css?v=0.67.1">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-300.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-400.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-600.woff2">
@@ -80,7 +80,7 @@ html[data-theme="dark"] #btn-theme { color: oklch(0.66 0.17 262); }
 .outpop #btn-theme svg { width: 20px; height: 20px; }
 .outpop #btn-font b { font-size: 16px; }
 </style>
-<link rel="stylesheet" href="css/usuario.css?v=0.67.0" id="fx-usuario">
+<link rel="stylesheet" href="css/usuario.css?v=0.67.1" id="fx-usuario">
 <style id="fx-trk">
 .pl-trk { flex: 1 1 0; min-width: 60px; max-width: 520px; margin: 0 6px 0 auto; height: 4px; border-radius: 99px; background: rgba(var(--ov), .1); overflow: hidden; }
 .pl-trk[hidden] { display: none; }
@@ -98,7 +98,7 @@ html[data-theme="dark"] .pl-trk i { background: linear-gradient(90deg, oklch(.5 
 .usr-medal svg { width: 62%; height: 62%; fill: none; stroke: oklch(0.99 0.01 80); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .usr-btn .usr-medal svg, .usr-av .usr-medal svg { width: 62%; height: 62%; stroke-width: 2.2; }
 </style>
-<link rel="stylesheet" href="css/separadores.css?v=0.67.0" id="fx-sep">
+<link rel="stylesheet" href="css/separadores.css?v=0.67.1" id="fx-sep">
 <style id="fx-mais">
 /* menu Mais: itens entram em sequência e o selo aparece por último */
 @keyframes msItem { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -114,7 +114,7 @@ html[data-theme="dark"] .pl-trk i { background: linear-gradient(90deg, oklch(.5 
 }
 @media (prefers-reduced-motion: reduce) { .msheet > *, .msheet em { animation: none !important; } }
 </style>
-<link rel="stylesheet" href="css/alto-falante.css?v=0.67.0" id="spk-css">
+<link rel="stylesheet" href="css/alto-falante.css?v=0.67.1" id="spk-css">
 <script id="fretta-swipe">
 /* cortina: puxar para baixo fecha, em qualquer ponto, se o conteúdo estiver no topo; segue o dedo,
    decide pela distância e pela velocidade, volta com mola se não for fechar */
@@ -174,7 +174,7 @@ window.frettaSwipe = function (sh, o) {
   sh.addEventListener('touchend', up); sh.addEventListener('touchcancel', up);
 };
 </script>
-<link rel="stylesheet" href="css/bateria-avancado.css?v=0.67.0" id="m-adv">
+<link rel="stylesheet" href="css/bateria-avancado.css?v=0.67.1" id="m-adv">
 <style id="m-pdcx">
 .st-hv.pd-cx { flex-direction: column; align-items: stretch; gap: 2px; width: 300px; padding: 8px; }
 .pd-cx .hv-b { justify-content: flex-start; }
@@ -182,7 +182,7 @@ window.frettaSwipe = function (sh, o) {
 .pd-cx .cx-g { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 4px 4px; }
 .pd-cx .cx-c { min-height: 34px; padding: 0 10px; font-size: 13px; }
 </style>
-<link rel="stylesheet" href="css/movimento.css?v=0.67.0" id="m-motion">
+<link rel="stylesheet" href="css/movimento.css?v=0.67.1" id="m-motion">
 <script id="fretta-motion">
 /* movimento: três durações e uma curva; nada que ande junto com o som */
 (function () {
@@ -697,7 +697,7 @@ window.frettaSwipe = function (sh, o) {
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.67.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.67.1 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -725,24 +725,24 @@ window.frettaSwipe = function (sh, o) {
 </aside>
 <button type="button" class="totop" id="totop" aria-label="Voltar ao topo" title="Voltar ao topo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg></button>
 
-<script src="js/smplr.js?v=0.67.0"></script>
-<script src="js/modelo-caged.js?v=0.67.0"></script>
-<script src="js/app.js?v=0.67.0"></script>
+<script src="js/smplr.js?v=0.67.1"></script>
+<script src="js/modelo-caged.js?v=0.67.1"></script>
+<script src="js/app.js?v=0.67.1"></script>
 <script>
 /* PWA: instala na tela inicial e abre offline (só em http/https) */
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { /* sem offline, tudo segue igual */ }); });
 }
 </script>
-<script src="js/celular-menu.js?v=0.67.0"></script>
-<link rel="stylesheet" href="css/cadencias.css?v=0.67.0" id="cad-redesign">
-<script src="js/cadencias-tela.js?v=0.67.0"></script>
-<link rel="stylesheet" href="css/movimento-celular.css?v=0.67.0" id="mobile-motion">
-<script src="js/toque-acordes.js?v=0.67.0"></script>
+<script src="js/celular-menu.js?v=0.67.1"></script>
+<link rel="stylesheet" href="css/cadencias.css?v=0.67.1" id="cad-redesign">
+<script src="js/cadencias-tela.js?v=0.67.1"></script>
+<link rel="stylesheet" href="css/movimento-celular.css?v=0.67.1" id="mobile-motion">
+<script src="js/toque-acordes.js?v=0.67.1"></script>
 
-<link rel="stylesheet" href="css/celular.css?v=0.67.0" id="m-polish">
+<link rel="stylesheet" href="css/celular.css?v=0.67.1" id="m-polish">
 
-<script src="js/celular.js?v=0.67.0"></script>
+<script src="js/celular.js?v=0.67.1"></script>
 
 <style id="m-tips">
 #tips-fab, #tips-sheet, #tips-scrim { display: none; }
@@ -1060,7 +1060,7 @@ Promise.all(an).then(function(){setTimeout(go,300)});setTimeout(go,6500)})();</s
     </div>
   </div>
 </div>
-<script src="js/usuario.js?v=0.67.0" id="fx-usuario"></script>
+<script src="js/usuario.js?v=0.67.1" id="fx-usuario"></script>
 <script id="fx-sep">
 (function () {
   /* nas telas largas as linhas dos painéis em duas colunas vão até a borda do container do lado em que estão */
@@ -1080,7 +1080,7 @@ Promise.all(an).then(function(){setTimeout(go,300)});setTimeout(go,6500)})();</s
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
-<link rel="stylesheet" href="css/estudo.css?v=0.67.0" id="m-study">
+<link rel="stylesheet" href="css/estudo.css?v=0.67.1" id="m-study">
 <style id="m-dock">
 /* dock de reprodução (só desktop): o que está tocando, agora e depois */
 .fdk { display: none; }
@@ -1113,7 +1113,7 @@ Promise.all(an).then(function(){setTimeout(go,300)});setTimeout(go,6500)})();</s
 button.pl-base, button.pl-base.on { background: #1f7a45; border-color: #1f7a45; color: #fff; }
 @media (prefers-reduced-motion: reduce) { .fdk { transition: none !important; } }
 </style>
-<script src="js/dock.js?v=0.67.0" id="j-dock"></script>
+<script src="js/dock.js?v=0.67.1" id="j-dock"></script>
 <style id="m-vidro">
 /* vidro: janelas translúcidas sobre manchas suaves de cor. O desfoque fica só no dock, que cobre conteúdo */
 :root { --vidro: rgba(255,255,255,.42); --vidro-b: rgba(255,255,255,.7); --vidro-s: 0 18px 44px -18px rgba(53,58,86,.22), inset 0 1px 0 rgba(255,255,255,.85); --m1c: rgba(110,150,235,.24); --m2c: rgba(232,140,100,.2); --pe: 31,58,104; --pe-a: .2; }
@@ -1141,7 +1141,7 @@ html[data-theme="dark"] .cb.add, html[data-theme="dark"] .cb .pad { box-shadow: 
 html[data-theme="dark"] .cb.add span, html[data-theme="dark"] .cb .pad span { color: #8fb0ea; }
 html[data-theme="dark"] .cb.add:hover, html[data-theme="dark"] .cb .pad:hover { border-color: #8fb0ea; }
 </style>
-<link rel="stylesheet" href="css/mapa-cadencia.css?v=0.67.0" id="m-cmap">
+<link rel="stylesheet" href="css/mapa-cadencia.css?v=0.67.1" id="m-cmap">
 <style id="m-cxsel">
 .cad-ctx .cx-tabs[hidden] { display: none; }
 .cad-ctx .cx-sel { display: block; box-sizing: border-box; width: calc(100% - 24px); margin: 8px 12px 4px; height: 38px; padding: 0 36px 0 12px; border: 0; border-radius: 10px; color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer; -webkit-appearance: none; appearance: none;
@@ -1175,8 +1175,8 @@ html[data-theme="dark"] .gtx-s button:focus-visible { outline-color: #8fb0ea; }
 .gtx-p { margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
 @media (max-width: 959px) { .gtx-s button { height: 44px; } }
 </style>
-<link rel="stylesheet" href="css/toque.css?v=0.67.0" id="m-toque">
-<link rel="stylesheet" href="css/estrutura.css?v=0.67.0" id="m-estrutura">
+<link rel="stylesheet" href="css/toque.css?v=0.67.1" id="m-toque">
+<link rel="stylesheet" href="css/estrutura.css?v=0.67.1" id="m-estrutura">
 <style id="m-reverb">
 .gtx-v { display: grid; grid-template-columns: auto minmax(0, 1fr) 40px; gap: 10px; align-items: center; min-height: 36px; }
 .gtx-v[hidden], .htim[hidden] { display: none !important; }
@@ -1263,6 +1263,6 @@ html[data-theme="dark"] .pst rect { fill-opacity: .5; }
 <style id="m-copy">
 .cad-cif #cad-copy { margin-left: auto; }
 </style>
-<link rel="stylesheet" href="css/identidade.css?v=0.67.0" id="m-identidade">
+<link rel="stylesheet" href="css/identidade.css?v=0.67.1" id="m-identidade">
 </body>
 </html>

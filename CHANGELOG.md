@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.67.1 (26/12/2026)
+
+- Escalas para esta harmonia, no tema escuro: a contagem de acordes, o nome do acorde e a seta agora são amarelos.
+
 ## 0.67.0 (26/12/2026)
 
 - Interno: o CSS e o JavaScript saíram do `app/index.html` para as pastas `app/css` e `app/js`. O app se comporta igual.
