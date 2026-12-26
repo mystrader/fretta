@@ -3746,7 +3746,7 @@ html body .dr-opts #d-midi::before, html body .dr-opts #d-midin::before { conten
 .pin-add svg { width: 17px; height: 17px; } .pin-add:hover { background: color-mix(in oklab, #143065 9%, transparent); }
 .dr-pinrow { display: flex; gap: 6px; align-items: center; } .dr-pinrow > .dr-go { flex: 1; min-width: 0; }
 .pin-page { display: none; }
-@media (min-width: 1100px) and (hover: hover) and (pointer: fine) { .pin-page { display: inline-flex; grid-column: 1 / -1; justify-self: end; align-self: flex-end; width: auto; height: 36px; gap: 7px; align-items: center; justify-content: center; padding: 0 14px; font-size: 13px; } }
+@media (min-width: 1100px) and (hover: hover) and (pointer: fine) { #panel-scales > #row-bt { position: relative; } .pin-page { display: inline-flex; align-items: center; justify-content: center; position: absolute; top: 4px; right: 0; width: auto; height: 32px; gap: 7px; padding: 0 14px; font-size: 13px; } #panel-scales > #row-bt:not(.shut) .pin-page { position: static; grid-column: 1 / -1; justify-self: end; } }
 .pin-w { position: fixed; z-index: 93; box-sizing: border-box; width: 520px; min-width: 440px; max-width: min(940px, calc(100vw - 16px)); resize: horizontal; overflow: hidden; padding: 0 12px 12px; border-radius: 18px; background: color-mix(in oklab, var(--surf) 88%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); box-shadow: 0 18px 50px -14px rgba(var(--shd), .45), 0 0 0 1px rgba(var(--ov), .1); color: var(--ink); }
 .pin-w[hidden] { display: none; }
 .pin-w.flash { animation: pinF .7s ease-out; } @keyframes pinF { 30% { box-shadow: 0 0 0 3px #4a74c9, 0 18px 50px -14px rgba(var(--shd), .45); } }
@@ -3773,6 +3773,18 @@ html[data-theme="dark"] .pin-add { color: #c3d4f8; border-color: color-mix(in ok
 html[data-theme="dark"] .pin-seg button[aria-pressed="true"] { background: #a9c2f5; color: #10213f; }
 html[data-theme="dark"] .pin-w > svg .nt circle { fill: #2c3b5e; } html[data-theme="dark"] .pin-w > svg .nt text { fill: #e4ecfd; }
 html[data-theme="dark"] .pin-w > svg .rt circle { fill: #a9c2f5; } html[data-theme="dark"] .pin-w > svg .rt text { fill: #10213f; }
+/* dicionário: fixar um acorde na tela */
+.dcw { position: relative; display: grid; min-width: 0; }
+.dcw > .dcard { min-width: 0; padding-top: 30px; }
+html body .dcw > .pin-add { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border-radius: 9px; border-width: 1px; }
+.dcw > .pin-add svg { width: 15px; height: 15px; }
+html body .pin-w.pin-c { width: 204px; min-width: 204px; resize: none; }
+html body .pin-w.pin-c.pn { width: 290px; }
+html body .pin-w .pin-dg.dcard { display: block; padding: 4px 0 0; background: transparent; box-shadow: none; transform: none; cursor: default; }
+.pin-cap { display: flex; flex-direction: column; align-items: center; margin: 4px 0 8px; font-size: 12px; color: var(--muted); text-align: center; }
+.pin-cap b { font-size: 13.5px; font-weight: 500; color: var(--ink); }
+.pin-c .pin-seg { align-items: center; flex-wrap: nowrap; } .pin-c .pin-seg button { display: grid; place-items: center; width: 28px; padding: 0; } .pin-c .pin-seg svg { width: 13px; height: 13px; }
+.pin-ct { min-width: 46px; font-size: 12px; text-align: center; font-variant-numeric: tabular-nums; }
 </style>
 <script id="fretta-motion">
 /* movimento: três durações e uma curva; nada que ande junto com o som */
@@ -4288,7 +4300,7 @@ html[data-theme="dark"] .pin-w > svg .rt circle { fill: #a9c2f5; } html[data-the
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.65.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.66.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -7450,6 +7462,14 @@ if (typeof module !== 'undefined') {
       if (typeof tabsSync === 'function') tabsSync();
       if (qsel) qsel.value = S.d.q;
       grid.textContent = '';
+      /* cada cartão pode virar uma janela solta (só em tela grande); n segue a ordem de pinForms */
+      var pinN = 0;
+      function poe(card) {
+        var n = pinN++;
+        if (!PIN_IC || !PIN_MQ.matches) { grid.appendChild(card); return; }
+        var w = hx('div', 'dcw'), pb = pinBtn('Fixar este acorde na tela'), st = { r: S.d.root, q: S.d.q, i: S.d.inst, v: S.d.inst === 'gt' ? (VFORMS && VFORMS[QUALITY_BY_ID[S.d.q].iv.length] ? S.d.vf : 'caged') : '', n: n };
+        pb.addEventListener('click', function () { pinChordAdd(st); }); w.appendChild(card); w.appendChild(pb); grid.appendChild(w);
+      }
       ['gt', 'pn', 'uk'].forEach(function (k) { ibtn[k].setAttribute('aria-pressed', String(k === S.d.inst)); });
       var pn = S.d.inst === 'pn', uk = S.d.inst === 'uk'; host.dataset.inst = S.d.inst; grid.classList.toggle('pn', pn); grid.classList.toggle('uk', uk); vbox.hidden = pn || uk;
       if (pn) host.style.setProperty('--q', 'oklch(0.55 0.13 215)');
@@ -7466,7 +7486,7 @@ if (typeof module !== 'undefined') {
           card.addEventListener('click', function () {
             ukeStrum(u.fr);
           });
-          grid.appendChild(card);
+          poe(card);
         });
         return;
       }
@@ -7481,7 +7501,7 @@ if (typeof module !== 'undefined') {
             var cap = hx('div', 'dcap'); cap.appendChild(hx('b', '', invs[k]));
             cap.appendChild(hx('span', '', 'baixo: ' + spell(root.sym, ivs[k], labelOf(q, ivs[k])))); card.appendChild(cap);
             card.addEventListener('click', function () { pianoPlay(ms); });
-            grid.appendChild(card);
+            poe(card);
           })(k);
         }
         return;
@@ -7510,7 +7530,7 @@ if (typeof module !== 'undefined') {
             var cap = hx('div', 'dcap'); cap.appendChild(hx('b', '', invN[it.inv].charAt(0).toUpperCase() + invN[it.inv].slice(1)));
             cap.appendChild(hx('span', '', d.start > 1 ? 'casa ' + d.start : 'posição aberta')); card.appendChild(cap);
             card.addEventListener('click', function () { dictStrum(it.sh.notes); });
-            grid.appendChild(card);
+            poe(card);
           });
         });
         if (!any) grid.appendChild(hx('p', 'dnone', 'Sem forma deste tipo para este acorde no braço.'));
@@ -7526,7 +7546,7 @@ if (typeof module !== 'undefined') {
         var cap = hx('div', 'dcap'); cap.appendChild(hx('b', '', root.sym + ' com forma de ' + inst.shape));
         cap.appendChild(hx('span', '', d.start > 1 ? 'casa ' + d.start : 'posição aberta')); card.appendChild(cap);
         card.addEventListener('click', function () { dictStrum(inst.notes); });
-        grid.appendChild(card);
+        poe(card);
       });
     }
     DICTS.push(render); render();
@@ -7546,7 +7566,7 @@ if (typeof module !== 'undefined') {
     fab.addEventListener('click', function () { open(pan.hidden); });
     $('dclose').addEventListener('click', function () { open(false); fab.focus(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pan.hidden) { open(false); fab.focus(); } });
-    document.addEventListener('pointerdown', function (e) { if (!pan.hidden && !pan.contains(e.target) && !fab.contains(e.target)) open(false); });
+    document.addEventListener('pointerdown', function (e) { if (!pan.hidden && !pan.contains(e.target) && !fab.contains(e.target) && !(e.target.closest && e.target.closest('.pin-w'))) open(false); });
   })();
 
   /* faixa com os intervalos da escala, acima do braço */
@@ -17093,6 +17113,7 @@ if (typeof module !== 'undefined') {
     return st.f === 'box' && pcs.length >= 7 ? scalePositionsBox(pcs) : scalePositions(pcs, pcs.length >= 7 ? 3 : 2);
   }
   function pinDraw(w) {
+    if (w.st.k === 'c') { pinChordDraw(w); return; }
     var st = w.st, sc = SCALE_BY_ID[st.id], notes = scaleNotes(sc, scRoot(st.r, st.id).sym), by = {}, pos = pinPos(st), sel = null, i, s, f, h = '';
     notes.forEach(function (n) { by[n.pc] = n; });
     if (st.p >= pos.length) st.p = -1;
@@ -17129,6 +17150,88 @@ if (typeof module !== 'undefined') {
       try { ns.forEach(function (m, i) { pluckSite(m, t + i * 0.2, 0.7, 0.3); }); } finally { Au.inst = old; }
     } catch (e) { /* sem áudio */ }
   }
+  /* as formas de um acorde, na mesma ordem dos cartões do dicionário */
+  function pinForms(st) {
+    var q = QUALITY_BY_ID[st.q], root = chRoot(st.r, st.q), out = [];
+    function casa(n) { return n > 1 ? 'casa ' + n : 'posição aberta'; }
+    if (st.i === 'uk') return ukeShapes(st.r, q).map(function (u) { var d = ukeSvg(u.fr, st.r); return { svg: d.svg, t: 'Ukulele', s: casa(d.start), play: function () { ukeStrum(u.fr); } }; });
+    if (st.i === 'pn') {
+      var ivs = q.iv.slice().sort(function (a, b) { return a - b; }), base = 48 + st.r, N = ['Fundamental', '1ª inversão', '2ª inversão', '3ª inversão', '4ª inversão'];
+      for (var k = 0; k < Math.min(ivs.length, 5); k++) (function (k) {
+        var ms = ivs.map(function (iv, j) { return base + iv + (j < k ? 12 : 0); }).sort(function (a, b) { return a - b; });
+        out.push({ svg: pianoSvg(ms, base + (k === 0 ? 0 : 12)), t: N[k], s: 'baixo: ' + spell(root.sym, ivs[k], labelOf(q, ivs[k])), play: function () { pianoPlay(ms); } });
+      })(k);
+      return out;
+    }
+    var nn = q.iv.length, VF = VFORMS ? VFORMS[nn] : null, inv = ['fundamental no baixo', '1ª inversão', '2ª inversão', '3ª inversão'];
+    if (VF && st.v !== 'caged') {
+      var vk = Object.keys(VF), vs = VF[st.v === 'a' ? vk[0] : vk[1]];
+      vs.sets.forEach(function (set) {
+        for (var i = 0; i < nn; i++) (function (i) {
+          var shs = inversionShapes(st.r, st.q, i, set, vs.seq, vs.span); if (!shs.length) return;
+          var d = chordSvg(shs[0].notes, q); out.push({ svg: d.svg, t: inv[i].charAt(0).toUpperCase() + inv[i].slice(1), s: 'cordas ' + set.join(' ') + ' · ' + casa(d.start), play: function () { dictStrum(shs[0].notes); } });
+        })(i);
+      });
+      return out;
+    }
+    return instances(st.r, st.q).map(function (x) { var d = chordSvg(x.notes, q); return { svg: d.svg, t: 'Forma de ' + x.shape, s: casa(d.start), play: function () { dictStrum(x.notes); } }; });
+  }
+  function pinChordName(st) { return chRoot(st.r, st.q).sym + QUALITY_BY_ID[st.q].sfx; }
+  function pinChordDraw(w) {
+    var st = w.st, L = pinForms(st), q = QUALITY_BY_ID[st.q]; if (!L.length) return;
+    st.n = ((st.n % L.length) + L.length) % L.length;
+    var f = L[st.n];
+    w.form = f; w.ttl.textContent = pinChordName(st); w.el.setAttribute('aria-label', 'Acorde fixado: ' + pinChordName(st));
+    w.el.style.setProperty('--q', 'oklch(0.55 0.17 ' + (st.i === 'pn' ? 215 : st.i === 'uk' ? 50 : q.h) + ')');
+    w.dg.textContent = ''; w.dg.appendChild(f.svg);
+    w.t.textContent = f.t; w.s.textContent = f.s; w.ct.textContent = (st.n + 1) + ' de ' + L.length;
+  }
+  function pinChordMake(st) {
+    var el = hx('section', 'pin-w pin-c' + (st.i === 'pn' ? ' pn' : '')), hd = hx('header', 'pin-h'), ttl = hx('h3', '', ''), x = hx('button', 'pin-x', '');
+    var dg = hx('div', 'pin-dg dcard'), cap = hx('div', 'pin-cap'), foot = hx('div', 'pin-t'), nav = hx('div', 'pin-seg'), w = { st: st, el: el, ttl: ttl, dg: dg };
+    x.type = 'button'; x.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 5 10 10M15 5 5 15"/></svg>'; x.setAttribute('aria-label', 'Fechar este acorde'); x.title = 'Fechar';
+    x.addEventListener('click', function () { pinClose(w); });
+    hd.insertAdjacentHTML('afterbegin', PIN_IC); hd.appendChild(ttl); hd.appendChild(x); hd.title = 'Arraste para mover';
+    w.t = hx('b', '', ''); w.s = hx('span', '', ''); w.ct = hx('span', 'pin-ct', ''); cap.appendChild(w.t); cap.appendChild(w.s);
+    function seta(d, rot, path) { var b = hx('button', '', ''); b.type = 'button'; b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + path + '"/></svg>'; b.title = rot; b.setAttribute('aria-label', rot); b.addEventListener('click', function () { st.n += d; pinChordDraw(w); pinSave(); }); return b; }
+    nav.appendChild(seta(-1, 'Forma anterior', 'M10 3L5 8l5 5')); nav.appendChild(w.ct); nav.appendChild(seta(1, 'Próxima forma', 'M6 3l5 5-5 5'));
+    var pl = hx('button', 'pin-play', ''); pl.type = 'button'; pl.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.500v9l7.500-4.500z"/></svg>'; pl.setAttribute('aria-label', 'Ouvir o acorde'); pl.title = 'Ouvir';
+    pl.addEventListener('click', function () { if (w.form) w.form.play(); });
+    foot.appendChild(nav); foot.appendChild(pl);
+    el.appendChild(hd); el.appendChild(dg); el.appendChild(cap); el.appendChild(foot);
+    pinDrag(w, hd);
+    PINS.push(w); document.body.appendChild(el); pinChordDraw(w); pinFront(w);
+    return w;
+  }
+  /* primeiro espaço livre, do canto direito para a esquerda, sem cobrir o dicionário aberto nem outra janela */
+  function pinSlot(w) {
+    var W = document.documentElement.clientWidth, H = window.innerHeight, ww = w.el.offsetWidth, hh = w.el.offsetHeight, pan = $('dpanel');
+    var lim = pan && !pan.hidden ? pan.getBoundingClientRect().left - 12 : W - 16;
+    var R = PINS.filter(function (p) { return p !== w; }).map(function (p) { return p.el.getBoundingClientRect(); });
+    for (var x = lim - ww; x >= 8; x -= 24) for (var y = 72; y + hh <= H - 12; y += 12) {
+      if (R.every(function (r) { return x + ww + 8 <= r.left || x >= r.right + 8 || y + hh + 8 <= r.top || y >= r.bottom + 8; })) { pinPlace(w, x, y); return; }
+    }
+    pinPlace(w, lim - ww - PINS.length * 24, 72 + PINS.length * 24);
+  }
+  function pinChordAdd(o) {
+    if (!PIN_MQ.matches) return;
+    var all = PINS.filter(function (p) { return p.st.k === 'c'; });
+    var w = all.filter(function (p) { var a = p.st; return a.r === o.r && a.q === o.q && a.i === o.i && a.v === o.v && a.n === o.n; })[0];
+    if (!w) {
+      if (all.length >= 8) pinClose(all[0]);
+      w = pinChordMake({ k: 'c', r: o.r, q: o.q, i: o.i, v: o.v, n: o.n });
+      pinSlot(w); pinSave();
+    }
+    pinFront(w); w.el.classList.remove('flash'); void w.el.offsetWidth; w.el.classList.add('flash');
+  }
+  function pinDrag(w, hd) {
+    var st = w.st, el = w.el, d = null;
+    el.addEventListener('pointerdown', function () { pinFront(w); }, true);
+    hd.addEventListener('pointerdown', function (e) { if (e.button || e.target.closest('button')) return; e.preventDefault(); d = { x: e.clientX - st.x, y: e.clientY - st.y }; hd.setPointerCapture(e.pointerId); el.classList.add('mvg'); });
+    hd.addEventListener('pointermove', function (e) { if (d) pinPlace(w, e.clientX - d.x, e.clientY - d.y); });
+    function fim() { if (!d) return; d = null; el.classList.remove('mvg'); pinSave(); }
+    hd.addEventListener('pointerup', fim); hd.addEventListener('pointercancel', fim);
+  }
   function pinSeg(rot, list, set) {
     var g = hx('div', 'pin-seg'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', rot);
     list.forEach(function (x) { var b = hx('button', '', x[1]); b.type = 'button'; b.dataset.v = x[0]; b.addEventListener('click', function () { set(x[0]); }); g.appendChild(b); });
@@ -17153,12 +17256,7 @@ if (typeof module !== 'undefined') {
     foot.appendChild(ps); foot.appendChild(pl);
     el.appendChild(hd); el.appendChild(tools); el.appendChild(svg); el.appendChild(foot);
     if (st.w) el.style.width = st.w + 'px';
-    el.addEventListener('pointerdown', function () { pinFront(w); }, true);
-    var d = null;
-    hd.addEventListener('pointerdown', function (e) { if (e.button || e.target.closest('button')) return; e.preventDefault(); d = { x: e.clientX - st.x, y: e.clientY - st.y }; hd.setPointerCapture(e.pointerId); el.classList.add('mvg'); });
-    hd.addEventListener('pointermove', function (e) { if (d) pinPlace(w, e.clientX - d.x, e.clientY - d.y); });
-    function fim() { if (!d) return; d = null; el.classList.remove('mvg'); pinSave(); }
-    hd.addEventListener('pointerup', fim); hd.addEventListener('pointercancel', fim);
+    pinDrag(w, hd);
     /* a largura se ajusta pelo canto, e fica guardada */
     el.addEventListener('pointerup', function () { if (el.offsetWidth && el.offsetWidth !== (st.w || 520)) { st.w = el.offsetWidth; pinSave(); } });
     PINS.push(w); document.body.appendChild(el); pinDraw(w); pinFront(w);
@@ -17166,27 +17264,33 @@ if (typeof module !== 'undefined') {
   }
   function pinAdd(r, id) {
     if (!SCALE_BY_ID[id] || !PIN_MQ.matches) return;
-    var w = PINS.filter(function (p) { return p.st.r === r && p.st.id === id; })[0];
+    var w = PINS.filter(function (p) { return p.st.r === r && p.st.id === id; })[0], esc = PINS.filter(function (p) { return !p.st.k; });
     if (!w) {
-      if (PINS.length >= 6) pinClose(PINS[0]);
+      if (esc.length >= 6) pinClose(esc[0]);
       w = pinMake({ r: r, id: id, p: -1, g: 0, f: '' });
-      /* empilha no canto direito; quando não cabe mais na altura, começa outra coluna */
-      var H = w.el.offsetHeight + 12, por = Math.max(1, Math.floor((window.innerHeight - 84) / H)), k = PINS.length - 1;
-      pinPlace(w, document.documentElement.clientWidth - w.el.offsetWidth - 16 - Math.floor(k / por) * 40, 72 + (k % por) * H); pinSave();
+      pinSlot(w); pinSave();
     }
     pinFront(w); w.el.classList.remove('flash'); void w.el.offsetWidth; w.el.classList.add('flash');
   }
   function pinInit() {
     var L = [];
     try { L = JSON.parse(localStorage.getItem('fretta_pins') || '[]'); } catch (e) { /* ok */ }
-    if (PIN_MQ.matches && Array.isArray(L)) L.slice(0, 6).forEach(function (o) {
+    if (PIN_MQ.matches && Array.isArray(L)) L.slice(0, 14).forEach(function (o) {
+      if (o && o.k === 'c') {
+        if (!QUALITY_BY_ID[o.q] || !(o.r >= 0 && o.r < 12)) return;
+        var c = pinChordMake({ k: 'c', r: o.r | 0, q: o.q, i: o.i === 'pn' || o.i === 'uk' ? o.i : 'gt', v: o.v === 'a' || o.v === 'b' ? o.v : 'caged', n: o.n | 0, x: +o.x || 0, y: +o.y || 72 }); pinPlace(c, c.st.x, c.st.y); return;
+      }
       if (!o || !SCALE_BY_ID[o.id] || !(o.r >= 0 && o.r < 12)) return;
       var w = pinMake({ r: o.r | 0, id: o.id, p: o.p >= 0 ? o.p | 0 : -1, g: o.g ? 1 : 0, f: o.f === 'box' ? 'box' : '', x: +o.x || 0, y: +o.y || 72, w: +o.w > 0 ? +o.w : 0 }); pinPlace(w, w.st.x, w.st.y);
     });
     window.addEventListener('resize', function () { PINS.forEach(function (w) { w.el.hidden = !PIN_MQ.matches; if (PIN_MQ.matches) pinPlace(w, w.st.x, w.st.y); }); });
+    /* o dicionário foi desenhado antes: redesenha com o botão de fixar */
+    dictRefresh(); PIN_MQ.addEventListener && PIN_MQ.addEventListener('change', dictRefresh);
     var host = $('panel-scales'); if (!host) return;
     var b = pinBtn('Fixar esta escala na tela'); b.classList.add('pin-page'); b.appendChild(hx('span', '', 'Fixar na tela'));
-    b.addEventListener('click', function () { pinAdd(S.s.root, S.s.id); }); host.insertBefore(b, host.firstChild);
+    b.addEventListener('click', function () { pinAdd(S.s.root, S.s.id); });
+    /* dentro da linha "Tocar junto": como filho direto da grade, empurrava as duas colunas e abria um vão */
+    ($('row-bt') || host).appendChild(b);
   }
   setTimeout(pinInit, 0);
   var dscTab = null;

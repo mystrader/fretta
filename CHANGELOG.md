@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.66.0 (26/12/2026)
+
+- Dicionário: fixar acordes na tela (só no computador). Cada cartão ganha um alfinete; a janela pode ser arrastada e fechada, passa pelas outras formas e toca o acorde. Vale para violão, piano e ukulele, até 8 acordes.
+- Escalas: corrigido o vão entre as duas colunas, causado pelo botão Fixar na tela.
+
 ## 0.65.0 (25/12/2026)
 
 - Ícones nos botões das janelas da Bateria: toque, tempo, arpejo, força, levada e som, montagem, instrumentos, timbres do baixo, kit, pratos, tamanho da virada, Limpar, Aplicar, Fechar e Cancelar.
