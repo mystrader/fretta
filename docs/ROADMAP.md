@@ -6,7 +6,7 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 
 - Desde a 0.67.0 o app é `app/index.html` mais `app/js/` e `app/css/` (scripts clássicos, na mesma ordem de antes, sem módulos ES).
 - Service worker: `app/sw.js`. Versão exibida: ver o rodapé. Subir com `python3 tools/versao.py X.Y.Z`.
-- Início (0.68.0): vista `start` da aba Plano (`view` em `Plan`), em `#pl-ini`, estilos em `app/css/inicio.css`. A busca é um elemento só, que `iniMove` leva de uma tela para a outra; `musica(q)` reconhece acordes e escalas. `fretta.abrir` (`ini` ou `ult`) e `fretta.tab` decidem a abertura.
+- A tela Início da 0.68.0 foi retirada na 0.68.1: o Marcus não gostou, sobretudo de um clique já sair tocando. Está no commit 03b42ea.
 - Análise de escalas (0.25.0): `cmAna` em `app/index.html` é o motor único, usado pelo mapa (`cadMap`) e pelo `suggestScale`. Papéis em `cmRole`, tom do momento em `cmKeys`.
 - Digitações de acorde (0.25.0): tabela `VOICINGS`; pestanas em `barresOf`.
 - Grafia das notas (0.26.0): `chRoot` (acorde solto), `scRoot` (escala), `degRoot` (acorde no tom). Não usar `ROOT_BY_PC[...].sym` direto em texto de tela.

@@ -2,9 +2,9 @@
    - página: tenta a rede primeiro (3 s) e cai no cache; assim o app abre offline e se atualiza sozinho quando há internet
    - arquivos do próprio app: cache primeiro
    - sons (outras origens, só GET com resposta válida): guardados na primeira vez, para tocar offline depois */
-const VERSION = 'fretta-v256';
+const VERSION = 'fretta-v257';
 const SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'splash.jpg', 'changelog.html',
-  'css/base.css?v=0.68.0', 'css/usuario.css?v=0.68.0', 'css/separadores.css?v=0.68.0', 'css/alto-falante.css?v=0.68.0', 'css/bateria-avancado.css?v=0.68.0', 'css/movimento.css?v=0.68.0', 'js/smplr.js?v=0.68.0', 'js/modelo-caged.js?v=0.68.0', 'js/app.js?v=0.68.0', 'js/celular-menu.js?v=0.68.0', 'css/cadencias.css?v=0.68.0', 'js/cadencias-tela.js?v=0.68.0', 'css/movimento-celular.css?v=0.68.0', 'js/toque-acordes.js?v=0.68.0', 'css/celular.css?v=0.68.0', 'js/celular.js?v=0.68.0', 'js/usuario.js?v=0.68.0', 'css/estudo.css?v=0.68.0', 'js/dock.js?v=0.68.0', 'css/mapa-cadencia.css?v=0.68.0', 'css/toque.css?v=0.68.0', 'css/estrutura.css?v=0.68.0', 'css/identidade.css?v=0.68.0', 'css/inicio.css?v=0.68.0'];
+  'css/base.css?v=0.68.1', 'css/usuario.css?v=0.68.1', 'css/separadores.css?v=0.68.1', 'css/alto-falante.css?v=0.68.1', 'css/bateria-avancado.css?v=0.68.1', 'css/movimento.css?v=0.68.1', 'js/smplr.js?v=0.68.1', 'js/modelo-caged.js?v=0.68.1', 'js/app.js?v=0.68.1', 'js/celular-menu.js?v=0.68.1', 'css/cadencias.css?v=0.68.1', 'js/cadencias-tela.js?v=0.68.1', 'css/movimento-celular.css?v=0.68.1', 'js/toque-acordes.js?v=0.68.1', 'css/celular.css?v=0.68.1', 'js/celular.js?v=0.68.1', 'js/usuario.js?v=0.68.1', 'css/estudo.css?v=0.68.1', 'js/dock.js?v=0.68.1', 'css/mapa-cadencia.css?v=0.68.1', 'css/toque.css?v=0.68.1', 'css/estrutura.css?v=0.68.1', 'css/identidade.css?v=0.68.1'];
 const AUDIO = 'fretta-audio-v1';
 
 self.addEventListener('install', (e) => {

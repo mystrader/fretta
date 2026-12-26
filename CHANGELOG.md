@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.68.1 (26/12/2026)
+
+- Início: a tela da 0.68.0 foi retirada. O app volta a abrir como antes, sem tocar nada sozinho, e o logo do Fretta volta a levar à página de apresentação. Saem junto a busca por acordes e escalas e a opção de abrir na última aba.
+
 ## 0.68.0 (26/12/2026)
 
 - Início: tela nova ao abrir o app, com uma pergunta, a busca e três caminhos (começar, tocar por cima, procurar um acorde). Para quem já estuda, mostra o Continuar com a etapa e os dias seguidos. O logo do Fretta volta para ela.
