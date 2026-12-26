@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.64.0 (25/12/2026)
+
+- Escalas fixadas (no computador): o alfinete na varinha, ou "Fixar na tela" em Escalas, abre a escala numa janela solta. Dá para abrir várias, arrastar, alargar pelo canto e fechar. Cada uma tem tônica, escala, digitação, notas ou graus, posição e play, e volta no mesmo lugar ao recarregar.
+- Varinha: passa a respeitar o tom definido para a harmonia, igual ao resto da bateria.
+- Varinha: no empate, a pentatônica ou o blues da tônica do tom aparece antes da relativa.
+
 ## 0.63.0 (25/12/2026)
 
 - Janela do baixo reorganizada em Nota, Como soa e Ritmo, com ícones; cada grau mostra o nome da nota. Ritmo fica recolhido com o resumo.

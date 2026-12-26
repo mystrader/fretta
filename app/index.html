@@ -3740,6 +3740,39 @@ html body .dr-opts #d-midi::before, html body .dr-opts #d-midin::before { conten
 .dr-opts #d-midi { --mi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 8l5-5 5 5M12 3v12'/%3E%3C/svg%3E"); }
 .dr-opts #d-midin { --mi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3'/%3E%3C/svg%3E"); }
 @media (max-width: 720px) { .dr-box .dx-pv { top: 12px; right: 60px; height: 40px; } .dr-box .dx-pv span { display: none; } .dr-box.pvb h3 { padding-right: 112px; } html body .dr-box.bsb .acts { gap: 6px; flex-wrap: nowrap; } html body .dr-box.bsb .acts .b { padding-inline: 10px; gap: 5px; white-space: nowrap; flex: 0 0 auto; width: auto; min-width: 0; } html body .dr-box.bsb .acts .b.bs-clr { padding-inline: 2px; margin-right: auto; } html body .dr-box.bsb > .dr-pick.dr-tec .b { font-size: 12.5px; } }
+
+/* escalas fixadas (0.64.0) */
+.pin-add { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1.5px solid color-mix(in oklab, #143065 35%, transparent); border-radius: 10px; background: transparent; color: #143065; font: inherit; cursor: pointer; }
+.pin-add svg { width: 17px; height: 17px; } .pin-add:hover { background: color-mix(in oklab, #143065 9%, transparent); }
+.dr-pinrow { display: flex; gap: 6px; align-items: center; } .dr-pinrow > .dr-go { flex: 1; min-width: 0; }
+.pin-page { display: none; }
+@media (min-width: 1100px) and (hover: hover) and (pointer: fine) { .pin-page { display: inline-flex; grid-column: 1 / -1; justify-self: end; align-self: flex-end; width: auto; height: 36px; gap: 7px; align-items: center; justify-content: center; padding: 0 14px; font-size: 13px; } }
+.pin-w { position: fixed; z-index: 93; box-sizing: border-box; width: 520px; min-width: 440px; max-width: min(940px, calc(100vw - 16px)); resize: horizontal; overflow: hidden; padding: 0 12px 12px; border-radius: 18px; background: color-mix(in oklab, var(--surf) 88%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); box-shadow: 0 18px 50px -14px rgba(var(--shd), .45), 0 0 0 1px rgba(var(--ov), .1); color: var(--ink); }
+.pin-w[hidden] { display: none; }
+.pin-w.flash { animation: pinF .7s ease-out; } @keyframes pinF { 30% { box-shadow: 0 0 0 3px #4a74c9, 0 18px 50px -14px rgba(var(--shd), .45); } }
+@media (prefers-reduced-motion: reduce) { .pin-w.flash { animation: none; } }
+.pin-h { display: flex; align-items: center; gap: 8px; height: 42px; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; }
+.pin-w.mvg .pin-h { cursor: grabbing; }
+.pin-h > svg { width: 16px; height: 16px; flex: none; color: var(--muted); }
+.pin-h h3 { flex: 1; margin: 0; font-size: 14.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pin-x { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: oklch(0.56 0.2 25); cursor: pointer; } .pin-x svg { width: 13px; height: 13px; } .pin-x:hover { background: color-mix(in oklab, oklch(0.6 0.2 25) 13%, transparent); }
+.pin-t { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.pin-t select { height: 30px; max-width: 190px; border: 0; border-radius: 8px; padding: 0 6px; font: inherit; font-size: 12.5px; color: var(--ink); background: rgba(var(--ov), .07); }
+.pin-seg { display: flex; flex-wrap: wrap; gap: 2px; padding: 2px; border-radius: 9px; background: rgba(var(--ov), .06); } .pin-seg[hidden] { display: none; }
+.pin-seg button { min-width: 26px; height: 26px; padding: 0 8px; border: 0; border-radius: 7px; background: transparent; color: var(--ink); font: inherit; font-size: 12px; cursor: pointer; }
+.pin-seg button[aria-pressed="true"] { background: #143065; color: #fff; }
+.pin-play { margin-left: auto; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: #1b7443; color: #fff; cursor: pointer; } .pin-play svg { width: 14px; height: 14px; fill: currentColor; }
+.pin-w > svg { display: block; width: 100%; height: auto; margin: 8px 0; }
+.pin-w > svg line { stroke: rgba(var(--ov), .2); stroke-width: 1; } .pin-w > svg line.st { stroke: rgba(var(--ov), .32); } .pin-w > svg line.nut { stroke: var(--ink); stroke-width: 3; }
+.pin-w > svg text { font-size: 10.5px; font-weight: 500; text-anchor: middle; } .pin-w > svg .num { fill: var(--muted); font-weight: 400; }
+.pin-w > svg .nt circle { fill: #dbe4f7; } .pin-w > svg .nt text { fill: #143065; }
+.pin-w > svg .rt circle { fill: #143065; } .pin-w > svg .rt text { fill: #fff; }
+.pin-w > svg .bl circle { fill: #6b4fc0; } .pin-w > svg .bl text { fill: #fff; }
+.pin-w > svg .off { opacity: .2; }
+html[data-theme="dark"] .pin-add { color: #c3d4f8; border-color: color-mix(in oklab, #a9c2f5 45%, transparent); }
+html[data-theme="dark"] .pin-seg button[aria-pressed="true"] { background: #a9c2f5; color: #10213f; }
+html[data-theme="dark"] .pin-w > svg .nt circle { fill: #2c3b5e; } html[data-theme="dark"] .pin-w > svg .nt text { fill: #e4ecfd; }
+html[data-theme="dark"] .pin-w > svg .rt circle { fill: #a9c2f5; } html[data-theme="dark"] .pin-w > svg .rt text { fill: #10213f; }
 </style>
 <script id="fretta-motion">
 /* movimento: três durações e uma curva; nada que ande junto com o som */
@@ -4255,7 +4288,7 @@ html body .dr-opts #d-midi::before, html body .dr-opts #d-midin::before { conten
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.63.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.64.0 · 25/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -16959,7 +16992,7 @@ if (typeof module !== 'undefined') {
     var chs = ks.map(function (x) { var a = D.chords[x].split(':'); return { pc: +a[0], q: a[1] }; });
     if (!chs.length) return null;
     chs.forEach(function (c) { var id = c.pc + ':' + c.q; if (!seen[id] && QUALITY_BY_ID[c.q]) { seen[id] = 1; uniq.push(c); } });
-    var key = sgKey(chs, 'auto'), fams = [];
+    var key = drKeyNow(), fams = [];
     DSC_FAM.forEach(function (F) {
       var best = null;
       for (var r = 0; r < 12; r++) {
@@ -16978,7 +17011,8 @@ if (typeof module !== 'undefined') {
       if (!SCALE_BY_ID[id]) return;
       for (var r = 0; r < 12; r++) {
         var ok = uniq.filter(function (c) { return dscFits(id, r, c); });
-        if (ok.length) pen.push({ id: id, r: r, ok: ok.length, pref: (r === key.T || r === (key.T + 9) % 12 || r === (key.T + 3) % 12) ? 0 : 1 });
+        var mn = key.mode !== 'maj', rel = (key.T + (mn ? 3 : 9)) % 12, menor = id === 'pmin' || id === 'blues';
+        if (ok.length) pen.push({ id: id, r: r, ok: ok.length, pref: r === key.T ? (menor === mn ? 0 : 1) : r === rel ? 2 : 3 });
       }
     });
     pen.sort(function (a, b) { return b.ok - a.ok || a.pref - b.pref; });
@@ -16995,6 +17029,120 @@ if (typeof module !== 'undefined') {
     if (sc.group === 'Pentatônicas e blues' || sc.group === 'Japonesas' || sc.blue) SS.div = true;
     SS.auto = true; scBack = 'dru'; setTab('scales');
   }
+  /* escalas fixadas: janelas soltas sobre a tela, para ver sem sair de onde está. Só no computador */
+  var PIN_MQ = matchMedia('(min-width: 1100px) and (hover: hover) and (pointer: fine)'), PINS = [], pinZ = 93;
+  var PIN_IC = '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h6l-.800 5.500L15 11v1.500H5V11l2.800-2.500zM10 12.500V18"/></svg>';
+  function pinBtn(rot) { var b = hx('button', 'pin-add', ''); b.type = 'button'; b.innerHTML = PIN_IC; b.title = rot; b.setAttribute('aria-label', rot); return b; }
+  function pinSave() { try { localStorage.setItem('fretta_pins', JSON.stringify(PINS.map(function (w) { return w.st; }))); } catch (e) { /* ok */ } }
+  function pinName(st) { return scRoot(st.r, st.id).sym + ' ' + SCALE_BY_ID[st.id].pt; }
+  function pinFront(w) { if (+w.el.style.zIndex !== pinZ) w.el.style.zIndex = ++pinZ; }
+  function pinPlace(w, x, y) {
+    var el = w.el, W = document.documentElement.clientWidth, H = window.innerHeight;
+    w.st.x = Math.round(Math.max(8, Math.min(W - el.offsetWidth - 8, x))); w.st.y = Math.round(Math.max(8, Math.min(H - 48, y)));
+    el.style.left = w.st.x + 'px'; el.style.top = w.st.y + 'px';
+  }
+  function pinClose(w) { PINS.splice(PINS.indexOf(w), 1); w.el.remove(); pinSave(); }
+  function pinPos(st) {
+    var sc = SCALE_BY_ID[st.id], pcs = sc.semis.map(function (v) { return (st.r + v) % 12; });
+    return st.f === 'box' && pcs.length >= 7 ? scalePositionsBox(pcs) : scalePositions(pcs, pcs.length >= 7 ? 3 : 2);
+  }
+  function pinDraw(w) {
+    var st = w.st, sc = SCALE_BY_ID[st.id], notes = scaleNotes(sc, scRoot(st.r, st.id).sym), by = {}, pos = pinPos(st), sel = null, i, s, f, h = '';
+    notes.forEach(function (n) { by[n.pc] = n; });
+    if (st.p >= pos.length) st.p = -1;
+    if (st.p >= 0) { sel = {}; pos[st.p].notes.forEach(function (n) { sel[n.s + ':' + n.f] = 1; }); }
+    var X = function (f) { return f === 0 ? 14 : 28 + (f - 0.5) * 35; }, Y = function (s) { return 14 + (s - 1) * 23; };
+    for (i = 0; i <= MAX_FRET; i++) h += '<line class="' + (i === 0 ? 'nut' : 'fr') + '" x1="' + (28 + i * 35) + '" y1="' + Y(1) + '" x2="' + (28 + i * 35) + '" y2="' + Y(6) + '"/>';
+    for (s = 1; s <= 6; s++) h += '<line class="st" x1="28" y1="' + Y(s) + '" x2="' + (28 + MAX_FRET * 35) + '" y2="' + Y(s) + '"/>';
+    [3, 5, 7, 9, 12, 15].forEach(function (f) { if (f <= MAX_FRET) h += '<text class="num" x="' + X(f) + '" y="' + (Y(6) + 23) + '">' + f + '</text>'; });
+    for (s = 1; s <= 6; s++) for (f = 0; f <= MAX_FRET; f++) {
+      var n = by[(OPEN_ABS[s] + f) % 12]; if (!n) continue;
+      var cl = (n.semis === 0 ? 'rt' : sc.blue && n.semis === 6 ? 'bl' : 'nt') + (sel && !sel[s + ':' + f] ? ' off' : '');
+      h += '<g class="' + cl + '" data-m="' + (OPEN_ABS[s] + f) + '" data-s="' + s + '"><circle cx="' + X(f) + '" cy="' + Y(s) + '" r="10.500"/><text x="' + X(f) + '" y="' + (Y(s) + 3.800) + '">' + (st.g ? n.deg : n.name.replace('#', '\u266f').replace(/b/g, '\u266d')) + '</text></g>';
+    }
+    w.svg.setAttribute('viewBox', '0 0 ' + (34 + MAX_FRET * 35) + ' 158'); w.svg.innerHTML = h;
+    w.svg.setAttribute('aria-label', pinName(st) + ': ' + notes.map(function (n) { return n.name; }).join(', '));
+    w.ttl.textContent = pinName(st); w.el.setAttribute('aria-label', 'Escala fixada: ' + pinName(st));
+    Array.prototype.forEach.call(w.rs.options, function (o) { o.textContent = scRoot(+o.value, st.id).sym; }); w.rs.value = String(st.r); w.is.value = st.id;
+    w.ps.textContent = '';
+    [-1].concat(pos.map(function (x, i) { return i; })).forEach(function (i) {
+      var b = hx('button', '', i < 0 ? 'Braço todo' : String(i + 1)); b.type = 'button'; b.setAttribute('aria-pressed', String(st.p === i)); if (i >= 0) b.title = 'Posição ' + (i + 1) + ': casas ' + pos[i].lo + ' a ' + pos[i].hi;
+      b.addEventListener('click', function () { st.p = i; pinDraw(w); pinSave(); }); w.ps.appendChild(b);
+    });
+    w.fs.hidden = sc.semis.length < 7;
+    w.fs.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === (st.f || '3'))); });
+    w.ls.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.v === (st.g ? 1 : 0))); });
+  }
+  /* toca a posição escolhida; no braço todo, uma oitava a partir da tônica mais grave */
+  function pinPlay(w) {
+    var st = w.st, pos = pinPos(st), ns;
+    if (st.p >= 0) ns = pos[st.p].notes.map(function (n) { return OPEN_ABS[n.s] + n.f; }).sort(function (a, b) { return a - b; });
+    else { var r = 40 + ((st.r - 4) % 12 + 12) % 12; ns = SCALE_BY_ID[st.id].semis.map(function (v) { return r + v; }).concat(r + 12); }
+    try {
+      ctxOk(); sampWarm('guitar'); var t = actx.currentTime + 0.05, old = Au.inst; Au.inst = 'guitar';
+      try { ns.forEach(function (m, i) { pluckSite(m, t + i * 0.2, 0.7, 0.3); }); } finally { Au.inst = old; }
+    } catch (e) { /* sem áudio */ }
+  }
+  function pinSeg(rot, list, set) {
+    var g = hx('div', 'pin-seg'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', rot);
+    list.forEach(function (x) { var b = hx('button', '', x[1]); b.type = 'button'; b.dataset.v = x[0]; b.addEventListener('click', function () { set(x[0]); }); g.appendChild(b); });
+    return g;
+  }
+  function pinMake(st) {
+    var el = hx('section', 'pin-w'), hd = hx('header', 'pin-h'), ttl = hx('h3', '', ''), x = hx('button', 'pin-x', ''), tools = hx('div', 'pin-t'), svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), foot = hx('div', 'pin-t');
+    var rs = document.createElement('select'), is = document.createElement('select'), ps = hx('div', 'pin-seg pin-ps'), w = { st: st, el: el, ttl: ttl, svg: svg, rs: rs, is: is, ps: ps }, i, grp = {};
+    x.type = 'button'; x.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 5 10 10M15 5 5 15"/></svg>'; x.setAttribute('aria-label', 'Fechar esta escala'); x.title = 'Fechar';
+    x.addEventListener('click', function () { pinClose(w); });
+    hd.insertAdjacentHTML('afterbegin', PIN_IC); hd.appendChild(ttl); hd.appendChild(x); hd.title = 'Arraste para mover';
+    rs.setAttribute('aria-label', 'Tônica'); is.setAttribute('aria-label', 'Escala');
+    for (i = 0; i < 12; i++) rs.appendChild(new Option('', String(i)));
+    SCALES.forEach(function (sc) { var g = grp[sc.group]; if (!g) { g = grp[sc.group] = document.createElement('optgroup'); g.label = sc.group || 'Outras'; is.appendChild(g); } g.appendChild(new Option(sc.pt, sc.id)); });
+    rs.addEventListener('change', function () { st.r = +rs.value; pinDraw(w); pinSave(); });
+    is.addEventListener('change', function () { st.id = is.value; st.p = -1; pinDraw(w); pinSave(); });
+    w.fs = pinSeg('Digitação', [['3', '3 por corda'], ['box', 'Vertical']], function (v) { st.f = v === 'box' ? v : ''; st.p = -1; pinDraw(w); pinSave(); });
+    w.ls = pinSeg('Mostrar', [[0, 'Notas'], [1, 'Graus']], function (v) { st.g = v; pinDraw(w); pinSave(); });
+    tools.appendChild(rs); tools.appendChild(is); tools.appendChild(w.fs); tools.appendChild(w.ls);
+    var pl = hx('button', 'pin-play', ''); pl.type = 'button'; pl.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.500v9l7.500-4.500z"/></svg>'; pl.setAttribute('aria-label', 'Ouvir a escala'); pl.title = 'Ouvir a posição escolhida';
+    pl.addEventListener('click', function () { pinPlay(w); });
+    foot.appendChild(ps); foot.appendChild(pl);
+    el.appendChild(hd); el.appendChild(tools); el.appendChild(svg); el.appendChild(foot);
+    if (st.w) el.style.width = st.w + 'px';
+    el.addEventListener('pointerdown', function () { pinFront(w); }, true);
+    var d = null;
+    hd.addEventListener('pointerdown', function (e) { if (e.button || e.target.closest('button')) return; e.preventDefault(); d = { x: e.clientX - st.x, y: e.clientY - st.y }; hd.setPointerCapture(e.pointerId); el.classList.add('mvg'); });
+    hd.addEventListener('pointermove', function (e) { if (d) pinPlace(w, e.clientX - d.x, e.clientY - d.y); });
+    function fim() { if (!d) return; d = null; el.classList.remove('mvg'); pinSave(); }
+    hd.addEventListener('pointerup', fim); hd.addEventListener('pointercancel', fim);
+    /* a largura se ajusta pelo canto, e fica guardada */
+    el.addEventListener('pointerup', function () { if (el.offsetWidth && el.offsetWidth !== (st.w || 520)) { st.w = el.offsetWidth; pinSave(); } });
+    PINS.push(w); document.body.appendChild(el); pinDraw(w); pinFront(w);
+    return w;
+  }
+  function pinAdd(r, id) {
+    if (!SCALE_BY_ID[id] || !PIN_MQ.matches) return;
+    var w = PINS.filter(function (p) { return p.st.r === r && p.st.id === id; })[0];
+    if (!w) {
+      if (PINS.length >= 6) pinClose(PINS[0]);
+      w = pinMake({ r: r, id: id, p: -1, g: 0, f: '' });
+      /* empilha no canto direito; quando não cabe mais na altura, começa outra coluna */
+      var H = w.el.offsetHeight + 12, por = Math.max(1, Math.floor((window.innerHeight - 84) / H)), k = PINS.length - 1;
+      pinPlace(w, document.documentElement.clientWidth - w.el.offsetWidth - 16 - Math.floor(k / por) * 40, 72 + (k % por) * H); pinSave();
+    }
+    pinFront(w); w.el.classList.remove('flash'); void w.el.offsetWidth; w.el.classList.add('flash');
+  }
+  function pinInit() {
+    var L = [];
+    try { L = JSON.parse(localStorage.getItem('fretta_pins') || '[]'); } catch (e) { /* ok */ }
+    if (PIN_MQ.matches && Array.isArray(L)) L.slice(0, 6).forEach(function (o) {
+      if (!o || !SCALE_BY_ID[o.id] || !(o.r >= 0 && o.r < 12)) return;
+      var w = pinMake({ r: o.r | 0, id: o.id, p: o.p >= 0 ? o.p | 0 : -1, g: o.g ? 1 : 0, f: o.f === 'box' ? 'box' : '', x: +o.x || 0, y: +o.y || 72, w: +o.w > 0 ? +o.w : 0 }); pinPlace(w, w.st.x, w.st.y);
+    });
+    window.addEventListener('resize', function () { PINS.forEach(function (w) { w.el.hidden = !PIN_MQ.matches; if (PIN_MQ.matches) pinPlace(w, w.st.x, w.st.y); }); });
+    var host = $('panel-scales'); if (!host) return;
+    var b = pinBtn('Fixar esta escala na tela'); b.classList.add('pin-page'); b.appendChild(hx('span', '', 'Fixar na tela'));
+    b.addEventListener('click', function () { pinAdd(S.s.root, S.s.id); }); host.insertBefore(b, host.firstChild);
+  }
+  setTimeout(pinInit, 0);
   var dscTab = null;
   function drScaleBox() {
     var I = drScaleInfo(), nm = I ? drKeyNm(I.key) + (I.key.mode === 'maj' ? ' maior' : ' menor') : '';
@@ -17008,7 +17156,10 @@ if (typeof module !== 'undefined') {
         b.appendChild(hx('span', 'n', dscName(id, r)));
         if (chips && chips.length) b.appendChild(hx('span', 'cs', chips.map(dscSym).join(' · ')));
         b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg>');
-        b.addEventListener('click', function () { drScaleGo(id, r); }); return b;
+        b.addEventListener('click', function () { drScaleGo(id, r); });
+        if (!PIN_MQ.matches) return b;
+        var w = hx('div', 'dr-pinrow'), pn = pinBtn('Fixar ' + dscName(id, r) + ' na tela'); pn.addEventListener('click', function () { pinAdd(r, id); });
+        w.appendChild(b); w.appendChild(pn); return w;
       }
       function show(id) {
         dscTab = id; host.textContent = '';
