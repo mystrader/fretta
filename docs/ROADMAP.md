@@ -4,9 +4,8 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 
 ## Estado atual
 
-- App em um único arquivo: `app/index.html` (~1,2 MB, com CSS, JavaScript e a biblioteca SMPLR minificada na linha 3273).
-- Service worker: `app/sw.js`, com `VERSION` e a lista `SHELL` de arquivos em cache. Versão atual: `fretta-v232`.
-- Versão exibida: 0.53.0 (rodapé e `CHANGELOG.md`). Subir a versão a cada rodada de mudanças.
+- Desde a 0.67.0 o app é `app/index.html` mais `app/js/` e `app/css/` (scripts clássicos, na mesma ordem de antes, sem módulos ES).
+- Service worker: `app/sw.js`. Versão exibida: 0.67.0. Subir com `python3 tools/versao.py X.Y.Z`.
 - Análise de escalas (0.25.0): `cmAna` em `app/index.html` é o motor único, usado pelo mapa (`cadMap`) e pelo `suggestScale`. Papéis em `cmRole`, tom do momento em `cmKeys`.
 - Digitações de acorde (0.25.0): tabela `VOICINGS`; pestanas em `barresOf`.
 - Grafia das notas (0.26.0): `chRoot` (acorde solto), `scRoot` (escala), `degRoot` (acorde no tom). Não usar `ROOT_BY_PC[...].sym` direto em texto de tela.
@@ -67,7 +66,7 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 
 ## Próximas etapas
 
-1. Separar `app/index.html` em módulos, sem mudar o comportamento. Testar.
+1. CSS e JS já saíram do HTML (0.67.0). Falta dividir `app/js/app.js` por assunto, aos poucos.
 2. Atualizar a lista `SHELL` do `sw.js` com cada novo arquivo, senão o modo offline quebra.
 3. Carregamento assíncrono das abas e recursos pesados.
 4. Banco local (Postgres com pgvector) e script de ingestão das cifras, começando com 100 arquivos.

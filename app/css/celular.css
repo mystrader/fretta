@@ -1,0 +1,108 @@
+/* ---- celular: braço em tela cheia, linhas roláveis, menu que some e desce, gaveta e visão geral ---- */
+#neck-fs, .mdock-tab, #cad-all, #tools-tg { display: none; }
+.hsm { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent 100%); }
+@media (max-width: 720px) {
+  :root { --dk: 108px; }
+  body.dock-off { --dk: 26px; }
+
+  /* ferramentas do cabeçalho: agrupadas atrás de um botão */
+  .tools { position: relative; }
+  #tools-tg { display: grid; position: absolute; right: 0; top: 0; z-index: 3; width: 44px; height: 44px; place-items: center; border: 0; border-radius: 50%; background: rgba(var(--ov), .06); color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .15s; }
+  #tools-tg[aria-expanded="true"] { background: #143065; color: #fff; }
+  #tools-tg svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  .tools .ptitle { padding-right: 52px; }
+  .tools:not(.tg-open) > *:not(.ptitle):not(#tools-tg) { display: none; }
+  .tools.tg-open > *:not(.ptitle):not(#tools-tg) { animation: mfade .2s cubic-bezier(.16, 1, .3, 1) both; }
+  .mark { font-size: 30px; }
+  .top .mark { gap: 8px; }
+  .mark .lg { width: 32px; height: 32px; }
+  .top { gap: 8px; }
+  /* braço fixo: de ponta a ponta, notas inteiras */
+  .stage { position: relative; }
+  .stage.stuck .neck-scroll { height: 176px; }
+  .stage.stuck #neck { height: 111%; margin: -13px auto; }
+  .stage.stuck .chord { padding-right: 68px; }
+
+  /* botão de tela cheia */
+  #neck-fs { position: absolute; z-index: 6; right: 12px; top: var(--fsb, 8px); width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 14px; background: color-mix(in oklab, var(--surf) 90%, transparent); color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; box-shadow: 0 0 0 1px rgba(var(--ov), .12), 0 6px 14px -6px rgba(var(--shd), .4); }
+  #neck-fs:active { transform: scale(.94); }
+  #neck-fs svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  #neck-fs .i-x { display: none; }
+  body.neck-full #neck-fs .i-x { display: block; }
+  body.neck-full #neck-fs .i-e { display: none; }
+  body.neck-full { overflow: hidden; }
+  body.neck-full .mdock, body.neck-full .mdock-tab, body.neck-full .totop, body.neck-full .cad-sheet, body.neck-full .msheet, body.neck-full .mscrim, body.neck-full #stage-sp { display: none !important; }
+  body.neck-full .stage.stuck { position: fixed; z-index: 80; left: 0 !important; top: 0 !important; width: 100vw !important; height: 100dvh; padding: calc(8px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom)); gap: 6px; animation: none; box-shadow: none; background: var(--bg); }
+  body.neck-full .stage.stuck::before { display: none; }
+  body.neck-full .stage.stuck .neck-scroll { flex: 1; min-height: 0; height: auto; overflow: hidden; }
+  body.neck-full .stage.stuck #neck { width: 100%; height: 100%; margin: 0; }
+  body.neck-full #neck-fs { top: calc(8px + env(safe-area-inset-top)); }
+}
+@media (max-width: 720px) and (orientation: portrait) {
+  body.neck-full .stage.stuck { width: 100dvh !important; height: 100vw; left: 100vw !important; transform-origin: 0 0; transform: rotate(90deg); }
+}
+@media (max-width: 720px) {
+  /* linhas rolaveis: tudo em uma linha, deslize com o dedo */
+  .kview { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px; gap: 8px; scroll-padding-inline: 16px; }
+  .kview::-webkit-scrollbar { display: none; }
+  .kview > .seg { flex: none; flex-wrap: nowrap; overflow: visible; margin: 0; padding: 0; }
+  .kview > .seg + .seg::before { content: ''; flex: none; width: 1px; height: 22px; margin: 0 4px 0 2px; align-self: center; background: rgba(var(--ov), .18); }
+  .seg, .efb .seg, .cc .seg, #g-sview, #g-flevel { flex-wrap: nowrap; }
+  #g-sview, #g-flevel { overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px; }
+  #g-sview::-webkit-scrollbar, #g-flevel::-webkit-scrollbar { display: none; }
+  #g-sview > *, #g-flevel > * { flex: none; }
+
+  /* abas: uma linha, com setas para os lados */
+  .qtabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 0 20px; margin: 0 -16px; padding: 0 16px 1px; scroll-padding-inline: 48px; }
+  .qtabs::-webkit-scrollbar { display: none; }
+  .qtab { flex: none; white-space: nowrap; }
+  .hs-a { flex: 0 0 0; width: 0; min-width: 0; padding: 0; border: 0; background: none; position: sticky; z-index: 4; overflow: visible; align-self: stretch; pointer-events: none; }
+  .hs-a.p { left: 0; margin-right: -20px; }
+  .hs-a.n { right: 0; margin-left: -20px; }
+  .hs-a i { position: absolute; top: 50%; width: 36px; height: 36px; margin-top: -22px; display: grid; place-items: center; border-radius: 50%; background: var(--surf); color: var(--ink); box-shadow: 0 0 0 1px rgba(var(--ov), .12), 0 6px 14px -6px rgba(var(--shd), .4); pointer-events: auto; visibility: hidden; opacity: 0; transform: scale(.8); transition: opacity .15s, transform .15s, visibility 0s linear .15s; }
+  .hs-a.p i { left: 2px; }
+  .hs-a.n i { right: 2px; }
+  .hs-a i::after { content: ''; position: absolute; inset: -6px; }
+  .hs-l .hs-a.p i, .hs-r .hs-a.n i { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  .hs-a svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* o menu de baixo some ao rolar e volta ao subir (ou tocando na alça) */
+  .mdock { transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+  body.dock-off .mdock { transform: translateY(calc(100% + 60px)); }
+  .mdock-tab { position: fixed; z-index: 44; display: block; left: 50%; bottom: calc(4px + env(safe-area-inset-bottom)); width: 72px; height: 22px; margin-left: -36px; padding: 0; border: 0; background: none; opacity: 0; pointer-events: none; transition: opacity .2s; -webkit-tap-highlight-color: transparent; }
+  .mdock-tab::before { content: ''; position: absolute; left: 14px; right: 14px; top: 9px; height: 5px; border-radius: 5px; background: rgba(var(--ov), .34); }
+  .mdock-tab::after { content: ''; position: absolute; inset: -22px -22px -4px; }
+  body.dock-off .mdock-tab { opacity: 1; pointer-events: auto; }
+  .totop { bottom: calc(var(--dk) - 16px + env(safe-area-inset-bottom)); transition: opacity .2s, transform .2s, background .15s, bottom .3s cubic-bezier(.16, 1, .3, 1); }
+
+  /* gaveta de cadências: alça grande e cabeçalho também arrastam */
+  .cad-sheet { bottom: calc(var(--dk) + env(safe-area-inset-bottom)); transition: height .24s cubic-bezier(.16, 1, .3, 1), bottom .3s cubic-bezier(.16, 1, .3, 1); }
+  .cad-sheet.drag { transition: none; }
+  .cad-grip { height: 44px; }
+  .cad-grip::before { width: 48px; height: 5px; }
+  .cad-grip::after { content: ''; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+  .cad-sheet { position: fixed; }
+  .cad-ed .cad-edh { touch-action: none; cursor: grab; padding-bottom: 10px; }
+
+  /* cadências: sem a linha e a folga de cima; sem a cifra em texto */
+  #panel-cad .cad-stage { border-top: 0; padding-top: 0; }
+  #panel-cad .cad-cif { display: none; }
+  #panel-cad { padding-top: 10px; }
+  #cad-all { display: inline-flex; }
+  #panel-cad .cad-tools { overflow-x: auto; scrollbar-width: none; }
+  #panel-cad .cad-tools::-webkit-scrollbar { display: none; }
+  #panel-cad .cad-tools > * { flex: none; }
+
+  /* visão geral: todos os compassos de uma vez */
+  #panel-cad.cad-all .cad-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; overflow: visible; margin: 0; padding: 4px 0 12px; scroll-snap-type: none; }
+  #panel-cad.cad-all .cad-board > .cb { min-width: 0; min-height: 86px; padding: 40px 4px 4px; gap: 3px; border-radius: 14px; }
+  #panel-cad.cad-all .cad-board > .cb.add { min-height: 74px; }
+  #panel-cad.cad-all .cb .bn { left: 4px; top: 18px; }
+  #panel-cad.cad-all .cb .tks { top: 27px; left: 4px; right: 4px; padding-left: 24px; }
+  #panel-cad.cad-all .cs { padding: 6px 7px; border-radius: 10px; align-items: center; }
+  #panel-cad.cad-all .cs strong { font-size: 15.5px; }
+  #panel-cad.cad-all .cs small, #panel-cad.cad-all .cs .rn, #panel-cad.cad-all .cs .rz { display: none; }
+  #panel-cad.cad-all .cs.tie strong { font-size: 14px; }
+  #panel-cad.cad-all .cb .pad { border-radius: 10px; font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .mdock, .mdock-tab, .totop, .cad-sheet, .hs-a i { transition: none !important; } }

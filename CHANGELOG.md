@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.67.0 (26/12/2026)
+
+- Interno: o CSS e o JavaScript saíram do `app/index.html` para as pastas `app/css` e `app/js`. O app se comporta igual.
+
 ## 0.66.1 (26/12/2026)
 
 - Ícones que apareciam minúsculos na barra da Bateria (desfazer, refazer, limpar, mixer, escalas e opções) voltaram ao tamanho normal. Nenhum ícone encolhe mais dentro de botão.

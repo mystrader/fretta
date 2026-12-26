@@ -1,0 +1,50 @@
+/* controle deslizante da identidade: linha fina, bola azul redonda; ao pressionar aparece a gota com o número */
+:root { --rgc: oklch(0.52 0.17 262); --rgt: rgba(var(--ov), .14); }
+html[data-theme="dark"] { --rgc: oklch(0.74 0.13 262); }
+input[type=range]:not(.v-rng) { -webkit-appearance: none; appearance: none; height: 28px; min-height: 28px; padding: 0; margin: 0; background: transparent; cursor: pointer; accent-color: var(--rgc); touch-action: pan-y; --p: 50%; }
+input[type=range]:not(.v-rng)::-webkit-slider-runnable-track { height: 4px; border: 0; border-radius: 2px; background: linear-gradient(to right, var(--rgc) var(--p), var(--rgt) var(--p)); }
+input[type=range]:not(.v-rng)::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; box-sizing: border-box; width: 20px; height: 20px; min-width: 20px; min-height: 20px; margin-top: -8px; border-radius: 50%; border: 3px solid var(--rgc); background: var(--surf); box-shadow: 0 1px 4px rgba(0, 0, 0, .25); transition: transform .12s ease-out; }
+input[type=range]:not(.v-rng):active::-webkit-slider-thumb { transform: scale(1.12); }
+input[type=range]:not(.v-rng)::-moz-range-track { height: 4px; border: 0; border-radius: 2px; background: var(--rgt); }
+input[type=range]:not(.v-rng)::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--rgc); }
+input[type=range]:not(.v-rng)::-moz-range-thumb { box-sizing: border-box; width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--rgc); background: var(--surf); box-shadow: 0 1px 4px rgba(0, 0, 0, .25); }
+input[type=range]:not(.v-rng):focus-visible { outline: 2px solid var(--rgc); outline-offset: 3px; border-radius: 8px; }
+input[type=range]:not(.v-rng):disabled { opacity: .4; cursor: default; }
+.bub i, html[data-theme="dark"] .bub i { background: var(--rgc); }
+html[data-theme="dark"] .bub b { color: #10213f; }
+
+/* compassos da Bateria: largura fixa (no Safari o bloco encolhia e um passava por cima do outro) */
+.dr-bk { width: 112px; min-width: 112px; }
+.dr-pager.cp .dr-bk { width: 36px; min-width: 36px; }
+@media (max-width: 720px) { .dr-bk { width: 36px; min-width: 36px; } }
+
+/* Cadências: cards de ritmo e som nunca passam da borda; o que não cabe vai para a linha de baixo */
+.cc > *, .cc .gtx, .cc .gtx-r { min-width: 0; max-width: 100%; }
+@media (min-width: 641px) { .cc.cc-rep .seg { flex-wrap: wrap; } }
+.cc .gtx-b { flex-wrap: wrap; row-gap: 2px; padding-top: 6px; padding-bottom: 6px; }
+.cc .gtx-b i { white-space: normal; }
+
+/* mapa de escalas: começa fechado, botão com ícone */
+#cm-tog { gap: 8px; }
+#cm-tog .cmi { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+#cm-tog .cmi circle { fill: currentColor; stroke: none; }
+#cm-tog .cmv { flex: none; width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .18s ease-out; }
+#cm-tog[aria-expanded="true"] .cmv { transform: rotate(180deg); }
+#cm-tog:not([aria-pressed="true"]) { background: var(--surf); box-shadow: inset 0 0 0 1px rgba(var(--ov), .14); }
+#cm-tog:not([aria-pressed="true"]):hover { box-shadow: inset 0 0 0 1px rgba(var(--ov), .3); }
+#panel-cad .cad-head #cm-tog::after { content: none; }
+@media (max-width: 720px) { #panel-cad .cad-head #cm-tog { justify-content: flex-start; } #panel-cad .cad-head #cm-tog[aria-pressed="true"] { background: #1f3a68; color: #fff; } html[data-theme="dark"] #panel-cad .cad-head #cm-tog[aria-pressed="true"] { background: #8fb0ea; color: #10141c; } #panel-cad .cad-head #cm-tog .cmv { margin-left: auto; } }
+
+/* toda janela tem o botão de fechar, também no celular */
+@media (max-width: 720px) {
+  .dx-x { display: grid; place-items: center; position: absolute; top: 12px; right: 12px; z-index: 2; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: rgba(var(--ov), .07); color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .dx-x span { display: none; }
+  .dx-x svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+  .dx-x:active { background: rgba(var(--ov), .14); }
+  .dr-box > h3, .dr-box > p.sub, .dr-box > .dr-hd { padding-right: 48px; }
+}
+
+/* ícones não encolhem dentro dos botões */
+button > svg { flex-shrink: 0; }
+#d-undo, #d-redo, #d-clrbtn, #d-mixbtn, #d-wandbtn, #d-optbtn { padding-left: 0; padding-right: 0; }
+#d-undo > svg, #d-redo > svg, #d-clrbtn > svg, #d-mixbtn > svg, #d-wandbtn > svg, #d-optbtn > svg { width: 20px; height: 20px; }

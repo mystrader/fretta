@@ -1,0 +1,100 @@
+/* separador de itens: linha de ponta a ponta do container, com respiro igual em cima e embaixo (grade de 8) */
+html { --sep: #e9e9eb; }
+html[data-theme="dark"] { --sep: rgba(255, 255, 255, .09); }
+.controls { --bx: 24px; }
+.dr-box { --bx: 22px; }
+@media (max-width: 1080px) { .controls { --bx: 16px; } }
+/* só onde há vários itens empilhados: Ritmos, Bateria e as opções da Bateria */
+#panel-rit > .row, #panel-dru > .row, .dr-opts > .row { position: relative; border-top: 0 !important; padding-top: 16px !important; padding-bottom: 16px !important; }
+#panel-rit > .row + .row::before, #panel-dru > .row + .row::before, .dr-opts > .row:not(:first-child)::before { content: ""; position: absolute; top: 0; left: calc(-1 * var(--bx)); right: calc(-1 * var(--bx)); height: 1px; background: var(--sep); pointer-events: none; }
+.dr-opts > .row:first-child { padding-top: 0 !important; }
+/* opções do padrão: select ocupa a coluna (a seta fica dentro dele), ícones que faltavam e duas colunas no computador */
+.dr-box .dr-opts .seg-selw { display: flex; width: 100%; max-width: 280px; }
+.dr-box .dr-opts .seg-sel { width: 100%; }
+.dr-box .dr-opts .rng { accent-color: #1f3a68; }
+html[data-theme="dark"] .dr-box .dr-opts .rng { accent-color: #8fb0ee; }
+.dr-opts .row:nth-child(7) .lbl::before { -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M9%2018V5l11-2v13%27/%3E%3Ccircle%20cx%3D%276%27%20cy%3D%2718%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%2717%27%20cy%3D%2716%27%20r%3D%273%27/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M9%2018V5l11-2v13%27/%3E%3Ccircle%20cx%3D%276%27%20cy%3D%2718%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%2717%27%20cy%3D%2716%27%20r%3D%273%27/%3E%3C/svg%3E") center / contain no-repeat; }
+.dr-opts .row:nth-child(8) .lbl::before { -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M11%205%206%209H3v6h3l5%204z%27/%3E%3Cpath%20d%3D%27M15%209a4%204%200%200%201%200%206M18%206a8%208%200%200%201%200%2012%27/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M11%205%206%209H3v6h3l5%204z%27/%3E%3Cpath%20d%3D%27M15%209a4%204%200%200%201%200%206M18%206a8%208%200%200%201%200%2012%27/%3E%3C/svg%3E") center / contain no-repeat; }
+.dr-opts .row:nth-child(10) .lbl::before { -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%272%27%20y%3D%277%27%20width%3D%2720%27%20height%3D%2710%27%20rx%3D%275%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2712%27%20r%3D%272%27/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%272%27%20y%3D%277%27%20width%3D%2720%27%20height%3D%2710%27%20rx%3D%275%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2712%27%20r%3D%272%27/%3E%3C/svg%3E") center / contain no-repeat; }
+.dr-opts .row:nth-child(11) .lbl::before { -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203%203%208l9%205%209-5zM3%2013l9%205%209-5%27/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203%203%208l9%205%209-5zM3%2013l9%205%209-5%27/%3E%3C/svg%3E") center / contain no-repeat; }
+@media (min-width: 900px) {
+  .dr-box.opts { width: min(1000px, calc(100vw - 48px)); }
+  .dr-box .dr-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+  .dr-box .dr-opts > .row:nth-child(-n+4) { grid-column: 1; }
+  .dr-box .dr-opts > .row:nth-child(1) { grid-row: 1; } .dr-box .dr-opts > .row:nth-child(2) { grid-row: 2; }
+  .dr-box .dr-opts > .row:nth-child(3) { grid-row: 3; } .dr-box .dr-opts > .row:nth-child(4) { grid-row: 4; }
+  .dr-box .dr-opts > .row:nth-child(9) { grid-column: 1; grid-row: 5; }
+  .dr-box .dr-opts > .row:nth-child(5) { grid-column: 2; grid-row: 1; padding-top: 0 !important; }
+  .dr-box .dr-opts > .row:nth-child(6) { grid-column: 2; grid-row: 2; } .dr-box .dr-opts > .row:nth-child(7) { grid-column: 2; grid-row: 3; }
+  .dr-box .dr-opts > .row:nth-child(8) { grid-column: 2; grid-row: 4; } .dr-box .dr-opts > .row:nth-child(10) { grid-column: 2; grid-row: 5; }
+  .dr-box .dr-opts > .row:nth-child(11) { grid-column: 1 / -1; grid-row: 6; }
+  .dr-box .dr-opts > .row:nth-child(n)::before { left: 0; right: 0; }
+  .dr-box .dr-opts > .row:nth-child(5)::before { content: none; }
+}
+/* cadências: sem a linha de cima */
+#panel-cad .cad-stage { border-top: 0; padding-top: 0; }
+/* − e + do andamento sempre redondos no computador */
+html body .tempo.sm button.b.rnd { flex: none; width: 40px !important; min-width: 40px !important; height: 40px !important; min-height: 40px !important; padding: 0; border-radius: 50%; }
+@media (max-width: 720px) { html body .dr-bar .tempo.sm button.b.rnd { width: 36px !important; min-width: 36px !important; height: 36px !important; min-height: 36px !important; } }
+/* dica do "Só guia": acima do botão, alinhada à direita para não sair da janela */
+.dr-box [data-tip] { position: relative; }
+.dr-box [data-tip]::after { content: attr(data-tip); position: absolute; right: 0; bottom: calc(100% + 8px); width: 230px; padding: 8px 11px; border-radius: 10px; background: #1f3a68; color: #fff; font-size: 12px; font-weight: 400; line-height: 1.4; text-align: left; white-space: normal; box-shadow: 0 6px 18px rgba(0,0,0,.22); opacity: 0; pointer-events: none; transition: opacity .12s ease .1s; z-index: 5; }
+.dr-box [data-tip]:hover::after, .dr-box [data-tip]:focus-visible::after { opacity: 1; }
+html[data-theme="dark"] .dr-box [data-tip]::after { background: #2b519a; }
+@media (hover: none) { .dr-box [data-tip]::after { display: none; } }
+/* lixeira sempre em vermelho */
+html body #cad-clear, html body #cad-clear svg { color: #d0343c; }
+html body #cad-clear:hover { background: color-mix(in oklab, #d0343c 10%, var(--surf)); }
+html[data-theme="dark"] body #cad-clear, html[data-theme="dark"] body #cad-clear svg { color: #ff8a8f; }
+/* celular: barra da Bateria. Linha 1: favorito, andamento, desfazer/refazer. Linha 2: ferramentas com nome.
+   O Tocar fica no botão de baixo; aqui ele só aparece na tela cheia. */
+@media (max-width: 720px) {
+  html body:not(.dr-fs) #d-bar { height: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 6px; margin: 0 -4px 8px; padding: 8px; border-radius: 20px; background: var(--surf); box-shadow: 0 1px 2px rgba(var(--shd), .08), 0 12px 22px -14px rgba(var(--shd), .4); }
+  html body:not(.dr-fs) #d-bar::after { content: ""; order: 5; flex-basis: 100%; height: 1px; margin: 2px 6px; background: rgba(var(--ov), .1); }
+  html body:not(.dr-fs) #d-bar .dr-tools { display: contents; }
+  html body:not(.dr-fs) #d-bar #d-play { display: none; }
+  html body:not(.dr-fs) #d-bar .dr-star { order: 1; }
+  html body:not(.dr-fs) #d-bar .tempo { order: 2; flex: 1 1 0; }
+  html body:not(.dr-fs) #d-bar #d-undo { order: 3; }
+  html body:not(.dr-fs) #d-bar #d-redo { order: 4; }
+  html body:not(.dr-fs) #d-bar #d-undo, html body:not(.dr-fs) #d-bar #d-redo { flex: none; width: 38px; height: 46px; }
+  html body:not(.dr-fs) #d-bar #d-cnt, html body:not(.dr-fs) #d-bar #d-fsbtn, html body:not(.dr-fs) #d-bar #d-mixbtn, html body:not(.dr-fs) #d-bar #d-wandbtn, html body:not(.dr-fs) #d-bar #d-optbtn { order: 6; flex: 1 1 0; width: auto; min-width: 0; height: 52px; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+  html body:not(.dr-fs) #d-bar #d-cnt::after, html body:not(.dr-fs) #d-bar #d-fsbtn::after, html body:not(.dr-fs) #d-bar #d-mixbtn::after, html body:not(.dr-fs) #d-bar #d-wandbtn::after, html body:not(.dr-fs) #d-bar #d-optbtn::after { font-size: 10.5px; font-weight: 500; line-height: 1; white-space: nowrap; }
+  html body:not(.dr-fs) #d-bar #d-cnt::after { content: "Contagem"; }
+  html body:not(.dr-fs) #d-bar #d-fsbtn::after { content: "Tela cheia"; }
+  html body:not(.dr-fs) #d-bar #d-mixbtn::after { content: "Mixer"; }
+  html body:not(.dr-fs) #d-bar #d-wandbtn::after { content: "Escalas"; }
+  html body:not(.dr-fs) #d-bar #d-optbtn::after { content: "Opções"; }
+  html body:not(.dr-fs) #d-bar #d-cnt-t { display: grid; place-items: center; height: 20px; line-height: 1; font-size: 12px; }
+}
+/* botões planos, sem borda, em azul-escuro (celular e tela cheia) */
+@media (max-width: 720px) {
+  html body #d-bar .dr-tools .b.ico, html body #d-bar .dr-tools .b.ico:hover { border: 0; border-radius: 12px; background: transparent; box-shadow: none; color: #1f3a68; }
+  html body #d-bar .dr-tools .b.ico svg { width: 20px; height: 20px; }
+  html body #d-bar .dr-tools .b.ico:active:not(:disabled), html body #d-bar .dr-tools .b.ico[aria-expanded="true"] { background: rgba(31, 58, 104, .1); }
+  html body #d-bar #d-cnt[aria-pressed="true"] { background: #1f3a68; color: #fff; }
+  html[data-theme="dark"] body #d-bar .dr-tools .b.ico { color: #a9c2f5; }
+  html[data-theme="dark"] body #d-bar #d-cnt[aria-pressed="true"] { background: #2b519a; color: #fff; }
+}
+/* andamento num controle só */
+@media (max-width: 720px) {
+  html body #d-bar .tempo { display: flex; align-items: center; justify-content: space-between; gap: 0; min-width: 0; height: 46px; padding: 0 3px; border-radius: 14px; background: rgba(31, 58, 104, .07); }
+  html body #d-bar .tempo.sm button.b.rnd { flex: none; width: 40px !important; min-width: 40px !important; height: 40px !important; min-height: 40px !important; border: 0; border-radius: 11px; background: var(--surf); color: #1f3a68; box-shadow: 0 1px 2px rgba(var(--shd), .12); font-size: 22px; }
+  html body #d-bar .tempo .bpmv { flex: 1 1 0; width: auto; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 0; }
+  html body #d-bar .tempo .bpmv output { font-size: 24px; font-weight: 600; line-height: 1; letter-spacing: -.02em; }
+  html body #d-bar .tempo .bpmv .u { display: block; font-size: 9.5px; line-height: 1.2; color: var(--muted); }
+  html[data-theme="dark"] body #d-bar .tempo { background: rgba(143, 176, 238, .12); }
+  html[data-theme="dark"] body #d-bar .tempo.sm button.b.rnd { background: rgba(var(--ov), .1); color: #a9c2f5; }
+}
+/* tela cheia: uma linha só, com o Tocar bem largo */
+html body.dr-fs #d-bar { height: 58px; flex-wrap: nowrap; align-items: center; gap: 8px; }
+html body.dr-fs #d-bar #d-play { display: inline-flex; flex: 0 1 120px; width: 120px; min-width: 88px; height: 46px; border-radius: 14px; }
+html body.dr-fs #d-bar .dr-fsbtn { display: grid; }
+html body.dr-fs #d-bar .tempo { flex: 0 0 172px; }
+html body.dr-fs #d-bar .dr-tools { flex: 1 1 auto; flex-wrap: nowrap; justify-content: flex-end; gap: 2px; }
+html body.dr-fs #d-bar .dr-tools .b.ico { flex: 0 1 40px; width: 40px; min-width: 32px; height: 44px; margin: 0; }
+@media (max-width: 600px) {
+  .dr-box .dr-opts .row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .dr-box .dr-opts .lbl { padding-top: 0; }
+  .dr-box .dr-opts .seg-selw { max-width: none; }
+}

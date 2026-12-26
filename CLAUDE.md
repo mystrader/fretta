@@ -9,7 +9,9 @@ Ler `docs/ROADMAP.md` (decisões e próximas etapas) e a passagem mais recente e
 ## Onde está cada coisa
 
 - `index.html`: landing page. `assets/`: imagens dela.
-- `app/index.html`: o app inteiro (CSS, JavaScript e SMPLR minificada), ~1,2 MB. **Não ler inteiro**: buscar e cortar só o trecho necessário.
+- `app/index.html`: o HTML do app e alguns blocos pequenos de CSS e script.
+- `app/js/`: `app.js` (quase todo o código, ~1,2 MB), `modelo-caged.js` (notas, acordes, escalas), `smplr.js` (biblioteca minificada) e arquivos menores das telas. **Não ler `app.js` inteiro**: buscar e cortar só o trecho.
+- `app/css/`: `base.css` é o principal; os outros são ajustes por assunto. A ordem dos `<link>` no HTML decide o que vale, não mude.
 - `app/sw.js`: service worker (`VERSION` e lista `SHELL`).
 - `app/sounds/`: samples, com licença em cada `CREDITS.md`.
 - `mcp/`: servidor MCP local (stdio + WebSocket em `127.0.0.1:8787`); a página conecta com `?mcp`. Ver `mcp/README.md`.
@@ -17,39 +19,21 @@ Ler `docs/ROADMAP.md` (decisões e próximas etapas) e a passagem mais recente e
 
 Publicação: GitHub Pages em `mystrader.github.io/fretta/` (app em `/app/`).
 
-## Mapa do `app/index.html` (para gastar menos contexto)
+## Onde procurar no código
 
-Buscar pelo nome com `grep -n` e ler só o trecho. As linhas são aproximadas (v0.14.5).
-
-| Assunto | Linha | Buscar |
-|---|---|---|
-| CSS principal (há outros `<style id=…>` no fim) | 16–2670 | `<style` |
-| Notas, tipos de acorde, CAGED, escalas | 3356–3915 | `tipos de acorde`, `escalas` |
-| Braço e botões | 3962 | `braço (estático)` |
-| Abas | 4282 | `function setTab` |
-| Plano de estudo | 4925 | `Plano de estudo` |
-| Modos acordes, escalas, inversões, arpejos | 5506–7416 | `modo ` |
-| Progressões | 7417 | `progressões` |
-| Áudio | 7839 | `var Au`, `pluckSite` |
-| Bateria sintetizada | 8127 | `BATERIA sintetizada` |
-| MIDI (FM-1) | 8586 | `saída MIDI`, `midiEnsure` |
-| Cadências | 8829 | `var Cad`, `cadPlan` |
-| Metrônomo, Ritmos | 9618, 9971 | `var Met`, `var Rit` |
-| Bateria (grade, kits, play) | 10044–11405 | `var DRL`, `var Dru`, `drFull` |
-| `FrettaAPI` e `suggestNext` | 11406 | `window.FrettaAPI` |
-| Ponte MCP (WebSocket) | 11700 | `ws.onopen` |
+Usar `grep -n` em `app/js/` e `app/css/` pelos nomes: `function setTab` (abas), `var Au` (áudio), `var Cad` (cadências), `var DRL` e `var Dru` (bateria), `window.FrettaAPI`, `ws.onopen` (ponte MCP).
 
 Para não gastar contexto:
 
-- Não abrir a linha da SMPLR minificada, nem `mcp/node_modules/`, `package-lock.json` ou `assets/MATERIAL/`.
+- Não abrir `app/js/smplr.js`, nem `mcp/node_modules/`, `package-lock.json` ou `assets/MATERIAL/`.
 - Cortar linhas longas na saída (`| cut -c1-160`).
 - No `CHANGELOG.md`, ler só o começo.
 
 ## A cada rodada de mudanças
 
 1. Checar a sintaxe de cada `<script>` alterado (extrair o bloco e rodar `node --check`).
-2. Subir a versão: rodapé do app, `CHANGELOG.md` e `VERSION` em `app/sw.js`.
-3. Arquivo novo do app entra em `SHELL`, senão o modo offline quebra.
+2. Subir a versão com `python3 tools/versao.py X.Y.Z` (rodapé, `?v=` dos arquivos e `sw.js`) e escrever no `CHANGELOG.md`.
+3. Arquivo novo do app entra em `SHELL` com o mesmo `?v=` usado no HTML, senão o modo offline quebra.
 4. Atualizar `docs/ROADMAP.md` se uma etapa mudou.
 5. Commit e push só quando pedido.
 6. Se a `FrettaAPI` mudar, regenerar `mcp/tools.json` com `FrettaAPI.describe()`.

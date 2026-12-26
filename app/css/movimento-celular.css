@@ -1,0 +1,63 @@
+/* ---- movimento: tokens 100/150/200/300 ms, ease-out na entrada, só opacity e transform ---- */
+:root { --m1: 100ms; --m2: 150ms; --m3: 200ms; --m4: 300ms; --eo: cubic-bezier(.16, 1, .3, 1); --ei: cubic-bezier(.7, 0, .84, 0); }
+.mtx { display: none; }
+.chord .name[data-tap], .chord #c-tones[data-tap] { cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; touch-action: manipulation; transition: transform var(--m1) var(--eo), opacity var(--m2) var(--eo); transform-origin: left center; }
+.chord .name[data-tap].press, .chord #c-tones[data-tap].press { transform: scale(.975); opacity: .86; }
+.chord .name[data-tap]:focus-visible { outline: 2px solid var(--q); outline-offset: 6px; border-radius: 8px; }
+.tap-hint { display: none; }
+@media (max-width: 720px) {
+  /* troca de tela: só opacidade (transform quebraria os elementos fixos dentro do painel) */
+  section.controls:not([hidden]) { animation: mfade var(--m3) var(--eo) both; }
+  @keyframes mfade { from { opacity: 0; } to { opacity: 1; } }
+  .mdock button { transition: color var(--m3) var(--eo), background-color var(--m3) var(--eo), transform var(--m1) var(--eo); }
+  .mdock button:active { transform: scale(.94); }
+  .mdock button svg { transition: transform var(--m3) var(--eo); }
+  .mdock button.on svg { transform: translateY(-1px) scale(1.06); }
+  button.b:active, .seg button:active, .cs:active { transform: scale(.97); }
+  button.b, .seg button { transition: background-color var(--m2) var(--eo), color var(--m2) var(--eo), box-shadow var(--m2) var(--eo), transform var(--m1) var(--eo), opacity var(--m2) var(--eo); }
+  .tap-hint { display: block; margin: 0; align-self: center; font-size: 12.5px; color: var(--muted); }
+  body[data-tab="chords"] .chord .cbtns { align-self: center; }
+  body:not([data-tab="chords"]) .tap-hint { display: none; }
+  /* o botão "Tocar acorde" vira só o seletor de instrumento, e o toque no acorde toca */
+  body[data-tab="chords"] #c-inst .ipl { display: none; }
+  body[data-tab="chords"] #c-inst { min-height: 40px; padding: 0 14px; }
+
+  /* braço fixo no topo, compacto: nome do acorde numa linha e o braço em altura reduzida */
+  .stage.stuck { display: flex; flex-direction: column; gap: 4px; padding: 8px 0 10px; animation: mstick var(--m3) var(--eo) both; }
+  @keyframes mstick { from { opacity: .55; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  .stage.stuck .chord { order: -1; display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 12px; padding: 0 16px; margin: 0; min-height: 0; --fs: 40px !important; --ct: 0px !important; --cb: 0px !important; justify-content: flex-start; }
+  .stage.stuck .chord .name { margin: 0; flex: none; }
+  .stage.stuck .chord .pt, .stage.stuck .chord .tap-hint, .stage.stuck .chord .cbtns, .stage.stuck .chord .go, .stage.stuck .chord #c-ton { display: none !important; }
+  body[data-tab="cs"] .stage.stuck .chord > div:first-child { flex: 1; min-width: 0; }
+  body[data-tab="cs"] .stage.stuck .chord .pt { display: block !important; margin: 0; padding: 0; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body[data-tab="cs"] .stage.stuck .chord .pt::before { display: none; }
+  body[data-tab="cs"] .stage.stuck .csum { display: none !important; }
+  .stage.stuck .chord #c-tones { flex: 1; min-width: 0; display: flex; gap: 6px; margin: 0; overflow: hidden; transform: scale(.82); transform-origin: left center; }
+  .stage.stuck .neck-scroll { height: 176px; overflow-x: auto; overflow-y: hidden; margin: 0; padding: 0; scrollbar-width: none; }
+  .stage.stuck .neck-scroll::-webkit-scrollbar { display: none; }
+  .stage.stuck #neck { height: 100%; width: auto; min-width: 0; max-width: none; margin: 0 auto; }
+  .stage.stuck .pbar, .stage.stuck .tpanel { display: none; }
+
+  /* reprodução: botão central do menu (tocar, pausar, parar) */
+  .mdock .mfw { flex: 0 0 76px; position: relative; display: block; padding: 0; }
+  .mdock .mfw button { flex: none; min-width: 0; }
+  .mdock .mfw .mfab { position: absolute; left: 50%; top: -22px; width: 60px; height: 60px; margin-left: -30px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: oklch(0.6 0.18 152); color: #fff; cursor: pointer; box-shadow: 0 12px 22px -10px oklch(0.45 0.15 152 / .6), 0 0 0 5px var(--surf); transition: transform var(--m1) var(--eo), box-shadow var(--m3) var(--eo), opacity var(--m3) var(--eo), background-color var(--m3) var(--eo); }
+  .mdock .mfw .mfab:active { transform: scale(.93); }
+  .mfw.idle .mfab { opacity: .5; background: #5b6b8a; pointer-events: none; }
+  .mfw.on .mfab { box-shadow: 0 12px 22px -10px oklch(0.45 0.15 152 / .6), 0 0 0 5px var(--surf), 0 0 0 9px color-mix(in oklab, oklch(0.6 0.18 152) 18%, transparent); }
+  .mfab svg { grid-area: 1 / 1; width: 24px; height: 24px; fill: currentColor; stroke: none; transition: opacity var(--m2) var(--eo), transform var(--m3) var(--eo); }
+  .mfab .i-pause, .mfab .i-stop { opacity: 0; transform: scale(.6) rotate(-30deg); }
+  .mfab.is-playing .i-play { opacity: 0; transform: scale(.6) rotate(30deg); }
+  .mfab.is-playing.pausable .i-pause, .mfab.is-playing:not(.pausable) .i-stop { opacity: 1; transform: none; }
+  .mfw .mfl { position: absolute; left: 0; right: 0; bottom: 13px; text-align: center; font-size: 11px; font-weight: 500; color: var(--muted); pointer-events: none; }
+  .mfw.on .mfl { color: oklch(0.45 0.15 152); font-weight: 600; }
+  .mdock .mfw .mfab-x { position: absolute; left: 50%; top: -30px; margin-left: 17px; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--surf); color: var(--ink); cursor: pointer; box-shadow: 0 6px 14px -6px rgba(var(--shd), .55), 0 0 0 1px rgba(var(--ov), .1); opacity: 0; visibility: hidden; transform: scale(.6); pointer-events: none; transition: opacity var(--m2) var(--eo), transform var(--m3) var(--eo), visibility 0s linear var(--m3); }
+  .mfw.xon .mfab-x { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition-delay: 0s; }
+  .mfab-x::after { content: ''; position: absolute; inset: -6px; }
+  .mfab-x svg { width: 14px; height: 14px; fill: currentColor; stroke: none; }
+  body[data-tab="chords"] .fab, body[data-tab="prog"] .fab, body[data-tab="met"] .fab, body[data-tab="rit"] .fab, body[data-tab="dru"] .fab { transition: opacity var(--m3) var(--eo); }
+}
+@media (prefers-reduced-motion: reduce) {
+  section.controls:not([hidden]), .stage.stuck { animation: none !important; }
+  .mfab, .mfab-x, .mfab svg, .mdock button, .mdock button svg, button.b, .seg button, .chord .name[data-tap] { transition: none !important; }
+}
