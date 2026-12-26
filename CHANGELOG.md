@@ -2,6 +2,14 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.63.0 (25/12/2026)
+
+- Janela do baixo reorganizada em Nota, Como soa e Ritmo, com ícones; cada grau mostra o nome da nota. Ritmo fica recolhido com o resumo.
+- Hammer-on e pull-off: dá para escolher de quantas casas a nota parte (1, 2 ou 3) ou ligar na anterior.
+- Botão Prévia nas janelas de baixo, acorde, pad e som: silencia o som tocado a cada mudança.
+- Ícones nos timbres e toques do pad; Salvar timbre em amarelo; Voltar ao original e Baixo guiado com contorno.
+- Exportar .mid com seta para cima e Importar .mid com seta para baixo.
+
 ## 0.62.0 (25/12/2026)
 
 - Importar .mid: ao lado de Exportar, traz de volta a bateria, a melodia, o compasso e o andamento de um arquivo exportado pelo Fretta. Acordes, baixo e pad não entram. Pede confirmação e Desfazer traz a grade anterior.
