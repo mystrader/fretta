@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.70.0 (27/12/2026)
+
+- Novo botão Claude, laranja, no topo do app. Abre um painel com exemplos do que pedir, o login, o endereço do conector para copiar e o sair. No celular ele sobe como deck. Um ponto verde mostra que está conectado.
+- Perfil: o bloco de conexão da 0.69.0 saiu de lá.
+
 ## MCP remoto 0.5.1 (27/12/2026)
 
 - Correção: o login mostrava "Este login expirou" se o navegador carregasse a volta do Google duas vezes ou se houvesse dois logins abertos.

@@ -13006,7 +13006,7 @@
     };
   })();
   /* ponte MCP (opcional): ?mcp liga a página a um servidor local (ws://127.0.0.1:8787); ?mcp=off desliga.
-     Com login (Perfil → Conectar ao Claude), a mesma ponte passa pelo servidor na nuvem: o token vira um bilhete de uso único a cada conexão.
+     Com login (botão Claude no topo), a mesma ponte passa pelo servidor na nuvem: o token vira um bilhete de uso único a cada conexão.
      ?nuvem=local usa o servidor da nuvem rodando nesta máquina (remoto/); ?nuvem=off volta ao normal.
      O servidor manda {id, name, args}; a página chama FrettaAPI[name] e devolve {id, ok, result|error}. */
   (function () {
@@ -13027,11 +13027,10 @@
     if (url === 'nuvem' && !token) url = null;
     function ui(st) {
       state = st;
-      if (!pill && (st === 'off' || st === 'login')) return avisa();
+      if (url === 'nuvem' || (!pill && (st === 'off' || st === 'login'))) { if (pill) pill.hidden = true; return avisa(); }   /* na nuvem, quem mostra o estado é o botão Claude do topo */
       if (!pill) { pill = document.createElement('div'); pill.className = 'mcp-pill'; pill.setAttribute('role', 'status'); document.body.appendChild(pill); }
-      var nv = url === 'nuvem';
       pill.hidden = st === 'off' || st === 'login';
-      pill.dataset.s = st; pill.textContent = st === 'on' ? (nv ? 'Pronto para o Claude' : 'MCP conectado') : st === 'code' ? 'MCP: falta o código de pareamento' : nv ? 'Conectando ao Claude' : 'MCP aguardando servidor';
+      pill.dataset.s = st; pill.textContent = st === 'on' ? 'MCP conectado' : st === 'code' ? 'MCP: falta o código de pareamento' : 'MCP aguardando servidor';
       avisa();
     }
     function avisa() { ouvintes.forEach(function (f) { f(state); }); }
@@ -13095,6 +13094,7 @@
     window.FrettaAPI.bridge = {
       state: function () { return state; },
       nuvem: function () { return url === 'nuvem'; },
+      endereco: NUVEM + '/mcp',
       entrar: function () { janela = window.open(NUVEM + '/entrar', 'fretta-login', 'popup,width=480,height=680'); return !!janela; },
       sair: function () { para(); if (token) pede('/sair').catch(function () { }); esquece(); ui('off'); },
       aoMudar: function (f) { ouvintes.push(f); f(state); }
