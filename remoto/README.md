@@ -26,7 +26,8 @@ Cada pessoa tem a própria Ponte, escolhida pelo `sub` do Google. O código de p
 | Rota | O que faz |
 |---|---|
 | `GET /entrar` | manda ao Google |
-| `GET /callback` | confere a volta e entrega o token à página que abriu a janela (só para `APP_ORIGEM`); serve também ao OAuth do `/mcp` |
+| `GET /callback` | só reenvia a volta por POST, para o navegador poder carregá-la mais de uma vez |
+| `POST /callback` | confere a volta e entrega o token à página que abriu a janela (só para `APP_ORIGEM`); serve também ao OAuth do `/mcp` |
 | `POST /bilhete` | troca o token por um bilhete de uso único, 30 s |
 | `POST /sair` | encerra a sessão da página |
 | `/ponte?b=<bilhete>` | WebSocket da pessoa |
@@ -35,7 +36,7 @@ Em `.dev.vars`: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` e `EMAILS_LIBERADOS` 
 
 O token vale 30 dias e só serve para a página. Tirar o e-mail da lista bloqueia novas conexões e chamadas.
 
-No app, o botão fica em Perfil → Conectar ao Claude. Para usar o Worker deste computador em vez do publicado, abra o app uma vez com `?nuvem=local` (`?nuvem=off` desfaz). O token só é entregue a `APP_ORIGEM`, então, se o app também for servido do computador, rode `npm run dev -- --var APP_ORIGEM:http://localhost:<porta>`.
+No app, é o botão Claude no topo. Para usar o Worker deste computador em vez do publicado, abra o app uma vez com `?nuvem=local` (`?nuvem=off` desfaz). O token só é entregue a `APP_ORIGEM`, então, se o app também for servido do computador, rode `npm run dev -- --var APP_ORIGEM:http://localhost:<porta>`.
 
 ## OAuth do `/mcp`
 

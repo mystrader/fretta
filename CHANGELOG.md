@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## MCP remoto 0.5.1 (27/12/2026)
+
+- Correção: o login mostrava "Este login expirou" se o navegador carregasse a volta do Google duas vezes ou se houvesse dois logins abertos.
+
 ## MCP remoto 0.5.0 (27/12/2026)
 
 - Interno: pronto para publicar. Só o app do Fretta fala com o servidor, o código de pareamento vale apenas no Mac e há limite de chamadas por pessoa e por IP.

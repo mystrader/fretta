@@ -10,6 +10,7 @@ import catalogo from '../../mcp/tools.json';
 import { codigoOk, dentroDoLimite, noMac, origemOk } from './acesso.mjs';
 import { liberado } from './google.mjs';
 import { entrar, ponteDe, quemE, separar, terminarLogin, voltaDaPagina } from './login.mjs';
+import { passagem } from './tela.mjs';
 import { ESCOPO, authorize, provedor, voltaDoOAuth } from './oauth.mjs';
 
 export { Ponte } from './ponte.mjs';
@@ -26,7 +27,7 @@ async function mcp(req, ponte) {
     if (!r.ok) throw new Error(r.error);
     return r.result;
   });
-  const server = new Server({ name: 'fretta', version: '0.5.0' }, { capabilities: { tools: {} } });
+  const server = new Server({ name: 'fretta', version: '0.5.1' }, { capabilities: { tools: {} } });
   server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools }));
   server.setRequestHandler(CallToolRequestSchema, async ({ params }) => run(params.name, params.arguments));
   const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
@@ -63,7 +64,12 @@ const resto = {
   async fetch(req, env) {
     const { pathname, searchParams } = new URL(req.url), get = req.method === 'GET';
     if (pathname === '/authorize') return authorize(req, env);
-    if (pathname === '/callback' && get) return voltaDaPagina(req) ? terminarLogin(req, env) : voltaDoOAuth(req, env);
+    if (pathname === '/callback' && get) return passagem(['state', 'code', 'error'].filter(k => searchParams.has(k)).map(k => [k, searchParams.get(k)]));
+    if (pathname === '/callback' && req.method === 'POST') {
+      if (req.headers.get('Origin') !== new URL(req.url).origin) return erro(403, 'origem não permitida');
+      const volta = new Request(new URL('/callback?' + new URLSearchParams(await req.formData()), req.url), { headers: { Cookie: req.headers.get('Cookie') || '' } });
+      return voltaDaPagina(volta) ? terminarLogin(volta, env) : voltaDoOAuth(volta, env);
+    }
     if (pathname === '/entrar' && get) return entrar(req, env);
     if (pathname === '/bilhete' || pathname === '/sair') return daPagina(req, env, pathname === '/sair');
     if (pathname === '/ponte') {
@@ -82,7 +88,7 @@ export default {
     if (!origemOk(req, env)) return erro(403, 'origem não permitida');
     if (pathname === '/mcp' && codigoOk(bearer(req), req, env)) return mcp(req, doDono(env));
     /* /mcp fica fora do limite por IP: os clientes do Claude chegam todos dos mesmos endereços */
-    if (pathname !== '/mcp' && !await dentroDoLimite(env.POR_IP, `${req.headers.get('CF-Connecting-IP')} ${pathname}`)) return demais();
+    if (pathname !== '/mcp' && !await dentroDoLimite(env.POR_IP, `${req.headers.get('CF-Connecting-IP')} ${req.method} ${pathname}`)) return demais();
     return provedor(origin, mcpDaPessoa, resto).fetch(req, env, ctx);
   }
 };

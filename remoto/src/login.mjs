@@ -21,18 +21,21 @@ export async function quemE(token, env) {
   return liberado(email, env) ? t.sub : null;
 }
 
-const cookie = (req, valor, idade) => `${COOKIE}=${valor}; Path=/callback; Max-Age=${idade}; HttpOnly; SameSite=Lax${new URL(req.url).protocol === 'https:' ? '; Secure' : ''}`;
+/* um cookie por tentativa, para dois logins abertos não se atrapalharem */
+const nome = (state) => COOKIE + '_' + (state || '').replace(/[^\w-]/g, '').slice(MARCA.length, MARCA.length + 16);
+const cookie = (req, state, valor, idade) => `${nome(state)}=${valor}; Path=/callback; Max-Age=${idade}; HttpOnly; SameSite=Lax${new URL(req.url).protocol === 'https:' ? '; Secure' : ''}`;
 
 export function entrar(req, env) {
   const state = MARCA + aleatorio(), nonce = aleatorio(), verificador = aleatorio();
-  return new Response(null, { status: 302, headers: { Location: enderecoGoogle(req, env, { state, nonce, verificador }), 'Set-Cookie': cookie(req, [state, nonce, verificador].join('.'), DEZ_MIN), 'Cache-Control': 'no-store' } });
+  return new Response(null, { status: 302, headers: { Location: enderecoGoogle(req, env, { state, nonce, verificador }), 'Set-Cookie': cookie(req, state, [state, nonce, verificador].join('.'), DEZ_MIN), 'Cache-Control': 'no-store' } });
 }
 
 export const voltaDaPagina = (req) => (new URL(req.url).searchParams.get('state') || '').startsWith(MARCA);
 
 export async function terminarLogin(req, env) {
-  const q = new URL(req.url).searchParams, op = () => ({ headers: new Headers({ 'Set-Cookie': cookie(req, '', 0) }) });
-  const [state, nonce, verificador] = (new RegExp(`(?:^|; )${COOKIE}=([^;]+)`).exec(req.headers.get('Cookie') || '')?.[1] || '').split('.');
+  const q = new URL(req.url).searchParams, op = () => ({ headers: new Headers({ 'Set-Cookie': cookie(req, q.get('state'), '', 0) }) });
+  const [state, nonce, verificador] = (new RegExp(`(?:^|; )${nome(q.get('state'))}=([^;]+)`).exec(req.headers.get('Cookie') || '')?.[1] || '').split('.');
+  if (!verificador || !igual(q.get('state'), state)) console.warn('login: sem cookie desta tentativa');
   if (!verificador || !igual(q.get('state'), state)) return aviso(400, 'Este login expirou', 'Feche a janela e tente de novo.', op());
   if (!q.get('code')) return aviso(400, 'Login cancelado', 'Pode fechar esta janela.', op());
   let p;

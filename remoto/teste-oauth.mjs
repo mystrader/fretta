@@ -2,7 +2,7 @@
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { clienteMcp, consentir, navegador, subirGoogle, subirWorker } from './teste-apoio.mjs';
+import { clienteMcp, consentir, navegador, subirGoogle, subirWorker, voltar } from './teste-apoio.mjs';
 
 const PORTA = 8797, BASE = `http://127.0.0.1:${PORTA}`, VOLTA = 'http://localhost:6274/oauth/callback';
 const ANA = { sub: '111', email: 'ana@exemplo.com' }, EVA = { sub: '333', email: 'eva@exemplo.com' };
@@ -32,7 +32,7 @@ test('cliente MCP se registra, autoriza e lista as ferramentas', async () => {
 });
 test('o token do login da página não vale em /mcp', async () => {
   const abrir = navegador(), ida = await abrir(BASE + '/entrar');
-  const html = await (await abrir(google.aceita(ida.headers.get('Location'), ANA))).text();
+  const html = await (await voltar(abrir, google.aceita(ida.headers.get('Location'), ANA))).text();
   const { token } = JSON.parse(/postMessage\((\{.*?\}),/.exec(html)[1]);
   assert.equal((await post({ Authorization: `Bearer ${token}` })).status, 401);
 });
@@ -53,7 +53,7 @@ test('cancelar no Google volta ao cliente com access_denied', async () => {
   const abrir = navegador(), html = await (await abrir(await pedido())).text();
   const r = await abrir(BASE + '/authorize', { method: 'POST', headers: { Origin: BASE }, body: new URLSearchParams({ handle: /name="handle" value="([^"]+)"/.exec(html)[1], decisao: 'sim' }) });
   const state = new URL(r.headers.get('Location')).searchParams.get('state');
-  const v = await abrir(`${BASE}/callback?${new URLSearchParams({ error: 'access_denied', state })}`);
+  const v = await voltar(abrir, `${BASE}/callback?${new URLSearchParams({ error: 'access_denied', state })}`);
   assert.equal(new URL(v.headers.get('Location')).searchParams.get('error'), 'access_denied');
 });
 test('e-mail fora da lista não recebe código', async () => {

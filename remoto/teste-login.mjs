@@ -3,7 +3,7 @@ import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import WebSocket from 'ws';
-import { clienteMcp, subirGoogle, subirWorker } from './teste-apoio.mjs';
+import { clienteMcp, navegador, subirGoogle, subirWorker, voltar } from './teste-apoio.mjs';
 
 const PORTA = 8798, BASE = `http://127.0.0.1:${PORTA}`, APP = 'https://mystrader.github.io', CODIGO = 'codigo-de-teste';
 const ANA = { sub: '111', email: 'ana@exemplo.com' }, BIA = { sub: '222', email: 'Bia@exemplo.com' };
@@ -23,7 +23,7 @@ async function voltaDoGoogle(pessoa, { muda = {}, cookie, state } = {}) {
   if (state) volta.searchParams.set('state', state);
   const c = ida.headers.get('Set-Cookie');
   assert.match(c, /HttpOnly/); assert.match(c, /SameSite=Lax/);
-  return fetch(volta, { headers: { Cookie: cookie ?? c.split(';')[0] } });
+  return voltar((u, op = {}) => fetch(u, { redirect: 'manual', ...op, headers: { ...op.headers, Cookie: cookie ?? c.split(';')[0] } }), volta);
 }
 async function entrar(pessoa) {
   const r = await voltaDoGoogle(pessoa), html = await r.text();
@@ -82,6 +82,23 @@ test('bilhete exige login e origem conhecida, e responde ao preflight', async ()
   const p = await fetch(BASE + '/bilhete', { method: 'OPTIONS', headers: { Origin: APP, 'Access-Control-Request-Method': 'POST', 'Access-Control-Request-Headers': 'authorization' } });
   assert.equal(p.status, 204); assert.equal(p.headers.get('Access-Control-Allow-Origin'), APP); assert.match(p.headers.get('Access-Control-Allow-Headers'), /authorization/i);
   assert.equal((await pedirBilhete(await entrar(ANA))).headers.get('Access-Control-Allow-Origin'), APP);
+});
+test('a volta pode ser carregada duas vezes: só o envio final gasta o login', async () => {
+  const abrir = navegador(), volta = google.aceita((await abrir(BASE + '/entrar')).headers.get('Location'), ANA), antes = google.trocas.length;
+  await abrir(volta); await abrir(volta);
+  assert.equal(google.trocas.length, antes);
+  assert.equal((await voltar(abrir, volta)).status, 200);
+  assert.equal((await voltar(abrir, volta)).status, 400);
+});
+test('dois logins abertos no mesmo navegador não se atrapalham', async () => {
+  const abrir = navegador();
+  const um = google.aceita((await abrir(BASE + '/entrar')).headers.get('Location'), ANA), dois = google.aceita((await abrir(BASE + '/entrar')).headers.get('Location'), ANA);
+  assert.equal((await voltar(abrir, um)).status, 200);
+  assert.equal((await voltar(abrir, dois)).status, 200);
+});
+test('envio da volta por outro site é recusado', async () => {
+  const abrir = navegador(), volta = google.aceita((await abrir(BASE + '/entrar')).headers.get('Location'), ANA);
+  for (const h of [{ Origin: APP }, {}]) assert.equal((await abrir(BASE + '/callback', { method: 'POST', headers: h, body: new URLSearchParams(volta.search) })).status, 403);
 });
 test('sair encerra a sessão, só a de quem saiu', async () => {
   const um = await entrar(ANA), outro = await entrar(ANA);

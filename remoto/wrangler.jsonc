@@ -10,6 +10,8 @@
   "vars": { "APP_ORIGEM": "https://mystrader.github.io", "GOOGLE_TOKEN_URL": "https://oauth2.googleapis.com/token" },
   // clientes, códigos e tokens do OAuth; o wrangler cria o KV na primeira publicação
   "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "4d102d23539c4a408a61cd99cfb1396d" }],
+  // só os avisos do próprio código; o endereço das chamadas leva códigos de login e não vai para o log
+  "observability": { "logs": { "enabled": true, "invocation_logs": false } },
   // chamadas por minuto: em /mcp por pessoa; nas outras rotas por IP e rota
   "ratelimits": [
     { "name": "POR_USUARIO", "namespace_id": "8801", "simple": { "limit": 120, "period": 60 } },

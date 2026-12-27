@@ -62,6 +62,14 @@ export function navegador() {
   };
 }
 
+/* a volta do Google: a página recebida reenvia tudo por POST, como o navegador faria */
+export async function voltar(abrir, url) {
+  const r = await abrir(url), html = await r.text();
+  assert.equal(r.status, 200, html);
+  const campos = [...html.matchAll(/name="(\w+)" value="([^"]*)"/g)].map(m => [m[1], m[2].replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n))]);
+  return abrir(new URL('/callback', url), { method: 'POST', headers: { Origin: new URL(url).origin }, body: new URLSearchParams(campos) });
+}
+
 /* a pessoa na tela de consentimento; devolve a última resposta */
 export async function consentir(base, google, endereco, pessoa, decisao = 'sim', abrir = navegador()) {
   const tela = await abrir(endereco), html = await tela.text();
@@ -70,7 +78,7 @@ export async function consentir(base, google, endereco, pessoa, decisao = 'sim',
   const r = await abrir(base + '/authorize', { method: 'POST', headers: { Origin: base }, body: new URLSearchParams({ handle, decisao }) });
   if (decisao !== 'sim') return { html, r };
   assert.equal(r.status, 302, await r.clone().text());
-  return { html, r: await abrir(google.aceita(r.headers.get('Location'), pessoa)) };
+  return { html, r: await voltar(abrir, google.aceita(r.headers.get('Location'), pessoa)) };
 }
 
 /* cliente MCP que descobre, se registra e autoriza sozinho, como o Inspector e o Claude */

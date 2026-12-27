@@ -20,4 +20,9 @@ export function tela(status, corpo, { script = '', headers = new Headers() } = {
   headers.set('Content-Security-Policy', `default-src 'none'; script-src 'nonce-${n}'; style-src 'nonce-${n}'; base-uri 'none'; frame-ancestors 'none'`);
   return new Response(`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fretta</title><style nonce="${n}">${ESTILO}</style><main>${corpo}</main>${script && `<script nonce="${n}">${script}</script>`}</html>`, { status, headers });
 }
+/* A volta do Google só mostra esta página, que reenvia os dados por POST. Assim o navegador pode carregar o endereço
+   mais de uma vez (pré-carregar, recarregar) sem gastar o login, que só vale uma. */
+export const passagem = (campos) => tela(200, `<h1>Concluindo o login</h1><form method="post" action="/callback">${campos.map(([k, v]) => `<input type="hidden" name="${k}" value="${escapa(v)}">`).join('')}<noscript><button value="sim">Continuar</button></noscript></form>`,
+  { script: "const vai=()=>document.forms[0].submit();document.prerendering?document.addEventListener('prerenderingchange',vai,{once:true}):vai()" });
+
 export const aviso = (status, titulo, texto, op) => tela(status, `<h1>${escapa(titulo)}</h1><p>${escapa(texto)}</p>`, op);
