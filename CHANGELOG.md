@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.71.0 (27/12/2026)
+
+- Painel Claude em dois passos: "Adicionar ao Claude" abre a tela do conector já preenchida, e os pedidos de exemplo são copiados com um toque. O endereço para colar à mão ficou recolhido.
+
 ## 0.70.0 (27/12/2026)
 
 - Novo botão Claude, laranja, no topo do app. Abre um painel com exemplos do que pedir, o login, o endereço do conector para copiar e o sair. No celular ele sobe como deck. Um ponto verde mostra que está conectado.
