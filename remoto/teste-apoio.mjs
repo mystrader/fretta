@@ -52,11 +52,15 @@ export async function subirGoogle(base) {
   };
 }
 
+/* cada navegador de teste vem de um IP, para o limite por IP não parar a suíte */
+let ips = 0;
+export const outroIp = () => `10.0.${ips >> 8}.${ips++ & 255}`;
+
 /* navegador mínimo: guarda cookies e não segue redirecionamento */
 export function navegador() {
-  const pote = new Map();
+  const pote = new Map(), ip = outroIp();
   return async (url, op = {}) => {
-    const r = await fetch(url, { redirect: 'manual', ...op, headers: { ...op.headers, Cookie: [...pote].map(c => c.join('=')).join('; ') } });
+    const r = await fetch(url, { redirect: 'manual', ...op, headers: { 'CF-Connecting-IP': ip, ...op.headers, Cookie: [...pote].map(c => c.join('=')).join('; ') } });
     for (const c of r.headers.getSetCookie()) { const [, k, v] = /^([^=]+)=([^;]*)/.exec(c); /max-age=0/i.test(c) ? pote.delete(k) : pote.set(k, v); }
     return r;
   };

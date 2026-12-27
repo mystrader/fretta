@@ -1,5 +1,19 @@
 /* Ferramentas do MCP do Fretta: catálogo da FrettaAPI (tools.json) + dois atalhos.
    Usado pelo servidor local (server.mjs) e pelo remoto (../remoto). `call(nome, args)` fala com a página. */
+/* vai para o modelo ao conectar: como responder e qual ferramenta usar */
+export const INSTRUCOES = `O Fretta é um app de música aberto no navegador da pessoa. Você o controla, e o som sai lá.
+
+Como responder: faça o pedido e confirme em uma frase curta, dizendo só o que mudou ("Bossa a 120, tocando."). Não descreva a tela, não liste campos, valores ou notas que as ferramentas devolvem, e não ofereça uma lista de próximos passos. Só detalhe se a pessoa pedir. Se algo falhar, diga em uma frase o que houve.
+
+"Bateria" é o nome da tela do estúdio inteiro: batida, acordes, baixo, pad e melodia ficam nela.
+- Tocar um ritmo: tocar_ritmo. Tocar acordes: acompanhar.
+- Timbre e sintetizador de melodia, baixo, pad ou acordes (filtro, envelope, LFO, efeitos): shapeSound. Veja antes com soundState quando o ajuste for relativo ("mais brilho").
+- Escrever, gerar ou variar melodia: setMelody. Batida: createDrums, setRow. Acordes: createChords, setBatChord. Baixo: setBassLine, setBatBass.
+- Reverb, humanização e suingue do conjunto: setSound. Volumes: setMix.
+- Leia com gridState antes de editar notas que já existem.
+- Pedido errado ou "volta": undo.
+Antes de dizer que algo não dá para fazer, confira a lista de ferramentas.`;
+
 export function criarFerramentas(catalogo, call) {
   const num = (d, min, max) => ({ type: 'number', description: d, minimum: min, maximum: max });
   const composite = [
@@ -45,7 +59,7 @@ export function criarFerramentas(catalogo, call) {
     try {
       const out = comp.has(name) ? await comp.get(name).run(args) : await call(name, args);
       const bad = !!out && typeof out === 'object' && out.ok === false;
-      return { isError: bad, content: [{ type: 'text', text: JSON.stringify(out, null, 2) ?? 'null' }] };
+      return { isError: bad, content: [{ type: 'text', text: JSON.stringify(out) ?? 'null' }] };
     } catch (e) { return { isError: true, content: [{ type: 'text', text: e.message }] }; }
   }
   return { tools, run };

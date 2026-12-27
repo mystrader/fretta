@@ -5,7 +5,7 @@ import { insufficientScope } from '@cloudflare/workers-oauth-provider';
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
 import { ListToolsRequestSchema, CallToolRequestSchema } from '@modelcontextprotocol/sdk/types.js';
-import { criarFerramentas } from '../../mcp/ferramentas.mjs';
+import { INSTRUCOES, criarFerramentas } from '../../mcp/ferramentas.mjs';
 import catalogo from '../../mcp/tools.json';
 import { codigoOk, dentroDoLimite, noMac, origemOk } from './acesso.mjs';
 import { liberado } from './google.mjs';
@@ -18,6 +18,12 @@ export { Ponte } from './ponte.mjs';
 const doDono = (env) => env.PONTE.getByName('dono');
 const bearer = (req) => /^Bearer (.+)$/i.exec(req.headers.get('Authorization') || '')?.[1];
 const erro = (status, msg, headers) => Response.json({ error: msg }, { status, headers });
+/* só no remoto: o servidor local tem uma página só */
+const DE_APARELHO = [
+  { name: 'aparelhos', description: 'Lista os aparelhos com o Fretta aberto e conectado, e em qual deles os pedidos tocam.', inputSchema: { type: 'object', properties: {} } },
+  { name: 'usarAparelho', description: 'Escolhe em qual aparelho o Fretta toca (Mac, iPhone...). "automático" volta ao último que conectou.', inputSchema: { type: 'object', properties: { nome: { type: 'string', description: 'nome como aparece em aparelhos, ou "automático"' } }, required: ['nome'] } }
+];
+const texto = (r) => ({ isError: r.ok === false, content: [{ type: 'text', text: r.ok === false ? r.error : JSON.stringify(r) }] });
 const demais = () => erro(429, 'chamadas demais; espere um minuto', { 'Retry-After': '60' });
 
 async function mcp(req, ponte) {
@@ -27,9 +33,13 @@ async function mcp(req, ponte) {
     if (!r.ok) throw new Error(r.error);
     return r.result;
   });
-  const server = new Server({ name: 'fretta', version: '0.5.1' }, { capabilities: { tools: {} } });
-  server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools }));
-  server.setRequestHandler(CallToolRequestSchema, async ({ params }) => run(params.name, params.arguments));
+  const server = new Server({ name: 'fretta', version: '0.6.0' }, { capabilities: { tools: {} }, instructions: INSTRUCOES + '\n- Vários aparelhos com o Fretta aberto: aparelhos lista, usarAparelho escolhe onde o som sai.' });
+  server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: [...tools, ...DE_APARELHO] }));
+  server.setRequestHandler(CallToolRequestSchema, async ({ params }) => {
+    if (params.name === 'aparelhos') return texto({ aparelhos: await ponte.listarAparelhos() });
+    if (params.name === 'usarAparelho') return texto(await ponte.usarAparelho(String(params.arguments?.nome ?? '')));
+    return run(params.name, params.arguments);
+  });
   const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
   await server.connect(transport);
   return transport.handleRequest(req);

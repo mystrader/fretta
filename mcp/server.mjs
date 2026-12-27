@@ -10,7 +10,7 @@ import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { ListToolsRequestSchema, CallToolRequestSchema } from '@modelcontextprotocol/sdk/types.js';
 import { WebSocketServer, WebSocket } from 'ws';
-import { criarFerramentas } from './ferramentas.mjs';
+import { INSTRUCOES, criarFerramentas } from './ferramentas.mjs';
 
 const PORT = Number(process.env.FRETTA_PORT || 8787);
 const TIMEOUT = 8000;
@@ -99,7 +99,7 @@ startHub();
 
 const { tools, run } = criarFerramentas(JSON.parse(readFileSync(new URL('./tools.json', import.meta.url), 'utf8')), call);
 
-const server = new Server({ name: 'fretta', version: '0.1.0' }, { capabilities: { tools: {} } });
+const server = new Server({ name: 'fretta', version: '0.1.0' }, { capabilities: { tools: {} }, instructions: INSTRUCOES });
 server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools }));
 server.setRequestHandler(CallToolRequestSchema, async ({ params: { name, arguments: args } }) => run(name, args));
 await server.connect(new StdioServerTransport());

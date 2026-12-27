@@ -1,6 +1,6 @@
 {
   "name": "fretta-mcp-remoto",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "description": "Servidor MCP remoto do Fretta (Cloudflare Worker + Durable Object).",

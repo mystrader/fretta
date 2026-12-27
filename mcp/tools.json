@@ -20,11 +20,11 @@
           "type": "string",
           "description": "id ou nome, ex.: 'bossa', 'Samba'",
           "examples": [
+            "tribal",
+            "tribal68",
             "swing",
             "swingb",
-            "rock8",
-            "rock16",
-            "popd"
+            "rock8"
           ]
         }
       },
@@ -302,7 +302,7 @@
   },
   {
     "name": "setSound",
-    "description": "Som da Bateria, todos os campos opcionais: reverb (seca, room, plate, hall, spring), nível do reverb de 0 a 100, timbre do baixo, humanização (desligado, leve, media, solta), quanto os pratos soam (curto, normal, longo) e suingue de 50 a 75.",
+    "description": "Ambiente e toque do conjunto, não o timbre das faixas (para isso, shapeSound). Todos os campos são opcionais: reverb (seca, room, plate, hall, spring), nível do reverb de 0 a 100, timbre do baixo, humanização (desligado, leve, media, solta), quanto os pratos soam (curto, normal, longo) e suingue de 50 a 75.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -646,7 +646,7 @@
       ]
     },
     "returns": "gridState",
-    "signature": "setBatBass(bar, step, notes, touch, figure, pattern, force, velocity, arpeggio)"
+    "signature": "setBatBass(bar, step, notes, touch, figure, pattern, force, velocity, arpeggio, technique)"
   },
   {
     "name": "createDrums",
@@ -688,7 +688,7 @@
   },
   {
     "name": "shapeSound",
-    "description": "Ajusta o som de uma faixa da Bateria. No timbre Synth, todos os campos; nas gravações, só brightness, attack, release (piano e violão sem attack) e delay. preset troca a faixa para o Synth. reset volta ao original.",
+    "description": "Sintetizador: edita o timbre da melodia, do baixo, do pad ou dos acordes. Presets, oscilador (wave, wave2, octave), filtro (brightness é o corte, resonance), envelope (attack, release), LFO, drive, glide, chorus, phaser, tremolo, slice e delay. Tudo vale no Synth; nos instrumentos gravados, só brightness, attack, release (piano e violão sem attack) e os efeitos. preset troca a faixa para o Synth. reset volta ao original. Para ver como está, use soundState.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -876,30 +876,6 @@
           "type": "boolean",
           "description": "alterna esquerda e direita"
         },
-        "chorus": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 100,
-          "description": "quantidade de chorus"
-        },
-        "phaser": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 100,
-          "description": "quantidade de phaser"
-        },
-        "tremolo": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 100,
-          "description": "volume balançando no andamento"
-        },
-        "slice": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 100,
-          "description": "corta o som no andamento"
-        },
         "reset": {
           "type": "boolean"
         }
@@ -909,7 +885,7 @@
       ]
     },
     "returns": "{ok, track, timbre, sound}",
-    "signature": "shapeSound(track, preset, wave, brightness, resonance, attack, release, width, octave, wave2, wave2Level, wave2Interval, glide, drive, lfoTarget, lfoWave, lfoRate, lfoSync, lfoDepth, delay, delayRepeats, delaySync, delayTime, delayPingPong, chorus, phaser, tremolo, slice, reset)"
+    "signature": "shapeSound(track, preset, wave, brightness, resonance, attack, release, width, octave, wave2, wave2Level, wave2Interval, glide, drive, lfoTarget, lfoWave, lfoRate, lfoSync, lfoDepth, delay, delayRepeats, delaySync, delayTime, delayPingPong, reset)"
   },
   {
     "name": "createChords",
@@ -1099,7 +1075,7 @@
   },
   {
     "name": "setFill",
-    "description": "Virada no fim de um compasso, por cima da batida. type: Caixa, Caixa e tons, Tons descendo, Mãos e bumbo, Tons subindo, Vai e volta, Linear em três, Caixa e bumbo, Sincopada, Tribal, Crescendo, Paradinha, ou nenhuma para tirar.",
+    "description": "Virada no fim de um compasso, por cima da batida. type: Caixa, Caixa e tons, Tons descendo, Mãos e bumbo, ou nenhuma para tirar.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1339,7 +1315,7 @@
   },
   {
     "name": "setMelody",
-    "description": "Linha de melodia (uma nota por vez). notes: [{bar, step, note: 'E5' ou número MIDI, length: casas (0 = até a próxima nota ou o fim do compasso; -1 apaga)}]. idea gera uma frase nova (calma, cantada, agitada, riff) ou um desenho dos acordes; variation transforma o que já existe (preencher completa só os vazios, embaralhar mantém o ritmo). bar limita idea/variation a um compasso.",
+    "description": "Escreve, gera ou varia a melodia (uma nota por vez). notes: [{bar, step, note: 'E5' ou número MIDI, length: casas (0 = até a próxima nota ou o fim do compasso; -1 apaga)}]. idea gera uma frase nova (calma, cantada, agitada, riff) ou um desenho dos acordes; variation transforma o que já existe (preencher completa só os vazios, embaralhar mantém o ritmo). bar limita idea/variation a um compasso.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1544,6 +1520,44 @@
     },
     "returns": "{bars, meter, stepsPerBar, stepsPerBeat, rows, subdivisions, chords, bass, sound, parts, order, fills, advanced, pad, melody, volumes, output, instruments}",
     "signature": "gridState()"
+  },
+  {
+    "name": "soundState",
+    "description": "Timbre atual de cada faixa (melodia, baixo, pad, acordes), os campos do shapeSound que cada uma aceita e a lista de presets do sintetizador. Use antes de ajustes relativos, como \"mais brilho\".",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "track": {
+          "type": "string",
+          "enum": [
+            "melodia",
+            "baixo",
+            "pad",
+            "acordes"
+          ],
+          "description": "sem ela, todas"
+        }
+      },
+      "required": []
+    },
+    "returns": "{ok, tracks:[{track, on, timbre, sound, accepts}], presets:[{id, name, family}]}",
+    "signature": "soundState(track)"
+  },
+  {
+    "name": "undo",
+    "description": "Desfaz a última mudança feita por estas ferramentas (até 30 passos): notas, batida, acordes, timbre, volumes e andamento.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "force": {
+          "type": "boolean",
+          "description": "só depois de a pessoa confirmar que pode perder o que mudou à mão"
+        }
+      },
+      "required": []
+    },
+    "returns": "{ok, undone, left, ...estado da Bateria}",
+    "signature": "undo(force)"
   },
   {
     "name": "describe",

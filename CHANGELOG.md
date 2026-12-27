@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.72.0 (27/12/2026)
+
+- Correção: pedidos de timbre feitos pelo Claude (`shapeSound`) davam erro, e os de gerar batida e acordes ignoravam o estilo e o tom pedidos.
+- Pelo Claude: ver o timbre atual de cada faixa (`soundState`) e desfazer (`undo`), que avisa antes de apagar algo que você mudou à mão.
+- Interno (MCP remoto 0.6.0): escolher em qual aparelho o som sai (`aparelhos`, `usarAparelho`), orientação para o Claude responder em uma frase, e descrições mais claras.
+
 ## 0.71.0 (27/12/2026)
 
 - Painel Claude em dois passos: "Adicionar ao Claude" abre a tela do conector já preenchida, e os pedidos de exemplo são copiados com um toque. O endereço para colar à mão ficou recolhido.
