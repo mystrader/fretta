@@ -3,7 +3,8 @@
    Usa a hibernação do Durable Object: a aba pode ficar aberta sem gastar tempo do plano grátis. */
 import { DurableObject } from 'cloudflare:workers';
 import { codigoOk } from './acesso.mjs';
-import { aleatorio, resumo, separar } from './login.mjs';
+import { separar } from './login.mjs';
+import { aleatorio, resumo } from './segredo.mjs';
 
 const PRAZO = 8000, PRAZO_CODIGO = 3000;
 const SESSAO = 30 * 24 * 3600e3, BILHETE = 30e3;

@@ -26,13 +26,23 @@ Cada pessoa tem a própria Ponte, escolhida pelo `sub` do Google. O código de p
 | Rota | O que faz |
 |---|---|
 | `GET /entrar` | manda ao Google |
-| `GET /callback` | confere a volta e entrega o token à página que abriu a janela (só para `APP_ORIGEM`) |
+| `GET /callback` | confere a volta e entrega o token à página que abriu a janela (só para `APP_ORIGEM`); serve também ao OAuth do `/mcp` |
 | `POST /bilhete` | troca o token por um bilhete de uso único, 30 s |
 | `/ponte?b=<bilhete>` | WebSocket da pessoa |
 
 Em `.dev.vars`: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` e `EMAILS_LIBERADOS` (separados por vírgula; sem ela ninguém entra). No Google Cloud, o retorno local é `http://127.0.0.1:8788/callback`. Abra por `127.0.0.1`, não por `localhost`.
 
-O token vale 30 dias. Tirar o e-mail da lista bloqueia novas conexões e chamadas. Por enquanto `/mcp` aceita esse mesmo token; a etapa 2 troca por OAuth.
+O token vale 30 dias e só serve para a página. Tirar o e-mail da lista bloqueia novas conexões e chamadas.
+
+## OAuth do `/mcp`
+
+O cliente MCP (Claude, Inspector) descobre tudo pelo 401, se registra e abre `/authorize`: consentimento, depois Google, depois o código volta ao cliente. Feito com `@cloudflare/workers-oauth-provider`; clientes e tokens ficam no KV `OAUTH_KV`, criado pelo wrangler na primeira publicação.
+
+Para testar: `npm run dev` e `npx @modelcontextprotocol/inspector`, com o endereço `http://127.0.0.1:8788/mcp`.
+
+## Arquivos
+
+`index.mjs` rotas e `/mcp` · `oauth.mjs` autorização do cliente · `login.mjs` login da página · `google.mjs` quem é a pessoa · `ponte.mjs` WebSocket, sessões e bilhetes · `tela.mjs` HTML e CSP.
 
 ## Diferença para o servidor local
 

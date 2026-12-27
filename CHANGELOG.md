@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## MCP remoto 0.3.0 (27/12/2026)
+
+- Interno: `/mcp` passa a usar OAuth, com tela de consentimento que mostra qual aplicativo pede acesso. O token do login da página não vale mais ali.
+
 ## MCP remoto 0.2.0 (27/12/2026)
 
 - Interno: login com Google e uma ponte por usuário em `remoto/`, com lista de e-mails liberados. Ainda só no Mac; o app não mudou e segue na 0.68.1.
