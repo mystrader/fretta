@@ -6,3 +6,5 @@ __pycache__/
 # MCP remoto: segredos e estado local do wrangler
 .dev.vars*
 .wrangler/
+# macOS
+.DS_Store
