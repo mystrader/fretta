@@ -9,7 +9,7 @@
   // públicos. Segredos (GOOGLE_*, EMAILS_LIBERADOS) ficam em .dev.vars e no `wrangler secret`
   "vars": { "APP_ORIGEM": "https://mystrader.github.io", "GOOGLE_TOKEN_URL": "https://oauth2.googleapis.com/token" },
   // clientes, códigos e tokens do OAuth; o wrangler cria o KV na primeira publicação
-  "kv_namespaces": [{ "binding": "OAUTH_KV" }],
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "4d102d23539c4a408a61cd99cfb1396d" }],
   // chamadas por minuto: em /mcp por pessoa; nas outras rotas por IP e rota
   "ratelimits": [
     { "name": "POR_USUARIO", "namespace_id": "8801", "simple": { "limit": 120, "period": 60 } },

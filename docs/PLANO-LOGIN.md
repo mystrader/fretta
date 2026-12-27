@@ -22,7 +22,7 @@ O app está em `github.io` e o Worker em outro domínio, então cookie não serv
 1. **Feita (27/12/2026).** Login com Google e uma Ponte por usuário. Pronto quando: dois usuários de teste não alcançam a aba um do outro.
 2. **Feita (27/12/2026).** OAuth em `/mcp`, com tela de consentimento que mostra qual cliente pede acesso. O token da página deixa de valer em `/mcp`. Pronto quando: sem token dá 401 e o MCP Inspector conecta pelo fluxo completo.
 3. **Feita (27/12/2026, app 0.69.0).** Página: botão, janela, bilhete, sair. Além da própria máquina, `app.js` só aceita `fretta-mcp.mystrader.workers.dev`. Sobe a versão do app.
-4. Publicar. **Código pronto (27/12/2026)**: origem `null` fora, `localhost` e código de pareamento só no Mac, limite por usuário e por IP. Falta publicar, pelos passos em `remoto/README.md`. Publicar o Worker antes do push da 0.69.0, senão o botão abre uma página que não existe. Pronto quando: o Claude no celular toca o Fretta aberto no computador.
+4. Publicar. **Código pronto (27/12/2026)**: origem `null` fora, `localhost` e código de pareamento só no Mac, limite por usuário e por IP. Worker publicado (27/12/2026). Falta testar com o Claude no celular. Publicar o Worker antes do push da 0.69.0, senão o botão abre uma página que não existe. Pronto quando: o Claude no celular toca o Fretta aberto no computador.
 
 ## O que só o Marcus faz
 
