@@ -10,6 +10,7 @@ import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { ListToolsRequestSchema, CallToolRequestSchema } from '@modelcontextprotocol/sdk/types.js';
 import { WebSocketServer, WebSocket } from 'ws';
+import { criarFerramentas } from './ferramentas.mjs';
 
 const PORT = Number(process.env.FRETTA_PORT || 8787);
 const TIMEOUT = 8000;
@@ -96,55 +97,10 @@ function call(name, args = {}) {
 }
 startHub();
 
-/* ---- ferramentas: catálogo da FrettaAPI + dois atalhos ---- */
-const catalog = JSON.parse(readFileSync(new URL('./tools.json', import.meta.url), 'utf8')).filter(t => t.name !== 'describe');
-const num = (d, min, max) => ({ type: 'number', description: d, minimum: min, maximum: max });
-const composite = [
-  {
-    name: 'tocar_ritmo',
-    description: 'Escolhe um padrão de bateria, ajusta o andamento e toca. Atalho para setStyle + setBpm + play.',
-    inputSchema: { type: 'object', properties: { style: { type: 'string', description: "id ou nome do padrão (veja 'styles'), ex.: 'bossa', 'rock', 'baião'" }, bpm: num('andamento', 30, 240) }, required: ['style'] },
-    run: async ({ style, bpm }) => {
-      const s = await call('setStyle', { style }); if (!s.ok) return s;
-      if (bpm != null) await call('setBpm', { bpm });
-      return call('play');
-    }
-  },
-  {
-    name: 'acompanhar',
-    description: 'Monta uma progressão nas Cadências (com baixo e bateria) e toca. Atalho para setChords + playChords. Cifras separadas por espaço, ex.: "Am F C G7" ou "Dm7:2 G7:2 Cmaj7:4" (número = tempos).',
-    inputSchema: {
-      type: 'object',
-      properties: {
-        chords: { type: 'string', description: 'progressão, ex.: "Dm7 G7 Cmaj7"' },
-        bpm: num('andamento', 40, 200),
-        meter: { type: 'string', description: 'fórmula de compasso, ex.: "44", "34"' },
-        style: { type: 'string', enum: ['hold', 'beat', 'arp'], description: 'como os acordes soam: sustentado, batida ou arpejo' },
-        bass: { type: 'string', enum: ['off', 'root', 'rf'], description: 'baixo: desligado, fundamental, fundamental e quinta' },
-        drums: { type: 'string', description: 'bateria de acompanhamento (veja chordDrums)' },
-        loop: { type: 'boolean' }
-      },
-      required: ['chords']
-    },
-    run: async ({ chords, ...options }) => {
-      const r = await call('setChords', { chords, options }); if (!r.ok) return r;
-      const p = await call('playChords'); return { ...p, ...(r.aviso ? { aviso: r.aviso } : {}) };
-    }
-  }
-];
-const tools = [...composite, ...catalog.map(t => ({ name: t.name, description: `${t.description}${t.returns ? ' Retorna: ' + t.returns : ''}`, inputSchema: t.inputSchema }))];
-const byName = new Map(tools.map(t => [t.name, t]));
-const comp = new Map(composite.map(t => [t.name, t]));
+const { tools, run } = criarFerramentas(JSON.parse(readFileSync(new URL('./tools.json', import.meta.url), 'utf8')), call);
 
 const server = new Server({ name: 'fretta', version: '0.1.0' }, { capabilities: { tools: {} } });
-server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: tools.map(({ name, description, inputSchema }) => ({ name, description, inputSchema })) }));
-server.setRequestHandler(CallToolRequestSchema, async ({ params: { name, arguments: args } }) => {
-  if (!byName.has(name)) return { isError: true, content: [{ type: 'text', text: `ferramenta desconhecida: ${name}` }] };
-  try {
-    const out = comp.has(name) ? await comp.get(name).run(args || {}) : await call(name, args || {});
-    const bad = out && typeof out === 'object' && out.ok === false;
-    return { isError: bad, content: [{ type: 'text', text: JSON.stringify(out, null, 2) }] };
-  } catch (e) { return { isError: true, content: [{ type: 'text', text: e.message }] }; }
-});
+server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools }));
+server.setRequestHandler(CallToolRequestSchema, async ({ params: { name, arguments: args } }) => run(name, args));
 await server.connect(new StdioServerTransport());
 log(`MCP pronto: ${tools.length} ferramentas`);

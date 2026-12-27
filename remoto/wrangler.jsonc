@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fretta-mcp",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // 8787 é do servidor local (../mcp); os dois podem rodar juntos
+  "dev": { "ip": "127.0.0.1", "port": 8788 },
+  "durable_objects": { "bindings": [{ "name": "PONTE", "class_name": "Ponte" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Ponte"] }]
+}

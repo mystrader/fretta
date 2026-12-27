@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## MCP remoto 0.1.0 (27/12/2026)
+
+- Interno: ponte do MCP por HTTP em `remoto/`, rodando só no Mac. O app não mudou e segue na 0.68.1.
+- Interno: as ferramentas do MCP foram para `mcp/ferramentas.mjs`, usadas pelo servidor local e pelo remoto.
+
 ## 0.68.1 (26/12/2026)
 
 - Início: a tela da 0.68.0 foi retirada. O app volta a abrir como antes, sem tocar nada sozinho, e o logo do Fretta volta a levar à página de apresentação. Saem junto a busca por acordes e escalas e a opção de abrir na última aba.

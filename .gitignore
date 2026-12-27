@@ -3,3 +3,6 @@ node_modules/
 assets/MATERIAL/
 rag/saida/
 __pycache__/
+# MCP remoto: segredos e estado local do wrangler
+.dev.vars*
+.wrangler/
