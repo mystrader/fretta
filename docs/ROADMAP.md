@@ -52,7 +52,7 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 - Comandos do MCP: `docs/MCP.md`. Publicação (para depois): `docs/PUBLICACAO.md`.
 - Publicação: GitHub Pages em `mystrader.github.io/fretta/`, com o app em `/app/`.
 - MCP: servidor local em `mcp/`, conectado ao Claude Desktop pela página com `?mcp`.
-- MCP remoto (27/12/2026): ponte pronta em `remoto/`, rodando no Mac. Login com Google, uma ponte por usuário, OAuth em `/mcp` e botão Claude no topo do app prontos (etapas 1 a 3 de `docs/PLANO-LOGIN.md`). Próximo: publicar (etapa 4). Não publicar antes disso.
+- MCP remoto (27/12/2026): publicado em `fretta-mcp.mystrader.workers.dev`, com login do Google, uma ponte por usuário, OAuth em `/mcp` e botão Claude no topo do app. O Claude já lê o Fretta aberto no navegador; falta confirmar o som pedido pelo celular. Entra só quem está em `EMAILS_LIBERADOS`.
 
 ## Decisões
 
@@ -76,6 +76,21 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 6. Autenticação no MCP e bloqueio de ferramentas por plano.
 7. Pagamento e webhook.
 8. Publicação do backend em serviço gerenciado (VPS só se precisar de tudo sempre ligado).
+
+## Acesso ao Fretta pelo Claude
+
+Uma fase por vez; a seguinte só começa se a anterior tiver uso.
+
+1. **Lista manual (hoje).** E-mails em `EMAILS_LIBERADOS`, enviados com `wrangler secret bulk`. Começar com 2 ou 3 amigos.
+2. **Link de convite (beta).** `?convite=<código>`: a pessoa entra com o Google e fica liberada sozinha. Cada link com limite de pessoas e validade, e dá para cancelar o link ou o acesso de alguém. Avisar no painel que está em teste, só para convidados.
+3. **Aberto.** Qualquer conta Google. Antes disso:
+   - proteger `/oauth/register` contra abuso (cota diária de gravação do KV);
+   - publicar a política de privacidade;
+   - verificar a marca no Google, para a tela mostrar "Fretta", e conferir em Audience se o app está em "Testing";
+   - conferir se o plano grátis da Cloudflare aguenta.
+4. **Por plano.** O servidor libera quem assinou. Depende do backend com planos e do pagamento.
+
+Também pedido: mapa da arquitetura, com explicação fácil.
 
 ## Cuidados
 
