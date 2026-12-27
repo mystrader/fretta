@@ -118,14 +118,30 @@ Pasta local `pacote_cifras_64mil` (fora do repositório). Amostra de 400 arquivo
 
 Direção decidida: **parsear antes de embutir**. Extrair acordes, tom e funções (I, IV, V...) e guardar em Postgres. RAG com embeddings só para a camada de explicação, porque busca semântica distingue mal progressões parecidas. O `suggestNext` pode passar a usar estatística real (o que costuma vir depois de cada acorde, por gênero ou artista).
 
-Primeiro passo quando retomar: parser em Python (detectar encoding, achar linhas de acordes, normalizar, detectar o tom), rodado nas 400 amostras para medir a taxa de acerto antes de processar tudo.
+O parser já foi feito e rodado no acervo inteiro: ver "RAG: parser".
 
 ## Pendências antes do RAG
 
-1. **Decidir como o MCP será publicado** (hoje roda só local) e a **separação dos arquivos** do projeto (código, dados, acervo). Ainda não analisado.
+1. ~~Decidir como o MCP será publicado~~: feito em 27/12/2026, na Cloudflare. Falta a **separação dos arquivos** do projeto (código, dados, acervo).
 2. Retomar o RAG em conversa nova, partindo deste arquivo.
 3. Para publicar qualquer coisa: guardar só acordes e progressões extraídas, nunca a letra nem a cifra completa.
 
 ## RAG: parser (21/12)
 
-`rag/cifra_parser.py` extrai acordes com posição, letra, tom, funções e categorias (dificuldade, progressões); `python3 rag/run.py` mede numa amostra (`-n 0` para tudo). Saída em `rag/saida/`, fora do git. Falta: conferir a precisão à mão e a ingestão no Postgres.
+`rag/cifra_parser.py` extrai acordes com posição, letra, tom, funções e categorias (dificuldade, progressões); `python3 rag/run.py` mede numa amostra (`-n 0` para tudo). Saída em `rag/saida/`, fora do git.
+
+**A limpeza das cifras está feita; não entra em estimativa de tempo.** Estado em 27/12/2026:
+
+- Acervo inteiro processado: 61.152 `.txt`, 55.612 aproveitados (90,9%) em `progressoes.jsonl`. As 5.540 falhas estão em `falhas.txt`; 4.786 não têm linha de acordes (na maioria, tablatura).
+- Tom: 5.242 músicas têm tom declarado e 50.370 (90,6%) têm tom **estimado**, que acerta cerca de 75%. Tom errado gera graus errados, então este é o maior limite de qualidade.
+- 22.810 músicas (41%) não têm progressão conhecida marcada, mas têm a sequência de graus.
+- `estatisticas.json` já traz o grau seguinte mais comum, por modo.
+- `progressoes.jsonl` tem a letra no campo `corpo` (277 MB). Sem ele são cerca de 31 MB. **Nunca carregar `corpo` em banco publicado.**
+
+Falta, nesta ordem:
+
+1. Conferir à mão a precisão em 10 músicas conhecidas.
+2. Melhorar o tom estimado, ou marcar a confiança e usar só o que for confiável.
+3. Carregar no banco, sem `corpo` (D1 ou Postgres local).
+4. Ferramenta de busca no MCP.
+5. Avaliação com 30 a 50 perguntas.

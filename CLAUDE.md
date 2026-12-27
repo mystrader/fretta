@@ -50,4 +50,4 @@ Para não gastar contexto:
 
 ## Próximo passo (RAG)
 
-Parser em Python (encoding, linhas de acordes, normalização, tom), testado em 400 amostras antes de processar tudo. Parsear antes de embutir; Postgres + pgvector local.
+O parser está pronto e o acervo inteiro já foi processado (55.612 músicas). **Não refazer nem estimar a limpeza.** Antes de planejar, ler "RAG: parser" em `docs/ROADMAP.md` e olhar `rag/`. Falta: conferir a precisão, melhorar o tom estimado, carregar no banco, a ferramenta no MCP e a avaliação. A saída em `rag/saida/` tem letra: não publicar.
