@@ -83,6 +83,15 @@ test('bilhete exige login e origem conhecida, e responde ao preflight', async ()
   assert.equal(p.status, 204); assert.equal(p.headers.get('Access-Control-Allow-Origin'), APP); assert.match(p.headers.get('Access-Control-Allow-Headers'), /authorization/i);
   assert.equal((await pedirBilhete(await entrar(ANA))).headers.get('Access-Control-Allow-Origin'), APP);
 });
+test('sair encerra a sessão, só a de quem saiu', async () => {
+  const um = await entrar(ANA), outro = await entrar(ANA);
+  const sair = (t) => fetch(BASE + '/sair', { method: 'POST', headers: { Origin: APP, Authorization: `Bearer ${t}` } });
+  const r = await sair(um);
+  assert.equal(r.status, 204); assert.equal(r.headers.get('Access-Control-Allow-Origin'), APP);
+  assert.equal((await pedirBilhete(um)).status, 401);
+  assert.equal((await pedirBilhete(outro)).status, 200);
+  assert.equal((await sair('nada')).status, 204);
+});
 test('e-mail fora da lista ou não verificado não entra', async () => {
   for (const [p, muda] of [[{ sub: '333', email: 'eva@exemplo.com' }], [ANA, { email_verified: false }], [{ sub: '333' }]]) {
     const r = await voltaDoGoogle(p, { muda }), html = await r.text();

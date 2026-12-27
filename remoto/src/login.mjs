@@ -41,5 +41,5 @@ export async function terminarLogin(req, env) {
   if (!liberado(p.email, env)) return aviso(403, 'Conta sem acesso', 'Esta conta ainda não pode usar o Fretta com o Claude.', op());
   const token = `${p.sub}.${await ponteDe(env, p.sub).abrirSessao(p.email)}`;
   const js = (v) => JSON.stringify(v).replace(/</g, '\\u003c');
-  return aviso(200, 'Login feito', 'Pode fechar esta janela.', { ...op(), script: `if(window.opener){window.opener.postMessage(${js({ fretta: 'login', token })}, ${js(env.APP_ORIGEM)});window.close()}` });
+  return aviso(200, 'Login feito', 'Pode fechar esta janela.', { ...op(), script: `if(window.opener){window.opener.postMessage(${js({ fretta: 'login', token })}, ${js(env.APP_ORIGEM)});window.close()}else document.querySelector('p').textContent='Se o Fretta não conectou, abra o login pelo botão do app, no navegador.'` });
 }

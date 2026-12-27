@@ -28,11 +28,14 @@ Cada pessoa tem a própria Ponte, escolhida pelo `sub` do Google. O código de p
 | `GET /entrar` | manda ao Google |
 | `GET /callback` | confere a volta e entrega o token à página que abriu a janela (só para `APP_ORIGEM`); serve também ao OAuth do `/mcp` |
 | `POST /bilhete` | troca o token por um bilhete de uso único, 30 s |
+| `POST /sair` | encerra a sessão da página |
 | `/ponte?b=<bilhete>` | WebSocket da pessoa |
 
 Em `.dev.vars`: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` e `EMAILS_LIBERADOS` (separados por vírgula; sem ela ninguém entra). No Google Cloud, o retorno local é `http://127.0.0.1:8788/callback`. Abra por `127.0.0.1`, não por `localhost`.
 
 O token vale 30 dias e só serve para a página. Tirar o e-mail da lista bloqueia novas conexões e chamadas.
+
+No app, o botão fica em Perfil → Conectar ao Claude. Para usar o Worker deste computador em vez do publicado, abra o app uma vez com `?nuvem=local` (`?nuvem=off` desfaz). O token só é entregue a `APP_ORIGEM`, então, se o app também for servido do computador, rode `npm run dev -- --var APP_ORIGEM:http://localhost:<porta>`.
 
 ## OAuth do `/mcp`
 

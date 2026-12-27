@@ -22,6 +22,7 @@ export class Ponte extends DurableObject {
   }
   abrirSessao(email) { return this.guardar('sessao:', SESSAO, email); }
   sessao(segredo) { const v = this.ctx.storage.kv.get('sessao:' + resumo(segredo)); return v?.ate > Date.now() ? v.email : null; }
+  fecharSessao(segredo) { this.ctx.storage.kv.delete('sessao:' + resumo(segredo)); }
   criarBilhete() { return this.guardar('bilhete:', BILHETE); }
   usarBilhete(segredo) {
     const kv = this.ctx.storage.kv, k = 'bilhete:' + resumo(segredo), v = kv.get(k);

@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.69.0 (27/12/2026)
+
+- Perfil: novo botão "Conectar ao Claude", com login do Google. Conectado, o que você pedir no Claude toca na aba aberta. "Sair" desliga em todas as abas.
+- Interno (MCP remoto 0.4.0): a página troca o token por um bilhete de uso único a cada conexão, e `POST /sair` encerra a sessão no servidor.
+
 ## MCP remoto 0.3.0 (27/12/2026)
 
 - Interno: `/mcp` passa a usar OAuth, com tela de consentimento que mostra qual aplicativo pede acesso. O token do login da página não vale mais ali.

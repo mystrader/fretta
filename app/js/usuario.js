@@ -52,6 +52,22 @@
       try { pend.forEach(function (p) { localStorage.setItem(p[0], p[1]); }); location.reload(); } catch (e) { say('Não foi possível restaurar: sem espaço no navegador.'); }
     });
   })();
+  /* Claude: o login e a conexão ficam na ponte (FrettaAPI.bridge); aqui é só a tela */
+  (function () {
+    var $ = function (id) { return document.getElementById(id); }, br = window.FrettaAPI && window.FrettaAPI.bridge, bx = $('usr-claude');
+    if (!br || !br.aoMudar) { bx.hidden = true; return; }
+    var txt = $('usr-cl-t'), ent = $('usr-cl-in'), sai = $('usr-cl-out'), msg = $('usr-cl-m');
+    br.aoMudar(function (st) {
+      var nv = br.nuvem();
+      bx.dataset.s = nv ? st : 'off';
+      ent.hidden = nv; sai.hidden = !nv;
+      txt.textContent = !nv ? 'Peça no Claude para tocar uma batida ou montar uma cadência, e o Fretta aberto aqui toca. O login é com o Google.'
+        : st === 'on' ? 'Pronto. O que você pedir no Claude toca nesta aba.' : 'Conectando. Se demorar, confira a internet.';
+      msg.textContent = st === 'login' ? 'Seu login venceu. Conecte de novo.' : ''; msg.hidden = st !== 'login';
+    });
+    ent.addEventListener('click', function () { var ok = br.entrar(); msg.textContent = ok ? '' : 'O navegador bloqueou a janela de login. Libere pop-ups para o Fretta e tente de novo.'; msg.hidden = ok; });
+    sai.addEventListener('click', function () { br.sair(); ent.focus(); });
+  })();
   btn.addEventListener('click', open); x.addEventListener('click', close);
   lb.addEventListener('pointerdown', function (e) { if (e.target === lb) close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) close(); });

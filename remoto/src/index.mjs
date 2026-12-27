@@ -25,7 +25,7 @@ async function mcp(req, ponte) {
     if (!r.ok) throw new Error(r.error);
     return r.result;
   });
-  const server = new Server({ name: 'fretta', version: '0.3.0' }, { capabilities: { tools: {} } });
+  const server = new Server({ name: 'fretta', version: '0.4.0' }, { capabilities: { tools: {} } });
   server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools }));
   server.setRequestHandler(CallToolRequestSchema, async ({ params }) => run(params.name, params.arguments));
   const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
@@ -33,11 +33,16 @@ async function mcp(req, ponte) {
   return transport.handleRequest(req);
 }
 
-/* a página troca o token por um bilhete a cada conexão, para o token não aparecer no endereço do WebSocket */
-async function bilhete(req, env) {
+/* /bilhete e /sair, chamados pelo app: a página troca o token por um bilhete a cada conexão, para o token não aparecer no endereço do WebSocket */
+async function daPagina(req, env, sair) {
   const cors = { 'Access-Control-Allow-Origin': req.headers.get('Origin') || env.APP_ORIGEM, Vary: 'Origin', 'Cache-Control': 'no-store' };
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...cors, 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Authorization' } });
   if (req.method !== 'POST') return erro(405, 'use POST', { ...cors, Allow: 'POST' });
+  if (sair) {
+    const t = separar(bearer(req));
+    if (t) await ponteDe(env, t.sub).fecharSessao(t.segredo);
+    return new Response(null, { status: 204, headers: cors });
+  }
   const sub = await quemE(bearer(req), env);
   if (!sub) return erro(401, 'faça login de novo', cors);
   return Response.json({ bilhete: `${sub}.${await ponteDe(env, sub).criarBilhete()}` }, { headers: cors });
@@ -58,7 +63,7 @@ const resto = {
     if (pathname === '/authorize') return authorize(req, env);
     if (pathname === '/callback' && get) return voltaDaPagina(req) ? terminarLogin(req, env) : voltaDoOAuth(req, env);
     if (pathname === '/entrar' && get) return entrar(req, env);
-    if (pathname === '/bilhete') return bilhete(req, env);
+    if (pathname === '/bilhete' || pathname === '/sair') return daPagina(req, env, pathname === '/sair');
     if (pathname === '/ponte') {
       if (req.headers.get('Upgrade')?.toLowerCase() !== 'websocket') return erro(426, 'use WebSocket');
       if (!searchParams.has('b')) return doDono(env).fetch(req);

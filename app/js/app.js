@@ -13006,33 +13006,61 @@
     };
   })();
   /* ponte MCP (opcional): ?mcp liga a página a um servidor local (ws://127.0.0.1:8787); ?mcp=off desliga.
+     Com login (Perfil → Conectar ao Claude), a mesma ponte passa pelo servidor na nuvem: o token vira um bilhete de uso único a cada conexão.
+     ?nuvem=local usa o servidor da nuvem rodando nesta máquina (remoto/); ?nuvem=off volta ao normal.
      O servidor manda {id, name, args}; a página chama FrettaAPI[name] e devolve {id, ok, result|error}. */
   (function () {
     var KEY = 'fretta_mcp', CK = 'fretta_mcp_codigo', code = '', url = null, ws = null, tries = 0, timer = null, pill = null, state = 'off';
+    var TK = 'fretta_mcp_token', NK = 'fretta_mcp_nuvem', NUVEM = 'https://fretta-mcp.mystrader.workers.dev', token = '', vez = 0, janela = null, ouvintes = [];
     try {
       var sp = new URLSearchParams(location.search), q = sp.get('mcp'), cq = sp.get('codigo');
       if (cq) { localStorage.setItem(CK, cq.trim()); sp.delete('codigo'); history.replaceState(null, '', location.pathname + '?' + sp + location.hash); }   /* o código não fica no endereço */
-      if (q === 'off') { localStorage.removeItem(KEY); localStorage.removeItem(CK); }
+      if (q === 'off') { localStorage.removeItem(KEY); localStorage.removeItem(CK); localStorage.removeItem(TK); }
       else if (q !== null) localStorage.setItem(KEY, q === '' || q === 'on' ? 'ws://127.0.0.1:8787' : q);
+      var nq = sp.get('nuvem'), na = localStorage.getItem(NK) === 'local';
+      if (nq !== null && (nq === 'local') !== na) { if (nq === 'local') localStorage.setItem(NK, 'local'); else localStorage.removeItem(NK); localStorage.removeItem(TK); }   /* o token de um servidor nunca vai para o outro */
+      if (localStorage.getItem(NK) === 'local') NUVEM = 'http://127.0.0.1:8788';
+      token = localStorage.getItem(TK) || '';
       url = localStorage.getItem(KEY); code = localStorage.getItem(CK) || '';
     } catch (e) { }
-    if (!url || !/^wss?:\/\/(127\.0\.0\.1|localhost|\[::1\])(:\d+)?(\/|$)/.test(url)) return;   /* só aceita servidor na própria máquina */
+    if (url !== 'nuvem' && !/^wss?:\/\/(127\.0\.0\.1|localhost|\[::1\])(:\d+)?(\/|$)/.test(url || '')) url = null;   /* fora a nuvem do Fretta, só aceita servidor na própria máquina */
+    if (url === 'nuvem' && !token) url = null;
     function ui(st) {
       state = st;
+      if (!pill && (st === 'off' || st === 'login')) return avisa();
       if (!pill) { pill = document.createElement('div'); pill.className = 'mcp-pill'; pill.setAttribute('role', 'status'); document.body.appendChild(pill); }
-      pill.dataset.s = st; pill.textContent = st === 'on' ? 'MCP conectado' : st === 'code' ? 'MCP: falta o código de pareamento' : 'MCP aguardando servidor';
+      var nv = url === 'nuvem';
+      pill.hidden = st === 'off' || st === 'login';
+      pill.dataset.s = st; pill.textContent = st === 'on' ? (nv ? 'Pronto para o Claude' : 'MCP conectado') : st === 'code' ? 'MCP: falta o código de pareamento' : nv ? 'Conectando ao Claude' : 'MCP aguardando servidor';
+      avisa();
     }
+    function avisa() { ouvintes.forEach(function (f) { f(state); }); }
     function args(name, a) {
       var d = window.FrettaAPI.describe(name)[0]; if (!d) throw new Error('função desconhecida: ' + name);
       a = a || {}; return Object.keys(d.inputSchema.properties).map(function (k) { return a[k]; });
     }
+    /* `vez` numera as conexões: o que chegar de uma tentativa antiga (depois de sair ou trocar) é ignorado */
+    function para() { vez++; clearTimeout(timer); if (ws) { var w = ws; ws = null; try { w.close(); } catch (e) { } } }
+    function pede(rota) { return fetch(NUVEM + rota, { method: 'POST', headers: { Authorization: 'Bearer ' + token }, cache: 'no-store', keepalive: true }); }
     function open() {
-      clearTimeout(timer);
-      try { ws = new WebSocket(url); } catch (e) { return retry(); }
-      ws.onopen = function () { tries = 0; ws.send(JSON.stringify({ hello: 'fretta', code: code, version: (window.FrettaAPI.describe().length) })); };
-      ws.onmessage = function (ev) {
+      para(); var v = vez;
+      if (url !== 'nuvem') return liga(url, v);
+      pede('/bilhete').then(function (r) {
+        if (v !== vez) return;
+        if (r.status === 401) { esquece(); return ui('login'); }
+        if (!r.ok) throw new Error(r.status);
+        return r.json().then(function (j) { if (v === vez) liga(NUVEM.replace(/^http/, 'ws') + '/ponte?b=' + encodeURIComponent(j.bilhete), v); });
+      }).catch(function () { if (v === vez) { ui('wait'); retry(); } });
+    }
+    function esquece() { token = ''; url = null; try { localStorage.removeItem(TK); if (localStorage.getItem(KEY) === 'nuvem') localStorage.removeItem(KEY); } catch (e) { } }
+    function liga(end, v) {
+      var ws1;
+      try { ws1 = ws = new WebSocket(end); } catch (e) { return retry(); }
+      ws1.onopen = function () { ws1.send(JSON.stringify({ hello: 'fretta', code: url === 'nuvem' ? undefined : code, version: (window.FrettaAPI.describe().length) })); };
+      ws1.onmessage = function (ev) {
+        if (v !== vez) return;
         var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
-        if (m && m.hello === 'ok') return ui('on');
+        if (m && m.hello === 'ok') { tries = 0; return ui('on'); }
         if (!m || m.id == null || typeof m.name !== 'string') return;
         var out;
         try {
@@ -13041,14 +13069,37 @@
           if (OBJ[m.name]) { var ob = {}, pk = Object.keys(window.FrettaAPI.describe(m.name)[0].inputSchema.properties); pk.forEach(function (k, i) { if (av[i] !== undefined) ob[k] = av[i]; }); av = [ob]; }
           out = { id: m.id, ok: true, result: window.FrettaAPI[m.name].apply(null, av) };
         } catch (e) { out = { id: m.id, ok: false, error: String(e && e.message || e) }; }
-        try { ws.send(JSON.stringify(out)); } catch (e) { }
+        try { ws1.send(JSON.stringify(out)); } catch (e) { }
       };
-      ws.onclose = function (ev) { ws = null; if (ev.code === 4001) return ui('code'); ui('wait'); retry(); };   /* código errado: não insiste */
-      ws.onerror = function () { try { ws.close(); } catch (e) { } };
+      ws1.onclose = function (ev) { if (v !== vez) return; ws = null; if (ev.code === 4001 && url !== 'nuvem') return ui('code'); ui('wait'); retry(); };   /* código errado: não insiste */
+      ws1.onerror = function () { try { ws1.close(); } catch (e) { } };
     }
-    function retry() { tries++; timer = setTimeout(open, Math.min(8000, 800 * tries)); }
-    ui('wait'); open();
-    window.FrettaAPI.bridge = { state: function () { return state; }, url: url };
+    function retry() { tries++; timer = setTimeout(open, url === 'nuvem' ? Math.min(60000, 800 * Math.pow(2, tries)) : Math.min(8000, 800 * tries)); }
+    function jaVolta() { if (url === 'nuvem' && state === 'wait' && !document.hidden) { tries = 0; open(); } }   /* voltou a rede ou a aba: não espera o prazo */
+    window.addEventListener('online', jaVolta); document.addEventListener('visibilitychange', jaVolta);
+    function entrou(t) { token = t; url = 'nuvem'; tries = 0; ui('wait'); open(); }
+    /* só vale mensagem do servidor do Fretta, vinda da janela que este botão abriu */
+    window.addEventListener('message', function (ev) {
+      var d = ev.data;
+      if (ev.origin !== NUVEM || !janela || ev.source !== janela || !d || d.fretta !== 'login' || typeof d.token !== 'string') return;
+      janela = null;
+      try { localStorage.setItem(KEY, 'nuvem'); localStorage.setItem(TK, d.token); } catch (e) { }
+      entrou(d.token);
+    });
+    /* entrar ou sair em uma aba vale para as outras */
+    window.addEventListener('storage', function (ev) {
+      if (ev.key !== TK && ev.key !== null) return;
+      if (ev.key === TK && ev.newValue) return entrou(ev.newValue);
+      if (url === 'nuvem') { para(); token = ''; url = null; ui('off'); }
+    });
+    window.FrettaAPI.bridge = {
+      state: function () { return state; },
+      nuvem: function () { return url === 'nuvem'; },
+      entrar: function () { janela = window.open(NUVEM + '/entrar', 'fretta-login', 'popup,width=480,height=680'); return !!janela; },
+      sair: function () { para(); if (token) pede('/sair').catch(function () { }); esquece(); ui('off'); },
+      aoMudar: function (f) { ouvintes.push(f); f(state); }
+    };
+    if (url) { ui('wait'); open(); }
   })();
   (function () { var sel = $('d-psel'); if (!sel) return; function fill() { sel.textContent = ''; var ph = document.createElement('option'); ph.value = ''; ph.textContent = 'Padrão…'; ph.disabled = true; sel.appendChild(ph); groupBy(DPRE, function (p) { return p.g; }).forEach(function (g) { var og = document.createElement('optgroup'); og.label = g.cap; g.items.forEach(function (p) { var o = document.createElement('option'); o.value = p.id; o.textContent = p.n; og.appendChild(o); }); sel.appendChild(og); }); sel.value = S.dr.pre; } fill(); sel.addEventListener('change', function () { if (!sel.value) return; drPick(sel.value); sel.value = drCurPre(); }); window.drPselSync = function () { sel.value = drCurPre(); }; window.drPselFill = fill; })();
   function drPresetsBuild() {

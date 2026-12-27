@@ -21,11 +21,11 @@ O app está em `github.io` e o Worker em outro domínio, então cookie não serv
 
 1. **Feita (27/12/2026).** Login com Google e uma Ponte por usuário. Pronto quando: dois usuários de teste não alcançam a aba um do outro.
 2. **Feita (27/12/2026).** OAuth em `/mcp`, com tela de consentimento que mostra qual cliente pede acesso. O token da página deixa de valer em `/mcp`. Pronto quando: sem token dá 401 e o MCP Inspector conecta pelo fluxo completo.
-3. Página: botão, janela, bilhete, sair. Hoje `app.js` só aceita servidor na própria máquina; liberar só o domínio do Worker. Sobe a versão do app.
-4. Publicar: tirar a origem `null` e `localhost`, não definir `FRETTA_CODE`, limitar chamadas por usuário, `wrangler deploy`. Pronto quando: o Claude no celular toca o Fretta aberto no computador.
+3. **Feita (27/12/2026, app 0.69.0).** Página: botão, janela, bilhete, sair. Além da própria máquina, `app.js` só aceita `fretta-mcp.mystrader.workers.dev`. Sobe a versão do app.
+4. Publicar: tirar a origem `null` e `localhost`, não definir `FRETTA_CODE`, limitar chamadas por usuário, `wrangler deploy`. Publicar o Worker antes do push da 0.69.0, senão o botão abre uma página que não existe. Pronto quando: o Claude no celular toca o Fretta aberto no computador.
 
 ## O que só o Marcus faz
 
 - Criar a conta na Cloudflare e rodar `wrangler login`.
-- Criar o cliente OAuth no Google Cloud, com o retorno local e o de produção.
+- Criar o cliente OAuth no Google Cloud, com o retorno local e o de produção (`https://fretta-mcp.mystrader.workers.dev/callback`).
 - Gravar os segredos com `wrangler secret put`. Nunca colar no chat nem commitar.
