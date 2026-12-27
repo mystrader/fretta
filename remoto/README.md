@@ -1,6 +1,6 @@
 # Fretta MCP remoto
 
-O mesmo MCP de `../mcp`, só que por HTTP, para rodar na Cloudflare. **Hoje roda só no Mac; não publicar antes da etapa 4** de `docs/PLANO-LOGIN.md`.
+O mesmo MCP de `../mcp`, só que por HTTP, para rodar na Cloudflare. Endereço publicado: `https://fretta-mcp.mystrader.workers.dev`.
 
 ```
 cliente MCP ──HTTP /mcp──▶ Worker ──▶ Durable Object "Ponte" ◀──WebSocket /ponte── página do Fretta
@@ -46,6 +46,15 @@ Para testar: `npm run dev` e `npx @modelcontextprotocol/inspector`, com o endere
 ## Arquivos
 
 `index.mjs` rotas e `/mcp` · `oauth.mjs` autorização do cliente · `login.mjs` login da página · `google.mjs` quem é a pessoa · `ponte.mjs` WebSocket, sessões e bilhetes · `tela.mjs` HTML e CSP.
+
+## Publicar
+
+1. `npm install` e `npx wrangler login`
+2. `npx wrangler deploy` (na primeira vez cria o KV; se ele gravar o `id` em `wrangler.jsonc`, commitar)
+3. `npx wrangler secret put` para `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` e `EMAILS_LIBERADOS`. Sem eles ninguém entra.
+4. No Google Cloud, cadastrar o retorno `https://fretta-mcp.mystrader.workers.dev/callback`
+
+Publicado, só entram a origem do app e a do próprio Worker, e o código de pareamento não vale. Limites por minuto: 120 chamadas por pessoa em `/mcp` e 30 por IP em cada uma das outras rotas. São aproximados e contados em cada ponto da Cloudflare.
 
 ## Diferença para o servidor local
 

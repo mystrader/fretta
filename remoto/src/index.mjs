@@ -1,13 +1,13 @@
 /* MCP remoto do Fretta.
    Cliente MCP --HTTP /mcp--> Worker --> Durable Object "Ponte" <--WebSocket /ponte-- página do Fretta.
-   Cada pessoa logada tem a própria Ponte. O código de pareamento segue só para uso no Mac, numa Ponte à parte ('dono'); sem FRETTA_CODE ele não existe. */
+   Cada pessoa logada tem a própria Ponte. O código de pareamento segue só para uso no Mac, numa Ponte à parte ('dono'); publicado, ele não vale. */
 import { insufficientScope } from '@cloudflare/workers-oauth-provider';
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
 import { ListToolsRequestSchema, CallToolRequestSchema } from '@modelcontextprotocol/sdk/types.js';
 import { criarFerramentas } from '../../mcp/ferramentas.mjs';
 import catalogo from '../../mcp/tools.json';
-import { codigoOk, origemOk } from './acesso.mjs';
+import { codigoOk, dentroDoLimite, noMac, origemOk } from './acesso.mjs';
 import { liberado } from './google.mjs';
 import { entrar, ponteDe, quemE, separar, terminarLogin, voltaDaPagina } from './login.mjs';
 import { ESCOPO, authorize, provedor, voltaDoOAuth } from './oauth.mjs';
@@ -17,6 +17,7 @@ export { Ponte } from './ponte.mjs';
 const doDono = (env) => env.PONTE.getByName('dono');
 const bearer = (req) => /^Bearer (.+)$/i.exec(req.headers.get('Authorization') || '')?.[1];
 const erro = (status, msg, headers) => Response.json({ error: msg }, { status, headers });
+const demais = () => erro(429, 'chamadas demais; espere um minuto', { 'Retry-After': '60' });
 
 async function mcp(req, ponte) {
   if (req.method !== 'POST') return erro(405, 'use POST', { Allow: 'POST' });   /* sem sessão: não há fluxo SSE para abrir nem encerrar */
@@ -25,7 +26,7 @@ async function mcp(req, ponte) {
     if (!r.ok) throw new Error(r.error);
     return r.result;
   });
-  const server = new Server({ name: 'fretta', version: '0.4.0' }, { capabilities: { tools: {} } });
+  const server = new Server({ name: 'fretta', version: '0.5.0' }, { capabilities: { tools: {} } });
   server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools }));
   server.setRequestHandler(CallToolRequestSchema, async ({ params }) => run(params.name, params.arguments));
   const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
@@ -50,9 +51,10 @@ async function daPagina(req, env, sair) {
 
 /* /mcp com o token do OAuth já conferido. A lista é relida a cada chamada: tirar o e-mail corta o acesso na hora. */
 const mcpDaPessoa = {
-  fetch(req, env, ctx) {
+  async fetch(req, env, ctx) {
     if (!ctx.auth.scope.includes(ESCOPO)) return insufficientScope(ctx.auth, [ESCOPO]);
     if (!liberado(ctx.props.email, env)) return erro(403, 'conta sem acesso');
+    if (!await dentroDoLimite(env.POR_USUARIO, ctx.props.sub)) return demais();
     return mcp(req, ponteDe(env, ctx.props.sub));
   }
 };
@@ -66,7 +68,7 @@ const resto = {
     if (pathname === '/bilhete' || pathname === '/sair') return daPagina(req, env, pathname === '/sair');
     if (pathname === '/ponte') {
       if (req.headers.get('Upgrade')?.toLowerCase() !== 'websocket') return erro(426, 'use WebSocket');
-      if (!searchParams.has('b')) return doDono(env).fetch(req);
+      if (!searchParams.has('b') && noMac(req.url)) return doDono(env).fetch(req);
       const b = separar(searchParams.get('b'));
       return b ? ponteDe(env, b.sub).fetch(req) : erro(401, 'bilhete inválido ou vencido');
     }
@@ -75,10 +77,12 @@ const resto = {
 };
 
 export default {
-  fetch(req, env, ctx) {
-    const { origin, pathname } = new URL(req.url), quem = req.headers.get('Origin');
-    if (quem !== origin && !origemOk(quem)) return erro(403, 'origem não permitida');
-    if (pathname === '/mcp' && codigoOk(bearer(req), env.FRETTA_CODE)) return mcp(req, doDono(env));
+  async fetch(req, env, ctx) {
+    const { origin, pathname } = new URL(req.url);
+    if (!origemOk(req, env)) return erro(403, 'origem não permitida');
+    if (pathname === '/mcp' && codigoOk(bearer(req), req, env)) return mcp(req, doDono(env));
+    /* /mcp fica fora do limite por IP: os clientes do Claude chegam todos dos mesmos endereços */
+    if (pathname !== '/mcp' && !await dentroDoLimite(env.POR_IP, `${req.headers.get('CF-Connecting-IP')} ${pathname}`)) return demais();
     return provedor(origin, mcpDaPessoa, resto).fetch(req, env, ctx);
   }
 };

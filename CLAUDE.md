@@ -15,7 +15,7 @@ Ler `docs/ROADMAP.md` (decisões e próximas etapas) e a passagem mais recente e
 - `app/sw.js`: service worker (`VERSION` e lista `SHELL`).
 - `app/sounds/`: samples, com licença em cada `CREDITS.md`.
 - `mcp/`: servidor MCP local (stdio + WebSocket em `127.0.0.1:8787`); a página conecta com `?mcp`. Ver `mcp/README.md`.
-- `remoto/`: o mesmo MCP por HTTP, para a Cloudflare (Worker + Durable Object). Só local até a etapa 4 de `docs/PLANO-LOGIN.md`. Ver `remoto/README.md`.
+- `remoto/`: o mesmo MCP por HTTP, para a Cloudflare (Worker + Durable Object). Endereço: `fretta-mcp.mystrader.workers.dev`. Ver `remoto/README.md`.
 - `mcp/ferramentas.mjs`: ferramentas e atalhos, comuns aos dois servidores.
 - `assets/MATERIAL/`: acervo de cifras para o RAG. Fora do git.
 

@@ -1,12 +1,16 @@
-import { timingSafeEqual } from 'node:crypto';
+import { igual } from './segredo.mjs';
 
-const ORIGENS = [/^https:\/\/mystrader\.github\.io$/, /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/, /^null$/];
-/* clientes MCP não mandam origem; quem barra é o código */
-export const origemOk = (o) => !o || ORIGENS.some(r => r.test(o));
+/* rodando nesta máquina (wrangler dev), e não publicado */
+export const noMac = (url) => ['127.0.0.1', 'localhost', '[::1]'].includes(new URL(url).hostname);
 
-/* sem código configurado, ninguém entra */
-export function codigoOk(c, certo) {
-  if (typeof c !== 'string' || !certo) return false;
-  const a = Buffer.from(c), b = Buffer.from(certo);
-  return a.length === b.length && timingSafeEqual(a, b);
+/* Entram o app e o próprio Worker; localhost, só no Mac. Cliente MCP não manda origem: quem barra é o token. */
+export function origemOk(req, env) {
+  const o = req.headers.get('Origin');
+  return !o || o === env.APP_ORIGEM || o === new URL(req.url).origin || (noMac(req.url) && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o));
 }
+
+/* código de pareamento: só no Mac, e sem código configurado ninguém entra */
+export const codigoOk = (c, req, env) => noMac(req.url) && typeof c === 'string' && !!env.FRETTA_CODE && igual(c, env.FRETTA_CODE);
+
+/* Limites aproximados, contados em cada ponto da Cloudflare: seguram abuso, não servem de cota exata. */
+export const dentroDoLimite = async (limite, chave) => (await limite.limit({ key: chave })).success;

@@ -10,6 +10,11 @@
   "vars": { "APP_ORIGEM": "https://mystrader.github.io", "GOOGLE_TOKEN_URL": "https://oauth2.googleapis.com/token" },
   // clientes, códigos e tokens do OAuth; o wrangler cria o KV na primeira publicação
   "kv_namespaces": [{ "binding": "OAUTH_KV" }],
+  // chamadas por minuto: em /mcp por pessoa; nas outras rotas por IP e rota
+  "ratelimits": [
+    { "name": "POR_USUARIO", "namespace_id": "8801", "simple": { "limit": 120, "period": 60 } },
+    { "name": "POR_IP", "namespace_id": "8802", "simple": { "limit": 30, "period": 60 } }
+  ],
   "durable_objects": { "bindings": [{ "name": "PONTE", "class_name": "Ponte" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Ponte"] }]
 }

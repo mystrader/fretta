@@ -2,9 +2,8 @@
    Mesmo protocolo do servidor local: página manda {hello, code}; recebe {id, name, args}; devolve {id, ok, result|error}.
    Usa a hibernação do Durable Object: a aba pode ficar aberta sem gastar tempo do plano grátis. */
 import { DurableObject } from 'cloudflare:workers';
-import { codigoOk } from './acesso.mjs';
 import { separar } from './login.mjs';
-import { aleatorio, resumo } from './segredo.mjs';
+import { aleatorio, igual, resumo } from './segredo.mjs';
 
 const PRAZO = 8000, PRAZO_CODIGO = 3000;
 const SESSAO = 30 * 24 * 3600e3, BILHETE = 30e3;
@@ -30,7 +29,7 @@ export class Ponte extends DurableObject {
     return v?.ate > Date.now();
   }
 
-  /* com ?b= a pessoa já fez login; sem ele, vale o código de pareamento no hello */
+  /* com ?b= a pessoa já fez login; sem ele (o Worker só deixa passar no Mac), vale o código de pareamento no hello */
   async fetch(req) {
     const b = new URL(req.url).searchParams.get('b');
     if (b !== null && !this.usarBilhete(separar(b)?.segredo || '')) return Response.json({ error: 'bilhete inválido ou vencido' }, { status: 401 });
@@ -70,7 +69,7 @@ export class Ponte extends DurableObject {
     if (!m) return;
     const quem = ws.deserializeAttachment();
     if (!quem?.desde) {
-      if (m.hello !== 'fretta' || !(quem?.bilhete || codigoOk(m.code, this.env.FRETTA_CODE))) return ws.close(4001, 'codigo');
+      if (m.hello !== 'fretta' || !(quem?.bilhete || (this.env.FRETTA_CODE && igual(m.code, this.env.FRETTA_CODE)))) return ws.close(4001, 'codigo');
       ws.serializeAttachment({ desde: Date.now() });
       return ws.send(JSON.stringify({ hello: 'ok' }));
     }

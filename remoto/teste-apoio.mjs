@@ -12,9 +12,9 @@ import { UnauthorizedError } from '@modelcontextprotocol/sdk/client/auth.js';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 
-export async function subirWorker(porta, vars) {
+export async function subirWorker(porta, vars, extra = []) {
   const estado = mkdtempSync(join(tmpdir(), 'fretta-'));
-  const proc = spawn(process.execPath, [fileURLToPath(new URL('node_modules/wrangler/bin/wrangler.js', import.meta.url)), 'dev', '--port', String(porta), '--inspector-port', '0', '--persist-to', estado,
+  const proc = spawn(process.execPath, [fileURLToPath(new URL('node_modules/wrangler/bin/wrangler.js', import.meta.url)), 'dev', '--port', String(porta), '--inspector-port', '0', '--persist-to', estado, ...extra,
     ...Object.entries(vars).flatMap(([k, v]) => ['--var', `${k}:${v}`])],
     { cwd: fileURLToPath(new URL('.', import.meta.url)), stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, CI: '1', WRANGLER_SEND_METRICS: 'false' } });
   const parar = async () => { if (proc.exitCode === null) { proc.kill(); await once(proc, 'exit'); } rmSync(estado, { recursive: true, force: true }); };

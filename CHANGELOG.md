@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## MCP remoto 0.5.0 (27/12/2026)
+
+- Interno: pronto para publicar. Só o app do Fretta fala com o servidor, o código de pareamento vale apenas no Mac e há limite de chamadas por pessoa e por IP.
+
 ## 0.69.0 (27/12/2026)
 
 - Perfil: novo botão "Conectar ao Claude", com login do Google. Conectado, o que você pedir no Claude toca na aba aberta. "Sair" desliga em todas as abas.
