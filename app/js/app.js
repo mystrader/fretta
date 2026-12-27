@@ -7089,6 +7089,8 @@
     ['m', 'r', 'q', 'd'].forEach(function (p) { var o = $(p + '-bpm'), r = $(p + '-range'); if (o) o.textContent = v; if (r) r.value = v; });
     $('m-name').textContent = tempoName(v);
     qWeight();
+    /* fica para a próxima visita; no loop que acelera, vale o andamento de antes do treino */
+    try { localStorage.setItem('fretta_bpm', (typeof Dru !== 'undefined' && Dru && Dru.isOn() && DQ && DQ.b0) || v); } catch (e) { /* ok */ }
   }
   /* BPM editável: clique no número, digite e Enter */
   ['m', 'r', 'q', 'd'].forEach(function (pf) {
@@ -13838,7 +13840,7 @@
   });
 
   /* inicialização das abas novas */
-  setBpm(S.m.bpm); metSync(); ritChips(); drawRit(ritCur()); ritSync(); hearUI();
+  setBpm((function () { try { return +localStorage.getItem('fretta_bpm') || S.m.bpm; } catch (e) { return S.m.bpm; } })()); metSync(); ritChips(); drawRit(ritCur()); ritSync(); hearUI();
   document.addEventListener('keydown', function (e) {
     if (e.code !== 'Space' || (e.target.closest('input,select,textarea,button,[contenteditable="true"]') && !(S.tab === 'dru' && e.target.closest('.dr-bk')))) return;
     if (S.tab === 'met') { e.preventDefault(); metToggle(); } else if (S.tab === 'rit') { e.preventDefault(); ritToggle(); } else if (S.tab === 'dru') { e.preventDefault(); druToggle(); }

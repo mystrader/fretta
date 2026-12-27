@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.73.1 (27/12/2026)
+
+- Correção: o andamento da Bateria e do Metrônomo voltava ao padrão ao recarregar. Agora fica guardado, inclusive quando o Claude muda. O loop que acelera não altera o andamento guardado.
+
 ## 0.73.0 (27/12/2026)
 
 - Painel Claude: com o Fretta aberto em mais de um aparelho, mostra onde o som sai e traz o botão "Tocar neste aparelho". No botão do topo, um anel vazio indica que o som está em outro.
