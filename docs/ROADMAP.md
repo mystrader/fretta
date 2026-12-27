@@ -52,7 +52,7 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 - Comandos do MCP: `docs/MCP.md`. Publicação (para depois): `docs/PUBLICACAO.md`.
 - Publicação: GitHub Pages em `mystrader.github.io/fretta/`, com o app em `/app/`.
 - MCP: servidor local em `mcp/`, conectado ao Claude Desktop pela página com `?mcp`.
-- MCP remoto (27/12/2026): ponte pronta em `remoto/`, rodando no Mac. Próximo: login, em `docs/PLANO-LOGIN.md`. Não publicar antes disso.
+- MCP remoto (27/12/2026): ponte pronta em `remoto/`, rodando no Mac. Login com Google e uma ponte por usuário prontos (etapa 1 de `docs/PLANO-LOGIN.md`). Próximo: OAuth em `/mcp`. Não publicar antes disso.
 
 ## Decisões
 

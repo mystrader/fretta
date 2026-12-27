@@ -1,30 +1,22 @@
 /* Sobe o Worker local e testa a ponte de ponta a ponta com uma página de mentira. */
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { fileURLToPath } from 'node:url';
 import WebSocket from 'ws';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
+import { subirWorker } from './teste-apoio.mjs';
 
 const PORTA = 8799, BASE = `http://127.0.0.1:${PORTA}`, CODIGO = 'codigo-de-teste';
 const espera = (ms) => new Promise(r => setTimeout(r, ms));
-let proc, cliente;
+let worker, cliente;
 
 before(async () => {
-  proc = spawn(process.execPath, [fileURLToPath(new URL('node_modules/wrangler/bin/wrangler.js', import.meta.url)), 'dev', '--port', String(PORTA), '--var', `FRETTA_CODE:${CODIGO}`],
-    { cwd: fileURLToPath(new URL('.', import.meta.url)), stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, CI: '1', WRANGLER_SEND_METRICS: 'false' } });
-  let log = ''; proc.stdout.on('data', d => log += d); proc.stderr.on('data', d => log += d);
-  for (let i = 0; ; i++) {
-    try { if ((await fetch(BASE)).status === 404) break; } catch { }
-    if (i > 120 || proc.exitCode !== null) throw new Error('o Worker não subiu:\n' + log);
-    await espera(250);
-  }
+  worker = await subirWorker(PORTA, { FRETTA_CODE: CODIGO });
   cliente = new Client({ name: 'teste', version: '1' });
   await cliente.connect(new StreamableHTTPClientTransport(new URL(BASE + '/mcp'), { requestInit: { headers: { Authorization: `Bearer ${CODIGO}` } } }));
 });
-after(async () => { await cliente?.close(); if (proc && proc.exitCode === null) { proc.kill(); await once(proc, 'exit'); } });
+after(async () => { await cliente?.close(); await worker?.parar(); });
 
 async function pagina(responde, codigo = CODIGO) {
   const ws = new WebSocket(`ws://127.0.0.1:${PORTA}/ponte`, { origin: 'https://mystrader.github.io' });

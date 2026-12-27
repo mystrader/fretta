@@ -1,6 +1,6 @@
 # Fretta MCP remoto
 
-O mesmo MCP de `../mcp`, só que por HTTP, para rodar na Cloudflare. **Hoje roda só no Mac; não publicar antes do login** (`docs/PLANO-LOGIN.md`).
+O mesmo MCP de `../mcp`, só que por HTTP, para rodar na Cloudflare. **Hoje roda só no Mac; não publicar antes da etapa 4** de `docs/PLANO-LOGIN.md`.
 
 ```
 cliente MCP ──HTTP /mcp──▶ Worker ──▶ Durable Object "Ponte" ◀──WebSocket /ponte── página do Fretta
@@ -17,7 +17,22 @@ As ferramentas vêm de `../mcp/ferramentas.mjs` e `../mcp/tools.json`, os mesmos
 
 Para a página voltar ao servidor local, abra com `?mcp`.
 
-`npm test` sobe o Worker e testa a ponte com uma página de mentira.
+`npm test` sobe o Worker e testa a ponte e o login, com uma página e um Google de mentira.
+
+## Login
+
+Cada pessoa tem a própria Ponte, escolhida pelo `sub` do Google. O código de pareamento usa outra Ponte, só para o Mac.
+
+| Rota | O que faz |
+|---|---|
+| `GET /entrar` | manda ao Google |
+| `GET /callback` | confere a volta e entrega o token à página que abriu a janela (só para `APP_ORIGEM`) |
+| `POST /bilhete` | troca o token por um bilhete de uso único, 30 s |
+| `/ponte?b=<bilhete>` | WebSocket da pessoa |
+
+Em `.dev.vars`: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` e `EMAILS_LIBERADOS` (separados por vírgula; sem ela ninguém entra). No Google Cloud, o retorno local é `http://127.0.0.1:8788/callback`. Abra por `127.0.0.1`, não por `localhost`.
+
+O token vale 30 dias. Tirar o e-mail da lista bloqueia novas conexões e chamadas. Por enquanto `/mcp` aceita esse mesmo token; a etapa 2 troca por OAuth.
 
 ## Diferença para o servidor local
 

@@ -3,17 +3,38 @@
    Usa a hibernação do Durable Object: a aba pode ficar aberta sem gastar tempo do plano grátis. */
 import { DurableObject } from 'cloudflare:workers';
 import { codigoOk } from './acesso.mjs';
+import { aleatorio, resumo, separar } from './login.mjs';
 
 const PRAZO = 8000, PRAZO_CODIGO = 3000;
+const SESSAO = 30 * 24 * 3600e3, BILHETE = 30e3;
 const DESLIGADO = 'O Fretta não está conectado. Abra o app no navegador com a ponte remota ligada e tente de novo.';
 
 export class Ponte extends DurableObject {
   pendentes = new Map();
 
-  async fetch() {
+  /* Sessões e bilhetes ficam em disco (a Ponte hiberna) e só como resumo: quem ler o banco não consegue entrar. */
+  guardar(tipo, prazo, email) {
+    const kv = this.ctx.storage.kv, segredo = aleatorio();
+    for (const [k, v] of [...kv.list()]) if (v.ate <= Date.now()) kv.delete(k);
+    kv.put(tipo + resumo(segredo), { ate: Date.now() + prazo, email });
+    return segredo;
+  }
+  abrirSessao(email) { return this.guardar('sessao:', SESSAO, email); }
+  sessao(segredo) { const v = this.ctx.storage.kv.get('sessao:' + resumo(segredo)); return v?.ate > Date.now() ? v.email : null; }
+  criarBilhete() { return this.guardar('bilhete:', BILHETE); }
+  usarBilhete(segredo) {
+    const kv = this.ctx.storage.kv, k = 'bilhete:' + resumo(segredo), v = kv.get(k);
+    kv.delete(k);
+    return v?.ate > Date.now();
+  }
+
+  /* com ?b= a pessoa já fez login; sem ele, vale o código de pareamento no hello */
+  async fetch(req) {
+    const b = new URL(req.url).searchParams.get('b');
+    if (b !== null && !this.usarBilhete(separar(b)?.segredo || '')) return Response.json({ error: 'bilhete inválido ou vencido' }, { status: 401 });
     const { 0: cliente, 1: ws } = new WebSocketPair();
     this.ctx.acceptWebSocket(ws);
-    ws.serializeAttachment({ desde: 0 });                     /* 0 = ainda sem código */
+    ws.serializeAttachment({ desde: 0, bilhete: b !== null });   /* desde 0 = ainda não se apresentou */
     setTimeout(() => { if (!ws.deserializeAttachment()?.desde) try { ws.close(4001, 'codigo'); } catch { } }, PRAZO_CODIGO);
     return new Response(null, { status: 101, webSocket: cliente });
   }
@@ -45,8 +66,9 @@ export class Ponte extends DurableObject {
   webSocketMessage(ws, raw) {
     let m; try { m = JSON.parse(raw); } catch { return; }
     if (!m) return;
-    if (!ws.deserializeAttachment()?.desde) {
-      if (m.hello !== 'fretta' || !codigoOk(m.code, this.env.FRETTA_CODE)) return ws.close(4001, 'codigo');
+    const quem = ws.deserializeAttachment();
+    if (!quem?.desde) {
+      if (m.hello !== 'fretta' || !(quem?.bilhete || codigoOk(m.code, this.env.FRETTA_CODE))) return ws.close(4001, 'codigo');
       ws.serializeAttachment({ desde: Date.now() });
       return ws.send(JSON.stringify({ hello: 'ok' }));
     }
