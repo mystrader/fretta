@@ -86,7 +86,9 @@ Uma fase por vez; a seguinte só começa se a anterior tiver uso.
 3. **Aberto.** Qualquer conta Google. Antes disso:
    - proteger `/oauth/register` contra abuso (cota diária de gravação do KV);
    - publicar a política de privacidade;
-   - verificar a marca no Google, para a tela mostrar "Fretta", e conferir em Audience se o app está em "Testing";
+   - mostrar "Fretta" no login do Google, em vez de `mystrader.workers.dev` (pedido em 27/12/2026). Exige a verificação de marca, com página inicial e política de privacidade em domínio próprio verificado no Search Console. Ordem: comprar o domínio, pôr nele a apresentação e a política, dar ao Worker um subdomínio (muda o endereço do conector e o retorno no Google) e enviar para verificação;
+   - se o app também mudar de domínio, os dados do navegador não vão junto: avisar para salvar o backup antes;
+   - conferir em Audience se o app do Google está em "Testing";
    - conferir se o plano grátis da Cloudflare aguenta.
 4. **Por plano.** O servidor libera quem assinou. Depende do backend com planos e do pagamento.
 
