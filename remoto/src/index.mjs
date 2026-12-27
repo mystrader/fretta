@@ -33,7 +33,7 @@ async function mcp(req, ponte) {
     if (!r.ok) throw new Error(r.error);
     return r.result;
   });
-  const server = new Server({ name: 'fretta', version: '0.6.0' }, { capabilities: { tools: {} }, instructions: INSTRUCOES + '\n- Vários aparelhos com o Fretta aberto: aparelhos lista, usarAparelho escolhe onde o som sai.' });
+  const server = new Server({ name: 'fretta', version: '0.7.0' }, { capabilities: { tools: {} }, instructions: INSTRUCOES + '\n- Vários aparelhos com o Fretta aberto: aparelhos lista, usarAparelho escolhe onde o som sai.' });
   server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: [...tools, ...DE_APARELHO] }));
   server.setRequestHandler(CallToolRequestSchema, async ({ params }) => {
     if (params.name === 'aparelhos') return texto({ aparelhos: await ponte.listarAparelhos() });

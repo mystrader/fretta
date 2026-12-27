@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.73.0 (27/12/2026)
+
+- Painel Claude: com o Fretta aberto em mais de um aparelho, mostra onde o som sai e traz o botão "Tocar neste aparelho". No botão do topo, um anel vazio indica que o som está em outro.
+- Interno (MCP remoto 0.7.0): a ponte avisa cada página onde o som sai.
+
 ## 0.72.0 (27/12/2026)
 
 - Correção: pedidos de timbre feitos pelo Claude (`shapeSound`) davam erro, e os de gerar batida e acordes ignoravam o estilo e o tom pedidos.

@@ -24,6 +24,7 @@ async function pagina(responde, codigo = CODIGO) {
     ws.on('message', raw => {
       const m = JSON.parse(raw);
       if (m.hello === 'ok') return res();
+      if (m.id == null) return;   /* aviso, não é pedido: a página de verdade também ignora */
       const r = responde(m); if (r) ws.send(JSON.stringify({ id: m.id, ...r }));
     });
     ws.on('close', c => rej(new Error('fechou ' + c)));

@@ -59,12 +59,22 @@ export class Ponte extends DurableObject {
     const conta = {};
     return [...vistos.values()].map(p => { const n = conta[p.nome] = (conta[p.nome] || 0) + 1; return { id: p.id, nome: n > 1 ? `${p.nome} ${n}` : p.nome, emUso: (p.id && p.id === uso?.id) || p.ws === uso?.ws }; });
   }
+  /* conta a cada página se é nela que o som sai, para o painel mostrar */
+  avisar() {
+    const uso = this.emUso(); if (!uso) return;
+    const todos = this.aparelhos(), nome = todos.find(a => a.emUso)?.nome || uso.nome;
+    for (const p of this.abertas()) {
+      const aqui = p.ws === uso.ws, outros = todos.filter(a => a.id !== p.id).map(a => a.nome);
+      try { p.ws.send(JSON.stringify({ uso: { aqui, nome: !aqui && p.id && p.id === uso.id ? 'outra aba' : nome, outros } })); } catch { }
+    }
+  }
   listarAparelhos() { return this.aparelhos().map(({ nome, emUso }) => ({ nome, emUso })); }
   usarAparelho(nome) {
-    if (['automatico', 'auto', ''].includes(simples(nome))) { this.ctx.storage.kv.delete('aparelho'); return { ok: true, emUso: this.aparelhos().find(a => a.emUso)?.nome || null, automatico: true }; }
+    if (['automatico', 'auto', ''].includes(simples(nome))) { this.ctx.storage.kv.delete('aparelho'); this.avisar(); return { ok: true, emUso: this.aparelhos().find(a => a.emUso)?.nome || null, automatico: true }; }
     const lista = this.aparelhos(), a = lista.find(x => simples(x.nome) === simples(nome)) || lista.find(x => simples(x.nome).includes(simples(nome)));
     if (!a?.id) return { ok: false, error: lista.length ? 'não achei esse aparelho. Abertos: ' + lista.map(x => x.nome).join(', ') : DESLIGADO };
     this.ctx.storage.kv.put('aparelho', a.id);
+    this.avisar();
     return { ok: true, emUso: a.nome };
   }
 
@@ -88,7 +98,13 @@ export class Ponte extends DurableObject {
     if (!quem?.desde) {
       if (m.hello !== 'fretta' || !(quem?.bilhete || (this.env.FRETTA_CODE && igual(m.code, this.env.FRETTA_CODE)))) return ws.close(4001, 'codigo');
       ws.serializeAttachment({ desde: Date.now(), ...aparelho(m.aparelho) });
-      return ws.send(JSON.stringify({ hello: 'ok' }));
+      ws.send(JSON.stringify({ hello: 'ok' }));
+      return this.avisar();
+    }
+    if (m.usar === true) {                                   /* botão "Tocar neste aparelho" */
+      ws.serializeAttachment({ ...quem, desde: Date.now() }); /* entre abas do mesmo aparelho, vale esta */
+      if (quem.id) this.ctx.storage.kv.put('aparelho', quem.id);
+      return this.avisar();
     }
     const p = this.pendentes.get(m.id);
     if (p?.ws === ws) p.fim(m.ok ? { ok: true, result: m.result } : { ok: false, error: m.error || 'erro na página' });
@@ -96,5 +112,5 @@ export class Ponte extends DurableObject {
 
   webSocketClose(ws) { this.caiu(ws); try { ws.close(1000); } catch { } }   /* completa o fechamento; sem isso a aba fica presa em 'fechando' */
   webSocketError(ws) { this.caiu(ws); }
-  caiu(ws) { for (const p of [...this.pendentes.values()]) if (p.ws === ws) p.fim({ ok: false, error: 'a página desconectou' }); }
+  caiu(ws) { for (const p of [...this.pendentes.values()]) if (p.ws === ws) p.fim({ ok: false, error: 'a página desconectou' }); this.avisar(); }
 }

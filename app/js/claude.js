@@ -1,7 +1,7 @@
 /* botão Claude do topo e o painel de conexão. O login e a conexão ficam na ponte (FrettaAPI.bridge); aqui é só a tela */
 (function () {
   var $ = function (id) { return document.getElementById(id); }, br = window.FrettaAPI && window.FrettaAPI.bridge;
-  var btn = $('cl-btn'), lb = $('cl-lb'), card = lb.querySelector('.cl-card'), x = $('cl-x'), st = $('cl-st'), msg = $('cl-msg'), ent = $('cl-in'), sai = $('cl-out'), end = $('cl-end'), pds = [].slice.call(lb.querySelectorAll('.cl-pd')), t;
+  var btn = $('cl-btn'), lb = $('cl-lb'), card = lb.querySelector('.cl-card'), x = $('cl-x'), st = $('cl-st'), msg = $('cl-msg'), ent = $('cl-in'), sai = $('cl-out'), end = $('cl-end'), aq = $('cl-aqui'), pds = [].slice.call(lb.querySelectorAll('.cl-pd')), t;
   if (!br || !br.aoMudar) { btn.hidden = true; return; }
   function diz(m) { msg.textContent = m; msg.hidden = !m; }
   function open() { clearTimeout(t); lb.hidden = false; card.scrollTop = 0; requestAnimationFrame(function () { lb.classList.add('on'); (ent.hidden ? x : ent).focus({ preventScroll: true }); }); btn.setAttribute('aria-expanded', 'true'); }
@@ -10,13 +10,15 @@
   /* link oficial do Claude: abre a tela de conector personalizado já preenchida */
   $('cl-add').href = 'https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Fretta&connectorUrl=' + encodeURIComponent(br.endereco);
   br.aoMudar(function (s) {
-    var nv = br.nuvem(), on = nv && s === 'on', venceu = s === 'login';
-    btn.dataset.s = on ? 'on' : (nv || venceu) ? 'wait' : 'off';
-    btn.setAttribute('aria-label', on ? 'Claude: conectado' : venceu ? 'Claude: login vencido' : nv ? 'Claude: conectando' : 'Claude: conectar');
+    var nv = br.nuvem(), on = nv && s === 'on', venceu = s === 'login', u = on && br.uso(), fora = !!u && !u.aqui, onde = fora ? (u.nome === 'outra aba' ? 'em outra aba' : 'no aparelho ' + u.nome) : '';
+    btn.dataset.s = fora ? 'fora' : on ? 'on' : (nv || venceu) ? 'wait' : 'off';
+    btn.setAttribute('aria-label', fora ? 'Claude: tocando ' + onde : on ? 'Claude: conectado' : venceu ? 'Claude: login vencido' : nv ? 'Claude: conectando' : 'Claude: conectar');
     st.dataset.s = btn.dataset.s;
-    st.textContent = on ? 'Conectado. O que você pedir no Claude toca nesta aba.' : nv ? 'Conectando. Se demorar, confira a internet.'
+    st.textContent = fora ? 'Conectado, mas o som está saindo ' + onde + '.' : on ? (u && u.outros.length ? 'O som sai neste aparelho. O Fretta também está aberto em: ' + u.outros.join(', ') + '.' : 'Conectado. O que você pedir no Claude toca nesta aba.') : nv ? 'Conectando. Se demorar, confira a internet.'
       : venceu ? 'Seu login venceu. Conecte de novo.' : 'Conecte sua conta e use o Claude, no celular ou no computador, para tocar o Fretta aberto aqui. O login é com o Google.';
     ent.hidden = nv; sai.hidden = !nv; end.hidden = !on;
+    if (!fora && document.activeElement === aq) x.focus();
+    aq.hidden = !fora;
     pds.forEach(function (b) { b.disabled = !on; });
     if (nv) diz('');
   });
@@ -30,6 +32,7 @@
     if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
   });
   ent.addEventListener('click', function () { diz(br.entrar() ? '' : 'O navegador bloqueou a janela de login. Libere pop-ups para o Fretta e tente de novo.'); });
+  aq.addEventListener('click', function () { br.usarAqui(); });
   sai.addEventListener('click', function () { br.sair(); ent.focus(); });
   function copia(txt, rot, sel) {
     var antes = rot.dataset.t || (rot.dataset.t = rot.textContent);

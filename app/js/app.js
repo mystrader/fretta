@@ -13045,7 +13045,7 @@
      O servidor manda {id, name, args}; a página chama FrettaAPI[name] e devolve {id, ok, result|error}. */
   (function () {
     var KEY = 'fretta_mcp', CK = 'fretta_mcp_codigo', code = '', url = null, ws = null, tries = 0, timer = null, pill = null, state = 'off';
-    var TK = 'fretta_mcp_token', NK = 'fretta_mcp_nuvem', NUVEM = 'https://fretta-mcp.mystrader.workers.dev', token = '', vez = 0, janela = null, ouvintes = [];
+    var TK = 'fretta_mcp_token', NK = 'fretta_mcp_nuvem', NUVEM = 'https://fretta-mcp.mystrader.workers.dev', token = '', vez = 0, janela = null, ouvintes = [], uso = null;
     try {
       var sp = new URLSearchParams(location.search), q = sp.get('mcp'), cq = sp.get('codigo');
       if (cq) { localStorage.setItem(CK, cq.trim()); sp.delete('codigo'); history.replaceState(null, '', location.pathname + '?' + sp + location.hash); }   /* o código não fica no endereço */
@@ -13079,7 +13079,7 @@
       a = a || {}; return Object.keys(d.inputSchema.properties).map(function (k) { return a[k]; });
     }
     /* `vez` numera as conexões: o que chegar de uma tentativa antiga (depois de sair ou trocar) é ignorado */
-    function para() { vez++; clearTimeout(timer); if (ws) { var w = ws; ws = null; try { w.close(); } catch (e) { } } }
+    function para() { vez++; uso = null; clearTimeout(timer); if (ws) { var w = ws; ws = null; try { w.close(); } catch (e) { } } }
     function pede(rota) { return fetch(NUVEM + rota, { method: 'POST', headers: { Authorization: 'Bearer ' + token }, cache: 'no-store', keepalive: true }); }
     function open() {
       para(); var v = vez;
@@ -13099,6 +13099,7 @@
       ws1.onmessage = function (ev) {
         if (v !== vez) return;
         var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+        if (m && m.uso) { uso = m.uso; return avisa(); }
         if (m && m.hello === 'ok') { tries = 0; return ui('on'); }
         if (!m || m.id == null || typeof m.name !== 'string') return;
         var out;
@@ -13138,6 +13139,8 @@
       state: function () { return state; },
       nuvem: function () { return url === 'nuvem'; },
       endereco: NUVEM + '/mcp',
+      uso: function () { return uso; },   /* {aqui, nome, outros}: onde o som sai */
+      usarAqui: function () { if (ws && state === 'on') try { ws.send('{"usar":true}'); } catch (e) { } },
       entrar: function () { janela = window.open(NUVEM + '/entrar', 'fretta-login', 'popup,width=480,height=680'); return !!janela; },
       sair: function () { para(); if (token) pede('/sair').catch(function () { }); esquece(); ui('off'); },
       aoMudar: function (f) { ouvintes.push(f); f(state); }
