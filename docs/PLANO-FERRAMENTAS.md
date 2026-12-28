@@ -24,6 +24,7 @@ Pedido para colar na conversa nova:
 | 5 | Botão "Trocar" e antes/depois nas Cadências | Sonnet, rascunho aprovado | a fazer |
 | 6 | Peça nova: palma | Sonnet | a fazer |
 | 7 | Gravar cantando (solfejo) | Opus planeja, Sonnet executa | a fazer |
+| 8 | Navegar pelas seções conversando (`openTab`) e estudar acorde × escala, arpejo e inversão | a fazer | — |
 
 Se o Sonnet errar a mesma coisa duas vezes, passar aquela etapa para o Opus.
 
@@ -155,6 +156,18 @@ Pontos difíceis, para o Opus planejar antes:
 - `yin` corta acima de 1,5 kHz e foi ajustado para guitarra: testar com voz grave e aguda.
 
 **Pronto quando:** cantar 8 notas lentas, com fone, a 80, acerta pelo menos 7 na altura e na casa.
+
+## 8. Navegar e estudar conversando
+
+**Pedido (28/12):** abrir qualquer seção falando com o Claude e estudar ali em conversa.
+
+**Parte A, `openTab({tab, root, chord, scale})`:** troca de aba e já mostra o assunto. Abas: `plan` (Plano), `chords` (Acordes), `scales` (Escalas), `prog` (Progressões), `inv` (Inversões), `arp` (Arpejos), `cs` (Acorde × escala), `dic` (Dicionário), `train` (menu de treino). Não toca nem apaga nada. Conferir no computador e no celular.
+
+**Parte B, o que dá para fazer em cada uma (ler o código antes, pode já existir na tela):**
+- **Acorde × escala:** "que escala vai sobre Sol com sétima?" abre os dois juntos no braço.
+- **Arpejos:** mostrar e tocar o arpejo do acorde, subindo e descendo.
+- **Inversões:** mostrar e tocar as inversões em sequência, num conjunto de cordas.
+- **Acordes e Escalas:** escolher tônica e tipo por voz.
 
 ## Ideias para depois (sem etapa)
 
