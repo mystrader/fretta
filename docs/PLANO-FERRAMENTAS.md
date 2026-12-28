@@ -17,10 +17,10 @@ Pedido para colar na conversa nova:
 
 | # | Etapa | Modelo | Status |
 |---|---|---|---|
-| 1 | Lista de peças da bateria (`drumPieces`) | Sonnet | a fazer |
-| 2 | Abrir telas (`openPanel`) | Sonnet | a fazer |
-| 3 | Fixar escala (`pinScale`) | Sonnet | a fazer |
-| 4 | Trocar acorde (`suggestSwap`, `swapChord`) | Sonnet | a fazer |
+| 1 | Lista de peças da bateria (`drumPieces`) | Sonnet | feito (0.75.0) |
+| 2 | Abrir telas (`openPanel`) | Sonnet | feito (0.76.0) |
+| 3 | Fixar escala (`pinScale`) | Sonnet | feito (0.77.0) |
+| 4 | Trocar acorde (`suggestSwap`, `swapChord`) | Sonnet | feito (0.74.0) |
 | 5 | Botão "Trocar" e antes/depois nas Cadências | Sonnet, com rascunho de tela aprovado antes | a fazer |
 | 6 | Peça nova: palma | Sonnet | a fazer |
 | 7 | Gravar cantando (solfejo) | Opus planeja, Sonnet executa | a fazer |
@@ -166,4 +166,6 @@ Pontos difíceis, para o Opus planejar antes:
 - Treino de cadências de ouvido.
 - Grau, função e cor em cada acorde das Cadências.
 - "Trocar por", com substituto de trítono.
+- Etapas 1 a 4 deste plano. Para a etapa 5, a ordem por encaixe já está em `cadSubsFit(i)` e a troca em `cadSwapAt(i, n)`; o menu "Trocar por" da tela ainda usa `cadSubs`.
+- Na etapa 6, tirar de `INSTRUCOES` (`mcp/ferramentas.mjs`) a frase "O kit não tem palma".
 - Mixer pelo Claude (`setMix`), timbres (`shapeSound`) e desfazer (`undo`).
