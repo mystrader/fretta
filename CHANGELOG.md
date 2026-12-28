@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.77.0 (28/12/2026)
+
+- Pelo Claude: `pinScale` fixa na tela a escala de cada acorde, ou tira. Só no computador, até 6 ao mesmo tempo.
+
 ## 0.76.0 (28/12/2026)
 
 - Pelo Claude: `openPanel` abre o piano roll, o baixo, a harmonia, as escalas, as faixas, o mixer e o som de cada faixa.

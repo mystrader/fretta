@@ -372,6 +372,44 @@
     "signature": "openPanel(panel, bar, track)"
   },
   {
+    "name": "pinScale",
+    "description": "Fixa uma escala na tela, numa janela com o braço que a pessoa pode arrastar, ou tira com on: false. Use os ids e as tônicas de suggestScale. Até 6 ao mesmo tempo, só no computador. Sem argumentos, lista as fixadas.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "root": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 11
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "tônica: 'D', 'Bb', 'Ré' ou 0 a 11 (0 = Dó)"
+        },
+        "scale": {
+          "type": "string",
+          "description": "id da escala, ex.: 'dor', 'mix', 'maj', 'alt'"
+        },
+        "position": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "0 = braço todo (padrão); 1 em diante = posição no braço"
+        },
+        "on": {
+          "type": "boolean",
+          "description": "false tira da tela"
+        }
+      },
+      "required": []
+    },
+    "returns": "{ok, pinned:[{root, scale, name, position}]}",
+    "signature": "pinScale(root, scale, position, on)"
+  },
+  {
     "name": "suggestScale",
     "description": "Qual escala tocar sobre cada acorde da progressão, escolhida pelo papel do acorde (ii de um ii-V, V que resolve em menor, IV, tônica...). Traz as notas, as notas-guia (3ª e 7ª), as tensões, as notas a evitar, o porquê e escalas alternativas. O tom vem do setChords (key, padrão 0 = Dó); informe key para analisar em outro tom.",
     "inputSchema": {

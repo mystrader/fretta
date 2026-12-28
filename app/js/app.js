@@ -12550,6 +12550,7 @@
         { name: 'swapChord', description: 'Troca um acorde da progressão das Cadências e mantém a duração. A linha de acordes da Bateria acompanha quando tem o mesmo acorde naquele ponto. Veja opções com suggestSwap.', inputSchema: obj({ index: { type: 'integer', minimum: 0, description: 'posição do acorde, começando em 0' }, chord: { type: 'string', description: "acorde novo, ex.: 'Db7'" } }, ['index', 'chord']), returns: '{ok, from, to, mirrored, chords, spoken, ...} (mirrored: a Bateria também mudou)' },
         { name: 'drumPieces', description: 'Peças da bateria: id e nome de cada uma e quantas batidas tem na grade. Consulte antes de usar uma peça que você não conhece. O que não está na lista não existe no kit.', inputSchema: none, returns: '{ok, pieces:[{id, name, hits}]}' },
         { name: 'openPanel', description: 'Abre uma janela da Bateria na tela da pessoa: melodia (piano roll), baixo, harmonia (criar acordes), escalas (a varinha: escalas para a harmonia), faixas, mixer ou som (timbre de uma faixa, com track). fechar fecha a que estiver aberta. Não toca nem muda a música.', inputSchema: obj({ panel: { type: 'string', enum: ['melodia', 'baixo', 'harmonia', 'escalas', 'faixas', 'mixer', 'som', 'fechar'] }, bar: { type: 'integer', minimum: 1, description: 'compasso, para melodia e baixo (padrão: o que está na tela)' }, track: { type: 'string', enum: ['melodia', 'baixo', 'pad', 'acordes'], description: 'faixa, para som' } }, ['panel']), returns: '{ok, panel}' },
+        { name: 'pinScale', description: 'Fixa uma escala na tela, numa janela com o braço que a pessoa pode arrastar, ou tira com on: false. Use os ids e as tônicas de suggestScale. Até 6 ao mesmo tempo, só no computador. Sem argumentos, lista as fixadas.', inputSchema: obj({ root: { oneOf: [{ type: 'integer', minimum: 0, maximum: 11 }, { type: 'string' }], description: "tônica: 'D', 'Bb', 'Ré' ou 0 a 11 (0 = Dó)" }, scale: { type: 'string', description: "id da escala, ex.: 'dor', 'mix', 'maj', 'alt'" }, position: { type: 'integer', minimum: 0, description: '0 = braço todo (padrão); 1 em diante = posição no braço' }, on: { type: 'boolean', description: 'false tira da tela' } }), returns: '{ok, pinned:[{root, scale, name, position}]}' },
         { name: 'suggestScale', description: 'Qual escala tocar sobre cada acorde da progressão, escolhida pelo papel do acorde (ii de um ii-V, V que resolve em menor, IV, tônica...). Traz as notas, as notas-guia (3ª e 7ª), as tensões, as notas a evitar, o porquê e escalas alternativas. O tom vem do setChords (key, padrão 0 = Dó); informe key para analisar em outro tom.', inputSchema: obj({ index: { type: 'integer', minimum: 0, description: 'posição do acorde (padrão: todos os acordes da progressão)' }, key: { type: 'integer', minimum: 0, maximum: 11, description: 'tônica do tom, 0 = Dó, 2 = Ré, 7 = Sol... (padrão: a do setChords)' } }), returns: '{ok, key, mode, chords:[{index, chord, spoken, degree, recommended:{id, name, root, notes, why, how, guideTones, tensions, avoid}, alternatives:[{id, name, notes, how}]}]}' },
         { name: 'setSound', description: 'Ambiente e toque do conjunto, não o timbre das faixas (para isso, shapeSound). Todos os campos são opcionais: reverb (seca, room, plate, hall, spring), nível do reverb de 0 a 100, timbre do baixo, humanização (desligado, leve, media, solta), quanto os pratos soam (curto, normal, longo) e suingue de 50 a 75.', inputSchema: obj({ reverb: { type: 'string', enum: ['seca', 'room', 'plate', 'hall', 'spring'] }, reverbLevel: { type: 'number', minimum: 0, maximum: 100, description: 'quantidade de reverb (50 = padrão)' }, bassTimbre: { type: 'string', enum: BS_INSTS.map(function (I) { return I.short.toLowerCase(); }), description: 'redondo (grave e macio), firme (mais corpo), rasgado (brilhante) ou acústico (contrabaixo)' }, humanize: { type: 'string', enum: ['desligado', 'leve', 'media', 'solta'] }, ring: { type: 'string', enum: ['curto', 'normal', 'longo'], description: 'quanto pratos e chimbal aberto soam' }, swing: { type: 'number', minimum: 50, maximum: 75, description: 'onde cai a segunda colcheia, em % do tempo: 50 reto, 67 tercina, 75 forte' } }), returns: '{ok, reverb, reverbLevel, bassTimbre, humanize, ring, swing}' },
         { name: 'setDivision', description: 'Divisão rítmica de um tempo de uma peça: semínima (1), colcheias (2), tercina (3), semicolcheias (4), quintina (5) ou sextina (6). Opcionalmente já define a força de cada nota com pattern (. pausa, x normal, X acento, o fantasma).', inputSchema: obj({ piece: { type: 'string', enum: DRL.filter(function (L) { return !L.fx; }).map(function (L) { return L.id; }), description: 'peça (ver gridState): k bumbo, s caixa, h chimbal, rd condução, c prato de ataque...' }, bar: { type: 'integer', minimum: 1, description: 'compasso (padrão 1)' }, beat: { type: 'integer', minimum: 1, description: 'tempo dentro do compasso (1 = primeiro)' }, figure: { oneOf: [{ type: 'integer', minimum: 1, maximum: 6 }, { type: 'string', enum: DFIG.map(function (f) { return f.l.toLowerCase(); }) }] }, pattern: { type: 'string', description: "uma letra por nota da figura, ex.: 'xxXxxo' numa sextina" } }, ['piece', 'beat', 'figure']), returns: '{ok, piece, name, bar, beat, figure, pattern}' },
@@ -12647,6 +12648,31 @@
       if (S.tab !== 'dru') setTab('dru');
       if (p === 'melodia') drRollBox(b); else if (p === 'baixo') drBsBox(b); else if (p === 'harmonia') drHcBox(); else if (p === 'escalas') drScaleBox(); else if (p === 'faixas') drTrkBox(); else if (p === 'mixer') drMixOpen(); else sndBox(tk);
       return dBx ? { ok: true, panel: p } : { ok: false, error: 'a janela não abriu' };
+    }
+    function pinPc(v) {
+      if (typeof v === 'number' || /^\d+$/.test(String(v))) return +v >= 0 && +v < 12 ? +v | 0 : -1;
+      var m = /^(do|re|mi|fa|sol|la|si|[a-g])\s*(#|b|sustenido|bemol)?$/.exec(String(v).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace('\u266f', '#').replace('\u266d', 'b'));
+      if (!m) return -1;
+      var p = { 'do': 0, re: 2, mi: 4, fa: 5, sol: 7, la: 9, si: 11, c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 }[m[1]];
+      return (p + (!m[2] ? 0 : m[2] === '#' || m[2] === 'sustenido' ? 1 : 11)) % 12;
+    }
+    function pinScale(o) {
+      o = o || {}; var r, id = o.scale, w, n;
+      function lista() { return { ok: true, pinned: PINS.filter(function (p) { return !p.st.k; }).map(function (p) { return { root: p.st.r, scale: p.st.id, name: pinName(p.st), position: p.st.p + 1 }; }) }; }
+      function erro(t) { return Object.assign(lista(), { ok: false, error: t }); }
+      if (!PIN_MQ.matches) return { ok: false, error: 'fixar escala só funciona no computador, com a janela larga' };
+      if (o.root == null && id == null) return lista();
+      r = pinPc(o.root); if (r < 0) return erro('root: nota (D, Bb, Ré) ou 0 a 11');
+      if (!Object.prototype.hasOwnProperty.call(SCALE_BY_ID, id)) return erro('escala não encontrada: ' + id + '. Use o id que vem em suggestScale');
+      function acha() { return PINS.filter(function (p) { return !p.st.k && p.st.r === r && p.st.id === id; })[0]; }
+      w = acha();
+      if (o.on === false) { if (!w) return erro('essa escala não está fixada'); pinClose(w); return lista(); }
+      if (o.position != null) { n = pinPos(w ? w.st : { r: r, id: id, f: '' }).length; if (!(o.position >= 0 && o.position <= n && o.position === (o.position | 0))) return erro('position vai de 0 a ' + n); }
+      /* pinAdd fecharia a mais antiga: aqui a pessoa decide */
+      if (!w && lista().pinned.length >= 6) return erro('já há 6 escalas fixadas: tire uma antes, com on: false');
+      pinAdd(r, id); w = acha();
+      if (o.position != null) { w.st.p = o.position - 1; pinDraw(w); pinSave(); }
+      return lista();
     }
     function soundState() { var D = S.dr; return { reverb: D.room === 'n' ? 'seca' : D.room, reverbLevel: Math.round(D.rv * 100), bassTimbre: bsInst(D.bi).short, humanize: ['desligado', 'leve', 'media', 'solta'][D.hl | 0], ring: { s: 'curto', n: 'normal', l: 'longo' }[D.ring], swing: DM[D.m].sp === 4 ? D.sw : null }; }
     function drPtTell() { var D = S.dr, f = {}; Object.keys(D.fl).forEach(function (b) { var x = D.fl[b]; f[+b + 1] = { type: DFL_T.filter(function (T) { return T.id === x.t; })[0].n, beats: x.z || DM[D.m].bt, when: x.q === 'u' ? 'última vez' : 'sempre', crash: x.c }; }); return { parts: D.pt.map(function (p) { return { name: p.n, bars: p.b }; }), order: D.od.map(function (x) { return { part: D.pt[x[0]].n, times: x[1] }; }), fills: f }; }
@@ -12781,7 +12807,7 @@
       return { ok: true, tracks: (t ? [t] : ['ml', 'bs', 'pd', 'ch']).map(tkSom), presets: Object.keys(SY_P).map(function (k) { return { id: k, name: SY_P[k].b, family: SY_P[k].g }; }) };
     }
     /* desfazer da ponte: guarda tudo o que as ferramentas mexem, inclusive timbre, mixer e andamento */
-    var AH = [], LE = { openPanel: 1, drumPieces: 1, suggestSwap: 1, styles: 1, state: 1, play: 1, stop: 1, playFrom: 1, playChords: 1, stopChords: 1, chordsState: 1, chordDrums: 1, batChords: 1, suggestNext: 1, suggestScale: 1, soundState: 1, gridState: 1, describe: 1, undo: 1, setOutput: 1 };
+    var AH = [], LE = { pinScale: 1, openPanel: 1, drumPieces: 1, suggestSwap: 1, styles: 1, state: 1, play: 1, stop: 1, playFrom: 1, playChords: 1, stopChords: 1, chordsState: 1, chordDrums: 1, batChords: 1, suggestNext: 1, suggestScale: 1, soundState: 1, gridState: 1, describe: 1, undo: 1, setOutput: 1 };
     function foto() { return JSON.stringify({ dr: S.dr, bpm: S.m.bpm, cad: cadSnap() }); }
     function guarda(nome) { if (LE[nome]) return; AH.push({ n: nome, f: foto() }); if (AH.length > 30) AH.shift(); }
     function fecha(nome) { if (!LE[nome] && AH.length) AH[AH.length - 1].d = drSnap(); }
@@ -13077,6 +13103,7 @@
       parseChord: parseChord,
       suggestNext: suggestNext,
       suggestScale: suggestScale,
+      pinScale: pinScale,
       openPanel: openPanel,
       drumPieces: drumPieces,
       suggestSwap: suggestSwap, swapChord: swapChord,
