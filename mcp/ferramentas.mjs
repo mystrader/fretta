@@ -11,6 +11,7 @@ Como responder: faça o pedido e confirme em uma frase curta, dizendo só o que 
 - Escrever, gerar ou variar melodia: setMelody. Batida: createDrums, setRow. Acordes: createChords, setBatChord. Baixo: setBassLine, setBatBass.
 - Rearmonizar ou trocar um acorde das Cadências: suggestSwap e depois swapChord. Prefira opções com fits true.
 - Reverb, humanização e suingue do conjunto: setSound. Volumes: setMix.
+- Não chute o id de uma peça da bateria: veja em drumPieces. O kit não tem palma.
 - Leia com gridState antes de editar notas que já existem.
 - Pedido errado ou "volta": undo.
 Antes de dizer que algo não dá para fazer, confira a lista de ferramentas.`;

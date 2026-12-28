@@ -319,6 +319,17 @@
     "signature": "swapChord(index, chord)"
   },
   {
+    "name": "drumPieces",
+    "description": "Peças da bateria: id e nome de cada uma e quantas batidas tem na grade. Consulte antes de usar uma peça que você não conhece. O que não está na lista não existe no kit.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "returns": "{ok, pieces:[{id, name, hits}]}",
+    "signature": "drumPieces()"
+  },
+  {
     "name": "suggestScale",
     "description": "Qual escala tocar sobre cada acorde da progressão, escolhida pelo papel do acorde (ii de um ii-V, V que resolve em menor, IV, tônica...). Traz as notas, as notas-guia (3ª e 7ª), as tensões, as notas a evitar, o porquê e escalas alternativas. O tom vem do setChords (key, padrão 0 = Dó); informe key para analisar em outro tom.",
     "inputSchema": {
@@ -482,7 +493,7 @@
       "properties": {
         "piece": {
           "type": "string",
-          "description": "id ou nome da peça (ver gridState)"
+          "description": "id ou nome da peça (ver drumPieces)"
         },
         "pattern": {
           "type": "string",

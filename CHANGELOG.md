@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.75.0 (28/12/2026)
+
+- Pelo Claude: `drumPieces` lista as peças da bateria. Pedir uma que não existe agora devolve a lista, em vez de cair na peça errada.
+
 ## 0.74.0 (28/12/2026)
 
 - Pelo Claude: rearmonizar as Cadências. `suggestSwap` traz os substitutos de um acorde e diz quais combinam com o seguinte; `swapChord` troca e mantém a duração. O desfazer volta a troca.
