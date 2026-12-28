@@ -25,6 +25,7 @@ Pedido para colar na conversa nova:
 | 6 | Peça nova: palma | Sonnet | a fazer |
 | 7 | Gravar cantando (solfejo) | Opus planeja, Sonnet executa | a fazer |
 | 8 | Navegar pelas seções conversando (`openTab`) e estudar acorde × escala, arpejo e inversão | Sonnet | a fazer |
+| 9 | Arrastar para reposicionar (faixas da bateria, peças, blocos), sem conflito com a seleção de compasso | a definir (mobile à parte) | a fazer |
 
 Se o Sonnet errar a mesma coisa duas vezes, passar aquela etapa para o Opus.
 
@@ -168,6 +169,17 @@ Pontos difíceis, para o Opus planejar antes:
 - **Arpejos:** mostrar e tocar o arpejo do acorde, subindo e descendo.
 - **Inversões:** mostrar e tocar as inversões em sequência, num conjunto de cordas.
 - **Acordes e Escalas:** escolher tônica e tipo por voz.
+
+## 9. Arrastar para reposicionar
+
+**Pedido (28/12):** não é arrastar um arquivo. É mudar a posição das coisas com facilidade, como as linhas da bateria.
+
+**Conflito a resolver:** no celular, o toque e o arrastar já servem para selecionar compasso. Se o arrastar também mover, a pessoa vai tocar para selecionar e acabar movendo. Antes de codar, definir:
+- no computador, pegar pela alça (ex.: ícone de três traços) e só então arrastar, para não brigar com o clique de selecionar;
+- no celular, pegar só pela alça, com toque longo para ativar o arrastar, ou usar botões subir e descer;
+- o que muda de lugar: linhas da bateria, faixas e, se fizer sentido, blocos da grade.
+
+**Pronto quando:** reposicionar uma linha da bateria com o mouse e com o dedo sem mudar nenhuma seleção de compasso sem querer; desfazer com `undo`.
 
 ## Ideias para depois (sem etapa)
 
