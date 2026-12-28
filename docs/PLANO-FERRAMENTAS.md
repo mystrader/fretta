@@ -24,7 +24,7 @@ Pedido para colar na conversa nova:
 | 5 | Botão "Trocar" e antes/depois nas Cadências | Sonnet, rascunho aprovado | a fazer |
 | 6 | Peça nova: palma | Sonnet | a fazer |
 | 7 | Gravar cantando (solfejo) | Opus planeja, Sonnet executa | a fazer |
-| 8 | Navegar pelas seções conversando (`openTab`) e estudar acorde × escala, arpejo e inversão | a fazer | — |
+| 8 | Navegar pelas seções conversando (`openTab`) e estudar acorde × escala, arpejo e inversão | Sonnet | a fazer |
 
 Se o Sonnet errar a mesma coisa duas vezes, passar aquela etapa para o Opus.
 
