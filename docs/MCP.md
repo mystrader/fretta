@@ -50,6 +50,7 @@ Pareamento (uma vez por navegador): rode `node mcp/server.mjs --codigo` e abra o
 | Ferramenta | O que faz | Parâmetros | Pedido | Argumentos |
 |---|---|---|---|---|
 | `setLevada` | Levada (ritmo) dos acordes da Bateria e montagem. Marque só as trocas de acorde; as opções dependem do compasso e voltam em `options`. `voicing` proxima usa posições vizinhas e inversões. | `levada`, `voicing` | “Põe levada de bossa nos acordes” | `{"levada":"Bossa nova"}` |
+| `openPanel` | Abre uma janela da Bateria: melodia (piano roll), baixo, harmonia, escalas (varinha), faixas, mixer, som ou fechar. Não toca nem muda a música. | `panel`*, `bar`, `track` | “Abre o piano roll” | `{"panel":"melodia"}` |
 | `drumPieces` | Peças da bateria, com id, nome e batidas na grade. | nenhum | “Quais peças o kit tem?” | `{}` |
 | `gridState` | Grade da Bateria: peças com batidas, subdivisões (tercina, sextina...), acordes (com ghost), baixo e o som atual. Use para ler antes de editar. | nenhum | “Lê a grade antes de editar” | `{}` |
 | `setRow` | Padrão inteiro de uma peça da Bateria: . pausa, x normal, X acento, o fantasma. Informe as casas de um compasso (repete nos demais) ou de todos. Também ajusta volume, mudo, solo e o som da peça (afinação, duração, brilho, lado e delay). | `piece`*, `pattern`, `volume`, `mute`, `solo`, `tune`, `decay`, `tone`, `pan`, `delay` | “Bumbo nos tempos 1 e 3, volume 80” | `{"piece":"k","pattern":"X...x...","volume":80}` |

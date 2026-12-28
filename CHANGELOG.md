@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.76.0 (28/12/2026)
+
+- Pelo Claude: `openPanel` abre o piano roll, o baixo, a harmonia, as escalas, as faixas, o mixer e o som de cada faixa.
+
 ## 0.75.0 (28/12/2026)
 
 - Pelo Claude: `drumPieces` lista as peças da bateria. Pedir uma que não existe agora devolve a lista, em vez de cair na peça errada.

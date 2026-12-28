@@ -330,6 +330,48 @@
     "signature": "drumPieces()"
   },
   {
+    "name": "openPanel",
+    "description": "Abre uma janela da Bateria na tela da pessoa: melodia (piano roll), baixo, harmonia (criar acordes), escalas (a varinha: escalas para a harmonia), faixas, mixer ou som (timbre de uma faixa, com track). fechar fecha a que estiver aberta. Não toca nem muda a música.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "panel": {
+          "type": "string",
+          "enum": [
+            "melodia",
+            "baixo",
+            "harmonia",
+            "escalas",
+            "faixas",
+            "mixer",
+            "som",
+            "fechar"
+          ]
+        },
+        "bar": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "compasso, para melodia e baixo (padrão: o que está na tela)"
+        },
+        "track": {
+          "type": "string",
+          "enum": [
+            "melodia",
+            "baixo",
+            "pad",
+            "acordes"
+          ],
+          "description": "faixa, para som"
+        }
+      },
+      "required": [
+        "panel"
+      ]
+    },
+    "returns": "{ok, panel}",
+    "signature": "openPanel(panel, bar, track)"
+  },
+  {
     "name": "suggestScale",
     "description": "Qual escala tocar sobre cada acorde da progressão, escolhida pelo papel do acorde (ii de um ii-V, V que resolve em menor, IV, tônica...). Traz as notas, as notas-guia (3ª e 7ª), as tensões, as notas a evitar, o porquê e escalas alternativas. O tom vem do setChords (key, padrão 0 = Dó); informe key para analisar em outro tom.",
     "inputSchema": {

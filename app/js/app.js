@@ -12062,19 +12062,20 @@
     dMixOn = false;
     var b = $('d-mixbtn'); if (b) b.setAttribute('aria-expanded', 'false');
   }
+  function drMixOpen() {
+    var b = $('d-mixbtn');
+    drBox('Mixer', 'Volume, mudo e solo de cada instrumento', function (bx) {
+      bx.classList.add('mix');
+      bx.appendChild(spkBtn());
+      var m = $('d-mix'); if (m) bx.appendChild(m);
+      dMixOn = true; if (b) b.setAttribute('aria-expanded', 'true');
+    }, function (row) {
+      var d = drOkBtn(); d.addEventListener('click', drBoxClose); row.appendChild(d);
+    });
+  }
   (function () {
     var b = $('d-mixbtn'); if (!b) return;
-    b.addEventListener('click', function () {
-      if (dMixOn) { drBoxClose(); return; }
-      drBox('Mixer', 'Volume, mudo e solo de cada instrumento', function (bx) {
-        bx.classList.add('mix');
-        bx.appendChild(spkBtn());
-        var m = $('d-mix'); if (m) bx.appendChild(m);
-        dMixOn = true; b.setAttribute('aria-expanded', 'true');
-      }, function (row) {
-        var d = drOkBtn(); d.addEventListener('click', drBoxClose); row.appendChild(d);
-      });
-    });
+    b.addEventListener('click', function () { if (dMixOn) drBoxClose(); else drMixOpen(); });
   })();
 
   /* varinha: escalas que servem para a harmonia montada, por família */
@@ -12548,6 +12549,7 @@
         { name: 'suggestSwap', description: 'Por quais acordes trocar um acorde das Cadências (rearmonizar): substituto de trítono, relativa, acorde com tensão. fits diz se a troca combina com o acorde seguinte: true encaixa, false pede outro acorde depois, null não há o que julgar. Prefira as true.', inputSchema: obj({ index: { type: 'integer', minimum: 0, description: 'posição do acorde, começando em 0 (padrão: o selecionado)' } }), returns: '{ok, index, chord, spoken, next, options:[{chord, spoken, why, inKey, fits, note?}]}' },
         { name: 'swapChord', description: 'Troca um acorde da progressão das Cadências e mantém a duração. A linha de acordes da Bateria acompanha quando tem o mesmo acorde naquele ponto. Veja opções com suggestSwap.', inputSchema: obj({ index: { type: 'integer', minimum: 0, description: 'posição do acorde, começando em 0' }, chord: { type: 'string', description: "acorde novo, ex.: 'Db7'" } }, ['index', 'chord']), returns: '{ok, from, to, mirrored, chords, spoken, ...} (mirrored: a Bateria também mudou)' },
         { name: 'drumPieces', description: 'Peças da bateria: id e nome de cada uma e quantas batidas tem na grade. Consulte antes de usar uma peça que você não conhece. O que não está na lista não existe no kit.', inputSchema: none, returns: '{ok, pieces:[{id, name, hits}]}' },
+        { name: 'openPanel', description: 'Abre uma janela da Bateria na tela da pessoa: melodia (piano roll), baixo, harmonia (criar acordes), escalas (a varinha: escalas para a harmonia), faixas, mixer ou som (timbre de uma faixa, com track). fechar fecha a que estiver aberta. Não toca nem muda a música.', inputSchema: obj({ panel: { type: 'string', enum: ['melodia', 'baixo', 'harmonia', 'escalas', 'faixas', 'mixer', 'som', 'fechar'] }, bar: { type: 'integer', minimum: 1, description: 'compasso, para melodia e baixo (padrão: o que está na tela)' }, track: { type: 'string', enum: ['melodia', 'baixo', 'pad', 'acordes'], description: 'faixa, para som' } }, ['panel']), returns: '{ok, panel}' },
         { name: 'suggestScale', description: 'Qual escala tocar sobre cada acorde da progressão, escolhida pelo papel do acorde (ii de um ii-V, V que resolve em menor, IV, tônica...). Traz as notas, as notas-guia (3ª e 7ª), as tensões, as notas a evitar, o porquê e escalas alternativas. O tom vem do setChords (key, padrão 0 = Dó); informe key para analisar em outro tom.', inputSchema: obj({ index: { type: 'integer', minimum: 0, description: 'posição do acorde (padrão: todos os acordes da progressão)' }, key: { type: 'integer', minimum: 0, maximum: 11, description: 'tônica do tom, 0 = Dó, 2 = Ré, 7 = Sol... (padrão: a do setChords)' } }), returns: '{ok, key, mode, chords:[{index, chord, spoken, degree, recommended:{id, name, root, notes, why, how, guideTones, tensions, avoid}, alternatives:[{id, name, notes, how}]}]}' },
         { name: 'setSound', description: 'Ambiente e toque do conjunto, não o timbre das faixas (para isso, shapeSound). Todos os campos são opcionais: reverb (seca, room, plate, hall, spring), nível do reverb de 0 a 100, timbre do baixo, humanização (desligado, leve, media, solta), quanto os pratos soam (curto, normal, longo) e suingue de 50 a 75.', inputSchema: obj({ reverb: { type: 'string', enum: ['seca', 'room', 'plate', 'hall', 'spring'] }, reverbLevel: { type: 'number', minimum: 0, maximum: 100, description: 'quantidade de reverb (50 = padrão)' }, bassTimbre: { type: 'string', enum: BS_INSTS.map(function (I) { return I.short.toLowerCase(); }), description: 'redondo (grave e macio), firme (mais corpo), rasgado (brilhante) ou acústico (contrabaixo)' }, humanize: { type: 'string', enum: ['desligado', 'leve', 'media', 'solta'] }, ring: { type: 'string', enum: ['curto', 'normal', 'longo'], description: 'quanto pratos e chimbal aberto soam' }, swing: { type: 'number', minimum: 50, maximum: 75, description: 'onde cai a segunda colcheia, em % do tempo: 50 reto, 67 tercina, 75 forte' } }), returns: '{ok, reverb, reverbLevel, bassTimbre, humanize, ring, swing}' },
         { name: 'setDivision', description: 'Divisão rítmica de um tempo de uma peça: semínima (1), colcheias (2), tercina (3), semicolcheias (4), quintina (5) ou sextina (6). Opcionalmente já define a força de cada nota com pattern (. pausa, x normal, X acento, o fantasma).', inputSchema: obj({ piece: { type: 'string', enum: DRL.filter(function (L) { return !L.fx; }).map(function (L) { return L.id; }), description: 'peça (ver gridState): k bumbo, s caixa, h chimbal, rd condução, c prato de ataque...' }, bar: { type: 'integer', minimum: 1, description: 'compasso (padrão 1)' }, beat: { type: 'integer', minimum: 1, description: 'tempo dentro do compasso (1 = primeiro)' }, figure: { oneOf: [{ type: 'integer', minimum: 1, maximum: 6 }, { type: 'string', enum: DFIG.map(function (f) { return f.l.toLowerCase(); }) }] }, pattern: { type: 'string', description: "uma letra por nota da figura, ex.: 'xxXxxo' numa sextina" } }, ['piece', 'beat', 'figure']), returns: '{ok, piece, name, bar, beat, figure, pattern}' },
@@ -12634,6 +12636,17 @@
       /* na Bateria muda só este acorde, se for o mesmo: baixo, levada e o que foi escrito à mão ficam */
       k = Math.round(pos * DM[D.m].sp); if (D.chords[k] === old.pc + ':' + old.q) { D.chords[k] = n.pc + ':' + n.q; mir = true; drFull(); }
       return Object.assign({ ok: true, from: cadSym(old), to: cadSym(C.chords[i]), mirrored: mir }, chordsState());
+    }
+    function openPanel(o) {
+      o = o || {}; var D = S.dr, p = nrm(o.panel || ''), tk = { melodia: 'ml', baixo: 'bs', pad: 'pd', acordes: 'ch' }[nrm(o.track || '')], b = D.page || 0;
+      if (['melodia', 'baixo', 'harmonia', 'escalas', 'faixas', 'mixer', 'som', 'fechar'].indexOf(p) < 0) return { ok: false, error: 'panel: melodia, baixo, harmonia, escalas, faixas, mixer, som ou fechar' };
+      if (o.bar != null) { b = +o.bar - 1; if (!(b >= 0 && b < D.bars && b === (b | 0))) return { ok: false, error: 'bar vai de 1 a ' + D.bars }; }
+      if (p === 'som' && !tk) return { ok: false, error: 'track: melodia, baixo, pad ou acordes' };
+      if (p === 'som' && D[SN[tk][1]] === 'guitar') return { ok: false, error: 'a guitarra tem controles próprios, fora desta janela' };
+      drBoxClose(); if (p === 'fechar') return { ok: true, panel: null };
+      if (S.tab !== 'dru') setTab('dru');
+      if (p === 'melodia') drRollBox(b); else if (p === 'baixo') drBsBox(b); else if (p === 'harmonia') drHcBox(); else if (p === 'escalas') drScaleBox(); else if (p === 'faixas') drTrkBox(); else if (p === 'mixer') drMixOpen(); else sndBox(tk);
+      return dBx ? { ok: true, panel: p } : { ok: false, error: 'a janela não abriu' };
     }
     function soundState() { var D = S.dr; return { reverb: D.room === 'n' ? 'seca' : D.room, reverbLevel: Math.round(D.rv * 100), bassTimbre: bsInst(D.bi).short, humanize: ['desligado', 'leve', 'media', 'solta'][D.hl | 0], ring: { s: 'curto', n: 'normal', l: 'longo' }[D.ring], swing: DM[D.m].sp === 4 ? D.sw : null }; }
     function drPtTell() { var D = S.dr, f = {}; Object.keys(D.fl).forEach(function (b) { var x = D.fl[b]; f[+b + 1] = { type: DFL_T.filter(function (T) { return T.id === x.t; })[0].n, beats: x.z || DM[D.m].bt, when: x.q === 'u' ? 'última vez' : 'sempre', crash: x.c }; }); return { parts: D.pt.map(function (p) { return { name: p.n, bars: p.b }; }), order: D.od.map(function (x) { return { part: D.pt[x[0]].n, times: x[1] }; }), fills: f }; }
@@ -12768,7 +12781,7 @@
       return { ok: true, tracks: (t ? [t] : ['ml', 'bs', 'pd', 'ch']).map(tkSom), presets: Object.keys(SY_P).map(function (k) { return { id: k, name: SY_P[k].b, family: SY_P[k].g }; }) };
     }
     /* desfazer da ponte: guarda tudo o que as ferramentas mexem, inclusive timbre, mixer e andamento */
-    var AH = [], LE = { drumPieces: 1, suggestSwap: 1, styles: 1, state: 1, play: 1, stop: 1, playFrom: 1, playChords: 1, stopChords: 1, chordsState: 1, chordDrums: 1, batChords: 1, suggestNext: 1, suggestScale: 1, soundState: 1, gridState: 1, describe: 1, undo: 1, setOutput: 1 };
+    var AH = [], LE = { openPanel: 1, drumPieces: 1, suggestSwap: 1, styles: 1, state: 1, play: 1, stop: 1, playFrom: 1, playChords: 1, stopChords: 1, chordsState: 1, chordDrums: 1, batChords: 1, suggestNext: 1, suggestScale: 1, soundState: 1, gridState: 1, describe: 1, undo: 1, setOutput: 1 };
     function foto() { return JSON.stringify({ dr: S.dr, bpm: S.m.bpm, cad: cadSnap() }); }
     function guarda(nome) { if (LE[nome]) return; AH.push({ n: nome, f: foto() }); if (AH.length > 30) AH.shift(); }
     function fecha(nome) { if (!LE[nome] && AH.length) AH[AH.length - 1].d = drSnap(); }
@@ -13064,6 +13077,7 @@
       parseChord: parseChord,
       suggestNext: suggestNext,
       suggestScale: suggestScale,
+      openPanel: openPanel,
       drumPieces: drumPieces,
       suggestSwap: suggestSwap, swapChord: swapChord,
       describe: describe,
