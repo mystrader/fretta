@@ -278,6 +278,47 @@
     "signature": "suggestNext(index)"
   },
   {
+    "name": "suggestSwap",
+    "description": "Por quais acordes trocar um acorde das Cadências (rearmonizar): substituto de trítono, relativa, acorde com tensão. fits diz se a troca combina com o acorde seguinte: true encaixa, false pede outro acorde depois, null não há o que julgar. Prefira as true.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "posição do acorde, começando em 0 (padrão: o selecionado)"
+        }
+      },
+      "required": []
+    },
+    "returns": "{ok, index, chord, spoken, next, options:[{chord, spoken, why, inKey, fits, note?}]}",
+    "signature": "suggestSwap(index)"
+  },
+  {
+    "name": "swapChord",
+    "description": "Troca um acorde da progressão das Cadências e mantém a duração. A linha de acordes da Bateria acompanha quando tem o mesmo acorde naquele ponto. Veja opções com suggestSwap.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "posição do acorde, começando em 0"
+        },
+        "chord": {
+          "type": "string",
+          "description": "acorde novo, ex.: 'Db7'"
+        }
+      },
+      "required": [
+        "index",
+        "chord"
+      ]
+    },
+    "returns": "{ok, from, to, mirrored, chords, spoken, ...} (mirrored: a Bateria também mudou)",
+    "signature": "swapChord(index, chord)"
+  },
+  {
     "name": "suggestScale",
     "description": "Qual escala tocar sobre cada acorde da progressão, escolhida pelo papel do acorde (ii de um ii-V, V que resolve em menor, IV, tônica...). Traz as notas, as notas-guia (3ª e 7ª), as tensões, as notas a evitar, o porquê e escalas alternativas. O tom vem do setChords (key, padrão 0 = Dó); informe key para analisar em outro tom.",
     "inputSchema": {
@@ -1573,5 +1614,16 @@
     },
     "returns": "lista de funções",
     "signature": "describe(name)"
+  },
+  {
+    "name": "help",
+    "description": "Mostra o catálogo em tabela no console.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "returns": "nada (imprime)",
+    "signature": "help()"
   }
 ]

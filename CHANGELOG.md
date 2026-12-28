@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.74.0 (28/12/2026)
+
+- Pelo Claude: rearmonizar as Cadências. `suggestSwap` traz os substitutos de um acorde e diz quais combinam com o seguinte; `swapChord` troca e mantém a duração. O desfazer volta a troca.
+
 ## 0.73.1 (27/12/2026)
 
 - Correção: o andamento da Bateria e do Metrônomo voltava ao padrão ao recarregar. Agora fica guardado, inclusive quando o Claude muda. O loop que acelera não altera o andamento guardado.

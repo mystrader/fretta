@@ -81,6 +81,8 @@ Pareamento (uma vez por navegador): rode `node mcp/server.mjs --codigo` e abra o
 | Ferramenta | O que faz | Parâmetros | Pedido | Argumentos |
 |---|---|---|---|---|
 | `suggestNext` | Acordes que costumam vir depois de um acorde da sequência, em grupos (diatônico, dominantes secundários, menor harmônica, menor melódica, empréstimo modal), com a resolução de cada um. | `index` | “O que pode vir depois do segundo acorde?” | `{"index":1}` |
+| `suggestSwap` | Por quais acordes trocar um acorde das Cadências, com o motivo. `fits` diz se combina com o acorde seguinte. | `index` | “Dá para rearmonizar o Sol com sétima?” | `{"index":1}` |
+| `swapChord` | Troca um acorde das Cadências e mantém a duração. A Bateria acompanha quando tem o mesmo acorde ali. | `index`*, `chord`* | “Troca pelo trítono” | `{"index":1,"chord":"Db7"}` |
 | `suggestScale` | Qual escala tocar sobre cada acorde da progressão, escolhida pelo papel do acorde (ii de um ii-V, V que resolve em menor, IV, tônica...). Traz as notas, as notas-guia (3ª e 7ª), as tensões, as notas a evitar, o porquê e escalas alternativas. O tom vem do setChords (key, padrão 0 = Dó); informe key para analisar em outro tom. | `index`, `key` | “Que escala toco em cada acorde?” | `{"key":0}` |
 
 ## Notação
