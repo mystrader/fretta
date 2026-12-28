@@ -26,6 +26,7 @@ Pedido para colar na conversa nova:
 | 7 | Gravar cantando (solfejo) | Opus planeja, Sonnet executa | a fazer |
 | 8 | Navegar pelas seções conversando (`openTab`) e estudar acorde × escala, arpejo e inversão | Sonnet | a fazer |
 | 9 | Arrastar para reposicionar (faixas da bateria, peças, blocos), sem conflito com a seleção de compasso | a definir (mobile à parte) | a fazer |
+| 10 | MIDI: cobrir todos os controles da tela no mapeamento e revisar a exportação `.mid` (bateria, acordes e baixo) | a definir | a fazer |
 
 Se o Sonnet errar a mesma coisa duas vezes, passar aquela etapa para o Opus.
 
@@ -180,6 +181,22 @@ Pontos difíceis, para o Opus planejar antes:
 - o que muda de lugar: linhas da bateria, faixas e, se fizer sentido, blocos da grade.
 
 **Pronto quando:** reposicionar uma linha da bateria com o mouse e com o dedo sem mudar nenhuma seleção de compasso sem querer; desfazer com `undo`.
+
+## 10. MIDI: mapeamento e exportação
+
+**Pedido (28/12):** colocar no roteiro os pontos de MIDI levantados na conversa.
+
+**Mapeamento (Ctrl+M e Modo Mapear):**
+- conferir quais controles da tela ainda não têm `data-map` ou id fixo e não recebem CC nem pad;
+- os pads da bateria funcionam por clique no nome da peça e batida no pad. Confirmar que a mensagem de canal 10 e o aviso do canal das teclas aparecem certo;
+- decidir se o mapeamento deve ir junto com o projeto ou fica só no navegador (hoje fica no `localStorage`).
+
+**Exportação `.mid`:**
+- hoje `drMidi()` exporta só a bateria (`fretta-bateria-<estilo>-<bpm>bpm.mid`);
+- conferir se acordes e baixo saem em `.mid` e em quais trilhas;
+- não há exportação de áudio (WAV) no código: só anotar se for querer no futuro.
+
+**Pronto quando:** cada controle visível da tela tem um CC ou pad mapeado, e o `.mid` exportado abre no DAW com as trilhas que a tela mostra.
 
 ## Ideias para depois (sem etapa)
 
