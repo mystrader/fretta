@@ -68,6 +68,8 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 
 ## Próximas etapas
 
+Em andamento, com passo a passo: **`docs/PLANO-FERRAMENTAS.md`** (ferramentas novas do Claude e melhorias de estudo).
+
 1. CSS e JS já saíram do HTML (0.67.0). Falta dividir `app/js/app.js` por assunto, aos poucos.
 2. Atualizar a lista `SHELL` do `sw.js` com cada novo arquivo, senão o modo offline quebra.
 3. Carregamento assíncrono das abas e recursos pesados.
