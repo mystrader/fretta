@@ -6,7 +6,9 @@
   "description": "Servidor MCP remoto do Fretta (Cloudflare Worker + Durable Object).",
   "scripts": {
     "dev": "node preparar.mjs && wrangler dev",
-    "test": "node --test teste.mjs teste-login.mjs teste-oauth.mjs teste-publico.mjs"
+    "test": "node --test teste.mjs teste-login.mjs teste-oauth.mjs teste-publico.mjs teste-acesso.mjs",
+    "acesso": "node acesso.mjs",
+    "publicar": "npm test && wrangler deploy"
   },
   "dependencies": {
     "@cloudflare/workers-oauth-provider": "^1.5.0",

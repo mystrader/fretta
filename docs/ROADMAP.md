@@ -81,7 +81,7 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 
 Uma fase por vez; a seguinte só começa se a anterior tiver uso.
 
-1. **Lista manual (hoje).** E-mails em `EMAILS_LIBERADOS`, enviados com `wrangler secret bulk`. Começar com 2 ou 3 amigos.
+1. **Lista manual (hoje).** E-mails incluídos com `npm run acesso` em `remoto/`. Começar com 2 ou 3 amigos.
 2. **Link de convite (beta).** `?convite=<código>`: a pessoa entra com o Google e fica liberada sozinha. Cada link com limite de pessoas e validade, e dá para cancelar o link ou o acesso de alguém. Avisar no painel que está em teste, só para convidados.
 3. **Aberto.** Qualquer conta Google. Antes disso:
    - proteger `/oauth/register` contra abuso (cota diária de gravação do KV);

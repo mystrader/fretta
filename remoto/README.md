@@ -48,7 +48,19 @@ Para testar: `npm run dev` e `npx @modelcontextprotocol/inspector`, com o endere
 
 `index.mjs` rotas e `/mcp` · `oauth.mjs` autorização do cliente · `login.mjs` login da página · `google.mjs` quem é a pessoa · `ponte.mjs` WebSocket, sessões e bilhetes · `tela.mjs` HTML e CSP.
 
+## Quem pode usar
+
+```bash
+npm run acesso                                   # lista
+npm run acesso -- incluir ana@gmail.com "Ana"    # libera
+npm run acesso -- tirar ana@gmail.com            # remove
+```
+
+Grava em `.dev.vars` (fora do git) e envia só a lista à Cloudflare. Vale na hora, sem publicar de novo.
+
 ## Publicar
+
+Depois da primeira vez, basta `npm run publicar`, que roda os testes antes.
 
 1. `npm install` e `npx wrangler login`
 2. `npx wrangler deploy` (na primeira vez cria o KV; se ele gravar o `id` em `wrangler.jsonc`, commitar)
