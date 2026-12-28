@@ -2,6 +2,13 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.78.0 (28/12/2026)
+
+- Cadências: botão "Trocar" na barra do acorde, no computador e no celular. Abre só os substitutos, com os que combinam com o acorde seguinte primeiro.
+- Cadências: depois da troca, uma faixa mostra o acorde antigo e o novo, com "Desfazer" e "Antes e depois", que toca a sequência original e a nova em seguida. Com um trecho em repetição que pega o acorde, compara só o trecho.
+- Cadências: com o loop ligado, as sugestões do último acorde levam em conta a volta ao primeiro.
+- No celular, a lâmpada de sugestões foi para os três pontinhos da barra. Os itens desse menu ganharam ícone.
+
 ## 0.77.0 (28/12/2026)
 
 - Pelo Claude: `pinScale` fixa na tela a escala de cada acorde, ou tira. Só no computador, até 6 ao mesmo tempo.

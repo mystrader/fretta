@@ -5499,7 +5499,12 @@
   }
   /* trecho em repetição: compassos [a, b] (base 0), ou nulo */
   function cadLp(P) { var lp = S.cad.lp; if (!lp) return null; var ps = lp[0] * P.bar + (lp[2] || 0) * P.sub, pe = Math.min(P.total, lp[1] * P.bar + (lp[3] ? lp[3] * P.sub : P.bar)); return pe > ps ? [ps, pe] : null; }
-  function cadPosAt(P, j) { var lp = cadLp(P); return lp ? lp[0] + (j % (lp[1] - lp[0])) : j % P.total; }
+  /* antes e depois: a última troca (cadAB) e se ela está tocando. A comparação passa duas vezes pelo mesmo trecho; na primeira, o acorde trocado volta a ser o antigo */
+  var cadAB = null, cadAbOn = false;
+  function cadRng(P) { return cadAbOn ? cadAB.r : cadLp(P); }
+  function cadFim(P, j) { return cadAbOn ? j >= 2 * (cadAB.r[1] - cadAB.r[0]) : j >= P.total && !S.cad.loop && !cadLp(P); }
+  function cadAbOld(j, k) { return cadAbOn && k === cadAB.i && j < cadAB.r[1] - cadAB.r[0]; }
+  function cadPosAt(P, j) { var lp = cadRng(P); return lp ? lp[0] + (j % (lp[1] - lp[0])) : j % P.total; }
   function cadIdxAt(plan, pos) { var k = 0; for (var i = 0; i < plan.starts.length; i++) if (plan.starts[i] <= pos) k = i; return k; }
   /* divide cada acorde nos compassos que ele ocupa */
   function cadSegs() {
@@ -5919,7 +5924,7 @@
     var ph = document.createElement('span'); ph.className = 'ph'; ph.hidden = true; ph.id = 'cad-ph'; ph.setAttribute('aria-hidden', 'true');
     board.appendChild(ph);
     if (had) { var f = board.querySelector('.cs[data-i="' + C.sel + '"]'); if (f) f.focus({ preventScroll: true }); }
-    cadEditor();
+    cadEditor(); cadAbChk();
     if (typeof ctbSync === 'function') ctbSync();
     $('cad-cifra').textContent = cadCifra();
     var tot = C.chords.reduce(function (a, c) { return a + c.b; }, 0);
@@ -6256,13 +6261,13 @@
   var Cad = mkClock({
     dur: function () { var p = cadPlan(); return p.beatSec / p.sub; },
     tick: function (i, t) {
-      var C = S.cad, P = cadPlan(), ci = C.count ? P.bar : 0, jj = i - ci, j = jj + cadFrom;
+      var C = S.cad, P = cadPlan(), ci = C.count && !cadAbOn ? P.bar : 0, jj = i - ci, j = jj + cadFrom;
       if (jj < 0) { var q0 = jj + P.bar; if (q0 % P.sub === 0) metClick(t, q0 === 0 ? 2 : 1, 'click', 0.9); return; }
-      if (j >= P.total && !C.loop && !cadLp(P)) {
+      if (cadFim(P, j)) {
         if (!cadEnd) { if (C.dr !== 'off') cadDrEnd(t); var tok = cadEnd = Date.now(); setTimeout(function () { if (cadEnd === tok && Cad.isOn()) Cad.stop(); }, Math.max(0, (t - actx.currentTime)) * 1000 + 1300); }
         return;
       }
-      var lpr = cadLp(P), pos = cadPosAt(P, j), k = cadIdxAt(P, pos), c = C.chords[k], vo = cadVoice(c), st = P.starts[k], rel = pos - st, secs = c.b * P.beatSec;
+      var lpr = cadRng(P), pos = cadPosAt(P, j), k = cadIdxAt(P, pos), c = cadAbOld(j, k) ? { pc: cadAB.old.pc, q: cadAB.old.q, b: C.chords[k].b } : C.chords[k], vo = cadVoice(c), st = P.starts[k], rel = pos - st, secs = c.b * P.beatSec;
       var tc = t, hh = CAD_JIT[C.hu | 0]; if (hh) t += Math.random() * hh; cadHv = hh ? 1 - Math.random() * CAD_VAR[C.hu | 0] : 1;
       if (lpr && pos === lpr[0] && rel > 0) { st = pos; rel = 0; secs = Math.max(1, (P.starts[k] + c.b * P.sub - pos) / P.sub) * P.beatSec; }
       if (C.click && pos % P.sub === 0) metClick(tc, pos % P.bar === 0 ? 2 : 1, 'click', 0.7);
@@ -6281,19 +6286,20 @@
       }
     },
     vis: function (i) {
-      var C = S.cad, P = cadPlan(), ci = C.count ? P.bar : 0, jj = i - ci, j = jj + cadFrom, board = $('cad-board'), ph = $('cad-ph');
+      var C = S.cad, P = cadPlan(), ci = C.count && !cadAbOn ? P.bar : 0, jj = i - ci, j = jj + cadFrom, board = $('cad-board'), ph = $('cad-ph');
       [].forEach.call(board.querySelectorAll('.cs.on'), function (e) { e.classList.remove('on'); });
       [].forEach.call(board.querySelectorAll('.tks i.on'), function (e) { e.classList.remove('on'); });
       [].forEach.call(board.querySelectorAll('.cb.cur'), function (e) { e.classList.remove('cur'); });
       if (jj < 0) { ph.hidden = true; $('cad-now').textContent = 'Contagem'; return; }
-      if (j >= P.total && !C.loop && !cadLp(P)) return;
+      if (cadFim(P, j)) return;
       var pos = cadPosAt(P, j), k = cadIdxAt(P, pos), nb = P.nb, beat = Math.floor(pos / P.sub), bar = Math.floor(beat / nb), bt = beat % nb;
-      C.cur = k; cmPlay(k);
+      var velho = cadAbOld(j, k); C.cur = k; cmPlay(velho ? -1 : k);
+      if (cadAbOn) { cadAB.ph = j < cadAB.r[1] - cadAB.r[0] ? 0 : 1; cadAbFace(); }
       [].forEach.call(board.querySelectorAll('.cs[data-i="' + k + '"]'), function (e) { e.classList.add('on'); });
       var cb = board.querySelector('.cb[data-bar="' + bar + '"]');
       if (cb) cb.classList.add('cur');
       if (cb) { var d = cb.querySelectorAll('.tks i')[bt]; if (d) d.classList.add('on'); ph.hidden = false; if (ph.parentNode !== cb) cb.appendChild(ph); ph.style.left = 'calc(6px + (100% - 12px) * ' + ((pos % P.bar) / P.bar) + ')'; }
-      $('cad-now').textContent = cadSym(C.chords[k]) + ' · compasso ' + (bar + 1) + ', tempo ' + (bt + 1);
+      $('cad-now').textContent = (cadAbOn ? (cadAB.ph ? 'Depois · ' : 'Antes · ') : '') + cadSym(velho ? cadAB.old : C.chords[k]) + ' · compasso ' + (bar + 1) + ', tempo ' + (bt + 1);
     },
     begin: function () {
       cadEnd = 0; var b = $('cad-play'); playLbl(b, true); b.classList.add('on'); $('cad-board').classList.add('live');
@@ -6302,6 +6308,7 @@
       cadEnd = 0; midiPanic(); var b = $('cad-play'); playLbl(b, false); b.classList.remove('on'); $('cad-board').classList.remove('live');
       [].forEach.call($('cad-board').querySelectorAll('.on, .cur'), function (e) { e.classList.remove('on'); e.classList.remove('cur'); });
       $('cad-ph').hidden = true; $('cad-now').textContent = ''; S.cad.cur = -1; cmPlay(-1);
+      if (cadAbOn) { cadAbOn = false; cadAB.ph = 1; cadAbFace(); cadAbUI(); }
     }
   });
   function cadToggle(fromSel) {
@@ -6310,6 +6317,51 @@
     var P0 = cadPlan(); cadFrom = fromSel === true && !cadLp(P0) ? (P0.starts[S.cad.sel] || 0) : 0;
     hearStop(); if (Met.isOn()) Met.stop(); if (Rit.isOn()) Rit.stop(); if (typeof Dru !== 'undefined' && Dru && Dru.isOn()) Dru.stop(); if (BT) BT.stop(); stopProg(); if (MIDI.out !== 'site' && !MIDI.acc) midiEnsure(); midiPanic(); Cad.start();
   }
+  /* a troca vale enquanto a sequência for a mesma; mudar duração, andamento ou som não a apaga */
+  function cadAbSig(dur) { var C = S.cad; return C.chords.map(function (c) { return c.pc + ':' + c.q + (dur ? ':' + c.b : ''); }).join(' ') + (dur ? ' ' + C.meter : ''); }
+  function cadAbChk() {
+    if (!cadAB) return;
+    var ok = cadAbSig() === cadAB.sig;
+    if (cadAbOn) { if (!ok || cadAbSig(true) !== cadAB.tocando) Cad.stop(); else cadAbFace(); }
+    if (!ok) { cadAB = null; cadAbUI(); }
+  }
+  /* o cartão na sequência e a faixa mostram qual dos dois está soando */
+  function cadAbFace() {
+    var A = cadAB, el = $('cad-board').querySelector('.cs[data-i="' + A.i + '"]:not(.tie)'), c = cadAbOn && !A.ph ? A.old : S.cad.chords[A.i];
+    if (el && c) { el.querySelector('strong').textContent = cadSym(c); el.style.setProperty('--ch', cadHue(c)); var rn = el.querySelector('.rn'); if (rn) rn.textContent = cadRoman(c); }
+    $('ab-de').classList.toggle('on', cadAbOn && !A.ph); $('ab-para').classList.toggle('on', cadAbOn && !!A.ph);
+  }
+  function cadAbUI() {
+    var A = cadAB, box = $('cad-ab'), b = $('ab-play');
+    box.hidden = !A; box.parentNode.classList.toggle('tem-ab', !!A); if (!A) return;
+    $('ab-de').textContent = cadSym(A.old); $('ab-para').textContent = cadSym(S.cad.chords[A.i]);
+    b.innerHTML = (cadAbOn ? STOP_SVG : PLAY_SVG) + '<span>' + (cadAbOn ? 'Parar' : 'Antes e depois') + '</span>';
+    b.setAttribute('aria-label', cadAbOn ? 'Parar' : 'Ouvir antes e depois');
+  }
+  /* no celular baixo, a gaveta cobriria a faixa: rola só o que falta */
+  function cadAbVer() {
+    var sh = document.querySelector('.cad-sheet'); if (!sh || !cadAB || window.innerWidth > 720) return;
+    var d = $('cad-ab').getBoundingClientRect().bottom + 10 - sh.getBoundingClientRect().top;
+    if (d > 0) window.scrollBy({ top: d, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  function cadAbPlay() {
+    var was = cadAbOn, P, lp, st;
+    if (Cad.isOn()) Cad.stop();
+    if (was || !cadAB) return;
+    /* com um trecho em repetição que pega o acorde trocado, compara só o trecho */
+    P = cadPlan(); lp = cadLp(P); st = P.starts[cadAB.i];
+    cadAB.r = lp && st < lp[1] && st + S.cad.chords[cadAB.i].b * P.sub > lp[0] ? lp : [0, P.total];
+    cadAB.ph = 0; cadAB.tocando = cadAbSig(true); cadAbOn = true;
+    cadToggle(false); cadAbUI();
+  }
+  /* se a troca foi a última mudança, é o desfazer de sempre; se houve outra depois (duração, ritmo), volta só o acorde */
+  function cadAbUndo() {
+    var A = cadAB; if (!A) return;
+    if (CU.u.length && CU.u[CU.u.length - 1] === A.topo) { cadUndo(); return; }
+    cadSwapAt(A.i, A.old); cadAB = null; cadAbUI(); cadPreview(S.cad.chords[A.i]);
+  }
+  $('ab-play').addEventListener('click', cadAbPlay);
+  $('ab-undo').addEventListener('click', cadAbUndo);
   function cadPreview(c) {
     try { ctxOk(); if (Cad.isOn()) return; auKill(); midiPanic(); cadStrum(cadVoice(c), actx.currentTime + 0.03, 0.95, 1, 1.8, 1.2); } catch (e) { /* sem áudio */ }
   }
@@ -6521,15 +6573,20 @@
   var cdr = { on: false, i: -1, k: -1, id: 0, x0: 0, y0: 0, tm: 0, type: 'mouse', ghost: null, line: null, just: false };
   var CTBI = {
     dm: '<path d="M3.5 8h9"/>', dp: '<path d="M8 3.5v9M3.5 8h9"/>',
+    swap: '<path d="M3 5.5h9M9.500 3 12 5.500 9.500 8M13 10.500H4M6.500 8 4 10.500 6.500 13"/>',
+    sug: '<path d="M6.200 10.800c-.2-1.300-1.700-2.100-1.700-4a3.500 3.500 0 0 1 7 0c0 1.900-1.500 2.700-1.700 4zM6.600 13.200h2.800"/>',
+    add: '<path d="M8 3.500v9M3.500 8h9"/>', left: '<path d="M13 8H3M6.500 4.500 3 8l3.500 3.500"/>', right: '<path d="M3 8h10M9.500 4.500 13 8l-3.500 3.500"/>',
+    clear: '<path d="M4 4l8 8M12 4l-8 8"/>',
     dup: '<rect x="5.5" y="5.5" width="7" height="7" rx="1.8"/><path d="M10.5 3.5H5A1.5 1.5 0 0 0 3.5 5v5.5"/>',
     del: '<path d="M3 5h10M6.5 5V3.5h3V5M4.5 5l.6 7.5h5.8L11.5 5"/>',
     more: '<circle cx="3.6" cy="8" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="8" r="1.1" fill="currentColor" stroke="none"/><circle cx="12.4" cy="8" r="1.1" fill="currentColor" stroke="none"/>'
   };
   function ctbBtn(a, label, extra) { return '<button type="button" class="tb-b' + (extra || '') + '" data-a="' + a + '" aria-label="' + label + '" title="' + label + '"><svg viewBox="0 0 16 16" aria-hidden="true">' + CTBI[a] + '</svg></button>'; }
+  function ctbItem(a, label, extra) { return '<button type="button" class="tm-i' + (extra || '') + '" data-a="' + a + '"><svg viewBox="0 0 16 16" aria-hidden="true">' + CTBI[a] + '</svg>' + label + '</button>'; }
   var ctb = document.createElement('div');
   ctb.className = 'cad-tb'; ctb.id = 'cad-tb'; ctb.hidden = true; ctb.setAttribute('role', 'toolbar'); ctb.setAttribute('aria-label', 'Editar acorde');
-  ctb.innerHTML = ctbBtn('dm', 'Um tempo a menos') + '<output class="tb-d" id="ctb-dur"></output>' + ctbBtn('dp', 'Um tempo a mais') + '<i class="tb-sep"></i>' + ctbBtn('dup', 'Duplicar acorde') + ctbBtn('del', 'Remover acorde', ' dng') + '<button type="button" class="tb-sug" data-a="sug" title="Sugestões de acorde" aria-label="Sugestões de acorde"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 13.5c-.2-1.6-2-2.6-2-5a4.5 4.5 0 0 1 9 0c0 2.400-1.800 3.400-2 5zM8 16.500h4"/></svg></button>' + ctbBtn('more', 'Mais opções') +
-    '<div class="tb-menu" id="ctb-menu" hidden><span class="tm-h">Duração</span><div class="tm-r" id="ctb-durs"></div><button type="button" class="tm-i" data-a="add">Adicionar acorde depois</button><button type="button" class="tm-i" data-a="left">Mover para a esquerda</button><button type="button" class="tm-i" data-a="right">Mover para a direita</button><button type="button" class="tm-i" data-a="clear">Limpar tudo</button></div>';
+  ctb.innerHTML = ctbBtn('dm', 'Um tempo a menos') + '<output class="tb-d" id="ctb-dur"></output>' + ctbBtn('dp', 'Um tempo a mais') + '<button type="button" class="tb-swap" data-a="swap" aria-haspopup="menu" aria-label="Trocar acorde" title="Trocar por um substituto"><svg viewBox="0 0 16 16" aria-hidden="true">' + CTBI.swap + '</svg><span>Trocar</span></button>' + ctbBtn('dup', 'Duplicar acorde') + ctbBtn('del', 'Remover acorde', ' dng') + '<button type="button" class="tb-sug" data-a="sug" title="Sugestões de acorde" aria-label="Sugestões de acorde"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 13.5c-.2-1.6-2-2.6-2-5a4.5 4.5 0 0 1 9 0c0 2.400-1.800 3.400-2 5zM8 16.500h4"/></svg></button>' + ctbBtn('more', 'Mais opções') +
+    '<div class="tb-menu" id="ctb-menu" hidden><span class="tm-h">Duração</span><div class="tm-r" id="ctb-durs"></div>' + ctbItem('sug', 'Sugestões de acorde', ' tm-sug') + ctbItem('add', 'Adicionar acorde depois') + ctbItem('left', 'Mover para a esquerda') + ctbItem('right', 'Mover para a direita') + ctbItem('clear', 'Limpar tudo') + '</div>';
   ctb.querySelector('[data-a="more"]').setAttribute('aria-haspopup', 'true');
   function ctq(id) { return ctb.querySelector('#' + id); }
   function ctbMenu(on) { ctq('ctb-menu').hidden = !on; ctb.querySelector('[data-a="more"]').setAttribute('aria-expanded', String(on)); }
@@ -6597,7 +6654,7 @@
     var C = S.cad, i = ctbI; if (i < 0 || i >= C.chords.length) return;
     var a = bt.dataset.a;
     C.sel = i;
-    if (a === 'sug') { var br = bt.getBoundingClientRect(); ctbClose(); cadRender(); cadUI(); cadSugAt(i, br.left, br.bottom + 8, true); return; }
+    if (a === 'sug' || a === 'swap') { var br = bt.getBoundingClientRect(); ctbClose(); cadRender(); cadUI(); cadSugAt(i, br.left, br.bottom + 8, true, a === 'swap'); return; }
     if (bt.dataset.d) { var v = +bt.dataset.d; cadSet(function () { C.chords[i].b = v; }); ctbMenu(false); }
     else if (a === 'more') { ctbMenu(ctq('ctb-menu').hidden); return; }
     else if (a === 'dm') cadSet(function () { C.chords[i].b = Math.max(1, C.chords[i].b - 1); });
@@ -6746,16 +6803,21 @@
     return out.filter(function (n) { return QUALITY_BY_ID[n.q]; }).slice(0, 4);
   }
   /* substitutos de um acorde já conferidos contra o que vem depois: primeiro os que encaixam, por último os que pedem outro acorde */
+  function cadNx(i) { var C = S.cad, L = C.chords; return L[i + 1] || (C.loop && L.length > 1 ? L[0] : null); }
   function cadSubsFit(i) {
-    var C = S.cad, L = C.chords, nx = L[i + 1] || (C.loop && L.length > 1 ? L[0] : null);
+    var L = S.cad.chords, nx = cadNx(i);
     return cadSubs(L[i]).map(function (n, j) { var f = cadFit(n, nx); return { n: n, fit: f, o: (!f ? 1 : f.ok ? 0 : 2) * 10 + j }; }).sort(function (a, b) { return a.o - b.o; });
   }
   /* troca o acorde e mantém a duração */
-  function cadSwapAt(i, n) { cadSet(function () { S.cad.chords[i].pc = n.pc; S.cad.chords[i].q = n.q; }); }
+  function cadSwapAt(i, n) {
+    var c = S.cad.chords[i], old = { pc: c.pc, q: c.q }; if (n.pc === old.pc && n.q === old.q) return;
+    cadSet(function () { S.cad.chords[i].pc = n.pc; S.cad.chords[i].q = n.q; });
+    cadAB = { i: i, old: old, sig: cadAbSig(), topo: CU.u[CU.u.length - 1], ph: 1 }; cadAbUI();
+  }
   function ctxClose() { if (CTX.el) { CTX.el.remove(); CTX.el = null; } }
   function ctxOpen(x, y, i, base, onPick) {
     ctxClose();
-    var m = document.createElement('div'); m.className = 'cad-ctx'; m.setAttribute('role', 'menu'); m.setAttribute('aria-label', 'Acordes que combinam');
+    var m = document.createElement('div'); m.className = 'cad-ctx'; m.setAttribute('role', 'menu'); m.setAttribute('aria-label', onPick.add ? 'Acordes que combinam' : 'Trocar ' + cadSym(base));
     /* cabeçalho: de onde se parte e onde o novo acorde entra (a vaga se preenche ao passar sobre uma opção) */
     var top = document.createElement('div'); top.className = 'cx-top';
     function tile(cls, c, leg) {
@@ -6763,12 +6825,12 @@
       function put(x, l) { if (x) { var f = /^V7\//.test(x.rn || '') ? 'D' : cadFunc(x); t.style.setProperty('--fh', CAD_FH[f]); } t.classList.toggle('vz', !x); t.innerHTML = '<b>' + (x ? cadSym(x) : '+') + '</b><small>' + l + '</small>'; }
       put(c, leg); t.put = put; return t;
     }
-    var nx = S.cad.chords[i + 1], de = tile('de', base, cadRoman(base)), vaga = tile('vaga', null, 'entra aqui'), dep = tile('dep' + (nx ? '' : ' fim'), nx, nx ? cadRoman(nx) : 'fim');
+    var nx = cadNx(i), de = tile('de', base, cadRoman(base)), vaga = tile('vaga', null, 'entra aqui'), dep = tile('dep' + (nx ? '' : ' fim'), nx, nx ? cadRoman(nx) + (S.cad.chords[i + 1] ? '' : ' · volta') : 'fim');
     if (!nx) dep.querySelector('b').textContent = '‖';
-    var tit = document.createElement('p'); tit.innerHTML = 'Depois de <b>' + cadSym(base) + '</b>'; top.appendChild(tit);
+    var tit = document.createElement('p'); tit.innerHTML = onPick.add ? 'Depois de <b>' + cadSym(base) + '</b>' : 'Trocar <b>' + cadSym(base) + '</b> por'; top.appendChild(tit);
     var fx0 = document.createElement('button'); fx0.type = 'button'; fx0.className = 'cx-x'; fx0.setAttribute('aria-label', 'Fechar sugestões'); fx0.textContent = '×'; fx0.addEventListener('click', ctxClose); top.appendChild(fx0);
     var fila = document.createElement('div'); fila.className = 'cx-fila'; fila.setAttribute('aria-hidden', 'true');
-    [de, vaga, dep].forEach(function (t, k) { if (k) fila.appendChild(document.createElement('s')); fila.appendChild(t); });
+    (onPick.add ? [de, vaga, dep] : [de, dep]).forEach(function (t, k) { if (k) fila.appendChild(document.createElement('s')); fila.appendChild(t); });
     top.appendChild(fila);
     var key = document.createElement('div'); key.className = 'cx-key'; key.setAttribute('aria-hidden', 'true');
     [['Tônica', 150], ['Subdominante', 250], ['Dominante', 50]].forEach(function (x) { var k = document.createElement('span'); k.textContent = x[0]; k.style.setProperty('--fh', x[1]); key.appendChild(k); });
@@ -6776,7 +6838,7 @@
     function prever(n, troca) {
       de.put(troca && n ? n : base, troca && n ? 'no lugar de ' + cadSym(base) : cadRoman(base)); de.classList.toggle('nv', !!(troca && n));
       vaga.put(!troca ? n : null, !troca && n ? (n.rn || cadRoman(n)) : 'entra aqui');
-      var ft = n && cadFit(n, nx), seta = fila.querySelectorAll('s')[1];
+      var ft = n && cadFit(n, nx), seta = fila.querySelector('s:last-of-type');
       seta.className = ft ? (ft.ok ? 'ok' : 'no') : '';
     }
     function sec(t, list, fn) {
@@ -6789,7 +6851,7 @@
       if (d) { var sm = document.createElement('small'); sm.textContent = d; h.appendChild(sm); }
       pg.appendChild(h);
       var fits = function (n) { var f = cadFit(n, nx); return f && f.ok ? 1 : 0; };
-      list = list.slice().sort(function (a, b) { return fits(b) - fits(a); });
+      if (t !== 'Trocar por') list = list.slice().sort(function (a, b) { return fits(b) - fits(a); });   /* as trocas já vêm em ordem de cadSubsFit */
       if (list.some(fits)) { tb.classList.add('tem'); tb.title = 'Tem acorde que resolve no próximo'; }
       list.forEach(function (n) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'cx-i'; b.setAttribute('role', 'menuitem');
@@ -6804,12 +6866,13 @@
     }
     var tabs = document.createElement('div'); tabs.className = 'cx-tabs'; top.appendChild(tabs);
     var pags = document.createElement('div'); pags.className = 'cx-pags'; m.appendChild(pags);
-    cadNextGroups(base).forEach(function (g) { sec(g.cap === 'Diatônico' ? 'Do próprio tom' : g.cap, g.items, function (n) { onPick.add(n); }); });
-    if (onPick.rep) sec('Trocar por', cadSubs(base).map(function (n) { if (!cadInKey(n)) n.why += ' (fora do tom)'; return n; }), function (n) { onPick.rep(n); });
+    if (onPick.add) cadNextGroups(base).forEach(function (g) { sec(g.cap === 'Diatônico' ? 'Do próprio tom' : g.cap, g.items, function (n) { onPick.add(n); }); });
+    if (onPick.rep) sec('Trocar por', cadSubsFit(i).map(function (x) { var n = x.n; if (!cadInKey(n)) n.why += ' (fora do tom)'; return n; }), function (n) { onPick.rep(n); });
     document.body.appendChild(m); CTX.el = m;
     /* no computador, a fileira de categorias vira uma caixa de seleção (nada fica cortado) */
     var sel = null;
-    if (window.matchMedia('(min-width: 960px) and (hover: hover)').matches) {
+    if (tabs.children.length < 2) tabs.hidden = true;
+    else if (window.matchMedia('(min-width: 960px) and (hover: hover)').matches) {
       sel = document.createElement('select'); sel.className = 'cx-sel'; sel.setAttribute('aria-label', 'Tipo de acorde');
       [].forEach.call(tabs.children, function (b, j) { var o = document.createElement('option'); o.value = j; o.textContent = b.textContent + (b.classList.contains('tem') ? '  •  resolve no próximo' : ''); sel.appendChild(o); });
       sel.addEventListener('change', function () { pags.scrollLeft = pags.children[+sel.value].offsetLeft; });
@@ -6839,11 +6902,11 @@
     else if (e.key === 'ArrowUp') { e.preventDefault(); its[(k - 1 + its.length) % its.length].focus(); }
     else if (e.code === 'Space') { e.stopPropagation(); }
   }, true);
-  function cadSugAt(i, x, y, onChord) {
+  function cadSugAt(i, x, y, onChord, soTroca) {
     var C = S.cad, nb = cadBarBeats(), base = C.chords[i], at = i; if (!base) return;
     function ins(n) { cadSet(function () { C.chords.splice(at + 1, 0, { pc: n.pc, q: n.q, b: Math.min(base.b, nb) }); C.sel = at + 1; }); cadPreview(C.chords[C.sel]); }
-    function rp(n) { cadSwapAt(at, n); cadPreview(C.chords[at]); }
-    ctxOpen(x, y, i, base, onChord ? { add: ins, rep: rp } : { add: ins });
+    function rp(n) { cadSwapAt(at, n); cadPreview(C.chords[at]); cadAbVer(); }
+    ctxOpen(x, y, i, base, soTroca ? { rep: rp } : onChord ? { add: ins, rep: rp } : { add: ins });
   }
   /* segurar o "Novo acorde" no toque abre o mesmo menu; o toque curto continua adicionando */
   (function () {
@@ -12623,7 +12686,7 @@
     function cadIx(v) { var i = v === undefined || v === null || v === '' ? S.cad.sel : +v; return i === (i | 0) && S.cad.chords[i] ? i : -1; }
     function suggestSwap(o) {
       var C = S.cad, i = cadIx(o && o.index), nx; if (i < 0) return { ok: false, error: 'posição inválida: vai de 0 a ' + (C.chords.length - 1) };
-      nx = C.chords[i + 1] || (C.loop && C.chords.length > 1 ? C.chords[0] : null);
+      nx = cadNx(i);
       return { ok: true, index: i, chord: cadSym(C.chords[i]), spoken: spoken(C.chords[i]), next: nx ? cadSym(nx) : null, options: cadSubsFit(i).map(function (x) {
         var r = { chord: cadSym(x.n), spoken: spoken(x.n), why: x.n.why, inKey: !!cadInKey(x.n), fits: x.fit ? x.fit.ok : null }; if (x.fit) r.note = x.fit.txt; return r;
       }) };

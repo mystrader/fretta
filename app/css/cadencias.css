@@ -64,3 +64,42 @@ html[data-theme="dark"] .cad-ed .sg-l button.b em { color: oklch(0.8 0.12 calc(v
 .cad-edh strong::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--qc); }
 @media (max-width: 720px) { .cad-sheet { background: color-mix(in oklab, var(--qc) 6%, var(--surf)); } }
 @media (prefers-reduced-motion: reduce) { .cad-sheet, .cad-fold > summary::after { transition: none; } }
+/* trocar acorde: botão na barra e faixa de antes e depois */
+.tb-swap { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 30px; margin: 0 4px; padding: 0 12px 0 10px; border: 0; border-radius: 10px; background: var(--pri); color: var(--onpri); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; transition: filter .12s, transform .12s; }
+.tb-swap:hover { filter: brightness(1.18); }
+.tb-swap:active { transform: scale(.95); }
+.tb-swap svg, .tm-i svg, .cad-ab svg:not(.pi) { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.tm-i { display: flex; align-items: center; gap: 10px; }
+.tm-i.tm-sug { display: none; }
+.tb-swap:focus-visible, .cad-ab button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.cad-ab { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 8px 8px 16px; border-radius: 14px; background: color-mix(in oklab, var(--pri) 9%, var(--surf)); }
+.cad-ab[hidden] { display: none; }
+.cad-ab p { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin: 0; font-size: 15px; }
+.cad-ab .ab-l { margin-right: 4px; font-size: 13px; color: var(--muted); }
+.cad-ab p b { padding: 3px 8px; border-radius: 8px; font-weight: 600; transition: background .15s, color .15s; }
+.cad-ab p b.on { background: var(--pri); color: var(--onpri); }
+.cad-ab button { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 40px; padding: 0 14px; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.cad-ab .ab-u { border: 1px solid color-mix(in oklab, var(--ink) 28%, transparent); background: transparent; color: var(--ink); }
+.cad-ab .ab-u:hover { background: rgba(var(--ov), .06); }
+.cad-ab .ab-p { min-width: 154px; border: 0; background: oklch(0.66 0.15 150); color: #fff; }
+.cad-ab .ab-p:hover { background: oklch(0.62 0.15 150); }
+.cad-ab .ab-p .pi { width: 13px; height: 13px; margin: 0; flex: none; }
+@media (max-width: 720px) {
+  .cad-tb .tb-sug, .tb-swap span { display: none; }
+  .cad-tb { gap: 2px; }
+  .cad-tb .tb-d { min-width: 60px; }
+  .tm-i.tm-sug { display: flex; }
+  .tb-swap { width: 44px; height: 44px; margin: 0; padding: 0; border-radius: 13px; }
+  .tb-swap svg { width: 20px; height: 20px; }
+  #panel-cad .cad-ab { grid-area: 3 / 1 / 4 / 3; gap: 6px; margin: 0 -8px; padding: 6px; }
+  .cad-ab p { gap: 2px; }
+  .cad-ab p b { padding: 3px 5px; }
+  .cad-ab .ab-p { min-width: 140px; padding: 0 10px; }
+  #panel-cad .tem-ab .cad-head .cad-tools { grid-row: 4 / 5; }
+  #panel-cad .tem-ab .cad-cif, #panel-cad .tem-ab .cad-head #cm-tog { grid-row: 5 / 6; }
+  #panel-cad .tem-ab .cmap:not([hidden]) { grid-row: 6 / 7; }
+  .cad-ab .ab-l, .cad-ab .ab-u span { display: none; }
+  .cad-ab button { height: 44px; }
+  .cad-ab .ab-u { width: 44px; padding: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .tb-swap, .cad-ab p b { transition: none; } }
