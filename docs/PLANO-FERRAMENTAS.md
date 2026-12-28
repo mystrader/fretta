@@ -21,7 +21,7 @@ Pedido para colar na conversa nova:
 | 2 | Abrir telas (`openPanel`) | Sonnet | feito (0.76.0) |
 | 3 | Fixar escala (`pinScale`) | Sonnet | feito (0.77.0) |
 | 4 | Trocar acorde (`suggestSwap`, `swapChord`) | Sonnet | feito (0.74.0) |
-| 5 | Botão "Trocar" e antes/depois nas Cadências | Sonnet, com rascunho de tela aprovado antes | a fazer |
+| 5 | Botão "Trocar" e antes/depois nas Cadências | Sonnet, rascunho aprovado | a fazer |
 | 6 | Peça nova: palma | Sonnet | a fazer |
 | 7 | Gravar cantando (solfejo) | Opus planeja, Sonnet executa | a fazer |
 
@@ -114,7 +114,8 @@ Atenção: `suggestScale` lê a progressão das **Cadências**, e a varinha lê 
 
 **Por quê:** a troca está escondida no botão direito e, no computador, ainda dentro de uma caixa de seleção.
 
-- **Rascunho de tela primeiro**, para o Marcus aprovar.
+- **Rascunho aprovado em 28/12/2026.** Na barra do acorde (`ctb`), "Trocar" vem depois da duração, em azul-escuro. Abre só os substitutos, com os que encaixam primeiro (`cadSubsFit`). Depois da troca, uma faixa mostra "G7 → Db7", com "Desfazer" e "Antes e depois" (verde, à direita).
+- No celular, a lâmpada sai da barra e vai para os três pontinhos; "Trocar" fica só com o ícone.
 - Botão "Trocar", com ícone, na barra que aparece sobre o acorde. Abre o menu atual já em "Trocar por".
 - Depois da troca, "Ouvir antes e depois": toca a progressão original e a nova, em seguida. Guardar só a última troca.
 - Usar o mesmo `fits` da etapa 4 para ordenar as opções na tela.
@@ -141,6 +142,10 @@ Atenção: `suggestScale` lê a progressão das **Cadências**, e a varinha lê 
 - **Prévia:** as notas surgem meio transparentes, com "Aceitar" e "Descartar". Nada é gravado antes do aceite.
 - Reaproveitar `REC` (`recTick`, `recCasa`) para pôr cada nota na casa certa.
 
+- **Só na melodia.** O baixo fica por grau (tônica, quinta), que acompanha a troca de acorde sozinho.
+- **Quantização:** a grade é de semicolcheias. Oferecer a força (por exemplo, 50% ou 100%), se o editor puder guardar nota fora da casa; senão, só 100%.
+- **Limpeza:** juntar notas iguais em sequência (vibrato) e descartar as curtas demais (escorregadas).
+
 Pontos difíceis, para o Opus planejar antes:
 
 - o app tocando vaza no microfone: pedir fone, ou gravar só com o clique;
@@ -150,6 +155,12 @@ Pontos difíceis, para o Opus planejar antes:
 - `yin` corta acima de 1,5 kHz e foi ajustado para guitarra: testar com voz grave e aguda.
 
 **Pronto quando:** cantar 8 notas lentas, com fone, a 80, acerta pelo menos 7 na altura e na casa.
+
+## Ideias para depois (sem etapa)
+
+- **Slide por nota**, na melodia e no baixo. Já existe `glide` no Synth, mas vale para a faixa inteira e só nesse timbre. Serviria também para as escorregadas do canto.
+- **Tercina na melodia.** Hoje só a bateria, os acordes e o baixo dividem o tempo assim.
+- **Baixo livre**, opcional, para gravar uma linha nota a nota. Só se fizer falta: o baixo guiado já cobre o walking.
 
 ## Rotina de fechamento
 
