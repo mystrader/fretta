@@ -23,7 +23,7 @@ Pedido para colar na conversa nova:
 | 4 | Trocar acorde (`suggestSwap`, `swapChord`) | Sonnet | feito (0.74.0) |
 | 5 | Botão "Trocar" e antes/depois nas Cadências | Sonnet | feito (0.78.0) |
 | 6 | Peça nova: palma | Sonnet | feito (0.79.0) |
-| 7 | Gravar cantando (solfejo), em 8 passos: um por conversa | Sonnet (plano do Opus pronto) | a fazer |
+| 7 | Gravar cantando (solfejo), em 8 passos: um por conversa | Sonnet (plano do Opus pronto) | a fazer (7.1 feito) |
 | 8 | Navegar pelas seções conversando (`openTab`) e estudar acorde × escala, arpejo e inversão | Sonnet | a fazer |
 | 9 | Arrastar para reposicionar (faixas da bateria, peças, blocos), sem conflito com a seleção de compasso | Opus planeja, Sonnet executa | a fazer |
 | 10 | MIDI: cobrir todos os controles da tela no mapeamento e revisar a exportação `.mid` (bateria, acordes e baixo) | Sonnet | a fazer |
@@ -143,7 +143,7 @@ Atenção: `suggestScale` lê a progressão das **Cadências**, e a varinha lê 
 
 | Passo | O quê | Status |
 |---|---|---|
-| 7.1 | Separar em notas (`voz.js`) e teste em Node | a fazer |
+| 7.1 | Separar em notas (`voz.js`) e teste em Node | feito (29/12/2026) |
 | 7.2 | Teste com voz real | a fazer |
 | 7.3 | Captura do microfone | a fazer |
 | 7.4 | Acertar atraso | a fazer |
@@ -199,6 +199,12 @@ Arquivo novo `app/js/voz.js`, com `window.Voz` e sem tocar na tela. Funções pu
 - `tools/teste-voz.mjs`: extrai `vfun` e `yin` do `app.js` sem ler o arquivo na tela, gera a voz sintética (harmônicos com formantes) e confere os casos da tabela.
 
 **Pronto quando:** `node tools/teste-voz.mjs` dá 8 de 8 nos casos da primeira linha, nas três regiões, em semínima e colcheia. A nota repetida sem consoante aparece como limite conhecido, sem reprovar.
+
+**Medido no 7.1** (voz sintética, `node tools/teste-voz.mjs`):
+- Primeira linha da tabela: 8 de 8 nas três regiões, em semínima e colcheia, sem nota a mais.
+- O início sai um pouco tarde: 15 ms na voz limpa e 60 a 70 ms com deslize ou ataque por baixo (medianas; máximo de 85). Isso come parte da folga de ±94 ms: com 80 ms de atraso não descontado, a voz limpa acerta só 1 a 6 de 8, e não 7 a 8 como no planejamento. O 7.4 precisa ser preciso; no 7.2, ver se vale descontar um valor fixo.
+- Vibrato de ±100 cents em semínima: 8 de 8, com uma nota curta a mais.
+- `voz.js` ainda não está no HTML nem no `sw.js`: entra no 7.3.
 
 ### 7.2 Voz real
 
