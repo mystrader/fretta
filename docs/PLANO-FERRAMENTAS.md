@@ -21,13 +21,13 @@ Pedido para colar na conversa nova:
 | 2 | Abrir telas (`openPanel`) | Sonnet | feito (0.76.0) |
 | 3 | Fixar escala (`pinScale`) | Sonnet | feito (0.77.0) |
 | 4 | Trocar acorde (`suggestSwap`, `swapChord`) | Sonnet | feito (0.74.0) |
-| 5 | Botão "Trocar" e antes/depois nas Cadências | Sonnet, rascunho aprovado | feito (0.78.0) |
+| 5 | Botão "Trocar" e antes/depois nas Cadências | Sonnet | feito (0.78.0) |
 | 6 | Peça nova: palma | Sonnet | a fazer |
 | 7 | Gravar cantando (solfejo) | Opus planeja, Sonnet executa | a fazer |
 | 8 | Navegar pelas seções conversando (`openTab`) e estudar acorde × escala, arpejo e inversão | Sonnet | a fazer |
-| 9 | Arrastar para reposicionar (faixas da bateria, peças, blocos), sem conflito com a seleção de compasso | a definir (mobile à parte) | a fazer |
-| 10 | MIDI: cobrir todos os controles da tela no mapeamento e revisar a exportação `.mid` (bateria, acordes e baixo) | a definir | a fazer |
-| 11 | Mapear botões de pedal (footswitch) para ações: play/stop, virada, pad. Não altera os mapeamentos de knob e pad já existentes | a definir | a fazer |
+| 9 | Arrastar para reposicionar (faixas da bateria, peças, blocos), sem conflito com a seleção de compasso | Opus planeja, Sonnet executa | a fazer |
+| 10 | MIDI: cobrir todos os controles da tela no mapeamento e revisar a exportação `.mid` (bateria, acordes e baixo) | Sonnet | a fazer |
+| 11 | Mapear botões de pedal (footswitch) para ações: play/stop, virada, pad. Não altera os mapeamentos de knob e pad já existentes | Opus planeja, Sonnet executa | a fazer |
 
 Se o Sonnet errar a mesma coisa duas vezes, passar aquela etapa para o Opus.
 
