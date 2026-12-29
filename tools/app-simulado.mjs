@@ -71,6 +71,7 @@ export async function abre({ semMidi = false, ...o } = {}) {
     window.__solta = () => !!__faixas.length && __faixas.every((f) => f.readyState === 'ended');
     window.__toca = () => document.getElementById('d-play').getAttribute('aria-label') === 'Parar';
   });
+  await pagina.waitForFunction(() => !document.getElementById('boot'), null, { timeout: 15000 }).catch(() => {}); /* a abertura cobre a tela nas fotos */
   return pagina;
 }
 /** Última linha de todo teste: confere os erros de script, fecha e sai. */

@@ -149,7 +149,7 @@ Atenção: `suggestScale` lê a progressão das **Cadências**, e a varinha lê 
 | 7.4 | Acertar atraso | feito (29/12/2026) |
 | 7.5 | Passada única | feito (29/12/2026) |
 | 7.6 | Prévia | feito (29/12/2026) |
-| 7.7 | Botão único, MIDI ou Voz | a fazer |
+| 7.7 | Botão único, MIDI ou Voz | feito (29/12/2026) |
 | 7.8 | Teste do Marcus e fechamento | a fazer |
 
 ### O que já existe
@@ -286,7 +286,6 @@ Arquivo novo `app/js/voz.js`, com `window.Voz` e sem tocar na tela. Funções pu
 - `recVzPara()` cancela. Enquanto grava, `REC.vz` existe e `REC.on` continua falso: o caminho do MIDI não muda.
 - `window.GravaVoz` (`passada` e `casas`) expõe as duas para o teste. O botão do 7.7 pode chamar `recVoz` direto.
 - Esconder a aba do navegador também cancela.
-- Falta no 7.7: mostrar a contagem no botão (`recConta` só roda com `REC.on`).
 
 ### 7.6 Prévia
 
@@ -316,6 +315,12 @@ Arquivo novo `app/js/voz.js`, com `window.Voz` e sem tocar na tela. Funções pu
 - No celular, alvos de 44 px, "Aceitar" e "Descartar" lado a lado embaixo, sem rolagem lateral em 375 px.
 
 **Pronto quando:** as duas entradas funcionam no computador; no celular sem Web MIDI, Voz aparece na melodia e não no baixo; gravar por MIDI, na melodia e no baixo, continua igual.
+
+**Feito no 7.7** (`tools/teste-gravar.mjs`, no computador e em 375 px sem Web MIDI):
+- `fretta_voz` guarda `entrada` ('midi' ou 'voz') e `fone`, junto do atraso medido. Sem escolha guardada, começa em MIDI.
+- O botão mostra "Ouça o tom", a contagem, "Gravando" e "Um instante". Clicar nele cancela.
+- No celular, Desfazer e Limpar desceram para a linha do Gravar e a grade ficou 52 px mais baixa.
+- Se a saída de som mudou desde a medida, a prévia avisa para acertar o atraso de novo.
 
 ### 7.8 Teste do Marcus e fechamento
 
