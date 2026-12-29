@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.79.0 (29/12/2026)
+
+- Bateria: peça nova, a Palma, com três gravações que se alternam. Para mostrar na grade, ligue no Mixer. Vale nos três kits.
+- MIDI: a palma sai e entra pela nota 39 (General MIDI), na saída ao vivo, nos pads e no arquivo `.mid`.
+- Pelo Claude: `drumPieces`, `setRow` e `setDivision` aceitam a palma (`cl`).
+
 ## 0.78.0 (28/12/2026)
 
 - Cadências: botão "Trocar" na barra do acorde, no computador e no celular. Abre só os substitutos, com os que combinam com o acorde seguinte primeiro.

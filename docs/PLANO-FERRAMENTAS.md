@@ -22,7 +22,7 @@ Pedido para colar na conversa nova:
 | 3 | Fixar escala (`pinScale`) | Sonnet | feito (0.77.0) |
 | 4 | Trocar acorde (`suggestSwap`, `swapChord`) | Sonnet | feito (0.74.0) |
 | 5 | Botão "Trocar" e antes/depois nas Cadências | Sonnet | feito (0.78.0) |
-| 6 | Peça nova: palma | Sonnet | a fazer |
+| 6 | Peça nova: palma | Sonnet | feito (0.79.0) |
 | 7 | Gravar cantando (solfejo) | Opus planeja, Sonnet executa | a fazer |
 | 8 | Navegar pelas seções conversando (`openTab`) e estudar acorde × escala, arpejo e inversão | Sonnet | a fazer |
 | 9 | Arrastar para reposicionar (faixas da bateria, peças, blocos), sem conflito com a seleção de compasso | Opus planeja, Sonnet executa | a fazer |
@@ -241,5 +241,5 @@ Pontos difíceis, para o Opus planejar antes:
 - Grau, função e cor em cada acorde das Cadências.
 - "Trocar por", com substituto de trítono.
 - Etapas 1 a 5 deste plano. A ordem por encaixe está em `cadSubsFit(i)`, a troca em `cadSwapAt(i, n)` e o antes e depois em `cadAB` e `cadAbPlay`.
-- Na etapa 6, tirar de `INSTRUCOES` (`mcp/ferramentas.mjs`) a frase "O kit não tem palma".
+- Etapa 6: a palma é `cl` em `DRL`, com `vr` (variações, sorteadas em `drVar`) e `ad` (adianto do disparo). Peça nova também entra em `DGM`, `DGM_INV`, `DRMIDI`, `MIDI_GM` e `mcp/tools.json` (`setDivision` tem a lista de ids).
 - Mixer pelo Claude (`setMix`), timbres (`shapeSound`) e desfazer (`undo`).

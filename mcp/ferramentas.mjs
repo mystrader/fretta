@@ -13,7 +13,7 @@ Como responder: faça o pedido e confirme em uma frase curta, dizendo só o que 
 - Abrir uma janela (piano roll, mixer, varinha das escalas): openPanel.
 - Deixar escalas à vista: suggestScale e depois pinScale, uma chamada por escala.
 - Reverb, humanização e suingue do conjunto: setSound. Volumes: setMix.
-- Não chute o id de uma peça da bateria: veja em drumPieces. O kit não tem palma.
+- Não chute o id de uma peça da bateria: veja em drumPieces.
 - Leia com gridState antes de editar notas que já existem.
 - Pedido errado ou "volta": undo.
 Antes de dizer que algo não dá para fazer, confira a lista de ferramentas.`;

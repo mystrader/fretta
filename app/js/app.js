@@ -6010,9 +6010,9 @@
   });
   function cadHalt() { if (Cad.isOn()) Cad.stop(); }
   /* ---------- saída MIDI (Web MIDI): manda acordes e bateria para um sintetizador externo, como o M-VAVE FM-1 ---------- */
-  var MIDI_GM = { k: 36, s: 38, r: 37, h: 42, a: 46, t1: 50, t2: 47, t3: 43, c: 49, rd: 51, p: 44 };
-  var MIDI_WK = { k: 36, s: 38, h: 40, a: 41, r: 43, t1: 45, t2: 47, t3: 48, c: 50, rd: 52, p: 53 };
-  var MIDI_NAMES = [['k', 'Bumbo'], ['s', 'Caixa'], ['r', 'Aro'], ['h', 'Chimbal'], ['a', 'Chimbal aberto'], ['t1', 'Tom agudo'], ['t2', 'Tom médio'], ['t3', 'Tom grave'], ['c', 'Prato de ataque'], ['rd', 'Condução'], ['p', 'Pedal do chimbal']];
+  var MIDI_GM = { k: 36, s: 38, r: 37, h: 42, a: 46, t1: 50, t2: 47, t3: 43, c: 49, rd: 51, p: 44, cl: 39 };
+  var MIDI_WK = { k: 36, s: 38, h: 40, a: 41, r: 43, t1: 45, t2: 47, t3: 48, c: 50, rd: 52, p: 53, cl: 55 };
+  var MIDI_NAMES = [['k', 'Bumbo'], ['s', 'Caixa'], ['r', 'Aro'], ['h', 'Chimbal'], ['a', 'Chimbal aberto'], ['t1', 'Tom agudo'], ['t2', 'Tom médio'], ['t3', 'Tom grave'], ['c', 'Prato de ataque'], ['rd', 'Condução'], ['p', 'Pedal do chimbal'], ['cl', 'Palma']];
   var MIDI = { out: 'site', acc: null, dev: null, port: '', ch: 0, dch: 9, bch: 1, pch: 2, mch: 0, lat: 0, q: [], on: {}, rec: {}, pend: false, mapSet: false, map: JSON.parse(JSON.stringify(MIDI_GM)) };
   try {
     var mv = JSON.parse(localStorage.getItem('fretta_midi') || 'null');
@@ -7644,7 +7644,8 @@
   /* =====================================================================
      BATERIA: caixa de ritmos com sons gravados (CC0) e bateria sintetizada de reserva
      ===================================================================== */
-  /* peças de cima para baixo; smp = nome do arquivo em sounds/drums, smpB = versão com vassourinha, syn = som sintetizado de reserva */
+  /* peças de cima para baixo; smp = nome do arquivo em sounds/drums, smpB = versão com vassourinha, syn = som sintetizado de reserva;
+     vr = variações gravadas, sorteadas sem repetir a anterior; ad = segundos de adianto, porque as mãos da palma chegam espalhadas */
   var DRL = [
     { id: 'c', n: 'Prato de ataque', smp: 'crash', syn: 'c' },
     { id: 'ab', n: 'Abafar pratos', fx: 1 },
@@ -7660,15 +7661,16 @@
     { id: 'fl', n: 'Caixa com flam', smp: 'snare', smpB: 'snare-brush', syn: 's' },
     { id: 'ru', n: 'Rufo de caixa', smp: 'snare', smpB: 'snare-brush', syn: 's' },
     { id: 'x', n: 'Aro (cross-stick)', smp: 'sidestick', syn: 'r' },
+    { id: 'cl', n: 'Palma', vr: ['clap-1', 'clap-2', 'clap-3'], ad: 0.018, syn: 'cl' },
     { id: 'k', n: 'Bumbo', smp: 'kick', syn: 'k' }
   ];
   /* as oito peças de um kit básico, uma para cada pad do teclado MIDI: aparecem mesmo vazias */
   var DRCORE = { c: 1, rd: 1, h: 1, a: 1, t: 1, u: 1, s: 1, k: 1 };
-  var DRTRIM = { c: 0.6, rd: 0.7, rb: 0.7, h: 0.7, hm: 0.6, a: 0.6, p: 0.7, t: 0.95, u: 0.95, s: 1, fl: 1, ru: 0.95, x: 0.95, k: 1.05 };
+  var DRTRIM = { c: 0.6, rd: 0.7, rb: 0.7, h: 0.7, hm: 0.6, a: 0.6, p: 0.7, t: 0.95, u: 0.95, s: 1, fl: 1, ru: 0.95, x: 0.95, cl: 0.85, k: 1.05 };
   /* pratos que soam: curto corta cedo, normal é o natural, longo ganha cauda de sala */
   var DRING = { c: 1, rd: 1, rb: 1, a: 1 }, DCY = {};
   /* realismo: sala curta ou grande atrás de cada peça, e variação de afinação a cada batida (sem repetir a mesma amostra igual) */
-  var DROOM = { s: 0.22, fl: 0.22, ru: 0.2, x: 0.18, t: 0.2, u: 0.2, k: 0.07, h: 0.04, hm: 0.05, p: 0.04 }, DROOMK = { k: 0.07, s: 0.22, r: 0.18, t1: 0.2, t2: 0.2, t3: 0.2, h: 0.04 }, DRRV = [0, 0.008, 0.016, 0.026];
+  var DROOM = { s: 0.22, fl: 0.22, ru: 0.2, x: 0.18, cl: 0.22, t: 0.2, u: 0.2, k: 0.07, h: 0.04, hm: 0.05, p: 0.04 }, DROOMK = { k: 0.07, s: 0.22, r: 0.18, t1: 0.2, t2: 0.2, t3: 0.2, h: 0.04 }, DRRV = [0, 0.008, 0.016, 0.026];
   var DRVERB = {
     room: { s: 0.5, pre: 0.012, dec: 3.2, lp: 6500, g: 1 },
     hall: { s: 1.9, pre: 0.03, dec: 2.2, lp: 5000, g: 1.6 },
@@ -9340,12 +9342,18 @@
   function drSmp(L) { return S.dr.kit === 'br' && L.smpB ? L.smpB : L.smp; }
   /* kit Estúdio: um golpe por peça (Versilian Studios, CC0); linhas sem peça usam o kit normal */
   var DRSTU = { c: 'crash', rd: 'ride', h: 'hat-closed', hm: 'hat-open', a: 'hat-open', t: 'tom-high', u: 'tom-low', s: 'snare', fl: 'snare', ru: 'snare', x: 'sidestick', k: 'kick' };
-  function drKeys(L) { return S.dr.kit === 'es' && DRSTU[L.id] ? ['@' + DRSTU[L.id]] : [drSmp(L) + '-s', drSmp(L) + '-h']; }
-  function drKey(L, soft) { return S.dr.kit === 'es' && DRSTU[L.id] ? '@' + DRSTU[L.id] : drSmp(L) + (soft ? '-s' : '-h'); }
+  function drKeys(L) { return L.vr ? L.vr : S.dr.kit === 'es' && DRSTU[L.id] ? ['@' + DRSTU[L.id]] : [drSmp(L) + '-s', drSmp(L) + '-h']; }
+  function drKey(L, soft) { return L.vr ? L.vr[0] : S.dr.kit === 'es' && DRSTU[L.id] ? '@' + DRSTU[L.id] : drSmp(L) + (soft ? '-s' : '-h'); }
+  /* peça com variações: sorteia entre as já carregadas, sem repetir a última, e baixa as que faltam */
+  function drVar(L) {
+    L.vr.forEach(drFetch);
+    var ok = L.vr.filter(function (k) { return DRB[k]; }), ot = ok.filter(function (k) { return k !== DRUL[L.id]; }), ls = ot.length ? ot : ok.length ? ok : L.vr;
+    return (DRUL[L.id] = ls[Math.floor(Math.random() * ls.length)]);
+  }
   function drPath(key) { return key.charAt(0) === '@' ? 'sounds/drums-studio/' + key.slice(1) + '.mp3' : 'sounds/drums/' + key + '.mp3'; }
 
   /* sons gravados: baixa cada arquivo uma vez; se não der, toca o sintetizado */
-  var DRB = {}, DRQ = {}, DRX = {};
+  var DRB = {}, DRQ = {}, DRX = {}, DRUL = {};
   function drFetch(key) {
     if (DRB[key] || DRQ[key] || DRX[key]) return;
     if (!/^https?:$/.test(location.protocol)) { DRX[key] = 1; drSrc(); return; }
@@ -9371,6 +9379,7 @@
   }
   var DSYN = {
     rd: function (t, v) { drNoise(t, 0.7, v, { hp: 5200, peak: 0.16, att: 0.002 }); drNoise(t, 0.3, v, { bp: 7800, q: 2, peak: 0.08, att: 0.002 }); },
+    cl: function (t, v) { [0, 0.011, 0.022].forEach(function (d) { drNoise(t + d, 0.018, v, { bp: 1500, q: 1.2, peak: 0.3, att: 0.001 }); }); drNoise(t + 0.03, 0.14, v, { bp: 1300, q: 1, peak: 0.28, att: 0.001 }); },
     p: function (t, v) { drTone(t, 160, 70, 0.05, 0.12, 0.35, v); drNoise(t, 0.03, v, { hp: 6000, peak: 0.1 }); }
   };
   function drChoke(t) {
@@ -9378,7 +9387,7 @@
     try { dOpen.g.gain.setTargetAtTime(0, t, 0.015); dOpen.src.stop(t + 0.12); } catch (e) { /* ok */ }
     dOpen = null;
   }
-  var DRMIDI = { c: 'c', rd: 'rd', rb: 'rd', h: 'h', hm: 'a', a: 'a', p: 'p', t: 't1', u: 't3', s: 's', fl: 's', ru: 's', x: 'r', k: 'k' };
+  var DRMIDI = { c: 'c', rd: 'rd', rb: 'rd', h: 'h', hm: 'a', a: 'a', p: 'p', t: 't1', u: 't3', s: 's', fl: 's', ru: 's', x: 'r', cl: 'cl', k: 'k' };
   /* cauda de sala para o prato longo */
   function auCymVerb() {
     if (Au.cv && Au.cvC === actx) return Au.cv;
@@ -9443,13 +9452,14 @@
       if (mn >= 0 && mn < 128) { midiRaw(t, [0x90 | MIDI.dch, mn, Math.max(1, Math.min(127, Math.round(mv * (gain === undefined ? 1 : gain) * 118)))]); midiRaw(t + 0.1, [0x80 | MIDI.dch, mn, 0]); }
     }
     if (!cadSiteOn()) return;
-    var soft = ch === 'o', key = drKey(L, soft), buf = DRB[key], vol = drVol(L.id), v = ch === 'X' ? 1 : ch === 'x' ? 0.74 : 0.95;
+    var soft = ch === 'o', key = L.vr ? drVar(L) : drKey(L, soft), buf = DRB[key], vol = drVol(L.id), v = ch === 'X' ? 1 : ch === 'x' ? 0.74 : 0.95;
     if (gain === undefined) gain = 1;
     if (L.id === 'h' || L.id === 'hm' || L.id === 'p') drChoke(t);
+    if (buf && L.ad) t = Math.max(actx.currentTime, t - L.ad);
     if (buf) {
       var src = actx.createBufferSource(), g = actx.createGain();
       var g0 = v * DRTRIM[L.id] * vol * gain * 1.2;
-      if (key.charAt(0) === '@' && soft) g0 *= 0.45;
+      if ((key.charAt(0) === '@' || L.vr) && soft) g0 *= 0.45;
       src.buffer = buf; g.gain.value = g0;
       if (!DRING[L.id] && S.dr.hl) src.playbackRate.value = 1 + (Math.random() - 0.5) * 2 * DRRV[S.dr.hl | 0];
       pxLiga(pxGet(L.id), src, g, t).connect(auDrums()); drRoomSend(g, DROOM[L.id]); src.start(t);
@@ -11234,6 +11244,7 @@
     du: "<ellipse cx=\"12\" cy=\"6\" rx=\"7.5\" ry=\"2.5\"/><path d=\"M4.5 6v10c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5V6\"/><line x1=\"8\" y1=\"8.2\" x2=\"8\" y2=\"18.2\"/><line x1=\"12\" y1=\"8.5\" x2=\"12\" y2=\"18.5\"/><line x1=\"16\" y1=\"8.2\" x2=\"16\" y2=\"18.2\"/><line x1=\"5\" y1=\"17\" x2=\"4\" y2=\"21\"/><line x1=\"19\" y1=\"17\" x2=\"20\" y2=\"21\"/>",
     ds: "<ellipse cx=\"12\" cy=\"11.5\" rx=\"7.5\" ry=\"2.5\"/><path d=\"M4.5 11.5v5.5c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-5.5\"/><line x1=\"8.5\" y1=\"13.8\" x2=\"8.5\" y2=\"19.2\"/><line x1=\"15.5\" y1=\"13.8\" x2=\"15.5\" y2=\"19.2\"/><line x1=\"5\" y1=\"4.5\" x2=\"11\" y2=\"10.5\" stroke-width=\"2.2\"/><line x1=\"19\" y1=\"4.5\" x2=\"13\" y2=\"10.5\" stroke-width=\"2.2\"/>",
     dx: "<ellipse cx=\"12\" cy=\"11.5\" rx=\"7.5\" ry=\"2.5\"/><path d=\"M4.5 11.5v5.5c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-5.5\"/><line x1=\"8.5\" y1=\"13.8\" x2=\"8.5\" y2=\"19.2\"/><line x1=\"15.5\" y1=\"13.8\" x2=\"15.5\" y2=\"19.2\"/><line x1=\"4\" y1=\"13.5\" x2=\"19.5\" y2=\"7.5\" stroke-width=\"2.5\"/>",
+    dcl: "<path d='M7 13.500V8.200a1.300 1.300 0 0 1 2.600 0v3.300V6a1.300 1.300 0 0 1 2.600 0v5.500V6.800a1.300 1.300 0 0 1 2.600 0V12 8.800a1.300 1.300 0 0 1 2.600 0V15a6 6 0 0 1-6 6c-2.600 0-3.900-1.200-5-3l-2.300-3.800a1.300 1.300 0 0 1 2.100-1.500z'/><path d='M18.500 3.500l1.500-1.500M20 7h2M4.500 5.500L3 4'/>",
     dk: "<circle cx=\"12\" cy=\"11.5\" r=\"7.5\"/><circle cx=\"12\" cy=\"11.5\" r=\"4.5\" stroke-dasharray=\"2 2\"/><line x1=\"6.5\" y1=\"17\" x2=\"4.5\" y2=\"20.5\" stroke-width=\"2.2\"/><line x1=\"17.5\" y1=\"17\" x2=\"19.5\" y2=\"20.5\" stroke-width=\"2.2\"/>",
     dab: "<line x1=\"12\" y1=\"4\" x2=\"12\" y2=\"21\"/><path d=\"M3 9Q12 6.5 21 9\" stroke-width=\"2.2\"/><path d=\"M6.5 13.5l11 6M17.5 13.5l-11 6\"/>",
     drb: "<line x1=\"12\" y1=\"6\" x2=\"12\" y2=\"21\"/><path d=\"M2.5 11Q12 8.5 21.5 11\" stroke-width=\"2.2\"/><circle cx=\"12\" cy=\"9.6\" r=\"2.4\" fill=\"currentColor\"/><line x1=\"9\" y1=\"21\" x2=\"15\" y2=\"21\"/>",
@@ -11934,16 +11945,17 @@
     }, applyC);
     dLive = true;
   }
-  /* ícones das peças: bumbo, caixa, tons, pratos, chimbal e pedal, num traço só */
+  /* ícones das peças: bumbo, caixa, tons, pratos, chimbal, pedal e palma, num traço só */
   var DRIC = {
     k: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.8"/></svg>',
     s: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="8" rx="8" ry="2.6"/><path d="M4 8v7.500c0 1.500 3.600 2.700 8 2.700s8-1.200 8-2.700V8"/><path d="M7.500 12.500l1.500 1.300 1.500-1.300 1.500 1.300 1.500-1.300 1.500 1.300"/></svg>',
     t: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="8" rx="8" ry="2.6"/><path d="M4 8v8c0 1.500 3.600 2.700 8 2.700s8-1.200 8-2.700V8"/></svg>',
     c: '<svg viewBox="0 0 24 24"><path d="M3 10c3-3.500 15-3.500 18 0"/><path d="M12 10v9M8.500 20h7"/></svg>',
     h: '<svg viewBox="0 0 24 24"><path d="M4 9.500h16M4 13h16"/><path d="M12 6v3M12 13v7"/></svg>',
-    p: '<svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M8 11l4 4 4-4"/><path d="M6 19.500h12"/></svg>'
+    p: '<svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M8 11l4 4 4-4"/><path d="M6 19.500h12"/></svg>',
+    cl: '<svg viewBox="0 0 24 24"><path d="M7 13.500V8.200a1.300 1.300 0 0 1 2.600 0v3.300V6a1.300 1.300 0 0 1 2.600 0v5.500V6.800a1.300 1.300 0 0 1 2.600 0V12 8.800a1.300 1.300 0 0 1 2.600 0V15a6 6 0 0 1-6 6c-2.600 0-3.900-1.200-5-3l-2.300-3.800a1.300 1.300 0 0 1 2.100-1.500z"/><path d="M18.500 3.500l1.500-1.500M20 7h2M4.500 5.500L3 4"/></svg>'
   };
-  var DRFAM = { k: 'k', s: 's', fl: 's', ru: 's', x: 's', t: 't', u: 't', c: 'c', rd: 'c', rb: 'c', ab: 'c', h: 'h', hm: 'h', a: 'h', p: 'p' };
+  var DRFAM = { k: 'k', s: 's', fl: 's', ru: 's', x: 's', t: 't', u: 't', c: 'c', rd: 'c', rb: 'c', ab: 'c', h: 'h', hm: 'h', a: 'h', p: 'p', cl: 'cl' };
   function drIc(id) { return DRIC[DRFAM[id]] || ''; }
   function drInstBox(id) {
     var L = DRL.filter(function (x) { return x.id === id; })[0]; if (!L) return;
@@ -13394,7 +13406,7 @@
   });
   $('d-play').addEventListener('click', druToggle);
   /* exporta o padrão como arquivo MIDI (formato 1: andamento, bateria no canal 10 GM, acordes no 1 e baixo no 2), pronto para o Logic */
-  var DGM = { c: 49, rd: 51, rb: 53, h: 42, hm: 46, a: 46, p: 44, t: 48, u: 45, s: 38, fl: 38, ru: 38, x: 37, k: 36 };
+  var DGM = { c: 49, rd: 51, rb: 53, h: 42, hm: 46, a: 46, p: 44, t: 48, u: 45, s: 38, fl: 38, ru: 38, x: 37, cl: 39, k: 36 };
   function drMidiBytes() {
     var D = S.dr, M = DM[D.m], PPQ = 480, sq = drSeq(false), tot = sq.length * M.n, st = M.st || PPQ / M.sp, bt = st * M.sp, tps = bt * (M.f || 1) * S.m.bpm / 60, end = tot * st, dr = [], ac = [], bx = [], pd = [], ml = [], k;
     function nota(l, t0, dur, ch, n, v) { t0 = Math.max(0, Math.round(t0)); l.push([t0, 1, ch, n, Math.max(1, Math.min(127, Math.round(v)))], [Math.max(t0 + 1, Math.round(t0 + dur)), 0, ch, n, 0]); }
@@ -13511,7 +13523,7 @@
     }
     return out;
   }
-  var DGM_INV = { 49: 'c', 51: 'rd', 53: 'rb', 42: 'h', 46: 'a', 44: 'p', 48: 't', 45: 'u', 38: 's', 37: 'x', 36: 'k' };
+  var DGM_INV = { 49: 'c', 51: 'rd', 53: 'rb', 42: 'h', 46: 'a', 44: 'p', 48: 't', 45: 'u', 38: 's', 37: 'x', 39: 'cl', 36: 'k' };
   function drMidiAsk(o) {
     var mesmo = !!(S.dr.mo || Object.keys(S.dr.rows || {}).length || Object.keys(dMl()).length);
     var tem = o.tracks.some(function (t) { return t.name === 'Bateria' || t.name === 'Melodia'; });

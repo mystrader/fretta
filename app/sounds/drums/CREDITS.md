@@ -21,3 +21,18 @@ Cada peça tem duas camadas de intensidade: `-s` (suave) e `-h` (forte).
 | tom-high / tom-low | Tons agudo e grave |
 | ride / ride-bell / ride-brush | Condução, cúpula e vassourinha |
 | crash | Prato de ataque |
+
+## Palma
+
+Três palmas de grupo, tocadas em sorteio para não repetir a mesma. Cortadas, alinhadas
+no tempo, niveladas e convertidas para MP3 mono (96 kbps) a partir da **VCSL**
+(Versilian Community Sample Library), da Versilian Studios.
+
+- Fonte: https://github.com/sgossner/VCSL, pasta `Idiophones/Struck Idiophones/Claps`
+- Licença: CC0 1.0 (domínio público), uso livre e sem exigência de crédito.
+
+| Arquivo | Original |
+|---|---|
+| clap-1 | Clap_rr1.wav |
+| clap-2 | Clap_rr2.wav |
+| clap-3 | Clap_rr5.wav |
