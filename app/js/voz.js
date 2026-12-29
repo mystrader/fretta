@@ -1,4 +1,4 @@
-/* Voz: transforma uma gravação cantada em notas. Só contas, sem tocar na tela; roda também no Node (tools/teste-voz.mjs). */
+/* Voz: grava o microfone e transforma o canto em notas, sem tocar na tela. As contas rodam também no Node (tools/teste-voz.mjs). */
 (function (raiz) {
   var PASSO = 0.01, JANELA = 2048, QMIN = 0.75;
   var MMIN = 36, MMAX = 90;                     /* o yin lê de 68 a 1.400 Hz: notas 37 a 89 */
@@ -7,17 +7,25 @@
   var VALE = 0.5, VALE_LADO = 12, VALE_MIN = 6; /* nota repetida, em leituras */
   var DUR_MIN = 0.08;
 
-  /** Uma leitura a cada 10 ms: [{ t, m, v }]. t = centro da janela, em segundos; m = altura MIDI com decimais, ou null; v = volume. */
-  function trilha(x, sr, yin) {
-    var out = [], jan = new Float32Array(JANELA), meia = JANELA >> 1, lado = Math.round(sr * 0.01), k, i, c, a, b, s, r;
-    for (k = 0; (c = Math.round(k * PASSO * sr)) < x.length; k++) {
+  /* A leitura número k, ou null depois do fim */
+  function leitor(x, sr, yin) {
+    var jan = new Float32Array(JANELA), meia = JANELA >> 1, lado = Math.round(sr * 0.01);
+    return function (k) {
+      var c = Math.round(k * PASSO * sr), i, a, b, s = 0, r;
+      if (c >= x.length) return null;
       /* nas pontas, completa a janela com silêncio */
       for (i = 0; i < JANELA; i++) { a = c - meia + i; jan[i] = a >= 0 && a < x.length ? x[a] : 0; }
-      a = Math.max(0, c - lado); b = Math.min(x.length, c + lado); s = 0;
+      a = Math.max(0, c - lado); b = Math.min(x.length, c + lado);
       for (i = a; i < b; i++) s += x[i] * x[i];
       r = yin(jan, sr);
-      out.push({ t: c / sr, m: r.hz > 0 && r.q > QMIN ? 69 + 12 * Math.log(r.hz / 440) / Math.LN2 : null, v: Math.sqrt(s / (b - a)) });
-    }
+      return { t: c / sr, m: r.hz > 0 && r.q > QMIN ? 69 + 12 * Math.log(r.hz / 440) / Math.LN2 : null, v: Math.sqrt(s / (b - a)) };
+    };
+  }
+
+  /** Uma leitura a cada 10 ms: [{ t, m, v }]. t = centro da janela, em segundos; m = altura MIDI com decimais, ou null; v = volume. */
+  function trilha(x, sr, yin) {
+    var le = leitor(x, sr, yin), out = [], r;
+    while ((r = le(out.length))) out.push(r);
     return out;
   }
 
@@ -72,5 +80,83 @@
     return out;
   }
 
-  raiz.Voz = { trilha: trilha, notas: notas };
+  /** O mesmo que notas(trilha(...)), em pedaços, para a tela não travar. Resolve com [{ t, d, m }], t na hora do AudioContext. */
+  function analisa(g, yin) {
+    var le = leitor(g.amostras, g.sr, yin), out = [];
+    return new Promise(function (ok, erro) {
+      (function pedaco() {
+        try {
+          var fim = Date.now() + 30, r;
+          while ((r = le(out.length))) { out.push(r); if (Date.now() >= fim) return setTimeout(pedaco, 0); }
+          ok(notas(out).map(function (n) { return { t: n.t + g.t0, d: n.d, m: n.m }; }));
+        } catch (e) { erro(e); }
+      })();
+    });
+  }
+
+  /* ---------- microfone ---------- */
+  var WORKLET = 'js/voz-worklet.js?v=0.79.0';
+  var SEM_SUPORTE = 'Este navegador não permite gravar pelo microfone.';
+  var BLOQUEADO = 'Microfone bloqueado. Libere o acesso no cadeado da barra de endereço e tente de novo.';
+  var NAO_ABRIU = 'Não foi possível abrir o microfone neste aparelho.';
+  var mic = null, pedido = 0;
+
+  /* iOS: 'auto' para gravar, 'playback' para voltar a tocar como música */
+  function sessao(tipo) { try { if (navigator.audioSession) navigator.audioSession.type = tipo; } catch (e) { /* ok */ } }
+  function solta(st) { st.getTracks().forEach(function (t) { t.stop(); }); }
+
+  /* o módulo do worklet entra uma vez por AudioContext */
+  function modulo(ctx) {
+    if (!ctx.__voz) ctx.__voz = ctx.audioWorklet.addModule(WORKLET).catch(function (e) { ctx.__voz = null; throw e; });
+    return ctx.__voz;
+  }
+
+  /** Abre o microfone no AudioContext do app. Rejeita com Error de texto pronto para a tela. Resolve com { label }, ou null se fecharam no meio. */
+  function abre(ctx) {
+    fecha();
+    var eu = ++pedido, md = raiz.navigator && raiz.navigator.mediaDevices;
+    if (!md || !md.getUserMedia || !ctx || !ctx.audioWorklet || !raiz.AudioWorkletNode) return Promise.reject(new Error(SEM_SUPORTE));
+    if (raiz.Tun) raiz.Tun.stop(); /* antes do 'auto': o afinador volta a sessão para 'playback' */
+    sessao('auto');
+    var st = null;
+    return md.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(function (s) {
+      st = s;
+      return Promise.all([modulo(ctx), ctx.state === 'running' ? null : ctx.resume()]);
+    }).then(function () {
+      if (eu !== pedido) { solta(st); return null; }
+      var fonte = ctx.createMediaStreamSource(st), no = new raiz.AudioWorkletNode(ctx, 'fretta-voz'), mudo = ctx.createGain();
+      mudo.gain.value = 0; /* o grafo precisa de saída para rodar, mas o microfone não pode soar */
+      fonte.connect(no); no.connect(mudo); mudo.connect(ctx.destination);
+      mic = { ctx: ctx, st: st, fonte: fonte, no: no, mudo: mudo, blocos: null };
+      no.port.onmessage = function (e) { if (mic && mic.no === no && mic.blocos) mic.blocos.push(e.data); };
+      var faixa = st.getAudioTracks()[0];
+      return { label: faixa ? faixa.label : '' };
+    }).catch(function (e) {
+      if (st) solta(st);
+      if (eu !== pedido) return null;
+      sessao('playback');
+      throw new Error(e && (e.name === 'NotAllowedError' || e.name === 'SecurityError') ? BLOQUEADO : NAO_ABRIU);
+    });
+  }
+
+  /** Começa a guardar o que o microfone ouve. */
+  function grava() { if (mic) mic.blocos = []; }
+
+  /** Fecha o microfone. Devolve { amostras, sr, t0 } do que foi gravado, ou null. t0 = hora da primeira amostra no AudioContext. */
+  function fecha() {
+    pedido++; /* um abre() ainda esperando a permissão desiste */
+    var m = mic; mic = null;
+    if (!m) return null;
+    m.no.port.onmessage = null; m.no.port.postMessage('fim');
+    m.fonte.disconnect(); m.no.disconnect(); m.mudo.disconnect();
+    solta(m.st);
+    sessao('playback');
+    var b = m.blocos;
+    if (!b || !b.length) return null;
+    var q0 = b[0].q, ult = b[b.length - 1], x = new Float32Array(ult.q - q0 + ult.x.length);
+    b.forEach(function (p) { x.set(p.x, p.q - q0); }); /* pelo quadro: um bloco perdido vira silêncio, sem adiantar o resto */
+    return { amostras: x, sr: m.ctx.sampleRate, t0: q0 / m.ctx.sampleRate };
+  }
+
+  raiz.Voz = { trilha: trilha, notas: notas, analisa: analisa, abre: abre, grava: grava, fecha: fecha };
 })(typeof window !== 'undefined' ? window : globalThis);

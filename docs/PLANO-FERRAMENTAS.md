@@ -23,7 +23,7 @@ Pedido para colar na conversa nova:
 | 4 | Trocar acorde (`suggestSwap`, `swapChord`) | Sonnet | feito (0.74.0) |
 | 5 | Botão "Trocar" e antes/depois nas Cadências | Sonnet | feito (0.78.0) |
 | 6 | Peça nova: palma | Sonnet | feito (0.79.0) |
-| 7 | Gravar cantando (solfejo), em 8 passos: um por conversa | Sonnet (plano do Opus pronto) | a fazer (7.1 feito) |
+| 7 | Gravar cantando (solfejo), em 8 passos: um por conversa | Sonnet (plano do Opus pronto) | a fazer (7.1 e 7.3 feitos) |
 | 8 | Navegar pelas seções conversando (`openTab`) e estudar acorde × escala, arpejo e inversão | Sonnet | a fazer |
 | 9 | Arrastar para reposicionar (faixas da bateria, peças, blocos), sem conflito com a seleção de compasso | Opus planeja, Sonnet executa | a fazer |
 | 10 | MIDI: cobrir todos os controles da tela no mapeamento e revisar a exportação `.mid` (bateria, acordes e baixo) | Sonnet | a fazer |
@@ -145,7 +145,7 @@ Atenção: `suggestScale` lê a progressão das **Cadências**, e a varinha lê 
 |---|---|---|
 | 7.1 | Separar em notas (`voz.js`) e teste em Node | feito (29/12/2026) |
 | 7.2 | Teste com voz real | pulado (29/12/2026, decisão do Marcus: não gastar mais; voz real só no 7.8) |
-| 7.3 | Captura do microfone | a fazer |
+| 7.3 | Captura do microfone | feito (29/12/2026) |
 | 7.4 | Acertar atraso | a fazer |
 | 7.5 | Passada única | a fazer |
 | 7.6 | Prévia | a fazer |
@@ -224,6 +224,11 @@ Arquivo novo `app/js/voz.js`, com `window.Voz` e sem tocar na tela. Funções pu
 - `voz.js` e o arquivo do worklet entram no `SHELL` do `sw.js`, com o mesmo `?v=` do HTML. Conferir se `tools/versao.py` alcança o endereço do worklet.
 
 **Pronto quando:** com um microfone simulado (`getUserMedia` trocado por um `MediaStreamDestination` tocando voz sintética), a hora da primeira nota bate com erro de até 20 ms, e o afinador funciona depois.
+
+**Feito no 7.3** (`NODE_PATH=$(npm root -g) node tools/teste-mic.mjs`, com Playwright):
+- Uso: `await Voz.abre(ctx)` → `Voz.grava()` → `g = Voz.fecha()` → `await Voz.analisa(g, Tun.yin)`. As notas saem com `t` na hora do `AudioContext`. O `ctx` é o do app (`ctxOk()`), o mesmo do `REC.map`.
+- O microfone simulado tem atraso próprio de 20,7 ms, medido com um pulso. Descontado ele, a primeira nota erra de −1 a 9 ms; sem descontar, 20 a 30 ms. Atraso de entrada é do 7.4.
+- `tools/versao.py` alcança o endereço do worklet.
 
 ### 7.4 Acertar atraso
 
