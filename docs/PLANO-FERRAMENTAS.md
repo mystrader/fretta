@@ -144,7 +144,7 @@ Atenção: `suggestScale` lê a progressão das **Cadências**, e a varinha lê 
 | Passo | O quê | Status |
 |---|---|---|
 | 7.1 | Separar em notas (`voz.js`) e teste em Node | feito (29/12/2026) |
-| 7.2 | Teste com voz real | a fazer |
+| 7.2 | Teste com voz real | pulado (29/12/2026, decisão do Marcus: não gastar mais; voz real só no 7.8) |
 | 7.3 | Captura do microfone | a fazer |
 | 7.4 | Acertar atraso | a fazer |
 | 7.5 | Passada única | a fazer |
