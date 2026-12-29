@@ -27,6 +27,7 @@ Pedido para colar na conversa nova:
 | 8 | Navegar pelas seções conversando (`openTab`) e estudar acorde × escala, arpejo e inversão | Sonnet | a fazer |
 | 9 | Arrastar para reposicionar (faixas da bateria, peças, blocos), sem conflito com a seleção de compasso | a definir (mobile à parte) | a fazer |
 | 10 | MIDI: cobrir todos os controles da tela no mapeamento e revisar a exportação `.mid` (bateria, acordes e baixo) | a definir | a fazer |
+| 11 | Mapear botões de pedal (footswitch) para ações: play/stop, virada, pad. Não altera os mapeamentos de knob e pad já existentes | a definir | a fazer |
 
 Se o Sonnet errar a mesma coisa duas vezes, passar aquela etapa para o Opus.
 
@@ -197,6 +198,26 @@ Pontos difíceis, para o Opus planejar antes:
 - não há exportação de áudio (WAV) no código: só anotar se for querer no futuro.
 
 **Pronto quando:** cada controle visível da tela tem um CC ou pad mapeado, e o `.mid` exportado abre no DAW com as trilhas que a tela mostra.
+
+## 11. Footswitch: botões de pedal para ações
+
+**Pedido (28/12):** pedal MIDI com 4 footswitches, para dar play/stop, disparar virada e tocar pad. O Fretta é um programa de guitarrista, então muita gente vai usar controladores MIDI parecidos.
+
+**Hoje:** knob recebe CC e pad recebe nota no canal 10. Não há mapeamento de CC ou nota que dispare ação.
+
+**Regras para não quebrar nada:**
+- knob e pad já mapeados continuam iguais; a nova função entra ao lado deles;
+- um CC já usado por knob não pode virar botão sem aviso (o Mapear recusa ou pergunta);
+- CC 64 costuma ser pedal de sustain: não tratar como sustain, e avisar se o pedal o usa;
+- a entrada MIDI (`midiIn`) é o único ponto de entrada: mudanças só ali e na tela do Mapear.
+
+**Etapas:**
+1. Escolher as ações: play/stop da bateria, disparar virada, tocar pad.
+2. Guardar o mapeamento no Mapear, no mesmo formato dos outros (`localStorage`).
+3. Disparar a ação no `midiIn` quando chegar o CC ou nota do footswitch.
+4. Testar com o pedal real em modo CC e em modo nota.
+
+**Pronto quando:** cada um dos quatro footswitches dispara a ação escolhida, e os knobs e pads de antes continuam funcionando sem mudança.
 
 ## Ideias para depois (sem etapa)
 
