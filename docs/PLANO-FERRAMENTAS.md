@@ -23,11 +23,11 @@ Pedido para colar na conversa nova:
 | 4 | Trocar acorde (`suggestSwap`, `swapChord`) | Sonnet | feito (0.74.0) |
 | 5 | Botão "Trocar" e antes/depois nas Cadências | Sonnet | feito (0.78.0) |
 | 6 | Peça nova: palma | Sonnet | feito (0.79.0) |
-| 7 | Gravar cantando (solfejo), em 8 passos: um por conversa | Sonnet (plano do Opus pronto) | a fazer (7.1 a 7.4 vistos; próximo: 7.5) |
-| 8 | Navegar pelas seções conversando (`openTab`) e estudar acorde × escala, arpejo e inversão | Sonnet | a fazer |
-| 9 | Arrastar para reposicionar (faixas da bateria, peças, blocos), sem conflito com a seleção de compasso | Opus planeja, Sonnet executa | a fazer |
-| 10 | MIDI: cobrir todos os controles da tela no mapeamento e revisar a exportação `.mid` (bateria, acordes e baixo) | Sonnet | a fazer |
-| 11 | Mapear botões de pedal (footswitch) para ações: play/stop, virada, pad. Não altera os mapeamentos de knob e pad já existentes | Opus planeja, Sonnet executa | a fazer |
+| 7 | Gravar cantando (solfejo), em 8 passos: um por conversa | Sonnet (plano do Opus pronto) | 7.1 a 7.7 feitos (0.80.0); falta o 7.8, teste do Marcus |
+| 8 | Navegar pelas seções conversando (`openTab`) e estudar acorde × escala, arpejo e inversão | Sonnet | em espera (29/12/2026) |
+| 9 | Arrastar para reposicionar (faixas da bateria, peças, blocos), sem conflito com a seleção de compasso | Opus planeja, Sonnet executa | feito (0.81.0): só o compasso da Bateria |
+| 10 | MIDI: cobrir todos os controles da tela no mapeamento e revisar a exportação `.mid` (bateria, acordes e baixo) | Sonnet | em espera (29/12/2026) |
+| 11 | Mapear botões de pedal (footswitch) para ações: play/stop, virada, pad. Não altera os mapeamentos de knob e pad já existentes | Opus planeja, Sonnet executa | em espera (29/12/2026) |
 
 Se o Sonnet errar a mesma coisa duas vezes, passar aquela etapa para o Opus.
 
@@ -356,6 +356,8 @@ Corrigir o que aparecer e seguir a rotina de fechamento.
 
 ## 9. Arrastar para reposicionar
 
+**Feito na 0.81.0** (`tools/teste-mover.mjs`): arrastar o compasso na faixa da Bateria (`drMvLiga`, `drMove`), dentro da parte aberta. Decisão do Marcus: é só o compasso; linhas da bateria e faixas ficam de fora. Nas Cadências o acorde já se arrastava.
+
 **Pedido (28/12):** não é arrastar um arquivo. É mudar a posição das coisas com facilidade, como as linhas da bateria.
 
 **Conflito a resolver:** no celular, o toque e o arrastar já servem para selecionar compasso. Se o arrastar também mover, a pessoa vai tocar para selecionar e acabar movendo. Antes de codar, definir:
@@ -403,6 +405,7 @@ Corrigir o que aparecer e seguir a rotina de fechamento.
 
 ## Ideias para depois (sem etapa)
 
+- **Login e permissão por seção.** Para onde o Marcus pensa em levar o esforço depois (29/12/2026), no lugar das etapas em espera.
 - **Slide por nota**, na melodia e no baixo. Já existe `glide` no Synth, mas vale para a faixa inteira e só nesse timbre. Serviria também para as escorregadas do canto.
 - **Tercina na melodia.** Hoje só a bateria, os acordes e o baixo dividem o tempo assim.
 - **Baixo livre**, opcional, para gravar uma linha nota a nota. Só se fizer falta: o baixo guiado já cobre o walking.

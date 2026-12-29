@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.81.0 (29/12/2026)
+
+- Bateria: arraste um compasso para mudar a posição dele. Batidas, acordes, baixo, melodia e virada vão junto, e o Desfazer volta de uma vez. No celular, segure um instante e arraste. O loop marcado não muda.
+- Bateria: a janela do compasso ganhou "Mover antes" e "Mover depois". No teclado, Alt com as setas.
+
 ## 0.79.0 (29/12/2026)
 
 - Bateria: peça nova, a Palma, com três gravações que se alternam. Para mostrar na grade, ligue no Mixer. Vale nos três kits.

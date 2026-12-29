@@ -7863,12 +7863,12 @@
   function drBlock(b) {
     var D = S.dr, M = DM[D.m], R = D.rp, bt = hx('button', 'dr-bk' + (D.fl[b] ? ' vf' : '') + (R && R.on && b >= R.a && b <= R.b ? ' rg' : ''), ''), dots = hx('span', 'dots'), nm = hx('span', 'n', String(drBarNo(b))), j, g = drGs().length;
     bt.type = 'button'; bt.dataset.b = b; bt.dataset.st = 'idle';
-    bt.setAttribute('aria-label', 'Compasso ' + drBarL(b) + (D.fl[b] ? ', com virada' : '') + (D.bars > 1 ? '. Toque de novo para duplicar ou excluir' : '. Botão direito para duplicar')); bt.setAttribute('aria-pressed', String(b === (D.page || 0)));
+    bt.setAttribute('aria-label', 'Compasso ' + drBarL(b) + (D.fl[b] ? ', com virada' : '') + (D.bars > 1 ? '. Toque de novo para mover, duplicar ou excluir. Alt e setas movem' : '. Botão direito para duplicar')); bt.setAttribute('aria-pressed', String(b === (D.page || 0)));
     if (D.fl[b]) nm.appendChild(hx('span', 'vt', 'Virada')); bt.appendChild(nm);
     for (j = 0; j < g; j++) dots.appendChild(hx('i', ''));
     bt.appendChild(dots);
     bt.addEventListener('click', function () { if (b === (S.dr.page || 0) && S.dr.bars > 1) drBarBox(b); else drGoto(b); });
-    bt.addEventListener('contextmenu', function (e) { e.preventDefault(); drBarBox(b); });
+    bt.addEventListener('contextmenu', function (e) { e.preventDefault(); if (!lpArr) drBarBox(b); }); bt.dataset.noswipe = '';
     var w = hx('div', 'dr-bkw'), act = hx('div', 'dr-bka'), dp = hx('button', '', ''), del = hx('button', 'x', '');
     dp.type = del.type = 'button'; dp.innerHTML = ICO_DUP; del.innerHTML = ICO_DEL;
     dp.dataset.tip = D.bars >= DR_MAXB ? 'Limite de ' + DR_MAXB : 'Duplicar'; dp.setAttribute('aria-label', 'Duplicar compasso ' + drBarL(b)); dp.disabled = D.bars >= DR_MAXB;
@@ -7893,7 +7893,7 @@
       }
     }
     var mp = box && box.querySelector('.dr-map'), tg = box && (k >= 0 ? box.querySelector('.dr-bk[data-st="cur"]') : box.querySelector('.dr-bk[aria-pressed="true"]'));
-    if (mp && tg && mp.scrollWidth > mp.clientWidth + 1) mp.scrollLeft += tg.getBoundingClientRect().left - mp.getBoundingClientRect().left - (mp.clientWidth - tg.offsetWidth) / 2;
+    if (mp && tg && !lpArr && mp.scrollWidth > mp.clientWidth + 1) mp.scrollLeft += tg.getBoundingClientRect().left - mp.getBoundingClientRect().left - (mp.clientWidth - tg.offsetWidth) / 2;
   }
   function drPager() {
     var box = $('d-pager'); if (!box) return;
@@ -7909,6 +7909,7 @@
     rem.addEventListener('click', function () { drAskRemove(P.z - 1); });
     map.setAttribute('role', 'group'); map.setAttribute('aria-label', 'Compassos do padrão');
     for (b = P.a; b < P.z; b++) map.appendChild(drBlock(b));
+    if (P.z - P.a > 1) drMvLiga(map, box, P);
     pm.appendChild(rem); pm.appendChild(add);
     box.appendChild(map); box.appendChild(pm);
     /* nas bolinhas (celular e padrão longo) o encaixe é por compasso; nos blocos, por tempo */
@@ -7920,10 +7921,90 @@
     var P = drPartOf(b); if (P.z - P.a <= 1) return;
     drEdit(function (D) { if (D.pt.length > 1) D.pt[P.i].b--; drCompose(drSeqBars(0, b).concat(drSeqBars(b + 1, D.bars))); D.pre = ''; D.page = Math.min(b, P.z - 2); });
   }
+  /* mover: o compasso b passa a ocupar a posição para, com tudo o que tem nele. O loop marcado fica onde está */
+  function drMove(b, para) {
+    var P = drPartOf(b); if (para === b || para < P.a || para >= P.z) return;
+    drEdit(function (D) { var ls = drSeqBars(0, D.bars); ls.splice(para, 0, ls.splice(b, 1)[0]); drCompose(ls); D.pre = ''; D.page = para; });
+    var n = document.querySelector('#d-pager .dr-bk[data-b="' + para + '"]'); if (n) { n.classList.add('land'); n.focus({ preventScroll: true }); }
+  }
+  /* arrastar o compasso: o mouse arrasta direto; no toque, segura um instante (antes disso o dedo rola a faixa).
+     A marcação de loop não entra aqui: ela tem faixa própria, acima do bloco */
+  function drMvLiga(map, box, P) {
+    var g = null, just = false, bks = map.querySelectorAll('.dr-bk');
+    function limpa() {
+      if (!g) return; var d = g; g = null; clearTimeout(d.tm); clearInterval(d.rl);
+      ['pointermove', 'pointerup', 'pointercancel'].forEach(function (ev) { document.removeEventListener(ev, ev === 'pointermove' ? anda : solta); });
+      document.removeEventListener('keydown', esc, true);
+      if (d.on) { lpArr = false; d.gh.remove(); d.ln.remove(); d.el.classList.remove('mv'); document.body.classList.remove('dr-mvb'); }
+    }
+    function comeca() {
+      var q = g.el.getBoundingClientRect(), c = g.el.cloneNode(true);
+      g.on = true; lpArr = true; g.dx = g.x0 - q.left; g.dy = g.y0 - q.top; g.para = g.b;
+      g.gh = hx('div', box.className + ' dr-mvg', ''); c.tabIndex = -1; g.gh.appendChild(c); g.gh.setAttribute('aria-hidden', 'true'); document.body.appendChild(g.gh);
+      g.ln = hx('div', 'dr-mvl', ''); g.ln.hidden = true; document.body.appendChild(g.ln);
+      g.el.classList.add('mv'); document.body.classList.add('dr-mvb');
+      try { if (navigator.vibrate) navigator.vibrate(12); } catch (x) { /* ok */ }
+      /* perto da borda, a faixa rola sozinha */
+      g.rl = setInterval(function () {
+        var m = map.getBoundingClientRect(), v = g.x < m.left + 30 ? -8 : g.x > m.right - 30 ? 8 : 0;
+        if (v && map.scrollWidth > map.clientWidth + 1) { map.scrollLeft += v; mira(); }
+      }, 30);
+      mira();
+    }
+    function mira() {
+      var m = map.getBoundingClientRect(), md = 1e9, alvo = null, i, q, d, dep, k;
+      g.gh.style.transform = 'translate(' + (g.x - g.dx) + 'px,' + (g.y - g.dy) + 'px) scale(1.06)';
+      for (i = 0; i < bks.length; i++) {
+        q = bks[i].getBoundingClientRect(); d = Math.max(q.left - g.x, 0, g.x - q.right) + 4 * Math.max(q.top - g.y, 0, g.y - q.bottom);
+        if (d < md) { md = d; alvo = q; k = P.a + i; }
+      }
+      /* longe da faixa = desistiu */
+      if (g.y < m.top - 90 || g.y > m.bottom + 90) { g.para = g.b; g.ln.hidden = true; return; }
+      dep = g.x > alvo.left + alvo.width / 2; k += dep ? 1 : 0; g.para = k > g.b ? k - 1 : k;
+      g.ln.hidden = g.para === g.b; if (g.ln.hidden) return;
+      g.ln.style.left = Math.max(m.left, Math.min(m.right, dep ? alvo.right + 4 : alvo.left - 4)) + 'px'; g.ln.style.top = alvo.top + 'px'; g.ln.style.height = alvo.height + 'px';
+    }
+    function anda(e) {
+      if (!g || e.pointerId !== g.id) return; g.x = e.clientX; g.y = e.clientY;
+      if (!g.on) {
+        if (Math.hypot(g.x - g.x0, g.y - g.y0) < 6) return;
+        if (g.tp !== 'mouse') { limpa(); return; }
+        comeca();
+      }
+      e.preventDefault(); mira();
+    }
+    function solta(e) {
+      if (!g || e.pointerId !== g.id) return;
+      var d = g, parado = Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 10; limpa(); if (!d.on) return;
+      just = true; setTimeout(function () { just = false; }, 60);
+      if (e.type === 'pointerup' && d.para !== d.b) { drMove(d.b, d.para); return; }
+      drPager(); if (e.type === 'pointerup' && d.tp !== 'mouse' && parado) setTimeout(function () { drBarBox(d.b); }, 90);
+    }
+    function esc(e) { if (e.key === 'Escape' && g && g.on) { e.preventDefault(); e.stopPropagation(); limpa(); drPager(); } }
+    map.addEventListener('pointerdown', function (e) {
+      var el = e.target.closest('.dr-bk'); if (!el || g || e.button) return;
+      g = { el: el, b: +el.dataset.b, id: e.pointerId, tp: e.pointerType || 'mouse', x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, on: false };
+      if (g.tp !== 'mouse') g.tm = setTimeout(comeca, 380);
+      document.addEventListener('pointermove', anda, { passive: false }); document.addEventListener('pointerup', solta); document.addEventListener('pointercancel', solta); document.addEventListener('keydown', esc, true);
+    });
+    map.addEventListener('touchmove', function (e) { if (g && g.on) e.preventDefault(); }, { passive: false });
+    map.addEventListener('click', function (e) { if (just) { e.preventDefault(); e.stopPropagation(); } }, true);
+    map.addEventListener('keydown', function (e) {
+      var el = e.target.closest('.dr-bk'), v = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!el || !v || !e.altKey) return;
+      e.preventDefault(); e.stopPropagation(); drMove(+el.dataset.b, +el.dataset.b + v);
+    });
+  }
   function drDupAt(b) { if (S.dr.bars < DR_MAXB) drInsAt(b + 1, [b], drPartOf(b).i); }
   function drBarBox(b) {
     var D = S.dr;
-    drBox('Compasso ' + drBarL(b), D.bars >= DR_MAXB ? 'Limite de ' + DR_MAXB + ' compassos: para duplicar, exclua outro antes.' : 'Duplicar cria uma cópia logo depois, com batidas, acordes e baixo.', function () {}, function (row) {
+    drBox('Compasso ' + drBarL(b), D.bars >= DR_MAXB ? 'Limite de ' + DR_MAXB + ' compassos: para duplicar, exclua outro antes.' : 'Duplicar cria uma cópia logo depois, com batidas, acordes e baixo.', function (bx) {
+      var P = drPartOf(b), l = hx('div', 'dr-mvr'); if (P.z - P.a < 2) return;
+      [[-1, 'Mover antes', 'M15 10H5M9 5.500L4.500 10 9 14.500'], [1, 'Mover depois', 'M5 10h10M11 5.500l4.500 4.500-4.500 4.500']].forEach(function (x) {
+        var m = stBtn('b', '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="' + x[2] + '"/></svg>', x[1], function () { drBoxClose(); drMove(b, b + x[0]); });
+        m.disabled = b + x[0] < P.a || b + x[0] >= P.z; l.appendChild(m);
+      });
+      bx.appendChild(l);
+    }, function (row) {
       var c = hx('button', 'b', 'Cancelar'), dp = hx('button', 'b prim', 'Duplicar'), ok = hx('button', 'b dr-danger', 'Excluir');
       c.type = dp.type = ok.type = 'button'; dp.disabled = D.bars >= DR_MAXB; ok.hidden = drPartOf(b).z - drPartOf(b).a <= 1;
       c.addEventListener('click', drBoxClose);
