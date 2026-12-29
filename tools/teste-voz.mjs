@@ -1,7 +1,11 @@
 /* Confere app/js/voz.js com voz sintética: 8 notas a 80, em três regiões.
-   Uso: node tools/teste-voz.mjs
+   Uso: node tools/teste-voz.mjs            voz sintética
+        node tools/teste-voz.mjs <pasta>    voz real: pares nome.wav + nome.csv, deixados fora do git
+   Voz real: VocalSet (zenodo.org/records/1193957) e as anotações do Annotated-VocalSet
+   (zenodo.org/records/7061507, pasta "extended 2/without file header"), CC BY 4.0.
    O yin sai do próprio app.js, para testar o mesmo código que o app usa. */
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import '../app/js/voz.js';
 import { SR, INICIO, hz, sorteio, rms, canta } from './voz-sintetica.mjs';
 
@@ -19,6 +23,49 @@ function ruido(n) { const r = sorteio(7); return Float32Array.from({ length: n }
 function acorde(n, tons) {
   return Float32Array.from({ length: n }, (_, i) => tons.reduce((s, m) => { for (let h = 1; h <= 5; h++) s += Math.sin(2 * Math.PI * h * hz(m) * i / SR) / h; return s; }, 0));
 }
+
+/* ---------- voz real ---------- */
+function leWav(arq) {
+  const b = readFileSync(arq); let p = 12, fmt, x;
+  while (p + 8 <= b.length) {
+    const id = b.toString('ascii', p, p + 4), n = b.readUInt32LE(p + 4), d = p + 8;
+    if (id === 'fmt ') fmt = { canais: b.readUInt16LE(d + 2), sr: b.readUInt32LE(d + 4), bits: b.readUInt16LE(d + 14) };
+    if (id === 'data') {
+      if (!fmt || fmt.bits !== 16) throw new Error(arq + ': esperado WAV de 16 bits');
+      const passo = 2 * fmt.canais;
+      x = Float32Array.from({ length: Math.floor(Math.min(n, b.length - d) / passo) }, (_, i) => b.readInt16LE(d + i * passo) / 32768);
+    }
+    p = d + n + (n & 1);
+  }
+  if (!x) throw new Error(arq + ': sem áudio');
+  return { x, sr: fmt.sr };
+}
+/* linhas "Sound" do Annotated-VocalSet: início e a nota da partitura (Ground Truth MIDI code) */
+function leNotas(arq) {
+  return readFileSync(arq, 'utf8').split('\n').map((l) => l.split(',')).filter((c) => c[4] === 'Sound' && +c[14] > 0).map((c) => ({ t: +c[1], m: Math.round(+c[14]) }));
+}
+function vozReal(pasta) {
+  const nomes = readdirSync(pasta).filter((n) => n.endsWith('.wav')).map((n) => n.slice(0, -4)).sort();
+  if (!nomes.length) throw new Error('Nenhum .wav em ' + pasta);
+  const vozes = {}, total = { certas: 0, notas: 0, sobras: 0 };
+  for (const nome of nomes) {
+    const { x, sr } = leWav(join(pasta, nome + '.wav')), esperadas = leNotas(join(pasta, nome + '.csv'));
+    const achadas = Voz.notas(Voz.trilha(x, sr, yin));
+    const v = vozes[nome.split('_')[0]] ||= { certas: 0, notas: 0, sobras: 0 };
+    let certas = 0;
+    for (const e of esperadas) {
+      const j = achadas.findIndex((a) => a.m === e.m && Math.abs(a.t - e.t) <= 0.094);
+      if (j >= 0) { certas++; achadas.splice(j, 1); }
+    }
+    for (const g of [v, total]) { g.certas += certas; g.notas += esperadas.length; g.sobras += achadas.length; }
+  }
+  const linha = (rot, g) => `${rot.padEnd(7)}${String(g.certas).padStart(5)}/${String(g.notas).padEnd(5)}${(100 * g.certas / g.notas).toFixed(0).padStart(4)}%   +${g.sobras} a mais   ${g.certas / g.notas >= 7 / 8 ? 'ok' : 'REPROVOU'}`;
+  console.log(`${nomes.length} gravações. Certa = altura igual e início até 94 ms do anotado.\n`);
+  Object.keys(vozes).sort().forEach((k) => console.log(linha(k, vozes[k])));
+  console.log(linha('total', total));
+  return [total, ...Object.values(vozes)].every((g) => g.certas / g.notas >= 7 / 8);
+}
+if (process.argv[2]) process.exit(vozReal(process.argv[2]) ? 0 : 1);
 
 /* ---------- conferência ---------- */
 /** Certas = altura igual e casa igual, cada nota achada valendo uma vez. Sobras = notas que ninguém cantou. */
