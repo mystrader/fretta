@@ -23,7 +23,7 @@ Pedido para colar na conversa nova:
 | 4 | Trocar acorde (`suggestSwap`, `swapChord`) | Sonnet | feito (0.74.0) |
 | 5 | Botão "Trocar" e antes/depois nas Cadências | Sonnet | feito (0.78.0) |
 | 6 | Peça nova: palma | Sonnet | feito (0.79.0) |
-| 7 | Gravar cantando (solfejo) | Opus planeja, Sonnet executa | a fazer |
+| 7 | Gravar cantando (solfejo), em 8 passos: um por conversa | Sonnet (plano do Opus pronto) | a fazer |
 | 8 | Navegar pelas seções conversando (`openTab`) e estudar acorde × escala, arpejo e inversão | Sonnet | a fazer |
 | 9 | Arrastar para reposicionar (faixas da bateria, peças, blocos), sem conflito com a seleção de compasso | Opus planeja, Sonnet executa | a fazer |
 | 10 | MIDI: cobrir todos os controles da tela no mapeamento e revisar a exportação `.mid` (bateria, acordes e baixo) | Sonnet | a fazer |
@@ -139,26 +139,148 @@ Atenção: `suggestScale` lê a progressão das **Cadências**, e a varinha lê 
 
 ## 7. Gravar cantando
 
-**Ideia:** cantar uma melodia ou um baixo e as notas aparecerem no editor.
+**Ideia:** cantar uma melodia e as notas aparecerem no editor. Planejado em 29/12/2026, com o código na 0.79.0. **Um passo (7.1 a 7.8) por conversa**, na ordem; marcar aqui o que ficou pronto. A versão só sobe no 7.8.
 
-- **Começar pelo que já existe:** o afinador tem um detector de altura (`yin`) e já pede o microfone. Voz é uma nota por vez, então ele deve bastar. O Basic Pitch (Spotify) só entra se o teste com voz for ruim, porque traz um modelo e uma biblioteca a mais para baixar.
-- **Um botão de gravar só:** ao lado dele, a escolha da entrada, MIDI ou voz. Hoje `recBtn` some no celular sem Web MIDI; com voz, ele precisa aparecer.
-- **Prévia:** as notas surgem meio transparentes, com "Aceitar" e "Descartar". Nada é gravado antes do aceite.
-- Reaproveitar `REC` (`recTick`, `recCasa`) para pôr cada nota na casa certa.
+| Passo | O quê | Status |
+|---|---|---|
+| 7.1 | Separar em notas (`voz.js`) e teste em Node | a fazer |
+| 7.2 | Teste com voz real | a fazer |
+| 7.3 | Captura do microfone | a fazer |
+| 7.4 | Acertar atraso | a fazer |
+| 7.5 | Passada única | a fazer |
+| 7.6 | Prévia | a fazer |
+| 7.7 | Botão único, MIDI ou Voz | a fazer |
+| 7.8 | Teste do Marcus e fechamento | a fazer |
 
-- **Só na melodia.** O baixo fica por grau (tônica, quinta), que acompanha a troca de acorde sozinho.
-- **Quantização:** a grade é de semicolcheias. Oferecer a força (por exemplo, 50% ou 100%), se o editor puder guardar nota fora da casa; senão, só 100%.
-- **Limpeza:** juntar notas iguais em sequência (vibrato) e descartar as curtas demais (escorregadas).
+### O que já existe
 
-Pontos difíceis, para o Opus planejar antes:
+- `Tun.yin(raw, sr, gate)` devolve `{hz, rms, q}` e lê de 68 a 1.400 Hz. **Não mudar:** é do afinador.
+- `REC.map` guarda a hora e a casa de cada passo (`recTick`); `recCasa(at)` acha a mais próxima. `recEnd` limpa o `REC.map`: copiar antes.
+- `recAt` serve para tecla MIDI. Não usar para voz: não desconta a entrada do microfone.
+- `recBtn` é comum à melodia (`drRollBox`) e ao baixo (`drBsBox`), e há outro editor que preenche `REC.ed`.
+- A melodia fica em `S.dr.ml[casa] = {m, l, o, v}`, só com casa e tamanho inteiros.
 
-- o app tocando vaza no microfone: pedir fone, ou gravar só com o clique;
-- atraso do microfone, que precisa ser descontado;
-- juntar os trechos de altura em notas (deslizes, vibrato, notas repetidas);
-- oitava: a voz pode sair uma oitava longe da faixa;
-- `yin` corta acima de 1,5 kHz e foi ajustado para guitarra: testar com voz grave e aguda.
+### Decisões
+
+- **Só na melodia.** O baixo continua por grau e só com MIDI.
+- **Prévia só para a voz.** A gravação por MIDI não muda.
+- **Quantização de 100%:** o editor não guarda nota fora da casa.
+- **Vazamento:** por padrão, só o clique. "Estou de fone" libera a banda. A melodia antiga fica muda nos dois casos. Manter `echoCancellation`, `noiseSuppression` e `autoGainControl` desligados.
+- **Atraso:** valor medido em "Acertar atraso"; sem ele, a estimativa do navegador. A 80, a folga é de ±94 ms.
+- **Bluetooth:** ouvir por ele, gravar pelo microfone do aparelho.
+- **Análise no fim, com a gravação inteira** (Viterbi). Decidir nota a nota errou mais com vibrato e deslize.
+- **Oitava:** a gravação inteira se move junta, em múltiplos de 12. Nunca corrigir uma nota isolada.
+- **Fora da escala:** aparece na prévia, mesmo no Guiado, sem correção.
+- **Basic Pitch:** só se o 7.2 reprovar.
+
+### Medições do planejamento
+
+Com voz **sintética**, 8 notas a 80, nas regiões grave, média e aguda. Falta voz real.
+
+| Caso (semínima e colcheia) | Certas em altura e casa |
+|---|---|
+| Limpa, desafinada 35 cents, ruído, deslize de 120 ms, ataque por baixo, "lá lá" | 8 de 8 |
+| Vibrato de ±100 cents | 8 de 8; na voz grave, 6 a 7 |
+| Nota repetida sem consoante | 4 de 8 (limite conhecido) |
+| Acorde vazando a −20 / −12 / −6 dB da voz | 8 / 6 / 2 |
+| Atraso não descontado de 80 / 100 ms | 7 a 8 / 0 |
+
+### 7.1 Separar em notas
+
+Arquivo novo `app/js/voz.js`, com `window.Voz` e sem tocar na tela. Funções puras, que também rodam no Node:
+
+- `Voz.trilha(amostras, sr, yin)`: janela de 2.048, passo de 10 ms. A hora de cada leitura é o **centro** da janela. Altura em semitons MIDI (com decimais), só se `hz > 0` e `q > 0,75`; senão, `null`. Volume medido em 20 ms em torno do centro.
+- `Voz.notas(trilha)`: devolve `[{t, d, m}]`.
+  - Silêncio: volume abaixo do maior entre 0,003 e 10% do percentil 90.
+  - Viterbi com um estado por semitom e um de silêncio. Custo por leitura: distância até o semitom, limitada a 2; sem altura num estado de nota, 0,6; com altura no silêncio, 0,9. **Custo de troca: 6.** Com 10, as notas curtas somem.
+  - Afinação do cantor: repetir com desvio de −0,5 a +0,4 semitom, de 0,1 em 0,1, e ficar com o menor custo.
+  - Nota repetida: cortar num vale de volume abaixo da metade dos picos dos dois lados (12 leituras para cada lado), com pelo menos 6 leituras entre cortes.
+  - Descartar o que durar menos de 80 ms.
+- `tools/teste-voz.mjs`: extrai `vfun` e `yin` do `app.js` sem ler o arquivo na tela, gera a voz sintética (harmônicos com formantes) e confere os casos da tabela.
+
+**Pronto quando:** `node tools/teste-voz.mjs` dá 8 de 8 nos casos da primeira linha, nas três regiões, em semínima e colcheia. A nota repetida sem consoante aparece como limite conhecido, sem reprovar.
+
+### 7.2 Voz real
+
+- VocalSet (Zenodo, CC BY 4.0, 2,1 GB) e as anotações do Annotated-VocalSet. Se o download falhar, pedir ao Marcus. Deixar numa pasta **fora do git**.
+- Usar pelo menos 2 vozes masculinas e 2 femininas, em escala e arpejo, com e sem vibrato. O teste aceita a pasta como argumento.
+- Contar a nota como certa com a altura MIDI igual e o início a até 94 ms do anotado.
+- Ajustar só as constantes do 7.1 e rodar de novo o teste sintético.
+
+**Pronto quando:** acerta pelo menos 7 em cada 8 notas, no total e em cada voz. **Se não chegar, parar e devolver ao Opus**, com a tabela dos erros.
+
+### 7.3 Captura do microfone
+
+- `Voz.abre()`, `Voz.grava()` e `Voz.fecha()`. Desligar o afinador antes (`Tun.stop()`) e usar `audioSess('auto')`; ao fechar, parar as faixas e voltar para `audioSess('playback')`, como em `Tun`.
+- `AudioWorklet` que manda os blocos com o `currentFrame`: a hora fica no mesmo relógio do `REC.map`. Ligar a saída dele a um ganho zero.
+- Erros em texto simples: sem suporte, microfone bloqueado, aparelho não abriu.
+- Analisar em pedaços, com `setTimeout`, para não travar a tela.
+- `voz.js` e o arquivo do worklet entram no `SHELL` do `sw.js`, com o mesmo `?v=` do HTML. Conferir se `tools/versao.py` alcança o endereço do worklet.
+
+**Pronto quando:** com um microfone simulado (`getUserMedia` trocado por um `MediaStreamDestination` tocando voz sintética), a hora da primeira nota bate com erro de até 20 ms, e o afinador funciona depois.
+
+### 7.4 Acertar atraso
+
+- Atraso total = saída + entrada. Estimativa inicial: `actx.outputLatency`, quando existir, ou a diferença entre `currentTime` e `getOutputTimestamp()`. Desconfiar de valor negativo ou acima de 1 s.
+- "Acertar atraso" toca 8 cliques, acha cada um no microfone e usa a mediana. Procurar até 600 ms depois de cada clique, com intervalo maior que isso entre eles.
+- Recusar se menos de 6 forem achados ou se variarem mais de 30 ms, e dizer o que fazer: aumentar o volume ou encostar o fone no microfone.
+- Guardar em `fretta_voz` (`localStorage`), por microfone (`label`). Se a saída estimada mudar mais de 40 ms, avisar para medir de novo.
+
+**Pronto quando:** com atraso simulado de 0, 150 e 300 ms, o valor medido erra no máximo 15 ms, e sem clique no microfone a tela avisa em vez de salvar.
+
+### 7.5 Passada única
+
+- Reaproveitar `play(true)`, que já faz a contagem, e o `REC.map`. Gravar uma vez os compassos da tela (ou o trecho em loop) e parar sozinho, mantendo o microfone aberto pelo atraso mais 300 ms.
+- O relógio agenda 140 ms à frente: parar pela hora do fim da última casa, e não quando o `tick` chegar nela.
+- Sem fone, só o clique. Com fone, a banda. A melodia antiga não toca.
+- Antes da contagem, tocar o acorde do primeiro compasso, para dar o tom. Sem acorde, a tônica da escala.
+- Pôr cada nota na casa: hora menos o atraso, com a regra do `recCasa` sobre a cópia do `REC.map` (assim suingue e andamento entram certos). O tamanho vai até a casa do fim, com mínimo 1. Duas notas na mesma casa: fica a mais longa.
+- Sair da janela, trocar de aba ou parar no meio fecha o microfone e não muda a melodia.
+
+**Pronto quando:** com o microfone simulado e atraso de 0, 150 e 300 ms, já medido no 7.4, 8 notas a 80 caem na altura e na casa certas. `S.dr.ml` continua igual ao de antes.
+
+### 7.6 Prévia
+
+- Guardar em `REC.pv` as notas com a hora original, a oitava e o ajuste de tempo. Mexer em Oitava ou Tempo recalcula a partir daí.
+- Notas tracejadas e meio transparentes; a melodia antiga fica cinza atrás. No Guiado, incluir em `setRows` as alturas da prévia, porque `paint` pula a nota sem linha.
+- Oitava inicial: a que deixa a mediana mais perto do centro da região à vista. Limites de 24 a 108.
+- Tempo: passos de 20 ms.
+- "Ouvir" toca a prévia no lugar da melodia. `mlTick` e `mlLen` precisam aceitar outra fonte, sem trocar `S.dr.ml`.
+- "Aceitar" substitui os compassos gravados (no loop, só o trecho) e chama `drSave` uma vez. "Descartar" não grava nada. Fechar a janela ou mudar de compasso descarta.
+- Nenhuma nota encontrada: avisar e sugerir cantar mais perto do microfone.
+
+**Pronto quando:** Aceitar vale um Desfazer só; Descartar deixa `S.dr.ml` e o `localStorage` idênticos; Ouvir, Oitava e Tempo funcionam sem gravar; uma nota fora da escala aparece no Guiado.
+
+### 7.7 Botão único
+
+- Um botão Gravar, com a escolha ao lado: Teclado MIDI ou Voz. Lembrar a última em `fretta_voz`. No menu, "Estou de fone" e "Acertar atraso".
+- Só o editor da melodia oferece Voz. No baixo, o botão fica como hoje.
+- Sem Web MIDI (iPhone, iPad), mostrar o botão na melodia direto em Voz.
+- Orientação curta: "Cante com lá ou tá, uma nota por vez."
+- Gravar e Ouvir à direita, Ouvir verde, todos com ícone. "Aceitar" em azul-escuro, "Descartar" em contorno. Conferir o contraste no modo escuro.
+- No celular, alvos de 44 px, "Aceitar" e "Descartar" lado a lado embaixo, sem rolagem lateral em 375 px.
+
+**Pronto quando:** as duas entradas funcionam no computador; no celular sem Web MIDI, Voz aparece na melodia e não no baixo; gravar por MIDI, na melodia e no baixo, continua igual.
+
+### 7.8 Teste do Marcus e fechamento
+
+Só ele consegue testar:
+
+1. 8 notas lentas a 80, com fone de fio.
+2. O mesmo com fone Bluetooth, depois de "Acertar atraso".
+3. No iPhone: por onde sai o som, se o volume muda e se volta ao normal depois.
+4. "Lá lá lá", vibrato e deslize do jeito dele, e se a oitava escolhida agrada.
+
+Corrigir o que aparecer e seguir a rotina de fechamento.
 
 **Pronto quando:** cantar 8 notas lentas, com fone, a 80, acerta pelo menos 7 na altura e na casa.
+
+### Limites conhecidos
+
+- Nota repetida sem consoante vira uma nota só.
+- Deslize, vibrato e atraso proposital somem na grade.
+- Notas rápidas são frágeis: a 120, a folga cai para ±62 ms.
+- No iPhone, o som pode sair pelo alto-falante com o microfone aberto. Se acontecer, ficar só com o clique.
 
 ## 8. Navegar e estudar conversando
 
