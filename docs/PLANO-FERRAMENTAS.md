@@ -148,7 +148,7 @@ Atenção: `suggestScale` lê a progressão das **Cadências**, e a varinha lê 
 | 7.3 | Captura do microfone | feito (29/12/2026) |
 | 7.4 | Acertar atraso | feito (29/12/2026) |
 | 7.5 | Passada única | feito (29/12/2026) |
-| 7.6 | Prévia | a fazer |
+| 7.6 | Prévia | feito (29/12/2026) |
 | 7.7 | Botão único, MIDI ou Voz | a fazer |
 | 7.8 | Teste do Marcus e fechamento | a fazer |
 
@@ -299,6 +299,12 @@ Arquivo novo `app/js/voz.js`, com `window.Voz` e sem tocar na tela. Funções pu
 - Nenhuma nota encontrada: avisar e sugerir cantar mais perto do microfone.
 
 **Pronto quando:** Aceitar vale um Desfazer só; Descartar deixa `S.dr.ml` e o `localStorage` idênticos; Ouvir, Oitava e Tempo funcionam sem gravar; uma nota fora da escala aparece no Guiado.
+
+**Feito no 7.6** (`tools/teste-previa.mjs`; a base comum dos testes está em `tools/app-simulado.mjs`):
+- `recCanta({ fone })` grava e abre a prévia. `REC.pv.ml` é a melodia como ficaria ao aceitar: o desenho, o Ouvir e o Aceitar usam a mesma conta (`pvConta`).
+- Durante a prévia a grade não se edita, e a barra dela toma o lugar das ferramentas de edição e do Pronto.
+- Nota antiga que soava para dentro do trecho gravado é cortada onde ele começa.
+- Tempo vai até 300 ms para cada lado. Gravar de novo também descarta a prévia.
 
 ### 7.7 Botão único
 
