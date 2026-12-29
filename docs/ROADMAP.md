@@ -102,7 +102,7 @@ Também pedido: mapa da arquitetura, com explicação fácil.
 - Não ler o `index.html` inteiro no chat: usar scripts para cortes e buscas, e ler só o trecho necessário.
 - Checar sintaxe dos scripts e fazer um teste rápido no fim, sem excesso.
 - Cifras são de músicas protegidas: uso pessoal, sem publicar o acervo.
-- Cor primária é azul-escuro, nunca preto. Interruptores: azul-escuro desligado e verde ligado.
+- Cor primária é azul-escuro, nunca preto. Interruptores: cinza desligado e verde ligado (mudou em 29/12/2026: azul-escuro é cor de selecionado).
 - No desktop, containers lado a lado têm a mesma altura (ex.: card do acorde e card do Tom em Cadências). Vale para qualquer tela nova com essa situação.
 
 ## Acervo de cifras (análise de 21/12/2026)

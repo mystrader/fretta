@@ -31,7 +31,7 @@ html body .pl-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; 
 .st-st b { min-width: 30px; text-align: center; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .st-st button { appearance: none; border: 0; width: 40px; height: 40px; border-radius: 10px; background: var(--surf); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
 .st-sw { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 44px; font-size: 13.5px; }
-.swi { appearance: none; flex: none; border: 0; box-sizing: border-box; width: 50px; height: 30px; padding: 3px; border-radius: 15px; background: #1f3a68; cursor: pointer; transition: background-color .18s ease-out; }
+.swi { appearance: none; flex: none; border: 0; box-sizing: border-box; width: 50px; height: 30px; padding: 3px; border-radius: 15px; background: var(--sw0); cursor: pointer; transition: background-color .18s ease-out; }
 .swi i { display: block; width: 24px; height: 24px; border-radius: 12px; background: #fff; transition: transform .18s ease-out; }
 .swi[aria-checked="true"] { background: #1b7f45; } .swi[aria-checked="true"] i { transform: translateX(20px); }
 /* casas da virada e compassos marcados */
@@ -68,7 +68,6 @@ html[data-theme="dark"] .st-pt[aria-current="true"]::before { background: #7f9be
 html body button.b.st-play { background: #1b7443; border-color: #1b7443; color: #fff; } .st-play svg { width: 13px; height: 13px; fill: currentColor; }
 html[data-theme="dark"] :is(.st-t[aria-pressed="true"], .st-p[aria-pressed="true"], .st-o[aria-pressed="true"]) { background: #8fb0ea; color: #10141c; }
 html[data-theme="dark"] .st-t svg { color: #9dbbf0; } html[data-theme="dark"] .st-t[aria-pressed="true"] svg { color: #10141c; }
-html[data-theme="dark"] .swi:not([aria-checked="true"]) { background: #3a5a96; }
 html[data-theme="dark"] :is(.st-o.del, .st-i.del) { color: oklch(0.78 0.14 25); }
 html[data-theme="dark"] :is(.st-c, .st-p):not([aria-pressed="true"]) { background: color-mix(in oklab, oklch(0.68 0.13 var(--hp)) 34%, var(--surf)); } html[data-theme="dark"] .st-p.add { background: rgba(255, 255, 255, .08); }
 @media (min-width: 721px) { .dr-box.deck h3 { padding-right: 84px; } }

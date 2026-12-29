@@ -43,7 +43,7 @@ Para não gastar contexto:
 ## Regras
 
 - Manter JavaScript puro; não trocar framework nem arquitetura sem decisão.
-- Cor primária azul-escuro, nunca preto. Interruptores: desligado azul-escuro, ligado verde.
+- Cor primária azul-escuro, nunca preto. Interruptores: desligado cinza (`--sw0`), ligado verde.
 - No desktop, containers lado a lado têm a mesma altura.
 - Cifras são protegidas por direito autoral: nunca versionar nem publicar o acervo, letras ou cifras completas. Só acordes e progressões extraídas.
 - Samples: só CC0, ou licença com atribuição registrada em `CREDITS.md`. Não copiar código GPL do firmware do sloop-dub-fm1.

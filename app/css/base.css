@@ -2454,13 +2454,13 @@ button.b.tgl.ib svg { width: 17px; height: 17px; flex: none; opacity: .8; }
 .seg-sel { appearance: none; -webkit-appearance: none; min-width: 150px; height: 40px; padding: 0 36px 0 14px; border: 0; border-radius: 10px; background: var(--surf); color: var(--ink); font: inherit; font-size: 15px; box-shadow: 0 1px 2px rgba(var(--shd),.08), 0 2px 6px rgba(var(--shd),.04); cursor: pointer; }
 .seg-sel:focus-visible { outline: 2px solid oklch(0.62 0.17 250); outline-offset: 2px; }
 .seg-sel:disabled { opacity: .45; cursor: default; }
-/* interruptor: azul-escuro desligado, verde ligado */
+/* interruptor: cinza desligado, verde ligado (azul-escuro é cor de selecionado). --sw0 vale para todos, .swi inclusive */
+html { --sw0: #878c97; } html[data-theme="dark"] { --sw0: #6f7482; }
 button.b.tgl.sw { gap: 0; }
 button.b.tgl.sw svg { display: none; }
-button.b.tgl.sw::before { content: ''; display: inline-block; width: 36px; height: 22px; margin: 0 10px 0 0; border: 0; border-radius: 999px; flex: none; opacity: 1; -webkit-mask: none; mask: none; vertical-align: middle; background: radial-gradient(circle closest-side, #fff 8.6px, transparent 9.2px) 0 50% / 22px 22px no-repeat oklch(0.32 0.08 255); transition: background-position .2s ease, background-color .2s ease; }
+button.b.tgl.sw::before { content: ''; display: inline-block; width: 36px; height: 22px; margin: 0 10px 0 0; border: 0; border-radius: 999px; flex: none; opacity: 1; -webkit-mask: none; mask: none; vertical-align: middle; background: radial-gradient(circle closest-side, #fff 8.6px, transparent 9.2px) 0 50% / 22px 22px no-repeat var(--sw0); transition: background-position .2s ease, background-color .2s ease; }
 button.b.tgl.sw[aria-pressed="true"] { background: var(--surf); color: var(--ink); font-weight: 400; box-shadow: 0 1px 2px rgba(var(--shd),.08), 0 2px 6px rgba(var(--shd),.04); }
 button.b.tgl.sw[aria-pressed="true"]::before { background: radial-gradient(circle closest-side, #fff 8.6px, transparent 9.2px) 100% 50% / 22px 22px no-repeat oklch(0.62 0.17 150); border: 0; }
-html[data-theme="dark"] button.b.tgl.sw::before { background-color: oklch(0.45 0.09 255); }
 html[data-theme="dark"] button.b.tgl.sw[aria-pressed="true"]::before { background-color: oklch(0.62 0.17 150); }
 @media (prefers-reduced-motion: reduce) { button.b.tgl.sw::before { transition: none; } }
 .cad-cif { justify-content: flex-start; }
