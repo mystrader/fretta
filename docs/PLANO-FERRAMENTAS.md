@@ -147,7 +147,7 @@ Atenção: `suggestScale` lê a progressão das **Cadências**, e a varinha lê 
 | 7.2 | Teste com voz real | reprovado e aceito como limite (29/12/2026): ver a decisão do Opus |
 | 7.3 | Captura do microfone | feito (29/12/2026) |
 | 7.4 | Acertar atraso | feito (29/12/2026) |
-| 7.5 | Passada única | a fazer |
+| 7.5 | Passada única | feito (29/12/2026) |
 | 7.6 | Prévia | a fazer |
 | 7.7 | Botão único, MIDI ou Voz | a fazer |
 | 7.8 | Teste do Marcus e fechamento | a fazer |
@@ -279,6 +279,14 @@ Arquivo novo `app/js/voz.js`, com `window.Voz` e sem tocar na tela. Funções pu
 - Sair da janela, trocar de aba ou parar no meio fecha o microfone e não muda a melodia.
 
 **Pronto quando:** com o microfone simulado e atraso de 0, 150 e 300 ms, já medido no 7.4, 8 notas a 80 caem na altura e na casa certas. `S.dr.ml` continua igual ao de antes.
+
+**Feito no 7.5** (`NODE_PATH=$(npm root -g) node tools/teste-passada.mjs`, cerca de 4 min; com `midi` no fim, só a parte do MIDI): 8 de 8 com 0, 150 e 300 ms, também com o clique vazando e com a banda.
+- No `app.js`: `recVoz({ fone })`, com o editor da melodia aberto. Devolve `{ casas: [{k, l, m}], notas: [{t, d, m}], map, atraso: {s, medido, refazer} }`, `null` se pararam no meio, ou rejeita com o texto do aviso. `casas` vazia = nenhuma nota encontrada.
+- Para a prévia (7.6): `recCasas(notas, map, s)` refaz a conta. O ajuste de Tempo entra somado ao `s`. `notas` já vem com o adianto descontado.
+- `recVzPara()` cancela. Enquanto grava, `REC.vz` existe e `REC.on` continua falso: o caminho do MIDI não muda.
+- `window.GravaVoz` (`passada` e `casas`) expõe as duas para o teste. O botão do 7.7 pode chamar `recVoz` direto.
+- Esconder a aba do navegador também cancela.
+- Falta no 7.7: mostrar a contagem no botão (`recConta` só roda com `REC.on`).
 
 ### 7.6 Prévia
 

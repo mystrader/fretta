@@ -416,7 +416,7 @@
     ['met', 'rit', 'dru', 'ear', 'nt', 'tun', 'cap', 'idf', 'cad', 'fun'].forEach(function (id) { $('tab-' + id).setAttribute('aria-selected', String(t === id)); $('panel-' + id).hidden = t !== id; });
     if (t !== 'tun' && window.Tun) Tun.stop();
     if (t !== 'cad' && typeof Cad !== 'undefined' && Cad) Cad.stop();
-    hearStop(); if (t !== 'met') Met.stop(); if (t !== 'rit') Rit.stop(); if (typeof Dru !== 'undefined' && Dru && t !== 'dru') Dru.stop(); if (BT && t !== 'scales') BT.stop();
+    if (REC) recVzPara(); hearStop(); if (t !== 'met') Met.stop(); if (t !== 'rit') Rit.stop(); if (typeof Dru !== 'undefined' && Dru && t !== 'dru') Dru.stop(); if (BT && t !== 'scales') BT.stop();
     placeNeck();
     var pt = { plan: 'Plano', chords: 'Acordes', scales: 'Escalas', prog: 'Progressões', inv: 'Inversões', arp: 'Arpejos', cs: 'Acorde × escala', dic: 'Dicionário', met: 'Metrônomo', rit: 'Ritmos', dru: 'Bateria', ear: 'Intervalos', nt: 'Partitura', tun: 'Afinador', cap: 'Capotraste', idf: 'Montador', cad: 'Cadências', fun: 'Harmonia' };
     var pn = $('ptitle').querySelector('.ptxt'); pn.textContent = pt[t] || '';
@@ -9484,12 +9484,14 @@
       if (i < (S.dr.pre_n || 0)) { var cm = DM[S.dr.m]; if (i % cm.sp === 0) metClick(t, i === 0 ? 2 : drG0(i) ? 1 : 0, S.m.snd, 0.9); recTick(-1, t); return; }
       var i0 = i;
       i -= S.dr.pre_n || 0;
+      if (recVzFim(i, t)) return;
       var D = S.dr, M = DM[D.m], k = drStep(i), kb = k % M.n, beat = dStp() * M.sp, sh = 0, fl = drFlOn(DQ.e.b, DQ.e.last), cr = DQ.cr, RR = dRp(), lim = RR && RR.on ? rpHi(RR) : 1e9, HL = DHUM[D.hl | 0] || null, hj = HL ? Math.random() * HL.t * 0.5 : 0;
       DQ.km[i0] = { k: k, o: DQ.e.o };
       sh = drSwOff(kb) * beat;
-      if ((D.click || REC.on) && kb % M.sp === 0) metClick(t, kb === 0 ? 2 : drG0(kb) ? 1 : 0, S.m.snd, 0.55);
+      if ((D.click || REC.on || REC.vz) && kb % M.sp === 0) metClick(t, kb === 0 ? 2 : drG0(kb) ? 1 : 0, S.m.snd, 0.55);
+      if (REC.vz && !REC.vz.fone) { recTick(k, t + sh); return; } /* sem fone, a banda vazaria no microfone */
       drPadTick(k, t, beat / M.sp, lim, sh);
-      mlTick(k, t + sh, beat / M.sp, lim);
+      if (!REC.vz) mlTick(k, t + sh, beat / M.sp, lim);
       [['c', 'ch', D.chords], ['b', 'bs', D.bass]].forEach(function (w) {
         if ((w[2][k] === undefined && !(w[0] === 'c' && dLv()) && !((lim < 1e9 || DQ.st > 0) && DQ.wrap)) || !drAudible(w[1])) return;
         var stp = beat / M.sp;
@@ -9518,7 +9520,7 @@
       var q = DQ.km[i]; delete DQ.km[i]; DQ.vo = q ? q.o : -1; drVis(q ? q.k : -1);
     },
     begin: function () { var b = $('d-play'); b.setAttribute('aria-label', 'Parar'); b.title = 'Parar'; b.classList.add('on'); sampWarm(S.dr.ci); if (S.dr.c2) sampWarm(S.dr.c2); if (Object.keys(S.dr.bass || {}).length) sampWarm(S.dr.bi); try { auDrums().gain.value = 0.9; } catch (e) { /* ok */ } drWarm(false); },
-    end: function () { recEnd(); if (dRoll && dRoll.end) dRoll.end(); if (S.dr.p0 != null && S.dr.bars > 1 && S.dr.p0 < S.dr.bars) { S.dr.page = S.dr.p0; setTimeout(drPage, 0); } S.dr.pre_n = 0; var ct = $('d-cnt-t'); if (ct) ct.textContent = '1234'; var b = $('d-play'); b.setAttribute('aria-label', 'Tocar'); b.title = 'Tocar'; b.classList.remove('on'); drVis(-1); dOpen = null; DCY = {}; sampStop(); drPadStop(); if (DQ.b0) { setBpm(DQ.b0); DQ.b0 = 0; } drStSync(); }
+    end: function () { recEnd(); if (REC.vz && REC.vz.toca) recVzPara(); if (dRoll && dRoll.end) dRoll.end(); if (S.dr.p0 != null && S.dr.bars > 1 && S.dr.p0 < S.dr.bars) { S.dr.page = S.dr.p0; setTimeout(drPage, 0); } S.dr.pre_n = 0; var ct = $('d-cnt-t'); if (ct) ct.textContent = '1234'; var b = $('d-play'); b.setAttribute('aria-label', 'Tocar'); b.title = 'Tocar'; b.classList.remove('on'); drVis(-1); dOpen = null; DCY = {}; sampStop(); drPadStop(); if (DQ.b0) { setBpm(DQ.b0); DQ.b0 = 0; } drStSync(); }
   });
   function druToggle() { if (Dru.isOn()) Dru.stop(); else { hearStop(); if (Met.isOn()) Met.stop(); if (Rit.isOn()) Rit.stop(); S.dr.pre_n = S.dr.cnt ? DM[S.dr.m].n : 0; Dru.start(); } }
   function drVis(k) {
@@ -10216,8 +10218,8 @@
   /* ---------- gravar pelo teclado MIDI ----------
      ed: o editor aberto (melodia ou baixo). map: hora e casa de cada passo que o relógio tocou, contagem = -1.
      fila: teclas à espera do passo seguinte, para saber de qual casa cada uma ficou mais perto. seg: nota ainda apertada.
-     Uma voz só: a tecla nova encerra a anterior. A tomada inteira é um Desfazer */
-  var REC = { on: false, ed: null, map: [], fila: [], seg: null, mudou: false, oc: null, ct: 0 };
+     Uma voz só: a tecla nova encerra a anterior. A tomada inteira é um Desfazer. vz: a passada da voz em curso (recVoz), que usa o mesmo map */
+  var REC = { on: false, vz: null, ed: null, map: [], fila: [], seg: null, mudou: false, oc: null, ct: 0 };
   var REC_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="currentColor" stroke="none"/></svg>';
   /* hora da tecla no relógio do áudio, pelo que está saindo do alto-falante */
   function recAt(ts) {
@@ -10227,8 +10229,8 @@
   }
   /* toque firme (96) = força normal (75) */
   function recV(v) { return Math.round(v <= 96 ? 10 + (v - 1) / 95 * 65 : 75 + (v - 96) / 31 * 25); }
-  function recCasa(at) {
-    var q = REC.map, i = q.length - 1; while (i > 0 && q[i].t > at) i--;
+  function recCasa(at, q) {
+    q = q || REC.map; var i = q.length - 1; while (i > 0 && q[i].t > at) i--;
     if (q[i + 1] && ((q[i].k < 0 && q[i + 1].k >= 0 && at > q[i].t) || at - q[i].t > q[i + 1].t - at)) i++;
     return i;
   }
@@ -10245,7 +10247,72 @@
       REC.ed.poe(q[x].k, e.m, e.v); REC.seg = { m: e.m, x: x, k: q[x].k }; REC.mudou = true;
     }
   }
-  function recTick(k, t) { if (!REC.on) return; REC.map.push({ t: t, k: k }); recFlush(false); }
+  function recTick(k, t) { if (!REC.on && !REC.vz) return; REC.map.push({ t: t, k: k }); recFlush(false); }
+  /* ---------- gravar pela voz ----------
+     Uma passada só pelos compassos da tela (ou pelo loop), sem mexer na melodia: quem chama decide o que fazer com as notas.
+     REC.vz: { ok, fone, toca = o relógio está andando, n = casas da passada, fim = hora em que a última casa acaba } */
+  var VZ_TOM = 1.2, VZ_CAUDA = 0.3;
+  /* notas cantadas [{ t, d, m }] nas casas do mapa: [{ k, l, m }]. s = atraso a descontar. Duas na mesma casa: fica a mais longa */
+  function recCasas(ns, q, s) {
+    var por = {};
+    ns.forEach(function (x) {
+      var a = recCasa(x.t - s, q), k = q[a].k; if (k < 0 || (por[k] && por[k].d >= x.d)) return;
+      por[k] = { k: k, l: Math.max(1, Math.min(64, recCasa(x.t + x.d - s, q) - a)), m: x.m, d: x.d };
+    });
+    return Object.keys(por).map(function (k) { return { k: por[k].k, l: por[k].l, m: por[k].m }; });
+  }
+  /* desiste da passada: solta o microfone, para o relógio e responde null */
+  function recVzPara() {
+    var V = REC.vz; if (!V) return; REC.vz = null; REC.map = []; Voz.fecha();
+    if (V.toca && Dru.isOn()) Dru.stop();
+    V.ok(null);
+  }
+  /* o relógio agenda à frente: a primeira casa depois da passada não toca, só marca a hora do fim */
+  function recVzFim(i, t) {
+    var V = REC.vz, R; if (!V) return false;
+    if (!V.n) { R = dRp(); V.n = rpHi(R) - rpLo(R); }
+    if (i < V.n) return false;
+    if (!V.fim) { V.fim = t; REC.map.push({ t: t, k: -1 }); }
+    return true;
+  }
+  /* o acorde do primeiro compasso, para dar o tom; sem acorde, a tônica */
+  function recTom(k0) {
+    var k, n = DM[S.dr.m].n, v = dChordAt(k0), t = actx.currentTime + 0.05;
+    for (k = k0; !v && k < (Math.floor(k0 / n) + 1) * n; k++) v = dChordAt(k);
+    if (v) drChordPlay(v, t, VZ_TOM - 0.1); else mlPlay(60 + mlScale().t, t, VZ_TOM - 0.1);
+  }
+  /* o = { fone: true libera a banda }. Resolve com { casas, notas, map, atraso }, ou null se pararam no meio; rejeita com texto pronto para a tela.
+     notas (hora original) e map servem para refazer a conta com outro ajuste de tempo */
+  function recVoz(o) {
+    var E = REC.ed; if (!E || !E.voz) return Promise.resolve(null);
+    recVzPara(); if (Dru.isOn()) Dru.stop(); hearStop(); if (Met.isOn()) Met.stop(); if (Rit.isOn()) Rit.stop();
+    ctxOk(); sampWarm(S.dr.ci); sampWarm(S.dr.mi);
+    return new Promise(function (ok, erro) {
+      var V = REC.vz = { ok: ok, fone: !!(o && o.fone), toca: false, n: 0, fim: 0 };
+      function falha(e) { if (REC.vz !== V) return; REC.vz = null; REC.map = []; Voz.fecha(); erro(e); }
+      /* espera a hora h no relógio do áudio; se pararam antes, não segue */
+      function ate(h, fn) { (function v() { if (REC.vz !== V) return; if (actx.currentTime < h) { setTimeout(v, 20); return; } try { fn(); } catch (e) { falha(e); } })(); }
+      function cantou() {
+        V.toca = false; Dru.stop();
+        var at = Voz.atraso(actx, V.mic), q = REC.map; REC.map = [];
+        ate(V.fim + at.s + VZ_CAUDA, function () {
+          var g = Voz.fecha(); if (!g) { recVzPara(); return; }
+          Voz.analisa(g, Tun.yin).then(function (ns) { if (REC.vz !== V) return; REC.vz = null; ok({ casas: recCasas(ns, q, at.s), notas: ns, map: q, atraso: at }); }).catch(falha);
+        });
+      }
+      Voz.abre(actx).then(function (m) {
+        if (REC.vz !== V) return; if (!m) { recVzPara(); return; }
+        V.mic = m.label; recTom(E.ini());
+        ate(actx.currentTime + VZ_TOM, function () {
+          auKill(); Voz.grava(); REC.map = []; V.toca = true; E.play('voz');
+          (function v() { if (REC.vz !== V) return; if (V.fim) ate(V.fim, cantou); else setTimeout(v, 20); })();
+        });
+      }).catch(falha);
+    });
+  }
+  /* aba do navegador escondida: o relógio engasga e o microfone não pode ficar aberto */
+  document.addEventListener('visibilitychange', function () { if (document.hidden) recVzPara(); });
+  window.GravaVoz = { passada: recVoz, casas: recCasas };
   /* ---------- knobs do teclado MIDI ----------
      A janela aberta registra em KN.r os controles na ordem dos knobs. O MPK mini mk2 manda CC 1 a 8; o mk3, 70 a 77.
      Clicar no número ao lado do controle troca o knob: o próximo que girar fica no lugar */
@@ -10770,9 +10837,9 @@
     /* ouvir: o compasso aberto em repetição, com a banda ou só a melodia; dá para editar tocando */
     function playUI() { pBtn.setAttribute('aria-pressed', String(Dru.isOn())); pBtn.lastChild.textContent = Dru.isOn() ? 'Parar' : 'Ouvir'; }
     function play(rec) {
-      if (Dru.isOn()) { Dru.stop(); return; }
+      var on = Dru.isOn(); if (rec !== 'voz') recVzPara(); if (on) { Dru.stop(); return; }
       hearStop(); if (Met.isOn()) Met.stop(); if (Rit.isOn()) Rit.stop();
-      dRoll.rg = { b: b, q: q }; D.page = b; D.pre_n = rec === true ? bn : 0; dRoll.on = true; dRoll.ln = 'ml'; sampWarm(D.mi); Dru.start(); playUI();
+      dRoll.rg = { b: b, q: q }; D.page = b; D.pre_n = rec === true || rec === 'voz' ? bn : 0; dRoll.on = true; dRoll.ln = 'ml'; sampWarm(D.mi); Dru.start(); playUI();
     }
     drBox('Melodia', ' ', function (bx) {
       bx.classList.add('wide', 'deck', 'roll'); box = bx; vista(b); sub = bx.querySelector('.sub');
@@ -10784,6 +10851,7 @@
       var so = rlBtn('tg rl-so', rlIc('solo'), 'Só a melodia', 'Só a melodia: tocar sem acordes, baixo e bateria', function () { dRoll.solo = !dRoll.solo; so.setAttribute('aria-pressed', String(dRoll.solo)); }); so.setAttribute('aria-pressed', String(dRoll.solo));
       var lf = hx('div', 'rl-lf'); var gv = recBtn({
         box: bx, sub: sub, play: play, refaz: function () { build(); },
+        voz: true, ini: function () { var R = S.dr.rp, lo = R && R.on ? rpLo(R) : 0; return lo > k0() && lo < k0() + n ? lo : k0(); },
         toca: function (m, v) { sampWarm(D.mi); mlPlay(m, actx.currentTime + 0.005, 0.7, false, v); rlAcende(tecl(m), 420, true); },
         poe: function (k, m, v) {
           var o = { m: m, l: 1 }, e; if (v !== 75) o.v = v; dMl()[k] = o; if (dg || pn) return;
@@ -10932,7 +11000,7 @@
     }, function (row) { var d = drOkBtn(); d.addEventListener('click', drBoxClose); row.appendChild(d); });
   }
   /* fechar o editor para o que ele estava tocando */
-  (function () { var f = drBoxClose; drBoxClose = function () { if (dRoll.on) Dru.stop(); REC.ed = null; KN.r = KN.box = null; KN.ap = -1; dRoll.vis = dRoll.end = null; return f.apply(this, arguments); }; })();
+  (function () { var f = drBoxClose; drBoxClose = function () { recVzPara(); if (dRoll.on) Dru.stop(); REC.ed = null; KN.r = KN.box = null; KN.ap = -1; dRoll.vis = dRoll.end = null; return f.apply(this, arguments); }; })();
   /* ---------- criar acordes ----------
      cada clima tem frases de quatro acordes, em maior e em menor: semitons a partir da tônica : tipo do acorde rico.
      O acorde simples sai do rico por HC_SIM. HC_12: forma de doze compassos do blues */
