@@ -9921,7 +9921,8 @@
     l4: '<svg viewBox="0 0 24 20" aria-hidden="true"><rect x="2" y="7" width="20" height="6" rx="1.500" fill="currentColor"/></svg>',
     l0: '<svg viewBox="0 0 24 20" aria-hidden="true"><rect x="2" y="7" width="7" height="6" rx="1.500" fill="currentColor"/><path d="M12 10h6M15.500 7.500L18 10l-2.500 2.500M22 5v10"/></svg>',
     prev: '<path d="M12 5l-5 5 5 5"/>', next: '<path d="M8 5l5 5-5 5"/>', dn: '<path d="M10 4v12M5.500 11.500L10 16l4.500-4.500"/>', up: '<path d="M10 16V4M5.500 8.500L10 4l4.500 4.500"/>',
-    ok: '<path d="M4 10.500l4 4 8-9"/>', mic: '<rect x="7.500" y="2.500" width="5" height="9" rx="2.500"/><path d="M4.500 9.500a5.500 5.500 0 0 0 11 0M10 15v2.500"/>', tecla: '<rect x="2.500" y="4.500" width="15" height="11" rx="2"/><path d="M7.500 11v4.500M12.500 11v4.500M7.500 4.500V11M12.500 4.500V11"/>', atraso: '<circle cx="10" cy="11" r="6"/><path d="M10 7.500V11l2.300 1.500M8 2.500h4"/>', nao: '<path d="M5 5l10 10M15 5L5 15"/>',
+    ok: '<path d="M4 10.500l4 4 8-9"/>', mic: '<rect x="7.500" y="2.500" width="5" height="9" rx="2.500"/><path d="M4.500 9.500a5.500 5.500 0 0 0 11 0M10 15v2.500"/>', tecla: '<rect x="2.500" y="4.500" width="15" height="11" rx="2"/><path d="M7.500 10.500v5M12.500 10.500v5"/><path d="M6.250 4.500h2.500v6h-2.500zM11.250 4.500h2.500v6h-2.500z" fill="currentColor"/>',
+    menos: '<path d="M5 10h10"/>', mais: '<path d="M5 10h10M10 5v10"/>', relogio: '<circle cx="10" cy="10" r="6.500"/><path d="M10 6.500V10l2.500 1.500"/>', nota: '<path d="M8 14.500V5l7-1.500V13"/><circle cx="5.750" cy="14.500" r="2.250"/><circle cx="12.750" cy="13" r="2.250"/>', ampulheta: '<path d="M6 3.500h8M6 16.500h8M7 3.500c0 4 6 5 6 6.500s-6 2.500-6 6.500M13 3.500c0 4-6 5-6 6.500s6 2.500 6 6.500"/>', atraso: '<circle cx="10" cy="11" r="6"/><path d="M10 7.500V11l2.300 1.500M8 2.500h4"/>', nao: '<path d="M5 5l10 10M15 5L5 15"/>',
     undo: '<path d="M7.500 4L4 7.500 7.500 11M4 7.500h7.500a4.500 4.500 0 0 1 0 9H9"/>', solo: '<path d="M3.500 13v-2.500a6.500 6.500 0 0 1 13 0V13"/><rect x="2.800" y="11.500" width="3.400" height="5" rx="1.500"/><rect x="13.800" y="11.500" width="3.400" height="5" rx="1.500"/>',
     chega: '<path d="M3 15l5-3.500M11 9.500l3-2M17 4v8"/><circle cx="9.500" cy="10.500" r="1.300" fill="currentColor"/>', bmb: '<circle cx="10" cy="10" r="6.500"/><circle cx="10" cy="10" r="2.200"/>',
     gen: '<rect x="3.500" y="3.500" width="13" height="13" rx="3.500"/><path d="M7.200 7.200v.01M12.800 7.200v.01M10 10v.01M7.200 12.800v.01M12.800 12.800v.01" stroke-width="2.400"/>', paint: '<path d="M4 16l.9-3.600 8.600-8.600a1.600 1.600 0 0 1 2.300 0l.4.4a1.600 1.600 0 0 1 0 2.300L7.600 15.100 4 16zM12 5.300l2.700 2.700"/>', guide: '<path d="M3 16h3.500v-3.500H10V9h3.500V5.500H17"/>', free: '<path d="M3 4.500h14M3 8.200h14M3 11.800h14M3 15.500h14"/>',
@@ -10580,6 +10581,8 @@
     var E = REC.ed, b = E && E.btn, V = REC.vz, on = REC.on || !!V, voz = recEntrada() === 'voz', P; if (!b) return;
     b.setAttribute('aria-pressed', String(on)); b.classList.toggle('ct', REC.ct > 0); b.classList.toggle('oc', !!V && !REC.ct);
     b.lastChild.textContent = REC.ct ? String(REC.ct) : V ? (V.fim ? 'Um instante' : V.n ? 'Gravando' : 'Ouça o tom') : on ? 'Gravando' : 'Gravar';
+    /* no celular o texto some: cada fase da voz precisa do seu ícone */
+    var fase = V && !REC.ct ? (V.fim ? 'ampulheta' : V.n ? '' : 'nota') : ''; if ((b.dataset.fase || '') !== fase) { b.dataset.fase = fase; b.firstElementChild.outerHTML = fase ? rlIc(fase) : REC_IC; }
     b.title = on ? 'Parar de gravar' : voz ? 'Gravar cantando no microfone' : 'Gravar tocando no teclado MIDI'; b.setAttribute('aria-label', b.title); E.box.classList.toggle('grv', on);
     if (!E.menu) return; P = recPref();
     E.menu.querySelectorAll('[data-en]').forEach(function (x) { x.setAttribute('aria-checked', String(x.dataset.en === (voz ? 'voz' : 'midi'))); });
@@ -10875,12 +10878,12 @@
     }
     function pvBarra() {
       var w = hx('div', 'rl-pvb'), g, acs = hx('div', 'pv-ac'); w.setAttribute('role', 'group'); w.setAttribute('aria-label', 'Prévia do que você cantou');
-      function passo(nome, cls, ids, ics, tips, fn) {
-        g = hx('div', 'pv-g'); g.appendChild(hx('span', 'pv-l', nome)); var c = hx('div', 'rl-g2'), v = hx('output', 'rl-t ' + cls, '');
+      function passo(nome, cls, ids, ics, tips, fn, ic) {
+        var l = hx('span', 'pv-l', ''); if (ic) l.innerHTML = rlIc(ic); l.appendChild(document.createTextNode(nome)); g = hx('div', 'pv-g'); g.appendChild(l); var c = hx('div', 'rl-g2'), v = hx('output', 'rl-t ' + cls, '');
         [0, 1].forEach(function (i) { var x = rlBtn('ic', rlIc(ics[i]), '', tips[i], function () { if (!REC.pv) return; fn(REC.pv, i ? 1 : -1); pvMuda(); }); x.dataset.pv = ids[i]; if (i) c.appendChild(v); c.appendChild(x); }); g.appendChild(c); w.appendChild(g);
       }
       passo('Oitava', 'pv-o', ['od', 'ou'], ['dn', 'up'], ['Uma oitava abaixo', 'Uma oitava acima'], function (V, d) { if (pvPode(12 * d)) V.oit += 12 * d; });
-      passo('Tempo', 'pv-t', ['td', 'tu'], ['prev', 'next'], ['Notas 20 ms mais cedo', 'Notas 20 ms mais tarde'], function (V, d) { V.aj = Math.max(-PV_MAX, Math.min(PV_MAX, Math.round((V.aj + d * PV_AJ) * 1000) / 1000)); });
+      passo('Tempo', 'pv-t', ['td', 'tu'], ['menos', 'mais'], ['Notas 20 ms mais cedo', 'Notas 20 ms mais tarde'], function (V, d) { V.aj = Math.max(-PV_MAX, Math.min(PV_MAX, Math.round((V.aj + d * PV_AJ) * 1000) / 1000)); }, 'relogio');
       acs.appendChild(rlBtn('snd2', rlIc('nao'), 'Descartar', '', function () { pvSai(false); })); acs.appendChild(rlBtn('go2', rlIc('ok'), 'Aceitar', '', function () { pvSai(true); })); w.appendChild(acs); return w;
     }
     function build() {

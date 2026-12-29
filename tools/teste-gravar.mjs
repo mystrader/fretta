@@ -28,11 +28,13 @@ conferir('Estou de fone liga e fica guardado', med.fone === 'truergb(27, 127, 69
 conferir('Acertar atraso: orienta, mede e guarda sem perder as escolhas', /Ouvindo/.test(med.durante) && /acertado: 1[0-3]\d ms/.test(med.depois) && !!med.pref.atraso && med.pref.entrada === 'voz' && med.pref.fone === true, med.depois);
 
 const grava = await pagina.evaluate(async () => {
-  FrettaAPI.openPanel({ panel: 'melodia', bar: 1 }); __volta.delayTime.value = 0; const vistos = [], olho = setInterval(() => { const t = __rec().textContent; if (vistos.at(-1) !== t) vistos.push(t); }, 15);
+  FrettaAPI.openPanel({ panel: 'melodia', bar: 1 }); __volta.delayTime.value = 0; const vistos = [], fases = {}, olho = setInterval(() => { const t = __rec().textContent; if (vistos.at(-1) !== t) vistos.push(t); fases[t] = __rec().querySelector('svg').innerHTML; }, 15);
   __sons.length = 0; __rec().click(); await __canta(__voz); while (!__ve('.rl-pvb')) await __espera(50); clearInterval(olho);
-  const r = { vistos, banda: __sons.filter((s) => !s.clique).length, n: document.querySelectorAll('.rl-no.pv').length, livre: __solta(), botao: __rec().textContent, grv: __q('').classList?.contains('grv') }; __q('.pv-ac .go2').click(); r.ml = Object.keys(__guardado().ml).length; return r;
+  const r = { vistos, fases, banda: __sons.filter((s) => !s.clique).length, n: document.querySelectorAll('.rl-no.pv').length, livre: __solta(), botao: __rec().textContent, grv: __q('').classList?.contains('grv') }; __q('.pv-ac .go2').click(); r.ml = Object.keys(__guardado().ml).length; return r;
 }).catch((e) => ({ erro: e.message, vistos: [] }));
 conferir('Botão mostra o tom, a contagem, a gravação e a análise', grava.vistos.join() === 'Gravar,Ouça o tom,1,2,3,4,Gravando,Um instante,Gravar' || grava.vistos.join() === 'Ouça o tom,1,2,3,4,Gravando,Um instante,Gravar', grava.vistos.join(' > ') + (grava.erro || ''));
+const f = grava.fases || {};
+conferir('Tom e análise têm ícone próprio, diferente do ponto de gravar', !!f['Ouça o tom'] && new Set([f['Gravar'], f['Ouça o tom'], f['Um instante']]).size === 3 && f['Gravando'] === f['Gravar']);
 conferir('Do botão à prévia e ao Aceitar, com a banda no fone', grava.n === 8 && grava.banda > 10 && grava.livre && grava.ml === 8, `${grava.n} notas, ${grava.banda} sons da banda`);
 
 const para = await pagina.evaluate(async () => {
@@ -66,6 +68,13 @@ const c2 = await cel.evaluate(async () => {
   const a = __q('.pv-ac .snd2').getBoundingClientRect(), b = __q('.pv-ac .go2').getBoundingClientRect();
   return { conta, bs, lado: Math.abs(a.top - b.top) < 1, rola: document.documentElement.scrollWidth > innerWidth || __q('.rl-pvb').scrollWidth > __q('.rl-pvb').clientWidth };
 });
+const ic = await cel.evaluate(() => {
+  const h = (e) => e && e.innerHTML, t = [...document.querySelectorAll('.dr-box [data-pv^="t"] svg')].map(h), nav = [...document.querySelectorAll('.dr-box .rl-nav svg')].map(h);
+  const rel = __q('.pv-l svg'); __q('.pv-ac .snd2').click(); const aj = __q('.rl-m.m1 > summary svg'), sm = __q('.rl-m.m1 > summary');
+  return { tempo: t.length === 2 && !t.some((x) => nav.includes(x)), rel: !!rel, aj: !!aj && aj.getClientRects().length > 0 && sm.scrollWidth <= sm.clientWidth, rola: document.documentElement.scrollWidth > innerWidth };
+});
+conferir('Tempo usa menos e mais, não as setas de compasso, com relógio no rótulo', ic.tempo && ic.rel);
+conferir('Celular: Ajustar mostra o ícone sem estourar', ic.aj && !ic.rola, JSON.stringify(ic));
 conferir('Celular: contagem aparece no botão', /^[1-4]$/.test(c2.conta), c2.conta);
 conferir('Celular: alvos de 44 px, tudo à vista e sem rolagem lateral', c2.bs.every((x) => x[0] >= 44 && x[1] >= 44 && x[2]) && c2.lado && !c2.rola, JSON.stringify(c2.bs));
 await fecha();
