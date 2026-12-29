@@ -23,7 +23,7 @@ Pedido para colar na conversa nova:
 | 4 | Trocar acorde (`suggestSwap`, `swapChord`) | Sonnet | feito (0.74.0) |
 | 5 | Botão "Trocar" e antes/depois nas Cadências | Sonnet | feito (0.78.0) |
 | 6 | Peça nova: palma | Sonnet | feito (0.79.0) |
-| 7 | Gravar cantando (solfejo), em 8 passos: um por conversa | Sonnet (plano do Opus pronto) | a fazer (7.1 e 7.3 feitos; 7.2 reprovado) |
+| 7 | Gravar cantando (solfejo), em 8 passos: um por conversa | Sonnet (plano do Opus pronto) | a fazer (7.1 a 7.4 vistos; próximo: 7.5) |
 | 8 | Navegar pelas seções conversando (`openTab`) e estudar acorde × escala, arpejo e inversão | Sonnet | a fazer |
 | 9 | Arrastar para reposicionar (faixas da bateria, peças, blocos), sem conflito com a seleção de compasso | Opus planeja, Sonnet executa | a fazer |
 | 10 | MIDI: cobrir todos os controles da tela no mapeamento e revisar a exportação `.mid` (bateria, acordes e baixo) | Sonnet | a fazer |
@@ -144,9 +144,9 @@ Atenção: `suggestScale` lê a progressão das **Cadências**, e a varinha lê 
 | Passo | O quê | Status |
 |---|---|---|
 | 7.1 | Separar em notas (`voz.js`) e teste em Node | feito (29/12/2026) |
-| 7.2 | Teste com voz real | **reprovado** (29/12/2026): devolver ao Opus, ver resultado abaixo |
+| 7.2 | Teste com voz real | reprovado e aceito como limite (29/12/2026): ver a decisão do Opus |
 | 7.3 | Captura do microfone | feito (29/12/2026) |
-| 7.4 | Acertar atraso | a fazer |
+| 7.4 | Acertar atraso | feito (29/12/2026) |
 | 7.5 | Passada única | a fazer |
 | 7.6 | Prévia | a fazer |
 | 7.7 | Botão único, MIDI ou Voz | a fazer |
@@ -215,11 +215,12 @@ Arquivo novo `app/js/voz.js`, com `window.Voz` e sem tocar na tela. Funções pu
 
 **Pronto quando:** acerta pelo menos 7 em cada 8 notas, no total e em cada voz. **Se não chegar, parar e devolver ao Opus**, com a tabela dos erros.
 
-**Resultado do 7.2** (74 gravações, 20 cantores, vogal "a", escala e arpejo, com e sem vibrato; o `voz.js` não foi alterado):
+**Resultado do 7.2** (74 gravações, 20 cantores, vogal "a", escala e arpejo, com e sem vibrato):
+- As constantes ajustadas entraram no `voz.js` depois deste teste, no 7.4.
 - Reproduzir: `node tools/teste-voz.mjs <pasta>` (fontes no cabeçalho do arquivo; os downloads foram apagados).
 - `m9` fica fora da conta: a anotação tem o dobro da duração do áudio (19 cantores abaixo).
 
-| Erro (888 notas do gabarito sem o m9) | Constantes atuais | Constantes ajustadas |
+| Erro (840 notas do gabarito, sem as 48 do m9) | Constantes atuais | Constantes ajustadas |
 |---|---|---|
 | Certas (altura da partitura, início até 94 ms) | 65,7% | 72,6% |
 | Altura certa, início fora de 94 ms | 12,5% | 7,3% |
@@ -231,7 +232,12 @@ Arquivo novo `app/js/voz.js`, com `window.Voz` e sem tocar na tela. Funções pu
 - Ajustadas: `C_TROCA 8, C_SEM 0.3, C_SIL 1.5, DUR_MIN 0.15, VALE 0.3, VOL_REL 0.05, VOL_MIN 0.001` e início adiantado em 60 ms. Passam no teste sintético. Ajuste feito nos cantores ímpares: 66,7% neles e 79,7% nos pares.
 - O "1 semitom" é quase todo do cantor fora do tom da partitura: o yin concorda com a altura medida pelo anotador (diferença mediana perto de 0), e há gravações até 0,9 semitom abaixo. Aceitando 1 semitom constante por gravação: 85,6% no total, 11 de 19 cantores com 7 em 8 ou mais. Ainda reprova.
 - Sem vibrato 89,8%, com vibrato 81,1% (critério com 1 semitom).
-- Para o Opus decidir: (a) o critério (partitura ou o que foi cantado); (b) se o início adiantado entra, lembrando que desloca em 60 ms o limite de 20 ms do `tools/teste-mic.mjs`; (c) Basic Pitch.
+
+**Decisão do Opus (29/12/2026):** seguir para o 7.4 sem atingir a meta. O 7.2 continua reprovado; a prévia do 7.6 é a rede de segurança.
+- **Critério:** vale o que foi cantado, não a partitura. O Fretta não corrige a pessoa.
+- **Constantes ajustadas:** entraram, com o início adiantado em 60 ms (`Voz.ADIANTO`, já descontado em `Voz.notas`: não descontar de novo no 7.5).
+- **Custo:** nota com menos de 150 ms é descartada. Semicolcheia acima de 100 bpm some.
+- **Basic Pitch:** não entra agora. O maior erro é afinação do cantor, que ele também ouviria. Reavaliar só se o 7.8 reprovar.
 
 ### 7.3 Captura do microfone
 
@@ -256,6 +262,12 @@ Arquivo novo `app/js/voz.js`, com `window.Voz` e sem tocar na tela. Funções pu
 - Guardar em `fretta_voz` (`localStorage`), por microfone (`label`). Se a saída estimada mudar mais de 40 ms, avisar para medir de novo.
 
 **Pronto quando:** com atraso simulado de 0, 150 e 300 ms, o valor medido erra no máximo 15 ms, e sem clique no microfone a tela avisa em vez de salvar.
+
+**Feito no 7.4** (mesmo `tools/teste-mic.mjs`): com 0, 150 e 300 ms, erro de até 1 ms, com ruído e clique fraco.
+- `await Voz.mede(ctx)` abre o microfone, toca os cliques (cerca de 7 s), fecha e guarda. Devolve `{s, label}`, `null` se alguém chamar `Voz.fecha()` no meio, ou rejeita com o texto do aviso. Parar o que estiver tocando antes de chamar.
+- `Voz.atraso(ctx, label)` devolve `{s, medido, refazer}`. O `label` vem de `Voz.abre`. `refazer` = a saída mudou mais de 40 ms. Chamar com o microfone aberto.
+- Os intervalos entre cliques são desiguais, para um atraso acima de 600 ms ser recusado em vez de virar outro valor.
+- Os botões e avisos na tela entram no 7.7. Falta conferir com fone e microfone de verdade (7.8).
 
 ### 7.5 Passada única
 
@@ -308,7 +320,7 @@ Corrigir o que aparecer e seguir a rotina de fechamento.
 
 - Nota repetida sem consoante vira uma nota só.
 - Deslize, vibrato e atraso proposital somem na grade.
-- Notas rápidas são frágeis: a 120, a folga cai para ±62 ms.
+- Notas rápidas são frágeis: a 120, a folga cai para ±62 ms, e nota com menos de 150 ms é descartada.
 - No iPhone, o som pode sair pelo alto-falante com o microfone aberto. Se acontecer, ficar só com o clique.
 
 ## 8. Navegar e estudar conversando

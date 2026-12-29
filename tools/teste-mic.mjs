@@ -1,4 +1,4 @@
-/* Confere a captura do microfone (Voz.abre, grava, fecha, analisa) no app, com um microfone simulado.
+/* Confere a captura do microfone (Voz.abre, grava, fecha, analisa) e o "Acertar atraso" (Voz.mede, Voz.atraso) no app, com um microfone simulado.
    Uso: NODE_PATH=$(npm root -g) node tools/teste-mic.mjs   (precisa do Playwright com o Chromium) */
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -63,9 +63,9 @@ for (let volta = 1; volta <= 3; volta++) {
     let voltas = 0; const marca = setInterval(() => voltas++, 0);
     const antes = performance.now(), notas = await Voz.analisa(g, Tun.yin);
     clearInterval(marca);
-    return { notas, esperado: quando + inicio, voltas, ms: Math.round(performance.now() - antes), seg: g.amostras.length / g.sr };
+    return { notas, adianto: Voz.ADIANTO, esperado: quando + inicio, voltas, ms: Math.round(performance.now() - antes), seg: g.amostras.length / g.sr };
   }, { voz, inicio: INICIO });
-  const bruto = r.notas.length ? (r.notas[0].t - r.esperado) * 1000 : NaN, erro = bruto - caminho * 1000;
+  const bruto = r.notas.length ? (r.notas[0].t + r.adianto - r.esperado) * 1000 : NaN, erro = bruto - caminho * 1000;
   conferir(`Volta ${volta}: hora da primeira nota (até 20 ms)`, Math.abs(erro) <= 20, `erro ${erro.toFixed(1)} ms (bruto ${bruto.toFixed(1)})`);
   conferir(`Volta ${volta}: alturas`, r.notas.map((n) => n.m).join() === '57,59,61,62', r.notas.map((n) => n.m).join());
   if (volta === 1) conferir('Análise em pedaços deixa a tela respirar', r.voltas > 3, `${r.seg.toFixed(1)} s analisados em ${r.ms} ms, ${r.voltas} pausas`);
@@ -91,7 +91,56 @@ conferir('Microfone bloqueado', /bloqueado/.test(erros[0]), erros[0]);
 conferir('Aparelho não abriu', /abrir o microfone/.test(erros[1]), erros[1]);
 conferir('Sem suporte', /não permite/.test(erros[2]), erros[2]);
 
-/* 4) o afinador desliga ao abrir a voz e funciona depois */
+/* 4) acertar atraso: o que sai do app volta ao microfone com atraso conhecido, mais fraco e com ruído */
+await pagina.evaluate(() => {
+  const real = __ctx.destination, saida = __ctx.createGain(), volta = window.__volta = __ctx.createDelay(2), vol = window.__vol = __ctx.createGain();
+  Object.defineProperty(__ctx, 'destination', { configurable: true, get: () => saida });
+  saida.connect(real); saida.connect(volta); volta.connect(vol); vol.connect(__dest);
+  const b = __ctx.createBuffer(1, __ctx.sampleRate * 2, __ctx.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * 0.004;
+  const ruido = __ctx.createBufferSource(); ruido.buffer = b; ruido.loop = true; ruido.connect(__dest); ruido.start();
+  localStorage.removeItem('fretta_voz');
+});
+const mede = (atraso, vol, durante) => pagina.evaluate(async ([atraso, vol, durante]) => {
+  __volta.delayTime.value = atraso; __vol.gain.value = vol;
+  await new Promise((ok) => setTimeout(ok, 700)); /* esvazia o atraso anterior */
+  const p = Voz.mede(__ctx).then((r) => r, (e) => ({ erro: e.message }));
+  let n = 0, relogio;
+  if (durante === 'varia') relogio = setInterval(() => { __volta.delayTime.value = [0.05, 0.2, 0.35][n++ % 3]; }, 800);
+  if (durante === 'some') relogio = setTimeout(() => { __vol.gain.value = 0; }, 3000);
+  if (durante === 'fecha') relogio = setTimeout(() => Voz.fecha(), 1500);
+  const r = await p; clearInterval(relogio);
+  return { r, guardado: localStorage.getItem('fretta_voz'), aberto: __faixas.some((f) => f.readyState === 'live') };
+}, [atraso, vol, durante]);
+const est = await pagina.evaluate(() => Voz.atraso(__ctx, 'qualquer'));
+conferir('Sem medir, usa a estimativa do navegador', est.medido === false && est.s >= 0 && est.s < 1, `${(est.s * 1000).toFixed(0)} ms`);
+for (const [atraso, vol] of [[0.3, 0.001], [2, 0]]) {
+  const { r, guardado } = await mede(Math.min(atraso, 1.9), vol);
+  conferir(vol ? 'Clique abaixo do ruído: avisa e não salva' : 'Sem clique no microfone: avisa e não salva', !!r.erro && guardado === null, r.erro || JSON.stringify(r));
+}
+for (const [durante, nome] of [['varia', 'Atraso variando: avisa e não salva'], ['some', 'Só parte dos cliques: avisa e não salva']]) {
+  const { r, guardado } = await mede(0.05, 0.3, durante);
+  conferir(nome, !!r.erro && guardado === null, r.erro || JSON.stringify(r));
+}
+{ const { r, guardado } = await mede(0.8, 0.3); conferir('Atraso acima de 600 ms não vira outro valor', !!r.erro && guardado === null, r.erro || JSON.stringify(r)); }
+{ const { r, guardado, aberto } = await mede(0.05, 0.3, 'fecha'); conferir('Cancelar no meio não salva e solta o microfone', r === null && guardado === null && !aberto); }
+for (const atraso of [0, 0.15, 0.3]) {
+  const { r, aberto } = await mede(atraso, 0.05);
+  const erro = r.erro ? NaN : (r.s - caminho - atraso) * 1000;
+  conferir(`Atraso de ${atraso * 1000} ms (até 15 ms)`, Math.abs(erro) <= 15 && !aberto, r.erro || `medido ${(r.s * 1000).toFixed(1)}, erro ${erro.toFixed(1)} ms`);
+}
+const lido = await pagina.evaluate(() => {
+  const g = JSON.parse(localStorage.getItem('fretta_voz')), label = Object.keys(g.atraso)[0], a = Voz.atraso(__ctx, label), outro = Voz.atraso(__ctx, 'outro microfone');
+  g.atraso[label].saida += 0.05; g.entrada = 'voz'; localStorage.setItem('fretta_voz', JSON.stringify(g));
+  const b = Voz.atraso(__ctx, label); localStorage.setItem('fretta_voz', '{quebrado');
+  return { a, outro, b, c: Voz.atraso(__ctx, label) };
+});
+conferir('Medida guardada por microfone', lido.a.medido && !lido.a.refazer && Math.abs(lido.a.s - caminho - 0.3) < 0.015 && !lido.outro.medido);
+conferir('Saída mudou mais de 40 ms: pede para medir de novo', lido.b.medido && lido.b.refazer);
+conferir('Dado guardado inválido não quebra', lido.c.medido === false);
+await pagina.evaluate(() => { __vol.gain.value = 0; localStorage.removeItem('fretta_voz'); });
+
+/* 5) o afinador desliga ao abrir a voz e funciona depois */
 await pagina.evaluate(() => {
   const o = __ctx.createOscillator(); o.frequency.value = 110; o.type = 'sawtooth';
   const g = __ctx.createGain(); g.gain.value = 0.2; o.connect(g).connect(__dest); o.start(); window.__o = o;
@@ -106,7 +155,7 @@ await pagina.evaluate(() => { Voz.fecha(); document.getElementById('tn-go').clic
 const hz = await afinando();
 conferir('Afinador depois da voz', /^1(09|10)\./.test(hz || ''), hz || 'sem leitura');
 
-/* 5) offline: os dois arquivos entram no cache do service worker */
+/* 6) offline: os dois arquivos entram no cache do service worker */
 const guardados = await pagina.evaluate(async () => {
   await navigator.serviceWorker.ready;
   for (let i = 0; i < 50; i++) {

@@ -2,10 +2,11 @@
 (function (raiz) {
   var PASSO = 0.01, JANELA = 2048, QMIN = 0.75;
   var MMIN = 36, MMAX = 90;                     /* o yin lê de 68 a 1.400 Hz: notas 37 a 89 */
-  var VOL_MIN = 0.003, VOL_REL = 0.1;           /* silêncio: abaixo do maior entre os dois (o segundo, sobre o percentil 90) */
-  var C_LONGE = 2, C_SEM = 0.6, C_SIL = 0.9, C_TROCA = 6;
-  var VALE = 0.5, VALE_LADO = 12, VALE_MIN = 6; /* nota repetida, em leituras */
-  var DUR_MIN = 0.08;
+  var VOL_MIN = 0.001, VOL_REL = 0.05;          /* silêncio: abaixo do maior entre os dois (o segundo, sobre o percentil 90) */
+  var C_LONGE = 2, C_SEM = 0.3, C_SIL = 1.5, C_TROCA = 8;
+  var VALE = 0.3, VALE_LADO = 12, VALE_MIN = 6; /* nota repetida, em leituras */
+  var DUR_MIN = 0.15;
+  var ADIANTO = 0.06;                           /* o detector só firma a altura depois do ataque: o início volta este tanto */
 
   /* A leitura número k, ou null depois do fim */
   function leitor(x, sr, yin) {
@@ -74,7 +75,7 @@
       if (best.est[a] === null) continue;
       cortes(tr, a, i).forEach(function (p, q, ini) {
         var d = ((q + 1 < ini.length ? ini[q + 1] : i) - p) * PASSO;
-        if (d >= DUR_MIN - 1e-9) out.push({ t: tr[p].t, d: d, m: best.est[a] });
+        if (d >= DUR_MIN - 1e-9) out.push({ t: tr[p].t - ADIANTO, d: d, m: best.est[a] });
       });
     }
     return out;
@@ -158,5 +159,97 @@
     return { amostras: x, sr: m.ctx.sampleRate, t0: q0 / m.ctx.sampleRate };
   }
 
-  raiz.Voz = { trilha: trilha, notas: notas, analisa: analisa, abre: abre, grava: grava, fecha: fecha };
+  /* ---------- atraso: do som agendado até ele voltar pelo microfone ---------- */
+  var CHAVE = 'fretta_voz', CLIQUES = 8, BUSCA = 0.6, MIN_ACHADOS = 6, VARIA = 0.03, SAIDA_MUDOU = 0.04;
+  /* intervalos desiguais: um atraso maior que a busca não cai no mesmo lugar da janela seguinte e não engana a medida */
+  var ESPERA = [0, 0.72, 0.9, 0.78, 0.96, 0.7, 0.86, 0.74];
+  var SEM_CLIQUE = 'Não ouvi os cliques. Aumente o volume ou encoste o fone no microfone e tente de novo.';
+  var VARIOU = 'O atraso variou demais. Deixe o ambiente em silêncio, encoste o fone no microfone e tente de novo.';
+
+  function guardado() { try { return JSON.parse(raiz.localStorage.getItem(CHAVE)) || {}; } catch (e) { return {}; } }
+  function valido(s) { return s > 0 && s < 1; }
+
+  /* atraso de saída que o navegador informa, em segundos */
+  function saida(ctx) {
+    if (valido(ctx.outputLatency)) return ctx.outputLatency;
+    var o = ctx.getOutputTimestamp ? ctx.getOutputTimestamp() : null;
+    var d = o && o.performanceTime > 0 ? ctx.currentTime - (o.contextTime + (raiz.performance.now() - o.performanceTime) / 1000) : 0;
+    return valido(d) ? d : 0;
+  }
+  function entrada() {
+    var f = mic && mic.st.getAudioTracks()[0], c = f && f.getSettings ? f.getSettings() : {};
+    return valido(c.latency) ? c.latency : 0;
+  }
+
+  /** Atraso a descontar, em segundos: { s, medido, refazer }. refazer = a saída mudou desde a medida (outro fone, por exemplo). */
+  function atraso(ctx, label) {
+    var a = (guardado().atraso || {})[label || 'padrão'], agora = saida(ctx);
+    if (a && valido(a.s)) return { s: a.s, medido: true, refazer: Math.abs(agora - a.saida) > SAIDA_MUDOU };
+    return { s: agora + entrada(), medido: false, refazer: false };
+  }
+
+  /* clique que sobe de 1 a 3,5 kHz em 12 ms: passa até por fone Bluetooth em modo de chamada e é fácil de achar no ruído */
+  function clique(sr) {
+    var n = Math.round(sr * 0.012), x = new Float32Array(n), i, u;
+    for (i = 0; i < n; i++) { u = i / n; x[i] = Math.sin(2 * Math.PI * 0.012 * (1000 * u + 1250 * u * u)) * Math.sin(Math.PI * u) * Math.sin(Math.PI * u); }
+    return x;
+  }
+
+  /* onde o clique c chega em x, procurando de "de" até BUSCA segundos depois. Devolve o atraso, ou null se ele não se destaca do resto */
+  function acha(x, sr, c, de) {
+    var n = Math.round(BUSCA * sr), k = new Float32Array(n), i, j, s, a, m = 0;
+    for (i = 0; i < n; i++) {
+      a = de + i; if (a < 0 || a + c.length > x.length) continue;
+      for (s = 0, j = 0; j < c.length; j++) s += x[a + j] * c[j];
+      k[i] = Math.abs(s); if (k[i] > m) m = k[i];
+    }
+    var fundo = k.slice().sort()[n >> 1];
+    if (m < 1e-4 || m < 8 * fundo) return null;
+    for (i = 0; k[i] < 0.6 * m; i++); /* o primeiro pico forte: o eco da sala vem depois */
+    for (j = i; j < Math.min(n, i + sr * 0.001); j++) if (k[j] > k[i]) i = j;
+    return i / sr;
+  }
+
+  /** "Acertar atraso": toca os cliques, acha cada um no microfone e guarda a mediana. Resolve com { s, label }, ou null se fecharam no meio. Rejeita com texto pronto. */
+  function mede(ctx) {
+    var label, fonte, eu, horas = [], c = clique(ctx.sampleRate);
+    return abre(ctx).then(function (m) {
+      if (!m) return null;
+      label = m.label; eu = pedido; grava();
+      /* todos os cliques num som só: cancelar é parar uma fonte */
+      var t = 0, i;
+      for (i = 0; i < CLIQUES; i++) { t += ESPERA[i]; horas.push(t); }
+      var b = ctx.createBuffer(1, Math.ceil((t + 0.05) * ctx.sampleRate), ctx.sampleRate), d = b.getChannelData(0);
+      horas.forEach(function (h) { d.set(c, Math.round(h * ctx.sampleRate)); });
+      var g = ctx.createGain(); g.gain.value = 0.6;
+      fonte = ctx.createBufferSource(); fonte.buffer = b; fonte.connect(g); g.connect(ctx.destination);
+      var t0 = ctx.currentTime + 0.3; fonte.start(t0);
+      horas = horas.map(function (h) { return h + t0; });
+      return new Promise(function (ok) {
+        (function espera() {
+          if (eu !== pedido) { fonte.stop(); g.disconnect(); return ok(null); }
+          if (ctx.currentTime < horas[CLIQUES - 1] + BUSCA + 0.1) return setTimeout(espera, 50);
+          var s = saida(ctx), r = fecha(); /* a saída é lida com o microfone aberto, como na gravação */
+          ok(r ? { r: r, saida: s } : { r: null });
+        })();
+      });
+    }).then(function (g) {
+      if (!g) return null;
+      if (!g.r) throw new Error(SEM_CLIQUE);
+      var v = horas.map(function (h) { return acha(g.r.amostras, g.r.sr, c, Math.round((h - g.r.t0) * g.r.sr)); })
+        .filter(function (a) { return a !== null; }).sort(function (a, b) { return a - b; });
+      if (v.length < MIN_ACHADOS) throw new Error(SEM_CLIQUE);
+      /* um barulho isolado não estraga: bastam 6 cliques dentro de 30 ms */
+      var i = 0; while (i + MIN_ACHADOS <= v.length && v[i + MIN_ACHADOS - 1] - v[i] > VARIA) i++;
+      if (i + MIN_ACHADOS > v.length) throw new Error(VARIOU);
+      var ini = v[i]; v = v.filter(function (a) { return a >= ini && a <= ini + VARIA; });
+      var s = (v[(v.length - 1) >> 1] + v[v.length >> 1]) / 2, tudo = guardado();
+      if (!tudo.atraso) tudo.atraso = {};
+      tudo.atraso[label || 'padrão'] = { s: s, saida: g.saida };
+      try { raiz.localStorage.setItem(CHAVE, JSON.stringify(tudo)); } catch (e) { /* sem armazenamento: vale só o retorno */ }
+      return { s: s, label: label };
+    });
+  }
+
+  raiz.Voz = { trilha: trilha, notas: notas, analisa: analisa, abre: abre, grava: grava, fecha: fecha, mede: mede, atraso: atraso, ADIANTO: ADIANTO };
 })(typeof window !== 'undefined' ? window : globalThis);
