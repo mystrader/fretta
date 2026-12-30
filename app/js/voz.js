@@ -96,7 +96,7 @@
   }
 
   /* ---------- microfone ---------- */
-  var WORKLET = 'js/voz-worklet.js?v=0.83.0';
+  var WORKLET = 'js/voz-worklet.js?v=0.84.0';
   var SEM_SUPORTE = 'Este navegador não permite gravar pelo microfone.';
   var BLOQUEADO = 'Microfone bloqueado. Libere o acesso no cadeado da barra de endereço e tente de novo.';
   var NAO_ABRIU = 'Não foi possível abrir o microfone neste aparelho.';
@@ -134,7 +134,7 @@
       var fonte = ctx.createMediaStreamSource(st), no = new raiz.AudioWorkletNode(ctx, 'fretta-voz'), mudo = ctx.createGain();
       mudo.gain.value = 0; /* o grafo precisa de saída para rodar, mas o microfone não pode soar */
       fonte.connect(no); no.connect(mudo); mudo.connect(ctx.destination);
-      nv.length = 0; mic = { ctx: ctx, st: st, fonte: fonte, no: no, mudo: mudo, blocos: null };
+      nv.length = 0; uc = 0; mic = { ctx: ctx, st: st, fonte: fonte, no: no, mudo: mudo, blocos: null };
       no.port.onmessage = function (e) { if (mic && mic.no === no) { nivelBloco(e.data.x); if (mic.blocos) mic.blocos.push(e.data); } };
       var faixa = st.getAudioTracks()[0];
       return { label: faixa ? faixa.label : '' };
@@ -148,7 +148,12 @@
 
   /* nível do microfone: as últimas 40 entregas (cerca de 100 ms), para a tela mostrar que o canto está chegando */
   var nv = [];
-  function nivelBloco(x) { var s = 0, i; for (i = 0; i < x.length; i++) s += x[i] * x[i]; nv.push(Math.sqrt(s / x.length)); if (nv.length > 40) nv.shift(); }
+  /* as últimas 2.048 amostras, para ler a altura ao vivo enquanto a pessoa canta */
+  var ULT = 2048, ult = new Float32Array(ULT), ui = 0, uc = 0;
+  function guardaUlt(x) { for (var i = 0; i < x.length; i++) { ult[ui] = x[i]; ui = (ui + 1) % ULT; } uc = Math.min(ULT, uc + x.length); }
+  /** Cópia das últimas 2.048 amostras, na ordem, ou null se ainda não chegaram. */
+  function recente() { if (uc < ULT) return null; var o = new Float32Array(ULT); o.set(ult.subarray(ui)); o.set(ult.subarray(0, ui), ULT - ui); return o; }
+  function nivelBloco(x) { guardaUlt(x); var s = 0, i; for (i = 0; i < x.length; i++) s += x[i] * x[i]; nv.push(Math.sqrt(s / x.length)); if (nv.length > 40) nv.shift(); }
   /** Nível sustentado (mediana), de 0 a 1: o estalo do clique não conta. Perto do microfone, a voz passa de 0,01. */
   function nivel() { return nv.length ? nv.slice().sort(function (a, b) { return a - b; })[nv.length >> 1] : 0; }
   /** Pico recente, de 0 a 1, para desenhar o medidor. */
@@ -275,5 +280,5 @@
     });
   }
 
-  raiz.Voz = { trilha: trilha, notas: notas, analisa: analisa, abre: abre, lista: lista, nivel: nivel, pico: pico, grava: grava, fecha: fecha, mede: mede, atraso: atraso, ADIANTO: ADIANTO };
+  raiz.Voz = { trilha: trilha, notas: notas, analisa: analisa, abre: abre, lista: lista, nivel: nivel, pico: pico, recente: recente, grava: grava, fecha: fecha, mede: mede, atraso: atraso, ADIANTO: ADIANTO };
 })(typeof window !== 'undefined' ? window : globalThis);

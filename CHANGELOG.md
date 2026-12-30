@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.84.0 (29/12/2026)
+
+- Gravar cantando: enquanto você canta, uma linha vermelha aparece na grade, na altura da nota que está chegando ao microfone, e anda junto com o cursor. É só referência: as notas de verdade saem no fim, como antes. A melodia antiga fica mais apagada enquanto isso.
+
 ## 0.83.0 (29/12/2026)
 
 - Gravar cantando: o menu do Gravar escolhe o microfone (iPhone, interface de áudio, o do computador). A escolha fica guardada e não depende mais da barra do navegador. Se o microfone escolhido for desconectado, vale o padrão do aparelho.

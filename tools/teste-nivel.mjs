@@ -11,18 +11,21 @@ await pagina.evaluate(() => {
   FrettaAPI.openPanel({ panel: 'melodia', bar: 1 });
 });
 const roda = (v, foto) => pagina.evaluate(async (v) => {
-  __rec().click(); await __canta(v); let lit = 0, aviso = false; const t0 = Date.now();
-  while (!__ve('.rl-pvb') && Date.now() - t0 < 40000) { await __espera(100); const f = document.querySelector('.dr-box .vz-f'); if (f) lit = Math.max(lit, +f.dataset.n); if (/Não estou ouvindo/.test(__sub())) aviso = true; }
-  return { lit, aviso, pronto: __ve('.rl-pvb') };
+  __rec().click(); await __canta(v); let lit = 0, aviso = false, traco = 0, nomes = new Set(); const t0 = Date.now();
+  while (!__ve('.rl-pvb') && Date.now() - t0 < 40000) { await __espera(100); const f = document.querySelector('.dr-box .vz-f'); if (f) lit = Math.max(lit, +f.dataset.n); const tr = document.querySelector('.dr-box .vz-tr'); if (tr) { traco = Math.max(traco, +tr.dataset.p || 0); if (tr.dataset.n) nomes.add(tr.dataset.n.replace(/-?\d+$/, '')); } if (/Não estou ouvindo/.test(__sub())) aviso = true; }
+  return { lit, aviso, pronto: __ve('.rl-pvb'), traco, nomes: [...nomes], sobra: !!document.querySelector('.dr-box .vz-tr') };
 }, v);
 const passada = roda(voz);
-if (process.argv[2]) { await pagina.waitForFunction(() => { const f = document.querySelector('.vz-f'); return f && +f.dataset.n > 0.4; }, null, { timeout: 20000 }); await pagina.screenshot({ path: process.argv[2] + '/nivel.png', clip: { x: 880, y: 110, width: 390, height: 70 } }); await pagina.evaluate(() => { document.documentElement.dataset.theme = 'dark'; }); await pagina.waitForTimeout(150); await pagina.screenshot({ path: process.argv[2] + '/nivel-escuro.png', clip: { x: 880, y: 110, width: 390, height: 70 } }); await pagina.evaluate(() => { document.documentElement.dataset.theme = ''; }); }
+if (process.argv[2]) { await pagina.waitForFunction(() => { const f = document.querySelector('.vz-f'); return f && +f.dataset.n > 0.4; }, null, { timeout: 20000 }); await pagina.screenshot({ path: process.argv[2] + '/nivel.png', clip: { x: 880, y: 110, width: 390, height: 70 } }); await pagina.waitForFunction(() => +(document.querySelector('.vz-tr') || {}).dataset?.p > 60, null, { timeout: 20000 }); await pagina.screenshot({ path: process.argv[2] + '/traco.png' }); await pagina.evaluate(() => { document.documentElement.dataset.theme = 'dark'; }); await pagina.waitForTimeout(150); await pagina.screenshot({ path: process.argv[2] + '/nivel-escuro.png', clip: { x: 880, y: 110, width: 390, height: 70 } }); await pagina.evaluate(() => { document.documentElement.dataset.theme = ''; }); }
 const com = await passada;
 conferir('Cantando: o botão se enche e não avisa', com.lit > 0.4 && !com.aviso, JSON.stringify(com));
+conferir('Cantando: a linha ao vivo desenha as notas cantadas e some no fim', com.traco > 20 && com.nomes.length >= 3 && com.nomes.every((n) => ['A', 'C', 'E', 'D'].includes(n)) && !com.sobra, JSON.stringify({ t: com.traco, n: com.nomes, s: com.sobra }));
+
 await pagina.evaluate(() => { const ok = __q('.pv-ac .go2'); if (ok) ok.click(); });
 await pagina.waitForTimeout(300);
 const sem = await roda(mudo);
 conferir('Sem som: avisa na dica e o botão fica vazio', sem.aviso && sem.lit < 0.05, JSON.stringify(sem));
+conferir('Sem som: nenhuma linha', sem.traco === 0);
 await pagina.evaluate(() => { const no = __q('.pv-ac .snd2'); if (no) { const d = [...document.querySelectorAll('.dr-box .pv-ac button')].find((b) => /Descartar/.test(b.textContent)); if (d) d.click(); } __volta.delayTime.value = 0.1; __vol.gain.value = 0.6; });
 await pagina.waitForTimeout(500);
 const clique = await roda(mudo);
