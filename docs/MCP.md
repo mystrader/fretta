@@ -78,7 +78,7 @@ Pareamento (uma vez por navegador): rode `node mcp/server.mjs --codigo` e abra o
 
 | Ferramenta | O que faz | Parâmetros | Pedido | Argumentos |
 |---|---|---|---|---|
-| `setChords` | Define a progressão nas Cadências e espelha acordes e baixo na Bateria. | `chords`*, `options` | “Monta Lá menor, Fá, Dó e Sol com sétima” | `{"chords":"Am F C G7","options":{"bpm":80,"loop":true}}` |
+| `setChords` | Define a progressão nas Cadências e espelha acordes e baixo na Bateria. Acorde com barra guarda o baixo: G/B, D/F#, C/D. | `chords`*, `options` | “Monta Lá menor, Fá, Dó e Sol com sétima” | `{"chords":"Am F C G7","options":{"bpm":80,"loop":true}}` |
 | `setChordsBpm` | Andamento das Cadências. | `bpm`* | “Deixa as cadências em 70” | `{"bpm":70}` |
 | `playChords` | Abre a aba Cadências e toca. | nenhum | “Toca os acordes” | `{}` |
 | `stopChords` | Para as Cadências. | nenhum | “Para os acordes” | `{}` |

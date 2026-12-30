@@ -2,6 +2,13 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.89.0 (30/12/2026)
+
+- Cadências: acorde com baixo, como G/B, D/F# ou D/C, com qualquer nota no baixo. A cifra digitada ou pedida ao Claude guarda o baixo, que aparece nos cartões e soa como a nota mais grave. Com o baixo ligado, "Raiz" toca essa nota.
+- Mudar o tom transpõe o baixo junto, com a grafia do tom.
+- A 9ª escrita com barra ou parênteses (D7/9, C7M/9, Am7(9)) deixa de se perder.
+- Baixo que não é nota (G/X) passa a dar erro. A Bateria ainda recebe o acorde sem o baixo, e a resposta avisa.
+
 ## 0.88.0 (30/12/2026)
 
 - Arpejos: "Ouvir o arpejo" toca a posição que está no braço, subindo e descendo, com cada nota acendendo na casa certa. O botão vira "Parar" enquanto toca.

@@ -89,7 +89,7 @@
   },
   {
     "name": "setChords",
-    "description": "Define a progressão nas Cadências e espelha acordes e baixo na Bateria.",
+    "description": "Define a progressão nas Cadências e espelha acordes e baixo na Bateria. Acorde com barra guarda o baixo: G/B, D/F#, C/D.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -307,7 +307,7 @@
         },
         "chord": {
           "type": "string",
-          "description": "acorde novo, ex.: 'Db7'"
+          "description": "acorde novo, ex.: 'Db7' ou 'G/B' (baixo depois da barra)"
         }
       },
       "required": [
