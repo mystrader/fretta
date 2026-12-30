@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.83.0 (29/12/2026)
+
+- Gravar cantando: o menu do Gravar escolhe o microfone (iPhone, interface de áudio, o do computador). A escolha fica guardada e não depende mais da barra do navegador. Se o microfone escolhido for desconectado, vale o padrão do aparelho.
+
 ## 0.82.1 (29/12/2026)
 
 - Correção: cada gravação por voz deixava mais um ponto vermelho no botão Gravar.

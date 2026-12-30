@@ -28,5 +28,14 @@ await pagina.waitForTimeout(500);
 const clique = await roda(mudo);
 conferir('Só o clique vazando: avisa mesmo assim', clique.aviso, JSON.stringify(clique));
 conferir('Depois de gravar, o botão tem um ícone só e nenhum medidor', await pagina.evaluate(() => document.querySelectorAll('.dr-box .rl-b.rec > svg').length === 1 && !document.querySelector('.dr-box .vz-f')));
-conferir('Menu mostra o microfone embaixo de Voz', await pagina.evaluate(() => (document.querySelector('.rc-mic') || {}).textContent || ''), '');
+const mic = await pagina.evaluate(async () => {
+  const sm = document.querySelector('.rl-rc summary'); if (!document.querySelector('.rl-rc details[open], .rl-rc .rl-m[open]')) sm.click(); await __espera(300);
+  const s = document.querySelector('.rc-mi select'), ops = s ? [...s.options].map((o) => o.textContent) : [];
+  const pedido = []; const g = navigator.mediaDevices.getUserMedia; navigator.mediaDevices.getUserMedia = (c) => { pedido.push(JSON.stringify(c.audio.deviceId || null)); return g(c); };
+  if (s) { s.appendChild(new Option('Mic de teste', 'teste-1')); s.value = 'teste-1'; s.dispatchEvent(new Event('change', { bubbles: true })); }
+  const pref = JSON.parse(localStorage.getItem('fretta_voz') || '{}');
+  __rec().click(); await __espera(800); __rec().click(); await __espera(300); navigator.mediaDevices.getUserMedia = g;
+  return { ops, pref: pref.micId, pedido };
+});
+conferir('Menu escolhe o microfone, guarda e grava por ele', mic.ops[0] === 'Padrão do aparelho' && mic.pref === 'teste-1' && /teste-1/.test(mic.pedido[0] || ''), JSON.stringify(mic));
 await fecha();

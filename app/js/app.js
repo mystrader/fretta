@@ -10425,9 +10425,9 @@
           Voz.analisa(g, Tun.yin).then(function (ns) { if (REC.vz !== V) return; REC.vz = null; recVzUI(); ok({ casas: recCasas(ns, q, at.s), notas: ns, map: q, atraso: at }); }).catch(falha);
         });
       }
-      Voz.abre(actx).then(function (m) {
+      Voz.abre(actx, recPref().micId).then(function (m) {
         if (REC.vz !== V) return; if (!m) { recVzPara(); return; }
-        V.mic = m.label; if (m.label && m.label !== recPref().mic) recGuarda('mic', m.label); recTom(E.ini());
+        V.mic = m.label; recTom(E.ini());
         ate(actx.currentTime + VZ_TOM, function () {
           auKill(); Voz.grava(); REC.map = []; V.toca = true; E.play('voz'); recUI(); recNivel(V);
           (function v() { if (REC.vz !== V) return; if (V.fim) ate(V.fim, cantou); else setTimeout(v, 20); })();
@@ -10693,8 +10693,6 @@
   /* no baixo, só MIDI; na melodia, a última escolha; sem Web MIDI (iPhone, iPad), voz */
   function recEntrada() { var E = REC.ed; return E && E.voz && (!navigator.requestMIDIAccess || recPref().entrada === 'voz') ? 'voz' : 'midi'; }
   var VZ_DICA = 'Cante com lá ou tá, uma nota por vez.';
-  /* de onde vem a voz: o nome que o navegador deu ao microfone na última gravação */
-  function P_mic() { return recPref().mic || 'O microfone padrão do aparelho'; }
   function recTxt() { return 'Gravando em repetição. Cada nota vai para a casa mais próxima e troca a que estava ali. Toque em Gravando para parar.'; }
   function recUI() {
     var E = REC.ed, b = E && E.btn, V = REC.vz, on = REC.on || !!V, voz = recEntrada() === 'voz', P; if (!b) return;
@@ -10704,7 +10702,6 @@
     var fase = V && !REC.ct ? (V.fim ? 'ampulheta' : V.n ? '' : 'nota') : ''; if ((b.dataset.fase || '') !== fase) { b.dataset.fase = fase; b.querySelectorAll(':scope > svg').forEach(function (s, i) { if (i) s.remove(); }); b.querySelector(':scope > svg').outerHTML = fase ? rlIc(fase) : REC_IC; }
     b.title = on ? 'Parar de gravar' : voz ? 'Gravar cantando no microfone' : 'Gravar tocando no teclado MIDI'; b.setAttribute('aria-label', b.title); E.box.classList.toggle('grv', on);
     if (!E.menu) return; P = recPref();
-    var mc = E.menu.querySelector('.rc-mic'); if (mc) mc.textContent = P_mic();
     E.menu.querySelectorAll('[data-en]').forEach(function (x) { x.setAttribute('aria-checked', String(x.dataset.en === (voz ? 'voz' : 'midi'))); });
     E.menu.querySelector('.swi').setAttribute('aria-checked', String(!!P.fone)); E.menu.querySelector('.rc-vz').hidden = !voz;
   }
@@ -10744,9 +10741,24 @@
     p.appendChild(hx('h4', '', 'Gravar com'));
     [['midi', 'Teclado MIDI', 'tecla'], ['voz', 'Voz', 'mic']].forEach(function (x) {
       if (x[0] === 'midi' && !navigator.requestMIDIAccess) return;
-      var c = hx('button', '', ''); c.type = 'button'; c.dataset.en = x[0]; c.setAttribute('role', 'radio'); c.innerHTML = rlIc(x[2]); var sp = hx('span', '', x[1]); if (x[0] === 'voz') { sp.appendChild(hx('small', 'rc-mic', '')); } c.appendChild(sp);
+      var c = hx('button', '', ''); c.type = 'button'; c.dataset.en = x[0]; c.setAttribute('role', 'radio'); c.innerHTML = rlIc(x[2]); c.appendChild(hx('span', '', x[1]));
       c.addEventListener('click', function () { recSai(); recGuarda('entrada', x[0]); if (x[0] === 'voz') E.diz(VZ_DICA); else { d.open = false; E.refaz(); } }); p.appendChild(c);
     });
+    /* de onde vem a voz: escolhido aqui, não na barra do navegador. A lista se refaz ao abrir o menu e ao ligar ou tirar um aparelho */
+    var ml = hx('label', 'rc-mi', ''), sel = document.createElement('select'), mt = hx('span', '', 'Microfone');
+    ml.innerHTML = rlIc('mic'); mt.appendChild(sel); ml.appendChild(mt); vz.appendChild(ml);
+    function micLista() {
+      Voz.lista().then(function (ls) {
+        var P = recPref(), cur = P.micId || '';
+        sel.textContent = ''; sel.appendChild(new Option('Padrão do aparelho', ''));
+        ls.forEach(function (m) { sel.appendChild(new Option(m.nome, m.id)); });
+        if (cur && !ls.some(function (m) { return m.id === cur; })) sel.appendChild(new Option((P.mic || 'Microfone escolhido') + ' (desconectado)', cur));
+        sel.value = cur;
+      });
+    }
+    sel.addEventListener('change', function () { var o = sel.selectedOptions[0]; recSai(); recGuarda('micId', sel.value); recGuarda('mic', sel.value ? o.textContent : ''); E.diz((sel.value ? 'Microfone: ' + o.textContent + '. ' : '') + 'Faça o Acertar atraso com ele antes de gravar.'); });
+    d.addEventListener('toggle', function () { if (d.open) micLista(); });
+    if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) navigator.mediaDevices.addEventListener('devicechange', function () { if (d.isConnected && d.open) micLista(); });
     sw.type = 'button'; sw.setAttribute('role', 'switch'); sw.setAttribute('aria-label', 'Estou de fone'); sw.appendChild(hx('i', '')); sw.addEventListener('click', function () { recGuarda('fone', !recPref().fone); });
     tx = hx('span', '', 'Estou de fone'); tx.appendChild(hx('small', '', 'Ligado, a banda toca junto. Desligado, só o clique')); l.innerHTML = rlIc('solo'); l.appendChild(tx); l.appendChild(sw); vz.appendChild(l);
     at = hx('button', '', ''); at.type = 'button'; at.innerHTML = rlIc('atraso'); tx = hx('span', '', 'Acertar atraso'); tx.appendChild(hx('small', '', 'Se as notas caem fora do lugar, ou ao trocar de fone')); at.appendChild(tx);
@@ -10758,7 +10770,7 @@
     recSai(); hearStop(); if (Met.isOn()) Met.stop(); if (Rit.isOn()) Rit.stop();
     var eu = REC.med = {}, fim = function (tx) { if (REC.med !== eu) return; REC.med = null; if (REC.ed === E) E.diz(tx); };
     E.diz('Ouvindo 8 cliques. Encoste o fone no microfone, ou aumente o volume, e fique em silêncio.');
-    Voz.mede(ctxOk()).then(function (r) { fim(r ? 'Atraso acertado: ' + Math.round(r.s * 1000) + ' ms. Pode gravar.' : 'Medida interrompida.'); }, function (e) { fim(e.message); });
+    Voz.mede(ctxOk(), recPref().micId).then(function (r) { fim(r ? 'Atraso acertado: ' + Math.round(r.s * 1000) + ' ms. Pode gravar.' : 'Medida interrompida.'); }, function (e) { fim(e.message); });
   }
   /* o baixo guarda graus, não alturas: a nota tocada vira o grau de mesmo nome; de fora do acorde, a chegada (se for ela) ou o grau mais perto */
   function recGrau(k, m) {

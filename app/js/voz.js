@@ -96,7 +96,7 @@
   }
 
   /* ---------- microfone ---------- */
-  var WORKLET = 'js/voz-worklet.js?v=0.82.1';
+  var WORKLET = 'js/voz-worklet.js?v=0.83.0';
   var SEM_SUPORTE = 'Este navegador não permite gravar pelo microfone.';
   var BLOQUEADO = 'Microfone bloqueado. Libere o acesso no cadeado da barra de endereço e tente de novo.';
   var NAO_ABRIU = 'Não foi possível abrir o microfone neste aparelho.';
@@ -113,14 +113,20 @@
   }
 
   /** Abre o microfone no AudioContext do app. Rejeita com Error de texto pronto para a tela. Resolve com { label }, ou null se fecharam no meio. */
-  function abre(ctx) {
+  function abre(ctx, id) {
     fecha();
     var eu = ++pedido, md = raiz.navigator && raiz.navigator.mediaDevices;
     if (!md || !md.getUserMedia || !ctx || !ctx.audioWorklet || !raiz.AudioWorkletNode) return Promise.reject(new Error(SEM_SUPORTE));
     if (raiz.Tun) raiz.Tun.stop(); /* antes do 'auto': o afinador volta a sessão para 'playback' */
     sessao('auto');
     var st = null;
-    return md.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(function (s) {
+    var cfg = { echoCancellation: false, noiseSuppression: false, autoGainControl: false };
+    if (id) cfg.deviceId = { exact: id };
+    /* o microfone escolhido pode ter sido desconectado: aí vale o padrão do aparelho */
+    return md.getUserMedia({ audio: cfg }).catch(function (e) {
+      if (!id || !e || (e.name !== 'OverconstrainedError' && e.name !== 'NotFoundError')) throw e;
+      delete cfg.deviceId; return md.getUserMedia({ audio: cfg });
+    }).then(function (s) {
       st = s;
       return Promise.all([modulo(ctx), ctx.state === 'running' ? null : ctx.resume()]);
     }).then(function () {
@@ -147,6 +153,16 @@
   function nivel() { return nv.length ? nv.slice().sort(function (a, b) { return a - b; })[nv.length >> 1] : 0; }
   /** Pico recente, de 0 a 1, para desenhar o medidor. */
   function pico() { return nv.reduce(function (a, b) { return Math.max(a, b); }, 0); }
+
+  /** Microfones do aparelho: [{ id, nome }]. Os nomes só vêm depois que a página recebeu permissão. */
+  function lista() {
+    var md = raiz.navigator && raiz.navigator.mediaDevices;
+    if (!md || !md.enumerateDevices) return Promise.resolve([]);
+    return md.enumerateDevices().then(function (ds) {
+      return ds.filter(function (d) { return d.kind === 'audioinput' && d.deviceId && d.deviceId !== 'default' && d.deviceId !== 'communications'; })
+        .map(function (d, i) { return { id: d.deviceId, nome: d.label || 'Microfone ' + (i + 1) }; });
+    }).catch(function () { return []; });
+  }
 
   /** Começa a guardar o que o microfone ouve. */
   function grava() { if (mic) mic.blocos = []; }
@@ -219,9 +235,9 @@
   }
 
   /** "Acertar atraso": toca os cliques, acha cada um no microfone e guarda a mediana. Resolve com { s, label }, ou null se fecharam no meio. Rejeita com texto pronto. */
-  function mede(ctx) {
+  function mede(ctx, id) {
     var label, fonte, eu, horas = [], c = clique(ctx.sampleRate);
-    return abre(ctx).then(function (m) {
+    return abre(ctx, id).then(function (m) {
       if (!m) return null;
       label = m.label; eu = pedido; grava();
       /* todos os cliques num som só: cancelar é parar uma fonte */
@@ -259,5 +275,5 @@
     });
   }
 
-  raiz.Voz = { trilha: trilha, notas: notas, analisa: analisa, abre: abre, nivel: nivel, pico: pico, grava: grava, fecha: fecha, mede: mede, atraso: atraso, ADIANTO: ADIANTO };
+  raiz.Voz = { trilha: trilha, notas: notas, analisa: analisa, abre: abre, lista: lista, nivel: nivel, pico: pico, grava: grava, fecha: fecha, mede: mede, atraso: atraso, ADIANTO: ADIANTO };
 })(typeof window !== 'undefined' ? window : globalThis);
