@@ -416,7 +416,7 @@
         },
         "chord": {
           "type": "string",
-          "description": "cifra com a tônica, ex.: 'G7', 'Dm7'. Em chords, inv, arp, cs e dic"
+          "description": "cifra com a tônica, ex.: 'G7', 'Dm7'. Em chords, inv, arp, cs e dic. Em chords o baixo depois da barra vale ('G/B', 'D/C'): o braço mostra as formas com essa nota no grave"
         },
         "scale": {
           "type": "string",

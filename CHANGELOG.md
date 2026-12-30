@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.91.0 (30/12/2026)
+
+- Acordes: seletor de baixo (tônica, 3ª, 5ª, 7ª nas tétrades e "Outra nota"). O nome vira G/B ou D/C, o braço mostra a forma com essa nota no grave e dá para escolher a corda do baixo. `openTab` com cifra com barra já abre assim.
+
 ## 0.90.0 (30/12/2026)
 
 - Bateria: os acordes da grade guardam e mostram o baixo (G/B, D/C). O acorde soa com essa nota no grave, e `R` na linha de baixo toca o baixo da barra; 3, 5 e 7 continuam relativos ao acorde.

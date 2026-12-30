@@ -109,7 +109,7 @@
       el('circle', { 'class': 'ring', r: 17 }, g);
       el('circle', { 'class': 'dot', r: 13 }, g);
       var tx = el('text', { 'class': 't', dy: '.35em' }, g);
-      pos[s + '-' + f] = { g: g, t: tx, s: s, f: f, cls: 'pos', txt: '' };
+      g.setAttribute('data-k', s + '-' + f); pos[s + '-' + f] = { g: g, t: tx, s: s, f: f, cls: 'pos', txt: '' };
     }
   }
   gGlide = el('g', { 'pointer-events': 'none' }, svg);
@@ -229,6 +229,11 @@
       S.c.qtab = n.id; qTabsSync(); bar.querySelector('[data-tab="' + n.id + '"]').focus(); e.preventDefault();
     });
   })();
+  /* baixo do acorde: tônica, um grau (3ª, 5ª, 7ª) ou outra nota; a corda do baixo escolhe a forma */
+  S.c.bm = 'r'; S.c.bp = 0; S.c.bs = 'auto';
+  buildSeg('g-cbass', [{ id: 'r', text: 'Tônica' }, { id: '1', text: '3ª' }, { id: '2', text: '5ª' }, { id: '3', text: '7ª' }, { id: 'o', text: 'Outra nota' }], function (id) { S.c.bm = id; S.c.bs = 'auto'; if (id === 'o') { S.c.bp = (S.c.root + 10) % 12; } render(true); });
+  buildSeg('g-cbn', rootItems, function (id) { S.c.bp = +id; render(true); });
+  buildSeg('g-cbs', [{ id: 'auto', text: 'Auto' }, { id: '6', text: '6ª' }, { id: '5', text: '5ª' }, { id: '4', text: '4ª' }, { id: '3', text: '3ª' }, { id: 'all', text: 'Todas' }], function (id) { S.c.bs = id; render(); });
   buildSeg('g-shape', [{ id: 'auto', text: 'Auto', aria: 'Forma automática, a mais baixa no braço' }]
     .concat(SHAPES.map(function (sh) { return { id: sh.id, text: sh.id, aria: 'Forma de ' + sh.id }; }))
     .concat([{ id: 'all', text: 'Todas' }]), function (id) { S.c.shape = id; render(); });
@@ -1108,7 +1113,7 @@
     ];
     /* mais planos: acordes, escalas, modos, inversões, harmonia e ritmo */
     function fS(r, id, pos) { return function () { S.s.root = r; S.s.id = id; S.s.deg = 0; S.s.pos = pos || 0; S.s.anchor = null; S.s.div = true; S.s.auto = true; }; }
-    function fC(q, r) { return function () { S.c.root = r || 0; S.c.q = q; S.c.shape = 'auto'; }; }
+    function fC(q, r) { return function () { S.c.root = r || 0; S.c.q = q; S.c.shape = 'auto'; S.c.bm = 'r'; }; }
     function fI(q, inv, set) { return function () { S.i.root = 0; S.i.q = q; S.i.inv = inv; S.i.set = set || 0; S.i.focus = null; }; }
     function fD(q, vf) { return function () { S.d.root = 0; S.d.q = q; S.d.vf = vf; }; }
     function fP(id, rhythm) { return function () { S.p.id = id; var pb = typeof PROG_BY_ID !== 'undefined' && PROG_BY_ID[id]; if (pb) S.p.grp = pb.grp; S.p.step = 0; if (rhythm) S.p.rhythm = rhythm; }; }
@@ -1788,7 +1793,7 @@
   $('btn-open').addEventListener('click', function () {
     var ch = currentScaleChord();
     if (!ch) return;
-    S.c.root = ch.rootPc; S.c.q = ch.qid; S.c.shape = 'auto';
+    S.c.root = ch.rootPc; S.c.q = ch.qid; S.c.shape = 'auto'; S.c.bm = 'r';
     setTab('chords');
   });
 
@@ -1924,13 +1929,38 @@
     $('shape-hint').textContent = C.shape === 'auto' ? 'Auto escolhe a posição mais perto da pestana (casas mais baixas). Aqui: forma ' + shapeId + '.' : C.shape === 'all' ? 'Todas as posições do acorde ao longo do braço.' : 'Forma ' + shapeId + ' fixada: o desenho CAGED de onde o acorde deriva.';
     if (shapeId !== 'all' && !have[shapeId]) shapeId = autoShape(root.pc, q.id);
     var sel = shapeId === 'all' ? insts : insts.filter(function (x) { return x.shape === shapeId; });
+    var bass = chordBass(), bd = bass === null ? 0 : (bass - root.pc + 12) % 12, porCorda = null, corda = null;
+    if (bass !== null) {
+      porCorda = slashShapes(root.pc, q.id, bass);
+      var cordas = Object.keys(porCorda);
+      /* automática: a forma mais perto da pestana; no empate, o baixo mais grave */
+      corda = C.bs === 'all' ? 'all' : porCorda[C.bs] ? C.bs : cordas.slice().sort(function (a, b) { return porCorda[a].hi - porCorda[b].hi || b - a; })[0];
+      sel = corda === 'all' ? cordas.map(function (k) { return porCorda[k]; }) : corda ? [porCorda[corda]] : [];
+      shapeId = sel.length === 1 ? 'baixo' : 'all';
+    }
+    var chordTone = bass === null || q.iv.some(function (x) { return x % 12 === bd; });
+    var bassIv = bass === null ? 0 : q.iv.filter(function (x) { return x % 12 === bd; })[0];
+    var bassLab = bass === null ? '' : chordTone ? labelOf(q, bassIv) : funcLabel(q, bd);
+    var bassName = bass === null ? '' : chordTone ? spell(root.sym, bassIv, bassLab) : chRoot(bass, 'maj').sym;
+    $('r-shape').hidden = bass !== null; $('r-cbs').hidden = bass === null; $('r-cbn').hidden = C.bm !== 'o';
+    [].forEach.call($('g-cbass').querySelectorAll('button'), function (b) {
+      var k = +b.dataset.id; if (!k) return;
+      b.hidden = q.iv[k] === undefined || (k === 3 && q.iv.length < 4);
+      if (!b.hidden) { var t = labelOf(q, q.iv[k]).replace(/^b|^#|M$|m$/g, '') + 'ª'; b.textContent = t; b.setAttribute('aria-label', t); }
+    });
+    mark('g-cbass', C.bm !== 'o' && bass === null ? 'r' : C.bm); mark('g-cbn', C.bp); rootNames('g-cbn', function (pc) { return chRoot(pc, 'maj'); });
+    if (porCorda) {
+      [].forEach.call($('g-cbs').querySelectorAll('button'), function (b) { var k = b.dataset.id; b.disabled = !(k === 'auto' || k === 'all' || porCorda[k]); });
+      mark('g-cbs', C.bs);
+      $('cbs-hint').textContent = corda === 'all' ? 'Uma forma para cada corda do baixo.' : corda ? 'Baixo em ' + ptName(bassName) + ' na ' + corda + 'ª corda.' : 'Sem forma tocável com esse baixo.';
+    }
     chordVoice = (shapeId !== 'all' && sel.length && sel[0].notes) ? sel[0].notes : null;
     $('c-ipick').hidden = !chordVoice; if (!chordVoice) closeIp();
 
     var selMap = {}, ghostMap = {};
     sel.forEach(function (x) {
       x.notes.forEach(function (n) { selMap[n.s + '-' + n.f] = n.iv; });
-      if (C.ghost && shapeId !== 'all' && q.id !== 'maj') x.major.forEach(function (n) { ghostMap[n.s + '-' + n.f] = n.iv; });
+      if (C.ghost && bass === null && shapeId !== 'all' && q.id !== 'maj') x.major.forEach(function (n) { ghostMap[n.s + '-' + n.f] = n.iv; });
     });
 
     var nameCache = {};
@@ -1943,8 +1973,8 @@
       var cls = 'pos' + (isSel ? ' sel' : tone ? ' tone' : '') + ((tone || isSel) && rel === 0 ? ' isroot' : '') + (isGhost ? ' ghost' : '');
       var text = '';
       if (isSel || tone) {
-        var iv = isSel ? selMap[key] : rel, lab = labelOf(q, iv);
-        text = S.label === 'iv' ? lab : nameOf(iv, lab);
+        var iv = isSel ? selMap[key] : rel, fora = !q.iv.some(function (x) { return x % 12 === iv % 12; }), lab = fora ? bassLab : labelOf(q, iv);
+        text = S.label === 'iv' ? lab : fora ? bassName : nameOf(iv, lab);
       } else if (isGhost) {
         var gv = ghostMap[key];
         text = S.label === 'iv' ? LABELS[gv] : nameOf(gv, LABELS[gv]);
@@ -1971,7 +2001,7 @@
       var xm = x.lo === 0 ? X0 - 46 : fx(x.lo - 1);
       [1, 2, 3, 4, 5, 6].forEach(function (s) { if (!toca[s]) { temX = true; el('text', { 'class': 'mut', x: xm + (x.lo === 0 ? 10 : 11), y: YS[s], dy: '.35em', 'text-anchor': 'middle' }, gTint).textContent = '×'; } });
     });
-    if (C.bars) {
+    if (C.bars && bass === null) {
       var rowEnd = [-1, -1];
       insts.forEach(function (x, idx) {
         var row = rowEnd[0] < x.lo ? 0 : rowEnd[1] < x.lo ? 1 : idx % 2;
@@ -1988,23 +2018,72 @@
       });
     }
 
+    var tons = q.iv.map(function (iv) { var lab = labelOf(q, iv); return { label: lab, name: nameOf(iv, lab) }; });
+    if (bass !== null) { tons = tons.filter(function (t) { return t.name !== bassName; }); tons.unshift({ label: bassLab, name: bassName }); }
+    var cifra = q.sfx + (bass === null ? '' : '/' + bassName);
     showChord({
-      sym: root.sym, sfx: q.sfx, h: q.h, animate: animate,
-      pt: root.pt + ' ' + q.pt,
-      tones: q.iv.map(function (iv) { var lab = labelOf(q, iv); return { label: lab, name: nameOf(iv, lab) }; })
+      sym: root.sym, sfx: cifra, h: q.h, animate: animate,
+      pt: root.pt + ' ' + q.pt + (bass === null ? '' : ' com baixo em ' + ptName(bassName)),
+      tones: tons
     });
     $('btn-open').hidden = true;
 
     mark('g-root', C.root); rootNames('g-root', function (pc) { return chRoot(pc, C.q); }); mark('g-q', C.q); qTabsSync(); mark('g-shape', C.shape);
     var vb = $('g-view').querySelectorAll('button');
-    for (var k = 0; k < vb.length; k++) vb[k].setAttribute('aria-pressed', String(!!C[vb[k].dataset.id]));
-    svg.setAttribute('aria-label', 'Braço da guitarra com ' + root.sym + q.sfx + ', ' + (shapeId === 'all' ? 'todas as formas' : 'forma de ' + shapeId));
+    for (var k = 0; k < vb.length; k++) { vb[k].setAttribute('aria-pressed', String(!!C[vb[k].dataset.id])); vb[k].hidden = bass !== null && vb[k].dataset.id !== 'all'; }
+    svg.setAttribute('aria-label', 'Braço da guitarra com ' + root.sym + cifra + ', ' + (shapeId === 'all' ? 'todas as formas' : bass !== null ? 'baixo na ' + corda + 'ª corda' : 'forma de ' + shapeId));
     $('legend').innerHTML =
       '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--q)"/></svg>Forma escolhida</span>' +
       (temB ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="6" y="1" width="10" height="20" rx="5" fill="var(--q)" fill-opacity=".32"/></svg>Pestana</span>' : '') +
       (temX ? '<span><b class="mutk" aria-hidden="true">×</b>Corda que não toca</span>' : '') +
       (C.all ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--q)" fill-opacity=".15" stroke="var(--q)" stroke-opacity=".5"/></svg>Notas do acorde nas outras posições</span>' : '') +
       (C.ghost && q.id !== 'maj' ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="none" stroke="var(--q)" stroke-width="1.4" stroke-dasharray="3 3"/></svg>Forma maior de onde o acorde deriva</span>' : '');
+  }
+
+  /* classe de altura do baixo escolhido, ou null quando é a tônica */
+  function chordBass() {
+    var q = QUALITY_BY_ID[S.c.q], m = S.c.bm, pc;
+    if (m === 'o') pc = S.c.bp; else if (m !== 'r' && q.iv[+m] !== undefined && (m !== '3' || q.iv.length > 3)) pc = (S.c.root + q.iv[+m]) % 12; else return null;
+    return pc === S.c.root % 12 ? null : pc;
+  }
+  /* formas com a nota bass no grave, uma por corda do baixo (a mais baixa no braço). Nota do acorde em tríade e tétrade:
+     as inversões. Nota de fora (D/C) ou acordes maiores: baixo na 6ª, 5ª ou 4ª e o acorde nas cordas de cima, em 4 casas */
+  function slashShapes(rootPc, qid, bass) {
+    var q = QUALITY_BY_ID[qid], n = q.iv.length, d = (bass - rootPc + 12) % 12, ix = q.iv.map(function (x) { return x % 12; }).indexOf(d), out = {};
+    if (ix >= 0 && n <= 4) (STR_SETS[n] || []).forEach(function (set) {
+      var sh = inversionShapes(rootPc, qid, ix, set)[0];
+      if (sh) out[set[0]] = { s: set[0], lo: sh.lo, hi: sh.hi, notes: sh.notes };
+    });
+    if (Object.keys(out).length) return out;
+    var up = n <= 3 ? q.iv : n === 4 ? [q.iv[0], q.iv[1], q.iv[3]] : [q.iv[1], q.iv[3], q.iv[n - 1]];
+    [6, 5, 4].forEach(function (bs) {
+      var best = null;
+      for (var f0 = 0; f0 <= 12; f0++) {
+        if (pcAt(bs, f0) !== bass) continue;
+        for (var top = bs - 1; top >= up.length; top--) (function (top) {
+          var acc = [{ s: bs, f: f0, iv: d }];
+          (function rec(j, used) {
+            if (j === up.length) {
+              var fr = acc.map(function (x) { return x.f; }), pr = fr.filter(function (f) { return f > 0; }), span = pr.length ? Math.max.apply(null, pr) - Math.min.apply(null, pr) : 0;
+              if (span > 3) return;
+              var lo = Math.min.apply(null, fr), score = Math.max.apply(null, fr) * 2 + span + (bs - 1 - top);
+              if (!best || score < best.score) best = { s: bs, lo: lo, hi: Math.max.apply(null, fr), score: score, notes: acc.slice() };
+              return;
+            }
+            var s = top - j, ant = acc[acc.length - 1], min = OPEN_ABS[ant.s] + ant.f;
+            up.forEach(function (iv, i) {
+              if (used[i]) return;
+              for (var f = 0; f <= 15; f++) {
+                if (pcAt(s, f) !== (rootPc + iv) % 12 || OPEN_ABS[s] + f <= min) continue;
+                used[i] = 1; acc.push({ s: s, f: f, iv: iv % 12 }); rec(j + 1, used); acc.pop(); used[i] = 0;
+              }
+            });
+          })(0, {});
+        })(top);
+      }
+      if (best) out[bs] = best;
+    });
+    return out;
   }
 
   /* ---------- modo escalas ---------- */
@@ -13238,7 +13317,7 @@
         { name: 'swapChord', description: 'Troca um acorde da progressão das Cadências e mantém a duração. A linha de acordes da Bateria acompanha quando tem o mesmo acorde naquele ponto. Veja opções com suggestSwap.', inputSchema: obj({ index: { type: 'integer', minimum: 0, description: 'posição do acorde, começando em 0' }, chord: { type: 'string', description: "acorde novo, ex.: 'Db7' ou 'G/B' (baixo depois da barra)" } }, ['index', 'chord']), returns: '{ok, from, to, mirrored, chords, spoken, ...} (mirrored: a Bateria também mudou)' },
         { name: 'drumPieces', description: 'Peças da bateria: id e nome de cada uma e quantas batidas tem na grade. Consulte antes de usar uma peça que você não conhece. O que não está na lista não existe no kit.', inputSchema: none, returns: '{ok, pieces:[{id, name, hits}]}' },
         { name: 'openPanel', description: 'Abre uma janela da Bateria na tela da pessoa: melodia (piano roll), baixo, harmonia (criar acordes), escalas (a varinha: escalas para a harmonia), faixas, mixer ou som (timbre de uma faixa, com track). fechar fecha a que estiver aberta. Não toca nem muda a música.', inputSchema: obj({ panel: { type: 'string', enum: ['melodia', 'baixo', 'harmonia', 'escalas', 'faixas', 'mixer', 'som', 'fechar'] }, bar: { type: 'integer', minimum: 1, description: 'compasso, para melodia e baixo (padrão: o que está na tela)' }, track: { type: 'string', enum: ['melodia', 'baixo', 'pad', 'acordes'], description: 'faixa, para som' } }, ['panel']), returns: '{ok, panel}' },
-        { name: 'openTab', description: 'Leva a pessoa para uma seção do app e já mostra o assunto: plan (Plano), chords (Acordes), scales (Escalas), prog (Progressões), inv (Inversões), arp (Arpejos), cs (Acorde × escala: que escala vai sobre o acorde), dic (Dicionário), met (Metrônomo), rit (Ritmos), dru (Bateria), cad (Cadências), ear (Intervalos), fun (Harmonia, treino de ouvido), nt (Partitura), idf (Montador de acorde), cap (Capotraste), tun (Afinador) ou train (só abre o menu de treino). Não toca nem muda a música; como na troca de aba pela tela, o que estiver tocando em outra seção para.', inputSchema: obj({ tab: { type: 'string', enum: ['plan', 'chords', 'scales', 'prog', 'inv', 'arp', 'cs', 'dic', 'met', 'rit', 'dru', 'cad', 'ear', 'fun', 'nt', 'idf', 'cap', 'tun', 'train'] }, root: { oneOf: [{ type: 'integer', minimum: 0, maximum: 11 }, { type: 'string' }], description: "tônica: 'D', 'Bb', 'Ré' ou 0 a 11 (0 = Dó). Em chords, scales, prog, inv, arp, cs e dic. Em prog é o tom" }, chord: { type: 'string', description: "cifra com a tônica, ex.: 'G7', 'Dm7'. Em chords, inv, arp, cs e dic" }, scale: { type: 'string', description: "id ou nome da escala, ex.: 'dor', 'mix', 'pmin'. Em scales e cs (em cs, só as que combinam com o acorde)" } }, ['tab']), returns: '{ok, tab, root, chord, spoken, scale, name} (o que ficou na tela; só os campos que a seção tem)' },
+        { name: 'openTab', description: 'Leva a pessoa para uma seção do app e já mostra o assunto: plan (Plano), chords (Acordes), scales (Escalas), prog (Progressões), inv (Inversões), arp (Arpejos), cs (Acorde × escala: que escala vai sobre o acorde), dic (Dicionário), met (Metrônomo), rit (Ritmos), dru (Bateria), cad (Cadências), ear (Intervalos), fun (Harmonia, treino de ouvido), nt (Partitura), idf (Montador de acorde), cap (Capotraste), tun (Afinador) ou train (só abre o menu de treino). Não toca nem muda a música; como na troca de aba pela tela, o que estiver tocando em outra seção para.', inputSchema: obj({ tab: { type: 'string', enum: ['plan', 'chords', 'scales', 'prog', 'inv', 'arp', 'cs', 'dic', 'met', 'rit', 'dru', 'cad', 'ear', 'fun', 'nt', 'idf', 'cap', 'tun', 'train'] }, root: { oneOf: [{ type: 'integer', minimum: 0, maximum: 11 }, { type: 'string' }], description: "tônica: 'D', 'Bb', 'Ré' ou 0 a 11 (0 = Dó). Em chords, scales, prog, inv, arp, cs e dic. Em prog é o tom" }, chord: { type: 'string', description: "cifra com a tônica, ex.: 'G7', 'Dm7'. Em chords, inv, arp, cs e dic. Em chords o baixo depois da barra vale ('G/B', 'D/C'): o braço mostra as formas com essa nota no grave" }, scale: { type: 'string', description: "id ou nome da escala, ex.: 'dor', 'mix', 'pmin'. Em scales e cs (em cs, só as que combinam com o acorde)" } }, ['tab']), returns: '{ok, tab, root, chord, spoken, scale, name} (o que ficou na tela; só os campos que a seção tem)' },
         { name: 'playStudy', description: 'Toca no braço, com a nota ou a forma acesa: o arpejo de um acorde (na posição da tela) ou as inversões dele em sequência (fundamental, 1ª, 2ª e, nas tétrades, 3ª). Abre a tela no acorde. parar silencia na hora. Não muda Bateria, Cadências nem melodia.', inputSchema: obj({ what: { type: 'string', enum: ['arpejo', 'inversoes', 'parar'] }, chord: { type: 'string', description: "cifra, ex.: 'Am7' (padrão: o acorde da tela)" }, direction: { type: 'string', enum: ['sobe', 'desce', 'sobe-desce'], description: 'só no arpejo (padrão: sobe-desce)' }, position: { type: 'integer', minimum: 1, description: 'posição do arpejo no braço (padrão: a da tela)' }, strings: { type: 'integer', minimum: 1, maximum: 4, description: 'grupo de cordas das inversões, pela corda do baixo: 1 = 6ª, 2 = 5ª, 3 = 4ª, 4 = 3ª (só tríades). Padrão: o da tela' }, bpm: { type: 'number', minimum: 40, maximum: 200, description: 'uma nota ou um acorde por tempo (padrão: 80)' } }, ['what']), returns: '{ok, playing, what, chord, spoken, bpm, position, direction, strings, inversions} (position e direction no arpejo; strings e inversions nas inversões)' },
         { name: 'pinScale', description: 'Fixa uma escala na tela, numa janela com o braço que a pessoa pode arrastar, ou tira com on: false. Use os ids e as tônicas de suggestScale. Até 6 ao mesmo tempo, só no computador. Sem argumentos, lista as fixadas.', inputSchema: obj({ root: { oneOf: [{ type: 'integer', minimum: 0, maximum: 11 }, { type: 'string' }], description: "tônica: 'D', 'Bb', 'Ré' ou 0 a 11 (0 = Dó)" }, scale: { type: 'string', description: "id da escala, ex.: 'dor', 'mix', 'maj', 'alt'" }, position: { type: 'integer', minimum: 0, description: '0 = braço todo (padrão); 1 em diante = posição no braço' }, on: { type: 'boolean', description: 'false tira da tela' } }), returns: '{ok, pinned:[{root, scale, name, position}]}' },
         { name: 'suggestScale', description: 'Qual escala tocar sobre cada acorde da progressão, escolhida pelo papel do acorde (ii de um ii-V, V que resolve em menor, IV, tônica...). Traz as notas, as notas-guia (3ª e 7ª), as tensões, as notas a evitar, o porquê e escalas alternativas. O tom vem do setChords (key, padrão 0 = Dó); informe key para analisar em outro tom.', inputSchema: obj({ index: { type: 'integer', minimum: 0, description: 'posição do acorde (padrão: todos os acordes da progressão)' }, key: { type: 'integer', minimum: 0, maximum: 11, description: 'tônica do tom, 0 = Dó, 2 = Ré, 7 = Sol... (padrão: a do setChords)' } }), returns: '{ok, key, mode, chords:[{index, chord, spoken, degree, recommended:{id, name, root, notes, why, how, guideTones, tensions, avoid}, alternatives:[{id, name, notes, how}]}]}' },
@@ -13388,6 +13467,10 @@
       }
       if (r >= 0) { X.root = r; Object.assign(X, T.r); }
       if (c) { X.q = c.q; Object.assign(X, T.t); }
+      if (t === 'chords' && (r >= 0 || c)) {
+        var bi = c && c.bass >= 0 ? QUALITY_BY_ID[c.q].iv.map(function (x) { return (c.pc + x) % 12; }).indexOf(c.bass) : -1;
+        X.bm = !c || !(c.bass >= 0) ? 'r' : bi >= 1 && bi <= 3 && (bi < 3 || QUALITY_BY_ID[c.q].iv.length > 3) ? String(bi) : 'o'; X.bp = c && c.bass >= 0 ? c.bass : 0; X.bs = 'auto';
+      }
       if (sc && t === 'cs') { X.si = ix; X.pos = 0; }
       if (sc && t === 'scales') { X.id = sc; X.derFrom = null; X.deg = 0; X.pos = 0; X.anchor = null; X.auto = true; if (/^(Pentatônicas e blues|Japonesas)$/.test(SCALE_BY_ID[sc].group) || SCALE_BY_ID[sc].blue) X.div = true; }
       $('tab-' + t).click(); window.scrollTo({ top: 0, behavior: 'auto' });
