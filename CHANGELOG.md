@@ -2,6 +2,13 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.93.0 (30/12/2026)
+
+- Acordes: bloco novo "Monte o acorde", abaixo do braço. Uma escada de passos (ex.: C, C7M, C7M(9)) mostra a nota que entra a cada passo, acesa em amarelo no braço, mantendo a forma e o baixo.
+- Cartões "Base" e "Extensões" dizem o que fica, o que pode sair, o que é novo, o que cabe e o que evitar, com a explicação de cada nota e o "Faltou dedo?".
+- "Ouvir a diferença" toca o acorde sem a nota nova e depois com ela.
+- 7(b9): a 11ª agora aparece como nota a evitar no frígio dominante (bloco, Acorde × escala e análise).
+
 ## 0.92.0 (30/12/2026)
 
 - Seis tipos de acorde novos: 6/9, m(add9), m11, 7M(#11), 7sus4(9) e 5 (power chord). Valem na aba Acordes, nas Cadências, na leitura da cifra e nas respostas ao Claude.

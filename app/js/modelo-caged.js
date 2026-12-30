@@ -655,6 +655,7 @@ function analyzeChordScale(rootPc, qid, sid, rule) {
     const label = funcLabel(q, sm);
     let avoid = null;
     if (!inChord && qid === '7sus4' && (sm === 3 || sm === 4)) avoid = labelOf(q, 5);
+    else if (!inChord && qid === '7b9' && sid === 'phrdom' && sm === 5) avoid = labelOf(q, 4);
     else if (!inChord && rule) {
       const below = chord.find((c) => ((sm - c) % 12 + 12) % 12 === 1);
       if (below !== undefined) avoid = labelOf(q, below);
@@ -665,8 +666,107 @@ function analyzeChordScale(rootPc, qid, sid, rule) {
   return { rows, missing };
 }
 
+/* ---------- "Monte o acorde": uma nota por passo ---------- */
+const CM_FALL = { maj: 'maj7', min: 'm7', sus2: 'maj7', add9: 'maj7', maj9: 'maj7', m9: 'm7', '9': '7', '13': '7', sus4: '7sus4', dim: 'dim7', aug: 'maj7#5' };
+/* a primeira escada que tem o tipo é a padrão dele */
+const ESCADAS = [['maj', 'maj7', 'maj9'], ['maj', 'maj7', 'maj7#11'], ['maj', '6', '69'], ['maj', 'add9'],
+  ...['9', '13', '7b9', '7#9', '7#11', '7b13', '7b5'].map((q) => ['maj', '7', q]),
+  ['min', 'm7', 'm9'], ['min', 'm7', 'm11'], ['min', 'madd9'], ['min', 'm6'], ['min', 'mMaj7'],
+  ['dim', 'm7b5'], ['dim', 'dim7'], ['aug', '7#5'], ['aug', 'maj7#5'], ['sus4', '7sus4', '7sus49']];
+/** Escada do tipo; mantém a aberta se ela já tem o tipo. null = sem escada (sus2 e 5). */
+function escadaDe(qid, aberta) { return (aberta && aberta.includes(qid) && aberta) || ESCADAS.find((e) => e.includes(qid)) || null; }
+/* casa do cartão pelo rótulo: a 6ª ocupa a da 7ª; a 2ª e a 4ª suspensas, a da 3ª */
+function casaDe(q, iv) {
+  if (iv === 0) return 1;
+  if (!q.iv.some((x) => x === 3 || x === 4) && (iv === 2 || iv === 5) && q.id.includes('sus')) { if (!(q.id === '7sus49' && iv === 2)) return 3; }
+  const n = +labelOf(q, iv).replace(/[^0-9]/g, '');
+  return n === 6 ? 7 : n;
+}
+/** A nota que o passo soma ou troca (quando entram duas, a que dá nome ao acorde). */
+function novaNota(de, para) {
+  const a = QUALITY_BY_ID[de], b = QUALITY_BY_ID[para];
+  return b.iv.filter((v) => !a.iv.includes(v)).sort((x, y) => casaDe(b, y) - casaDe(b, x))[0];
+}
+/** Cartões Base (1 3 5 7) e Extensões (9 11 13). de = passo anterior, ou nada na tríade. */
+function monteAcorde(rootPc, qid, de) {
+  const q = QUALITY_BY_ID[qid], nova = de ? novaNota(de, qid) : null;
+  const entrada = CHORD_SCALES[qid] || CHORD_SCALES[CM_FALL[qid]], esc = entrada.list[0];
+  const linhas = analyzeChordScale(rootPc, qid, esc.s, esc.rule).rows;
+  const casas = [1, 3, 5, 7, 9, 11, 13].map((casa) => {
+    const iv = q.iv.find((v) => casaDe(q, v) === casa);
+    if (iv !== undefined) {
+      const sai = q.iv.length > 3 && (iv === 0 || iv === 7 || (casa === 9 && (qid === '13' || qid === 'm11')));
+      return { casa, iv, label: iv === 0 ? '1' : labelOf(q, iv), estado: iv === nova ? 'nova' : sai ? 'sai' : 'fica' };
+    }
+    /* a 6ª e a suspensa já estão noutra casa: a mesma nota não aparece duas vezes */
+    const grau = casa === 13 ? 6 : casa === 11 ? 4 : casa === 9 ? 2 : casa;
+    const l = linhas.filter((r) => +r.deg.replace(/[^0-9]/g, '') === grau && !q.iv.includes(r.semis)).sort((a, b) => (a.kind === 'avoid') - (b.kind === 'avoid'))[0];
+    return l ? { casa, iv: l.semis, label: l.label, estado: l.kind === 'avoid' ? 'evitar' : 'cabe' } : null;
+  }).filter(Boolean);
+  return { nova, base: casas.filter((c) => c.casa < 9), ext: casas.filter((c) => c.casa > 7) };
+}
+/** Nome falado do grau: "7ª maior", "9ª aumentada"... */
+function nomeGrau(label) {
+  const fixo = { b3: '3ª menor', 7: '7ª maior', b7: '7ª menor', bb7: '7ª diminuta', b5: '5ª diminuta', '#5': '5ª aumentada', b9: '9ª menor', '#9': '9ª aumentada', '#11': '11ª aumentada', b13: '13ª menor' };
+  return fixo[label] || label + 'ª';
+}
+/** "Faltou dedo?": o que pode sair e o que fica. */
+function textoSair(qid) {
+  const q = QUALITY_BY_ID[qid];
+  if (q.iv.length <= 3) return 'Na tríade, as três notas ficam.';
+  const opc9 = qid === '13' || qid === 'm11';
+  const ficam = q.iv.filter((v) => v !== 0 && v !== 7 && !(opc9 && v === 2)).sort((a, b) => casaDe(q, a) - casaDe(q, b))
+    .map((v) => { const l = labelOf(q, v), n = +l.replace(/[^0-9]/g, ''); return 'a ' + (n === 5 ? nomeGrau(l) : n + 'ª'); });
+  const lista = ficam.slice(0, -1).join(', ') + ' e ' + ficam[ficam.length - 1];
+  return 'Faltou dedo? Tire primeiro a tônica, se o baixo já toca essa nota.' + (q.iv.includes(7) ? ' Depois, a 5ª.' : '') +
+    ' ' + lista[0].toUpperCase() + lista.slice(1) + ' ficam: são elas que dizem qual é o acorde.' + (opc9 ? ' A 9ª também pode sair.' : '');
+}
+const FRASE_TRIADE = 'É a base do acorde. Suba um passo para ouvir o que cada nota acrescenta.';
+const FRASE_EVITAR = 'Fica meio tom acima da 3ª. Passe por ela, mas não pare nela.';
+const F2 = 'É a 2ª nota da escala, uma oitava acima';
+const FRASES = {
+  'maj>maj7': 'Fica meio tom abaixo da tônica: deixa o acorde macio e sofisticado, bom para repousar em bossa, jazz e balada.',
+  'maj>7': 'Fica um tom abaixo da tônica e cria atrito com a 3ª: o acorde pede para resolver, mas no blues pode ficar parado.',
+  'min>m7': 'Fica um tom abaixo da tônica: tira o peso do menor e deixa o som mais solto, bom para soul, funk e bossa.',
+  'min>mMaj7': 'Fica meio tom abaixo da tônica, num acorde menor: som de suspense, bom de passagem entre o menor e o m7.',
+  'dim>m7b5': 'Fica um tom abaixo da tônica, sobre a tríade diminuta: som escuro e instável, bom antes do dominante nos tons menores.',
+  'dim>dim7': 'Fica um tom e meio abaixo da tônica: tensão total, boa para ligar dois acordes vizinhos, como {a}, {b}dim7 e {c}m7.',
+  'sus4>7sus4': 'Fica um tom abaixo da tônica, sem a 3ª por perto: som suspenso, bom logo antes do acorde com 7ª.',
+  'aug>7#5': 'Fica um tom abaixo da tônica e se soma à 5ª aumentada: puxa com força para o acorde uma quarta acima.',
+  'aug>maj7#5': 'Fica meio tom abaixo da tônica e se soma à 5ª aumentada: som flutuante, melhor de passagem do que de repouso.',
+  'maj>6': 'Fica um tom acima da 5ª: som doce e antigo, um repouso que substitui a 7ª maior quando a melodia está na tônica.',
+  'min>m6': 'Fica um tom acima da 5ª e cria atrito com a 3ª menor: som melancólico, bom para terminar em samba e bossa.',
+  '7>7b5': 'A 5ª desce meio tom, sem nota a mais: som áspero e moderno, bom no dominante que resolve meio tom abaixo.',
+  'maj7>maj9': F2 + ': abre o acorde sem brigar com as outras notas, bom no repouso de bossa, soul e R&B.',
+  'maj>add9': F2 + ', sem 7ª no caminho: som aberto e limpo, bom em pop, rock e folk.',
+  'min>madd9': F2 + ', a meio tom da 3ª menor: um atrito bonito, bom para dedilhado em balada.',
+  '7>9': F2 + ': deixa o dominante mais cheio, a cara do funk, do soul e do blues.',
+  'm7>m9': F2 + ': adoça o menor sem tirar o clima, bom em neo soul, bossa e jazz.',
+  '6>69': F2 + ': junto com a 6ª, dá um final brilhante e sem tensão, bom em samba e jazz.',
+  '7sus4>7sus49': F2 + ': suspensão cheia e moderna, boa para segurar o dominante antes de resolver.',
+  '7>7b9': 'Fica meio tom acima da tônica: som tenso e dramático, bom no dominante que resolve em acorde menor.',
+  '7>7#9': 'Tem o mesmo som da 3ª menor, junto com a 3ª maior: um choque áspero, a cara do blues-rock e do funk.',
+  'm7>m11': 'É a 4ª, uma oitava acima, sem briga com a 3ª menor: som aberto e moderno, bom em soul e jazz.',
+  'maj7>maj7#11': 'É a 4ª aumentada, uma oitava acima: som brilhante e flutuante, bom no quarto grau do tom maior.',
+  '7>7#11': 'É a 4ª aumentada, uma oitava acima: som moderno e meio ácido, bom no dominante que resolve meio tom abaixo.',
+  '7>7b13': 'Fica meio tom acima da 5ª: som sombrio, bom no dominante que resolve em menor. Tire a 5ª, para as duas não baterem.',
+  '7>13': 'É a 6ª, uma oitava acima: deixa o dominante cheio e quente, bom em blues, samba e jazz.',
+};
+/** Frase do passo; sym = tônica escrita (só o exemplo do dim7 cita acordes). */
+function fraseMonte(de, para, sym) {
+  const f = FRASES[de + '>' + para] || '';
+  return f.replace('{a}', sym).replace('{b}', () => spell(sym, 1, '#1')).replace('{c}', () => spell(sym, 2, '2'));
+}
+/** Primeiro acorde do "Ouvir a diferença". voz = passo atual; antes = passo anterior na mesma forma. */
+function vozDiferenca(voz, antes, de, para) {
+  const nova = novaNota(de, para), grave = voz.reduce((a, n) => (n.s > a.s ? n : a));
+  const sem = voz.filter((n) => n.iv % 12 !== nova);
+  return antes && (para === '7b5' || grave.iv % 12 === nova) ? antes : sem;
+}
+
 if (typeof module !== 'undefined') {
   module.exports = { SHAPES, QUALITIES, QUALITY_BY_ID, ROOTS, OPEN_PC, LABELS, MAX_FRET, instances, autoShape, pcAt,
-    spell, ptName, labelOf, SCALES, SCALE_BY_ID, scaleNotes, harmonize, findVoicing, scalePositions, scalePositionsBox, voicingAt, inversionShapes, OVERLAYS, OVERLAY_NOTE, CHORD_SCALES, funcLabel, analyzeChordScale };
+    spell, ptName, labelOf, SCALES, SCALE_BY_ID, scaleNotes, harmonize, findVoicing, scalePositions, scalePositionsBox, voicingAt, inversionShapes, OVERLAYS, OVERLAY_NOTE, CHORD_SCALES, funcLabel, analyzeChordScale,
+    CM_FALL, ESCADAS, escadaDe, casaDe, novaNota, monteAcorde, nomeGrau, textoSair, fraseMonte, FRASE_TRIADE, FRASE_EVITAR, vozDiferenca };
 }
 

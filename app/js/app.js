@@ -1987,12 +1987,13 @@
 
     var nameCache = {};
     var nameOf = function (iv, label) { var k = iv + label; return nameCache[k] || (nameCache[k] = spell(root.sym, iv, label)); };
+    var esc = mtaEsc = escadaDe(q.id, mtaEsc), passo = esc ? esc.indexOf(q.id) : 0, nova = passo ? novaNota(esc[passo - 1], q.id) : null;
     Object.keys(pos).forEach(function (key) {
       var p = pos[key], pc = pcAt(p.s, p.f), rel = (pc - root.pc + 12) % 12;
       var tone = C.all && q.iv.indexOf(rel) !== -1;
       var isSel = key in selMap;
       var isGhost = (key in ghostMap) && !isSel;
-      var cls = 'pos' + (isSel ? ' sel' : tone ? ' tone' : '') + ((tone || isSel) && rel === 0 ? ' isroot' : '') + (isGhost ? ' ghost' : '');
+      var cls = 'pos' + (isSel ? ' sel' : tone ? ' tone' : '') + ((tone || isSel) && rel === 0 ? ' isroot' : '') + (isGhost ? ' ghost' : '') + (isSel && nova !== null && selMap[key] % 12 === nova ? ' nova' : '');
       var text = '';
       if (isSel || tone) {
         var iv = isSel ? selMap[key] : rel, fora = !q.iv.some(function (x) { return x % 12 === iv % 12; }), lab = fora ? bassLab : labelOf(q, iv);
@@ -2052,6 +2053,7 @@
       tones: tons
     });
     $('btn-open').hidden = true;
+    monteTela({ root: root, q: q, esc: esc, passo: passo, nova: nova, voz: sel.length ? sel[0] : null, forma: shapeId, bass: bass, corda: corda });
 
     mark('g-root', C.root); rootNames('g-root', function (pc) { return chRoot(pc, C.q); }); mark('g-q', C.q); qTabsSync(); mark('g-shape', C.shape);
     var vb = $('g-view').querySelectorAll('button');
@@ -2064,6 +2066,72 @@
       (C.all ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--q)" fill-opacity=".15" stroke="var(--q)" stroke-opacity=".5"/></svg>Notas do acorde nas outras posições</span>' : '') +
       (C.ghost && q.id !== 'maj' ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="none" stroke="var(--q)" stroke-width="1.4" stroke-dasharray="3 3"/></svg>Forma maior de onde o acorde deriva</span>' : '');
   }
+
+  /* ---------- "Monte o acorde": a escada de uma nota por passo, abaixo do braço ---------- */
+  var mtaEsc = null, mtaCtx = null, mtaSom = 0, mtaVez = 0;
+  var MTA_CAP = { fica: 'fica', sai: 'pode sair', nova: 'nova', cabe: 'cabe', evitar: 'evitar' };
+  function mtaPara() { mtaVez++; if (mtaSom) { clearTimeout(mtaSom); mtaSom = 0; auKill(); } }
+  function monteTela(x) {
+    var box = $('mta'), chave = [x.root.pc, x.q.id, x.forma, x.bass, x.corda].join();
+    if (mtaCtx && mtaCtx.chave !== chave) mtaPara();
+    x.chave = chave; mtaCtx = x;
+    box.hidden = !x.esc; if (!x.esc) return;
+    var sym = x.root.sym, i = x.passo, de = i ? x.esc[i - 1] : null;
+    var nomeDe = function (q, iv, lab) { return spell(sym, iv, lab || labelOf(q, iv)); };
+    $('mta-passos').innerHTML = x.esc.map(function (id, k) {
+      var q = QUALITY_BY_ID[id], mais = 'base';
+      if (k) {
+        var n = novaNota(x.esc[k - 1], id), lab = labelOf(q, n);
+        mais = (id === '7b5' ? 'troca: ' : '+ ') + nomeDe(q, n, lab) + ', <i>a </i>' + nomeGrau(lab);
+      }
+      return '<button type="button" class="mta-p" data-q="' + id + '" aria-pressed="' + (k === i) + '"><strong>' + sym + q.sfx + '</strong><span>' + mais + '</span></button>';
+    }).join('');
+    var lab = i ? labelOf(x.q, x.nova) : '';
+    $('mta-titulo').textContent = i ? 'A nota nova é ' + ptName(nomeDe(x.q, x.nova, lab)) + ', a ' + nomeGrau(lab) : 'A tríade';
+    $('mta-frase').textContent = i ? fraseMonte(de, x.q.id, sym) : FRASE_TRIADE;
+    /* a forma escolhida pode deixar a 5ª de fora */
+    $('mta-quinta').hidden = !(i && x.voz && x.forma !== 'all' && x.q.iv.indexOf(7) >= 0 && !x.voz.notes.some(function (n) { return n.iv % 12 === 7; }));
+    $('mta-dif').hidden = !i || !x.voz;
+    if (i) $('mta-ordem').textContent = 'Toca ' + sym + QUALITY_BY_ID[de].sfx + ', depois ' + sym + x.q.sfx;
+    var m = monteAcorde(x.root.pc, x.q.id, de), evit = '';
+    var cartas = function (l) {
+      return l.map(function (c) {
+        var nome = nomeDe(x.q, c.iv, c.label === '1' ? 'R' : c.label);
+        if (c.casa === 11 && c.estado === 'evitar' && x.q.iv.indexOf(4) >= 0) evit = '11ª (' + nome + '). ' + FRASE_EVITAR;
+        return '<li class="' + c.estado + '"><div><b>' + c.label + '</b><span>' + nome + '</span></div><small>' + MTA_CAP[c.estado] + '</small></li>';
+      }).join('');
+    };
+    $('mta-base').innerHTML = cartas(m.base); $('mta-ext').innerHTML = cartas(m.ext);
+    $('mta-evitar').textContent = evit; $('mta-evitar').hidden = !evit;
+    $('mta-sair').textContent = textoSair(x.q.id);
+  }
+  /* mudar de passo mantém a forma CAGED (ou a corda do baixo) que está na tela */
+  $('mta-passos').addEventListener('click', function (e) {
+    var b = e.target.closest('.mta-p'), C = S.c, x = mtaCtx; if (!b || b.dataset.q === C.q) return;
+    mtaPara();
+    if (x.bass === null) { if (C.shape === 'auto' && x.voz) C.shape = x.voz.shape; }
+    else if (C.bs === 'auto' && x.corda && x.corda !== 'all') C.bs = String(x.corda);
+    bassKeep(b.dataset.q); C.q = b.dataset.q; render(true);
+    var novo = $('mta-passos').querySelector('[data-q="' + C.q + '"]'); if (novo) novo.focus({ preventScroll: true });
+  });
+  $('mta-ouvir').addEventListener('click', function () {
+    var x = mtaCtx; if (!x || !x.passo || !x.voz) return;
+    mtaPara(); auKill();
+    var de = x.esc[x.passo - 1], inst = Au.inst || 'guitar', voz = x.voz.notes, antes = null, vez = mtaVez;
+    if (x.bass === null) antes = instances(x.root.pc, de).filter(function (y) { return y.shape === x.voz.shape && y.base === x.voz.base; })[0];
+    else if ((x.bass - x.root.pc + 12) % 12 === x.nova) antes = instances(x.root.pc, de)[0];
+    else antes = slashShapes(x.root.pc, de, x.bass)[x.voz.s];
+    var um = vozDiferenca(voz, antes && antes.notes, de, x.q.id);
+    sampThen(inst, function () {
+      if (vez !== mtaVez) return;
+      playVoice(um, inst);
+      mtaSom = setTimeout(function () {
+        if (!ipPlay) { mtaSom = 0; return; }
+        playVoice(voz, inst);
+        mtaSom = setTimeout(function () { mtaSom = 0; if (chInst(inst).sus) auKill(); }, 2400);
+      }, 1500);
+    });
+  });
 
   /* classe de altura do baixo escolhido, ou null quando é a tônica */
   function chordBass() {
@@ -5678,7 +5746,6 @@
     if (!CM_MODE) { CM_MODE = {}; SCALES.forEach(function (s) { var x = s.semis.join(); if (s.semis.length === 7 && !CM_MODE[x]) CM_MODE[x] = s.id; }); }
     return CM_MODE[cmPcs(id, k).map(function (v) { return cmMod(v - pc); }).sort(function (a, b) { return a - b; }).join()];
   }
-  var CM_FALL = { maj: 'maj7', min: 'm7', sus2: 'maj7', add9: 'maj7', maj9: 'maj7', m9: 'm7', '9': '7', '13': '7', sus4: '7sus4', dim: 'dim7', aug: 'maj7#5' };
   function cmList(q) { return ((CHORD_SCALES[q] || CHORD_SCALES[CM_FALL[q]] || {}).list || []).map(function (x) { return x.s; }); }
   function cmStable(c) { var k = cadKind(c.q); return (k === 'maj' || k === 'min') && !/sus|aug|#5/.test(c.q); }
   /* próximo acorde diferente; só dá a volta quando a repetição está ligada */

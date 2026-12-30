@@ -2899,3 +2899,58 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
 }
 @keyframes msin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .msheet { animation: none; } }
+
+/* ---------- "Monte o acorde" ---------- */
+.mta { display: flex; flex-direction: column; gap: 14px; padding-bottom: 22px; margin-bottom: 6px; border-bottom: 1px solid rgba(var(--ov),.1); min-width: 0; }
+.mta h3, .mta h4, .mta h5, .mta p { margin: 0; }
+.mta-h { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+.mta-h h3 { font-size: 18px; font-weight: 600; }
+.mta p { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.mta-passos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+button.mta-p { border: 1px solid var(--bd-str); border-radius: 12px; min-height: 56px; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2px 12px; background: var(--surf); color: var(--ink); cursor: pointer; }
+.mta-p strong { font-size: 20px; font-weight: 600; }
+.mta-p span { font-size: 13px; font-weight: 400; }
+.mta-p i { font-style: normal; }
+button.mta-p[aria-pressed="true"] { border-color: var(--pri); background: var(--pri); color: var(--onpri); }
+.mta-corpo { display: grid; grid-template-columns: 1.12fr 1fr; gap: 14px; }
+.mta-card { background: var(--surf); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.mta-frase { grid-column: 2; grid-row: 1; justify-content: space-between; }
+.mta-notas { grid-column: 1; grid-row: 1; }
+.mta h4 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+.mta #mta-frase { font-size: 15px; color: var(--ink); }
+.mta #mta-quinta { margin-top: 8px; }
+.mta-dif { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; }
+.mta-dif span { font-size: 13px; color: var(--muted); }
+button.mta-ouvir { margin-left: auto; border: 0; border-radius: 10px; min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; gap: 10px; background: #0B7A3E; color: #fff; font-weight: 600; cursor: pointer; }
+.mta-ouvir svg { width: 12px; height: 13px; fill: currentColor; }
+.mta-g { display: grid; grid-template-columns: 4fr 3fr; gap: 22px; }
+.mta h5 { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.mta ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.mta #mta-ext { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mta li { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.mta li div { width: 100%; border: 2px solid transparent; border-radius: 10px; padding: 6px 0; display: flex; flex-direction: column; align-items: center; }
+.mta li b { font-size: 12px; font-weight: 600; }
+.mta li span { font-size: 18px; font-weight: 500; }
+.mta li small { font-size: 12px; color: var(--muted); text-align: center; }
+.mta li.fica div { background: color-mix(in oklab, var(--q) 20%, transparent); }
+.mta li.sai div { border-color: color-mix(in oklab, var(--q) 60%, transparent); }
+.mta li.nova div { background: #F2B632; border-color: var(--ink); color: #15171B; }
+.mta li.nova small { color: var(--ink); font-weight: 600; }
+.mta li.cabe div { border: 2px dashed var(--bd-str); color: var(--muted); }
+.mta li.evitar div { border: 2px dashed #C65A5A; color: #A32020; }
+.mta li.evitar small { color: #A32020; }
+html[data-theme="dark"] .mta li.evitar div, html[data-theme="dark"] .mta li.evitar small { color: #FF9C94; }
+.pos.sel.nova .dot, html[data-theme="dark"] .pos.sel.nova .dot { fill: #F2B632; stroke: #15171B; stroke-width: 3; stroke-opacity: 1; }
+html[data-theme="dark"] .pos.sel.nova .dot { stroke: #fff; }
+.pos.sel.nova .t { fill: #15171B; font-weight: 800; }
+@media (max-width: 720px) {
+  .mta-h p span, .mta-p i { display: none; }
+  .mta-passos { gap: 8px; }
+  button.mta-p { flex-direction: column; justify-content: center; padding: 8px 4px; text-align: center; }
+  .mta-p strong { font-size: 17px; }
+  .mta-corpo, .mta-g { grid-template-columns: minmax(0, 1fr); }
+  .mta-frase, .mta-notas { grid-column: auto; grid-row: auto; }
+  .mta-card { padding: 16px; }
+  .mta-dif span { display: none; }
+  .mta #mta-ext { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
