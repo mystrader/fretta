@@ -7,7 +7,7 @@ const { QUALITY_BY_ID: Q, ESCADAS = [], escadaDe, novaNota, monteAcorde, textoSa
 const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const passos = ESCADAS.flatMap((e) => e.slice(1).map((q, i) => [e[i], q]));
 
-conferir('há 21 escadas', ESCADAS.length === 21, String(ESCADAS.length));
+conferir('há 30 escadas', ESCADAS.length === 30, String(ESCADAS.length));
 conferir('todo tipo, menos sus2 e 5, tem escada', igual(Object.keys(Q).filter((q) => !ESCADAS.some((e) => e.includes(q))).sort(), ['5', 'sus2']));
 conferir('sus2 e 5 ficam sem escada', !escadaDe('sus2') && !escadaDe('5'));
 conferir('escada padrão por tipo', igual(['maj', '7', 'min', 'dim', 'aug', '13'].map((q) => escadaDe(q)?.join(' ')), ['maj maj7 maj9', 'maj 7 9', 'min m7 m9', 'dim m7b5', 'aug 7#5', 'maj 7 13']));
@@ -39,7 +39,7 @@ conferir('ouvir a diferença: o 1º acorde é o 2º sem a nota nova', passos.len
 const proibidas = [];
 for (const [de, para] of passos) {
   const m = monteAcorde(0, para, de);
-  for (const c of [...m.base, ...m.ext]) if (c.estado === 'sai' && !(c.iv === 0 || c.iv === 7 || (c.iv === 2 && (para === '13' || para === 'm11')))) proibidas.push(`${para}:${c.label}`);
+  for (const c of [...m.base, ...m.ext]) if (c.estado === 'sai' && !(c.iv === 0 || c.iv === 7 || (c.iv === 2 && ['13', 'm11', 'm13', 'maj13', '13#11'].includes(para)))) proibidas.push(`${para}:${c.label}`);
   if ([...m.base, ...m.ext].filter((c) => c.estado === 'nova').length !== 1) proibidas.push(`${para}: não há exatamente uma nova`);
 }
 conferir('"pode sair" nunca marca nota proibida e há uma nota nova por passo', passos.length > 0 && !proibidas.length, proibidas.join('; '));

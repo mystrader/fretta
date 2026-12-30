@@ -4,7 +4,7 @@ App de estudo de música (braço, acordes, escalas, bateria, cadências), em Jav
 
 ## Antes de começar
 
-Ler `docs/ROADMAP.md` (decisões e próximas etapas) e a passagem mais recente em `docs/PASSAGEM-*.md` (estado, pendências de teste, plano do RAG). Conferir o `git log`, porque os documentos podem estar atrasados.
+Para "etapa N" dos acordes, ler `docs/ACORDES-ETAPAS.md` (etapas 2 a 4; não pedir anexo). Para as ferramentas do Claude, `docs/PLANO-FERRAMENTAS.md`. Ler `docs/ROADMAP.md` (decisões e próximas etapas) e a passagem mais recente em `docs/PASSAGEM-*.md` (estado, pendências de teste, plano do RAG). Conferir o `git log`, porque os documentos podem estar atrasados.
 
 ## Onde está cada coisa
 

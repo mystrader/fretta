@@ -39,7 +39,7 @@ function mk(group, id, label, sfx, pt, iv, h, o) {
   const must = Array.from(new Set([0, ...(o.must || iv)]));
   return { group, id, label, sfx, pt, iv, h, must, lab: o.lab || {} };
 }
-const G_TRI = 'Tríades', G_SET = 'Sextas e sétimas', G_TEN = 'Tensões';
+const G_TRI = 'Tríades', G_SET = 'Sextas e sétimas', G_TEN = 'Tensões', G_JAZ = 'Jazz';
 const QUALITIES = [
   mk(G_TRI, 'maj', 'Maior', '', 'maior', [0, 4, 7], 262),
   mk(G_TRI, 'min', 'Menor', 'm', 'menor', [0, 3, 7], 27),
@@ -76,6 +76,16 @@ const QUALITIES = [
   mk(G_TEN, '7#11', '7(#11)', '7(#11)', 'com sétima e décima primeira aumentada', [0, 4, 6, 7, 10], 125, { must: [0, 4, 6, 10], lab: { 6: '#11' } }),
   mk(G_TEN, '7b13', '7(b13)', '7(b13)', 'com sétima e décima terceira menor', [0, 4, 7, 8, 10], 110, { must: [0, 4, 8, 10], lab: { 8: 'b13' } }),
   mk(G_TEN, '13', '13', '13', 'com décima terceira', [0, 2, 4, 7, 9, 10], 62, { must: [0, 4, 9, 10], lab: { 9: '13' } }),
+
+  mk(G_JAZ, '13b9', '13(b9)', '13(b9)', 'com décima terceira e nona menor', [0, 1, 4, 7, 9, 10], 50, { must: [0, 1, 4, 9, 10], lab: { 9: '13' } }),
+  mk(G_JAZ, 'm13', 'm13', 'm13', 'menor com décima terceira', [0, 2, 3, 7, 9, 10], 255, { must: [0, 3, 9, 10], lab: { 9: '13' } }),
+  mk(G_JAZ, 'maj13', '7M(13)', '7M(13)', 'com sétima maior e décima terceira', [0, 2, 4, 7, 9, 11], 195, { must: [0, 4, 9, 11], lab: { 9: '13' } }),
+  mk(G_JAZ, '7b9b13', '7(b9,b13)', '7(b9,b13)', 'com sétima, nona menor e décima terceira menor', [0, 1, 4, 7, 8, 10], 25, { must: [0, 1, 4, 8, 10], lab: { 8: 'b13' } }),
+  mk(G_JAZ, '7#9b13', '7(#9,b13)', '7(#9,b13)', 'alterado, com nona aumentada e décima terceira menor', [0, 3, 4, 7, 8, 10], 345, { must: [0, 3, 4, 8, 10], lab: { 3: '#9', 8: 'b13' } }),
+  mk(G_JAZ, '9#11', '9(#11)', '9(#11)', 'com nona e décima primeira aumentada', [0, 2, 4, 6, 7, 10], 115, { must: [0, 2, 4, 6, 10], lab: { 6: '#11' } }),
+  mk(G_JAZ, '13#11', '13(#11)', '13(#11)', 'com décima terceira e décima primeira aumentada', [0, 2, 4, 6, 7, 9, 10], 82, { must: [0, 4, 6, 9, 10], lab: { 6: '#11', 9: '13' } }),
+  mk(G_JAZ, 'm69', 'm6/9', 'm6/9', 'menor com sexta e nona', [0, 2, 3, 7, 9], 18, { must: [0, 2, 3, 9], lab: { 9: '6' } }),
+  mk(G_JAZ, 'm9b5', 'm7(b5,9)', 'm7(b5,9)', 'meio-diminuto com nona', [0, 2, 3, 6, 10], 65),
 ];
 const QUALITY_BY_ID = Object.fromEntries(QUALITIES.map((q) => [q.id, q]));
 const labelOf = (q, iv) => (q.lab && q.lab[iv] !== undefined ? q.lab[iv] : LABELS[iv]);
@@ -147,23 +157,28 @@ const VOICINGS = {
   E: { min: '0 2 2 0 0 0', dim: '0 1 2 0 x x', aug: '0 x 2 1 1 x', sus4: '0 2 2 2 0 0', 6: '0 x -1 1 0 x', m6: '0 x -1 0 0 x', 7: '0 2 0 1 0 0', maj7: '0 x 1 1 0 x', m7: '0 2 0 0 0 0',
     m7b5: '0 x 0 0 -1 x', dim7: '0 x -1 0 -1 x', mMaj7: '0 2 1 0 0 0', '7sus4': '0 2 0 2 0 0', '7#5': '0 x 0 1 1 x', '7b5': '0 x 0 1 -1 x', 'maj7#5': '0 x 1 1 1 x', 9: '0 2 0 1 0 2', maj9: '0 x 1 1 0 2',
     m9: '0 2 0 0 0 2', '7b9': '0 2 0 1 0 1', '7#9': '0 2 0 1 0 3', '7#11': '0 x 0 1 -1 x', '7b13': '0 x 0 1 1 x', 13: '0 x 0 1 2 x', sus2: '0 2 4 4 0 0', add9: '0 2 4 1 0 0',
-    69: '0 -1 -1 -1 0 x', madd9: '0 2 4 0 0 0', m11: '0 0 0 0 0 0', 'maj7#11': '0 x 1 1 -1 x', '7sus49': '0 0 0 -1 x x', 5: '0 2 2 x x x' },
+    69: '0 -1 -1 -1 0 x', madd9: '0 2 4 0 0 0', m11: '0 0 0 0 0 0', 'maj7#11': '0 x 1 1 -1 x', '7sus49': '0 0 0 -1 x x', 5: '0 2 2 x x x',
+    '13b9': '0 x 0 1 2 1', 'm13': '0 x 0 0 2 0', 'maj13': '0 x 1 1 2 x', '7b9b13': '0 x 0 1 1 1', '7#9b13': '0 x 0 1 1 3', '9#11': '0 -1 0 -1 -1 x', '13#11': null, 'm69': '0 -2 -1 -1 0 x', 'm9b5': '0 x 0 0 -1 2' },
   A: { min: 'x 0 2 2 1 0', dim: 'x 0 1 2 1 x', aug: 'x 0 3 2 2 x', sus2: 'x 0 2 2 0 0', sus4: 'x 0 2 2 3 0', 6: 'x 0 2 2 2 2', m6: 'x 0 x 2 1 2', 7: 'x 0 2 0 2 0', maj7: 'x 0 2 1 2 0', m7: 'x 0 2 0 1 0',
     m7b5: 'x 0 1 0 1 x', dim7: 'x 0 1 -1 1 x', mMaj7: 'x 0 2 1 1 0', '7sus4': 'x 0 2 0 3 0', '7#5': 'x 0 x 0 2 1', '7b5': 'x 0 1 0 2 x', 'maj7#5': 'x 0 3 1 2 x', add9: 'x 0 2 4 2 0', 9: 'x 0 -1 0 0 0', maj9: 'x 0 -1 1 0 x',
     m9: 'x 0 -2 0 0 x', '7b9': 'x 0 -1 0 -1 x', '7#9': 'x 0 -1 0 1 x', '7#11': 'x 0 1 0 2 x', '7b13': 'x 0 x 0 2 1', 13: 'x 0 2 0 2 2',
-    69: 'x 0 -1 -1 0 0', madd9: 'x 0 2 4 1 0', m11: 'x 0 0 0 1 0', 'maj7#11': 'x 0 1 1 2 x', '7sus49': 'x 0 0 0 0 0', 5: 'x 0 2 2 x x' },
+    69: 'x 0 -1 -1 0 0', madd9: 'x 0 2 4 1 0', m11: 'x 0 0 0 1 0', 'maj7#11': 'x 0 1 1 2 x', '7sus49': 'x 0 0 0 0 0', 5: 'x 0 2 2 x x',
+    '13b9': 'x 0 -1 0 -1 2', 'm13': 'x 0 -2 0 0 2', 'maj13': 'x 0 x 1 2 2', '7b9b13': 'x 0 -1 0 -1 1', '7#9b13': 'x 0 -1 0 1 1', '9#11': 'x 0 -1 0 0 -1', '13#11': 'x 0 1 0 2 2', 'm69': 'x 0 -2 -1 0 0', 'm9b5': 'x 0 -2 0 0 -1' },
   D: { min: 'x x 0 2 3 1', dim: 'x x 0 1 3 1', aug: 'x x 0 3 3 2', sus2: 'x x 0 2 3 0', sus4: 'x x 0 2 3 3', 6: 'x x 0 2 0 2', m6: 'x x 0 2 0 1', 7: 'x x 0 2 1 2', maj7: 'x x 0 2 2 2', m7: 'x x 0 2 1 1',
     m7b5: 'x x 0 1 1 1', dim7: 'x x 0 1 0 1', mMaj7: 'x x 0 2 2 1', '7sus4': 'x x 0 2 1 3', '7#5': 'x x 0 3 1 2', '7b5': 'x x 0 1 1 2', 'maj7#5': 'x x 0 3 2 2', add9: 'x x 0 -1 -2 0', 9: 'x x 0 -1 1 0', maj9: 'x x 0 -1 2 0',
     m9: 'x x 0 -2 1 0', '7b9': 'x x 0 -1 1 -1', '7#9': 'x x 0 -1 1 1', '7#11': 'x x 0 1 1 2', '7b13': 'x x 0 3 1 2', 13: null,
-    69: 'x x 0 -1 0 0', madd9: null, m11: 'x x 0 0 1 1', 'maj7#11': 'x x 0 1 2 2', '7sus49': 'x x 0 0 1 0', 5: 'x x 0 2 3 x' },
+    69: 'x x 0 -1 0 0', madd9: null, m11: 'x x 0 0 1 1', 'maj7#11': 'x x 0 1 2 2', '7sus49': 'x x 0 0 1 0', 5: 'x x 0 2 3 x',
+    '13b9': null, 'm13': null, 'maj13': null, '7b9b13': null, '7#9b13': null, '9#11': null, '13#11': null, 'm69': 'x x 0 -2 0 0', 'm9b5': null },
   C: { min: 'x 3 1 0 1 x', dim: null, aug: 'x 3 2 1 1 x', sus2: 'x 3 0 0 1 x', sus4: 'x 3 3 0 1 x', 6: 'x 3 2 2 1 x', m6: 'x 3 1 2 1 x', 7: 'x 3 2 3 1 x', maj7: 'x 3 2 0 0 0', m7: 'x 3 1 3 1 x', m7b5: null, dim7: null,
     mMaj7: 'x 3 1 0 0 x', '7sus4': 'x 3 3 3 1 x', '7#5': 'x 3 2 3 x 4', '7b5': 'x 3 2 3 x 2', 'maj7#5': 'x 3 2 1 0 0', add9: 'x 3 2 0 3 0', 9: null, maj9: 'x 3 0 0 0 0', m9: null, '7b9': null, '7#9': null,
     '7#11': 'x 3 2 3 x 2', '7b13': 'x 3 2 3 x 4', 13: 'x 3 2 3 3 5',
-    69: null, madd9: 'x 3 1 0 3 x', m11: 'x 3 1 3 1 1', 'maj7#11': 'x 3 2 0 0 2', '7sus49': null, 5: null },
+    69: null, madd9: 'x 3 1 0 3 x', m11: 'x 3 1 3 1 1', 'maj7#11': 'x 3 2 0 0 2', '7sus49': null, 5: null,
+    '13b9': null, 'm13': null, 'maj13': null, '7b9b13': null, '7#9b13': null, '9#11': null, '13#11': null, 'm69': null, 'm9b5': null },
   G: { min: '3 1 0 0 3 3', dim: null, aug: '3 x 1 0 0 x', sus2: '3 0 0 0 3 3', sus4: '3 x 0 0 1 3', 6: '3 2 0 0 0 0', m6: '3 1 0 0 3 0', 7: '3 2 0 0 0 1', maj7: '3 2 0 0 0 2', m7: '3 1 0 0 x 1', m7b5: null, dim7: null,
     mMaj7: '3 1 0 0 x 2', '7sus4': '3 x 0 0 1 1', '7#5': '3 x 1 0 0 1', '7b5': null, 'maj7#5': '3 x 1 0 0 2', add9: '3 0 0 0 0 3', 9: '3 0 0 0 0 1', maj9: '3 0 0 0 0 2', m9: '3 0 0 3 3 1', '7b9': null,
     '7#9': '3 1 0 0 0 1', '7#11': '3 4 0 0 0 1', '7b13': '3 x 1 0 0 1', 13: '3 0 2 0 0 1',
-    69: '3 2 0 2 0 0', madd9: null, m11: '3 x 3 3 1 1', 'maj7#11': null, '7sus49': '3 x 0 2 1 1', 5: null },
+    69: '3 2 0 2 0 0', madd9: null, m11: '3 x 3 3 1 1', 'maj7#11': null, '7sus49': '3 x 0 2 1 1', 5: null,
+    '13b9': null, 'm13': null, 'maj13': null, '7b9b13': null, '7#9b13': null, '9#11': null, '13#11': null, 'm69': null, 'm9b5': null },
 };
 /* posição aberta: quando a forma móvel não cabe na casa zero */
 const VOICINGS_OPEN = { E: { 6: '0 2 2 1 2 0', m6: '0 2 2 0 2 0', 69: '0 2 2 1 2 2', 'maj7#11': '0 1 1 1 0 0', '7sus49': '0 0 0 2 0 2' }, A: { 9: 'x 0 2 4 2 3', '7b9': 'x 0 2 3 2 3', dim7: 'x 0 1 2 1 2' }, D: { 9: null } };
@@ -642,12 +657,47 @@ const CHORD_SCALES = {
   ] },
 };
 delete CHORD_SCALES.maj7sharp5;
+Object.assign(CHORD_SCALES, {
+  '13b9': { fn: 'V13(b9), dominante que resolve em maior ou menor', list: [
+    { s: 'hw', rule: false, use: 'Diminuta semitom-tom: tem a b9 e a 13 juntas.' },
+  ] },
+  m13: { fn: 'ii-7 ou i menor modal, com a 13', list: [
+    { s: 'dor', rule: true, use: 'Dórico: a 13 é a 6ª natural dele. Tensões 9 e 11.' },
+    { s: 'mel', rule: false, use: 'Menor melódica: só de passagem, a 7ª dela é maior.' },
+  ] },
+  maj13: { fn: 'Imaj7 ou IVmaj7 com a 13', list: [
+    { s: 'maj', rule: true, use: 'Maior da tônica: a 11 é a nota a evitar.' },
+    { s: 'lyd', rule: true, use: 'Lídio: troca a 11 pela #11, sem nota a evitar.' },
+  ] },
+  '7b9b13': { fn: 'V7(b9,b13), dominante do tom menor', list: [
+    { s: 'phrdom', rule: false, use: 'Frígio dominante: b9 e b13, o padrão no menor.' },
+    { s: 'alt', rule: false, use: 'Alterada: se também quiser a #9. Sai a 5ª justa.' },
+  ] },
+  '7#9b13': { fn: 'dominante alterado (7alt)', list: [
+    { s: 'alt', rule: false, use: 'Alterada: b9, #9, b5 e b13.' },
+  ] },
+  '9#11': { fn: 'II7 ou subV7 com a 9', list: [
+    { s: 'lyddom', rule: false, use: 'Lídio dominante: 9, #11 e 13.' },
+    { s: 'wt', rule: false, use: 'Tons inteiros: soa mais suspenso, sem a 5ª justa.' },
+  ] },
+  '13#11': { fn: 'II7 ou subV7 com a 13', list: [
+    { s: 'lyddom', rule: false, use: 'Lídio dominante: é o próprio acorde empilhado.' },
+  ] },
+  m69: { fn: 'i6/9, repouso no menor', list: [
+    { s: 'dor', rule: true, use: 'Dórico: a 6 e a 9 já estão nele.' },
+    { s: 'mel', rule: false, use: 'Menor melódica: com a 7ª maior de passagem.' },
+    { s: 'pm6', rule: false, use: 'Pentatônica menor 6: a 6 no lugar da b7.' },
+  ] },
+  m9b5: { fn: 'iiø com a 9', list: [
+    { s: 'locn2', rule: false, use: 'Lócrio #2: tem a 9 natural.' },
+  ] },
+});
 
 /** Nome de tensão de uma nota de escala em relação ao acorde (usa o grau da escala). */
 function tensionName(q, semis) { return funcLabel(q, semis); }
 
 /* escalas em que a 11ª bate na 3ª maior e é evitar, mesmo sem a regra do meio tom ligada para a escala inteira */
-const ONZE_EVITAR = { 7: ['phrdom', 'mixb6'], '7b9': ['phrdom'], '7b13': ['mixb6'], 'maj7#5': ['ion5'] };
+const ONZE_EVITAR = { 7: ['phrdom', 'mixb6'], '7b9': ['phrdom'], '7b13': ['mixb6'], '7b9b13': ['phrdom', 'mixb6'], 'maj7#5': ['ion5'] };
 
 /** Análise acorde x escala: notas do acorde, tensões disponíveis e notas a evitar (regra do meio tom acima). */
 function analyzeChordScale(rootPc, qid, sid, rule) {
@@ -675,7 +725,9 @@ const CM_FALL = { maj: 'maj7', min: 'm7', sus2: 'maj7', add9: 'maj7', maj9: 'maj
 const ESCADAS = [['maj', 'maj7', 'maj9'], ['maj', 'maj7', 'maj7#11'], ['maj', '6', '69'], ['maj', 'add9'],
   ...['9', '13', '7b9', '7#9', '7#11', '7b13', '7b5'].map((q) => ['maj', '7', q]),
   ['min', 'm7', 'm9'], ['min', 'm7', 'm11'], ['min', 'madd9'], ['min', 'm6'], ['min', 'mMaj7'],
-  ['dim', 'm7b5'], ['dim', 'dim7'], ['aug', '7#5'], ['aug', 'maj7#5'], ['sus4', '7sus4', '7sus49']];
+  ['dim', 'm7b5'], ['dim', 'dim7'], ['aug', '7#5'], ['aug', 'maj7#5'], ['sus4', '7sus4', '7sus49'],
+  ['maj', '7', '7b9', '13b9'], ['maj', '7', '7b9', '7b9b13'], ['maj', '7', '7#9', '7#9b13'], ['maj', '7', '9', '9#11'], ['maj', '7', '13', '13#11'],
+  ['maj', 'maj7', 'maj13'], ['min', 'm7', 'm13'], ['min', 'm6', 'm69'], ['dim', 'm7b5', 'm9b5']];
 /** Escada do tipo; mantém a aberta se ela já tem o tipo. null = sem escada (sus2 e 5). */
 function escadaDe(qid, aberta) { return (aberta && aberta.includes(qid) && aberta) || ESCADAS.find((e) => e.includes(qid)) || null; }
 /* casa do cartão pelo rótulo: a 6ª ocupa a da 7ª; a 2ª e a 4ª suspensas, a da 3ª */
@@ -698,7 +750,7 @@ function monteAcorde(rootPc, qid, de) {
   const casas = [1, 3, 5, 7, 9, 11, 13].map((casa) => {
     const iv = q.iv.find((v) => casaDe(q, v) === casa);
     if (iv !== undefined) {
-      const sai = q.iv.length > 3 && (iv === 0 || iv === 7 || (casa === 9 && (qid === '13' || qid === 'm11')));
+      const sai = q.iv.length > 3 && (iv === 0 || iv === 7 || (casa === 9 && !q.must.includes(iv)));
       return { casa, iv, label: iv === 0 ? '1' : labelOf(q, iv), estado: iv === nova ? 'nova' : sai ? 'sai' : 'fica' };
     }
     /* a 6ª e a suspensa já estão noutra casa: a mesma nota não aparece duas vezes */
@@ -717,7 +769,7 @@ function nomeGrau(label) {
 function textoSair(qid) {
   const q = QUALITY_BY_ID[qid];
   if (q.iv.length <= 3) return 'Na tríade, as três notas ficam.';
-  const opc9 = qid === '13' || qid === 'm11';
+  const opc9 = q.iv.includes(2) && !q.must.includes(2);
   const ficam = q.iv.filter((v) => v !== 0 && v !== 7 && !(opc9 && v === 2)).sort((a, b) => casaDe(q, a) - casaDe(q, b))
     .map((v) => { const l = labelOf(q, v), n = +l.replace(/[^0-9]/g, ''); return 'a ' + (n === 5 ? nomeGrau(l) : n + 'ª'); });
   const lista = ficam.slice(0, -1).join(', ') + ' e ' + ficam[ficam.length - 1];
@@ -754,6 +806,15 @@ const FRASES = {
   '7>7#11': 'É a 4ª aumentada, uma oitava acima: som moderno e meio ácido, bom no dominante que resolve meio tom abaixo.',
   '7>7b13': 'Fica meio tom acima da 5ª: som sombrio, bom no dominante que resolve em menor. Tire a 5ª, para as duas não baterem.',
   '7>13': 'É a 6ª, uma oitava acima: deixa o dominante cheio e quente, bom em blues, samba e jazz.',
+  '7b9>13b9': 'É a 6ª, uma oitava acima, junto com a 9ª menor: tensão com brilho, bom no dominante que resolve em maior.',
+  '7b9>7b9b13': 'Fica meio tom acima da 5ª e soma peso à 9ª menor: o dominante clássico do tom menor, no jazz e no samba-canção.',
+  '7#9>7#9b13': 'Fica meio tom acima da 5ª: com a 9ª aumentada vira o acorde alterado, de tensão forte, logo antes de resolver.',
+  '9>9#11': 'É a 4ª aumentada, uma oitava acima, sobre a 9ª: som lídio e brilhante, bom no dominante que não resolve uma quarta acima.',
+  '13>13#11': 'É a 4ª aumentada, uma oitava acima: empilha o lídio dominante inteiro, som de big band e fusion.',
+  'maj7>maj13': 'É a 6ª, uma oitava acima: repouso largo e luminoso, bom para terminar em jazz e MPB.',
+  'm7>m13': 'É a 6ª, uma oitava acima, sobre o menor com 7ª: a cor do dórico, muito usada em soul e jazz modal.',
+  'm6>m69': F2 + ': repouso menor cheio e elegante, bom para terminar em bossa e jazz.',
+  'm7b5>m9b5': F2 + ': suaviza o meio-diminuto, bom no segundo grau do tom menor.',
 };
 /** Frase do passo; sym = tônica escrita (só o exemplo do dim7 cita acordes). */
 function fraseMonte(de, para, sym) {

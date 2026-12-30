@@ -164,7 +164,8 @@ for (const [nome, o] of [['computador', {}], ['celular', { viewport: { width: 37
      A tabela é escrita à mão, de propósito: não sai do modelo do app. A 5ª justa e a tônica podem faltar */
   const mao = await ev(async (passo) => {
     const ESS = { '': [4], m: [3], dim: [3, 6], aug: [4, 8], sus2: [2], sus4: [5], 6: [4, 9], m6: [3, 9], 7: [4, 10], '7M': [4, 11], m7: [3, 10], 'm7(b5)': [3, 6, 10], dim7: [3, 6, 9], 'm(7M)': [3, 11], '7sus4': [5, 10], '7(#5)': [4, 8, 10], '7(b5)': [4, 6, 10], '7M(#5)': [4, 8, 11],
-      add9: [4, 2], '6/9': [4, 9, 2], 'm(add9)': [3, 2], m11: [3, 10, 5], '7M(#11)': [4, 11, 6], '7sus4(9)': [5, 10, 2], 5: [7], 9: [4, 10, 2], '7M(9)': [4, 11, 2], m9: [3, 10, 2], '7(b9)': [4, 10, 1], '7(#9)': [4, 10, 3], '7(#11)': [4, 10, 6], '7(b13)': [4, 10, 8], 13: [4, 10, 9] };
+      add9: [4, 2], '6/9': [4, 9, 2], 'm(add9)': [3, 2], m11: [3, 10, 5], '7M(#11)': [4, 11, 6], '7sus4(9)': [5, 10, 2], 5: [7], 9: [4, 10, 2], '7M(9)': [4, 11, 2], m9: [3, 10, 2], '7(b9)': [4, 10, 1], '7(#9)': [4, 10, 3], '7(#11)': [4, 10, 6], '7(b13)': [4, 10, 8], 13: [4, 10, 9],
+      '13(b9)': [4, 10, 1, 9], m13: [3, 10, 9], '7M(13)': [4, 11, 9], '7(b9,b13)': [4, 10, 1, 8], '7(#9,b13)': [4, 10, 3, 8], '9(#11)': [4, 10, 2, 6], '13(#11)': [4, 10, 6, 9], 'm6/9': [3, 9, 2], 'm7(b5,9)': [3, 6, 10, 2] };
     const NB = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'], AB = { 6: 40, 5: 45, 4: 50, 3: 55, 2: 59, 1: 64 }, ruim = [], semForma = [], semTonica = [];
     const tipos = new Set([...document.querySelectorAll('#g-q .hue')].map((b) => b.dataset.id)).size; let formas = 0;
     const le = () => [...document.querySelectorAll('#neck .pos.sel')].map((g) => { const [s, f] = g.dataset.k.split('-').map(Number); return { s, f, p: AB[s] + f }; }).sort((a, b) => a.p - b.p);
@@ -191,7 +192,13 @@ for (const [nome, o] of [['computador', {}], ['celular', { viewport: { width: 37
   conferir(`${nome}: em toda forma com baixo soam as notas essenciais e a mão alcança`, !mao.ruim.length, `${mao.formas} formas, ${mao.ruim.length} com defeito ${mao.ruim.slice(0, 12).join(' | ')}`);
   console.log(`         sem forma tocável: ${mao.semForma.length} ${mao.semForma.slice(0, 12).join(' ')}; automática sem a tônica: ${mao.semTonica.length} ${mao.semTonica.slice(0, 12).join(' ')}`);
   /* ---------- tipos novos: formas sem baixo. As notas são escritas à mão: [obrigatórias, permitidas] em semitons da tônica ---------- */
-  const NOVOS = { '6/9': [[0, 2, 4, 9], [0, 2, 4, 7, 9]], 'm(add9)': [[0, 2, 3], [0, 2, 3, 7]], m11: [[0, 3, 5, 10], [0, 2, 3, 5, 7, 10]], '7M(#11)': [[0, 4, 6, 11], [0, 4, 6, 7, 11]], '7sus4(9)': [[0, 2, 5, 10], [0, 2, 5, 7, 10]], 5: [[0, 7], [0, 7]] };
+  const NOVOS = { '6/9': [[0, 2, 4, 9], [0, 2, 4, 7, 9]], 'm(add9)': [[0, 2, 3], [0, 2, 3, 7]], m11: [[0, 3, 5, 10], [0, 2, 3, 5, 7, 10]], '7M(#11)': [[0, 4, 6, 11], [0, 4, 6, 7, 11]], '7sus4(9)': [[0, 2, 5, 10], [0, 2, 5, 7, 10]], 5: [[0, 7], [0, 7]],
+    '13(b9)': [[0, 1, 4, 9, 10], [0, 1, 4, 7, 9, 10]], m13: [[0, 3, 9, 10], [0, 2, 3, 7, 9, 10]], '7M(13)': [[0, 4, 9, 11], [0, 2, 4, 7, 9, 11]], '7(b9,b13)': [[0, 1, 4, 8, 10], [0, 1, 4, 7, 8, 10]], '7(#9,b13)': [[0, 3, 4, 8, 10], [0, 3, 4, 7, 8, 10]],
+    '9(#11)': [[0, 2, 4, 6, 10], [0, 2, 4, 6, 7, 10]], '13(#11)': [[0, 4, 6, 9, 10], [0, 2, 4, 6, 7, 9, 10]], 'm6/9': [[0, 2, 3, 9], [0, 2, 3, 7, 9]], 'm7(b5,9)': [[0, 2, 3, 6, 10], [0, 2, 3, 6, 10]] };
+  const jazz = await ev(() => ['C13(b9)', 'Cm13', 'C7M(13)', 'Cmaj13', 'C7(b9,b13)', 'C7(#9,b13)', 'C7alt', 'C9(#11)', 'C13#11', 'Cm6/9', 'Cm69', 'Cm7(b5,9)', 'C7(b9,b13)/E'].map((s) => { const c = FrettaAPI.parseChord(s); return c ? c.q + (c.bass >= 0 ? '/' + c.bass : '') : null; }));
+  conferir(`${nome}: parseChord lê os acordes de jazz`, igual(jazz, ['13b9', 'm13', 'maj13', 'maj13', '7b9b13', '7#9b13', '7#9b13', '9#11', '13#11', 'm69', 'm69', 'm9b5', '7b9b13/4']), JSON.stringify(jazz));
+  const lista = await ev(() => { const r = FrettaAPI.setChords('C7(b9,b13) Fm6/9, Bb7(#9,b13)'); const s = FrettaAPI.chordsState().chords; FrettaAPI.undo(); return [r.ok, s]; });
+  conferir(`${nome}: a vírgula dentro dos parênteses não parte o acorde`, lista[0] && lista[1].length === 3, JSON.stringify(lista));
   const formas = await ev(async ([NOVOS, passo]) => {
     const NB = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'], AB = { 6: 40, 5: 45, 4: 50, 3: 55, 2: 59, 1: 64 }, ruim = []; let n = 0;
     const le = () => [...document.querySelectorAll('#neck .pos.sel')].map((g) => { const [s, f] = g.dataset.k.split('-').map(Number); return { s, f, p: AB[s] + f }; }).sort((a, b) => a.p - b.p);
@@ -248,7 +255,7 @@ for (const [nome, o] of [['computador', {}], ['celular', { viewport: { width: 37
     for (const id of todos) { const b = document.querySelector(`#g-cadq .b[data-id="${id}"]`); if (!b) continue; b.click(); const c = FrettaAPI.chordsState().chords[0].split(':')[0], r = FrettaAPI.parseChord(c); if (!r || r.q !== id) ruim.push(id + '→' + c); }
     return { n: [todos.length, cad.length], falta: todos.filter((x) => !cad.includes(x)), ruim };
   });
-  conferir(`${nome}: as Cadências têm todos os tipos da aba Acordes, em abas`, cq.n[0] === 33 && cq.n[1] === 33 && !cq.falta.length && !cq.ruim.length, JSON.stringify(cq));
+  conferir(`${nome}: as Cadências têm todos os tipos da aba Acordes, em abas`, cq.n[0] === 42 && cq.n[1] === 42 && !cq.falta.length && !cq.ruim.length, JSON.stringify(cq));
   for (const aba of ['ess', 'Tríades', 'Sextas e sétimas', 'Tensões']) {
     await p.click(`#g-cadq .qtab[data-tab="${aba}"]`);
     const fora = await ev(() => [...document.querySelectorAll('#g-cadq .qtab, #g-cadq .qpanel:not([hidden]) .b')].filter((e) => { const r = e.getBoundingClientRect(); return !r.width || r.left < 0 || r.right > innerWidth + 0.5; }).map((e) => e.textContent));
