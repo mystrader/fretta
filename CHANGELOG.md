@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.82.1 (29/12/2026)
+
+- Correção: cada gravação por voz deixava mais um ponto vermelho no botão Gravar.
+
 ## 0.82.0 (29/12/2026)
 
 - Gravar cantando: enquanto você canta, o botão Gravar se enche de vermelho da esquerda para a direita com o volume do microfone, com a borda em onda. Se nada chegar nos primeiros 1,5 s, a dica avisa para aumentar o volume ou aproximar o microfone.

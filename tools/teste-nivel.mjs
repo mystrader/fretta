@@ -27,5 +27,6 @@ await pagina.evaluate(() => { const no = __q('.pv-ac .snd2'); if (no) { const d 
 await pagina.waitForTimeout(500);
 const clique = await roda(mudo);
 conferir('Só o clique vazando: avisa mesmo assim', clique.aviso, JSON.stringify(clique));
+conferir('Depois de gravar, o botão tem um ícone só e nenhum medidor', await pagina.evaluate(() => document.querySelectorAll('.dr-box .rl-b.rec > svg').length === 1 && !document.querySelector('.dr-box .vz-f')));
 conferir('Menu mostra o microfone embaixo de Voz', await pagina.evaluate(() => (document.querySelector('.rc-mic') || {}).textContent || ''), '');
 await fecha();

@@ -10395,7 +10395,7 @@
       if (!V.n) { setTimeout(v, 50); return; } /* na contagem ainda não é para cantar */
       /* o botão se enche da esquerda para a direita com o volume (escala em dB: −54 a −12 dBFS) */
       if (b) {
-        m = b.querySelector('.vz-f'); if (!m) { m = document.createElement('canvas'); m.className = 'vz-f'; m.setAttribute('aria-hidden', 'true'); b.insertBefore(m, b.firstChild); b.classList.add('vz'); if (REC.ed) REC.ed.diz(fonte + VZ_DICA); raf = requestAnimationFrame(onda); }
+        m = b.querySelector('.vz-f'); if (!m) { m = document.createElement('canvas'); m.className = 'vz-f'; m.setAttribute('aria-hidden', 'true'); b.insertBefore(m, b.lastChild); b.classList.add('vz'); /* nunca como primeiro filho: recUI troca o primeiro elemento pelo ícone da fase */ if (REC.ed) REC.ed.diz(fonte + VZ_DICA); raf = requestAnimationFrame(onda); }
         alvo = Math.max(0, Math.min(1, (20 * Math.log10(Voz.pico() + 1e-9) + 54) / 42));
         cheio = alvo > cheio ? alvo : cheio * 0.82 + alvo * 0.18; /* sobe na hora, desce devagar */
         m.dataset.n = cheio.toFixed(3);
@@ -10701,7 +10701,7 @@
     b.setAttribute('aria-pressed', String(on)); b.classList.toggle('ct', REC.ct > 0); b.classList.toggle('oc', !!V && !REC.ct);
     b.lastChild.textContent = REC.ct ? String(REC.ct) : V ? (V.fim ? 'Um instante' : V.n ? 'Gravando' : 'Ouça o tom') : on ? 'Gravando' : 'Gravar';
     /* no celular o texto some: cada fase da voz precisa do seu ícone */
-    var fase = V && !REC.ct ? (V.fim ? 'ampulheta' : V.n ? '' : 'nota') : ''; if ((b.dataset.fase || '') !== fase) { b.dataset.fase = fase; b.firstElementChild.outerHTML = fase ? rlIc(fase) : REC_IC; }
+    var fase = V && !REC.ct ? (V.fim ? 'ampulheta' : V.n ? '' : 'nota') : ''; if ((b.dataset.fase || '') !== fase) { b.dataset.fase = fase; b.querySelectorAll(':scope > svg').forEach(function (s, i) { if (i) s.remove(); }); b.querySelector(':scope > svg').outerHTML = fase ? rlIc(fase) : REC_IC; }
     b.title = on ? 'Parar de gravar' : voz ? 'Gravar cantando no microfone' : 'Gravar tocando no teclado MIDI'; b.setAttribute('aria-label', b.title); E.box.classList.toggle('grv', on);
     if (!E.menu) return; P = recPref();
     var mc = E.menu.querySelector('.rc-mic'); if (mc) mc.textContent = P_mic();
