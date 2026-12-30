@@ -23,7 +23,7 @@ Pedido para colar na conversa nova:
 | 4 | Trocar acorde (`suggestSwap`, `swapChord`) | Sonnet | feito (0.74.0) |
 | 5 | Botão "Trocar" e antes/depois nas Cadências | Sonnet | feito (0.78.0) |
 | 6 | Peça nova: palma | Sonnet | feito (0.79.0) |
-| 7 | Gravar cantando (solfejo), em 8 passos: um por conversa | Sonnet (plano do Opus pronto) | 7.1 a 7.7 feitos (0.80.0); falta o 7.8, teste do Marcus |
+| 7 | Gravar cantando (solfejo), em 8 passos: um por conversa | Sonnet (plano do Opus pronto) | feito (0.84.1) |
 | 8 | Navegar pelas seções conversando (`openTab`) e estudar acorde × escala, arpejo e inversão | Sonnet | em espera (29/12/2026) |
 | 9 | Arrastar para reposicionar (faixas da bateria, peças, blocos), sem conflito com a seleção de compasso | Opus planeja, Sonnet executa | feito (0.81.0): só o compasso da Bateria |
 | 10 | MIDI: cobrir todos os controles da tela no mapeamento e revisar a exportação `.mid` (bateria, acordes e baixo) | Sonnet | em espera (29/12/2026) |
@@ -150,7 +150,7 @@ Atenção: `suggestScale` lê a progressão das **Cadências**, e a varinha lê 
 | 7.5 | Passada única | feito (29/12/2026) |
 | 7.6 | Prévia | feito (29/12/2026) |
 | 7.7 | Botão único, MIDI ou Voz | feito (29/12/2026) |
-| 7.8 | Teste do Marcus e fechamento | a fazer |
+| 7.8 | Teste do Marcus e fechamento | feito (29/12/2026, 0.84.1): aprovado pelo Marcus |
 
 ### O que já existe
 
@@ -332,6 +332,8 @@ Só ele consegue testar:
 4. "Lá lá lá", vibrato e deslize do jeito dele, e se a oitava escolhida agrada.
 
 Corrigir o que aparecer e seguir a rotina de fechamento.
+
+**Resultado (29/12/2026):** aprovado. O teste pediu medidor de som e escolha do microfone, linha do canto ao vivo e confirmação na lixeira (0.82.0 a 0.84.1). Fone Bluetooth (item 2) e saída de som no iPhone (item 3) não foram confirmados.
 
 **Pronto quando:** cantar 8 notas lentas, com fone, a 80, acerta pelo menos 7 na altura e na casa.
 
