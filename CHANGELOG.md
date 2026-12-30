@@ -2,6 +2,14 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.88.0 (30/12/2026)
+
+- Arpejos: "Ouvir o arpejo" toca a posição que está no braço, subindo e descendo, com cada nota acendendo na casa certa. O botão vira "Parar" enquanto toca.
+- Inversões: botão "Ouvir as inversões", que toca a fundamental, a 1ª, a 2ª e, nas tétrades, a 3ª, com a tela acompanhando. No fim, volta para a inversão que estava escolhida.
+- Inversões: os grupos de cordas dizem em que corda fica o baixo (6ª, 5ª, 4ª ou 3ª).
+- No celular, o braço rola sozinho até a forma que está soando.
+- Pelo Claude: `playStudy` faz o mesmo por conversa, como "toca o arpejo de Lá menor com sétima", "toca as inversões de Dó maior" e "para".
+
 ## 0.87.0 (30/12/2026)
 
 - Melodia e Baixo: botão "Teclado", que abre um teclado na tela. Toca com o mouse, com o dedo ou pelas letras do computador (A a Ç nas brancas, W a P nas pretas). Z e X mudam a oitava; C e V, a força.

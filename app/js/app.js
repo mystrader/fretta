@@ -3206,7 +3206,12 @@
           '<div class="bassl"><span class="lb">' + icn('bass') + 'Linha do baixo</span>' + x[4].map(function (c, i) { return (i ? '<u></u>' : '') + '<i class="f' + c[1] + '">' + bs(c) + '</i>'; }).join('') + '</div>' +
           '<p>' + x[5] + '</p></div>';
       }).join('') + '<p>Dica: use os botões de Inversão acima para achar a forma que deixa o baixo exatamente na nota indicada depois da barra.</p>';
-    if (!IPL.bound) { IPL.bound = true; $('iprog-body').addEventListener('click', function (e) { var b = e.target.closest('.tp button'); if (b) ipAct(b.closest('.accp'), b.getAttribute('data-act')); }); }
+    if (!IPL.bound) { IPL.bound = true; $('iprog-body').addEventListener('click', function (e) {
+      var b = e.target.closest('.tp button'), i; if (!b) return;
+      /* parar a sequência redesenha a lista: acha o mesmo cartão de novo */
+      i = [].indexOf.call(this.querySelectorAll('.accp'), b.closest('.accp')); estPara();
+      ipAct(this.querySelectorAll('.accp')[i], b.getAttribute('data-act'));
+    }); }
   }
 
   function renderInv(animate) {
@@ -3281,7 +3286,7 @@
     var gi = $('g-iinv'); gi.textContent = '';
     for (var v = 0; v < n; v++) gi.appendChild(mkBtn({ id: v, text: INV_NAME[v] + ' · ' + slash(v), aria: INV_NAME[v] + ', ' + slash(v) }, '', function (id) { I.inv = +id; I.focus = null; render(true); }));
     var gs = $('g-iset'); gs.textContent = '';
-    sets.forEach(function (st, k) { gs.appendChild(mkBtn({ id: k, text: st.join(' · '), aria: 'Cordas ' + st.join(', ') }, '', function (id) { I.set = +id; I.focus = null; render(true); })); });
+    sets.forEach(function (st, k) { gs.appendChild(mkBtn({ id: k, text: st.join(' · '), sub: 'baixo na ' + st[0] + 'ª', aria: 'Cordas ' + st.join(', ') + ', baixo na ' + st[0] + 'ª' }, '', function (id) { I.set = +id; I.focus = null; render(true); })); });
     mark('g-iroot', I.root); rootNames('g-iroot', function (pc) { return chRoot(pc, I.q); }); mark('g-iq', I.q); iTabsSync(); mark('g-iinv', I.inv); mark('g-iset', I.set);
     var ivb = $('g-iview').querySelectorAll('button'); ivb[0].setAttribute('aria-pressed', String(!!I.all)); ivb[1].setAttribute('aria-pressed', String(!!I.fing));
     svg.setAttribute('aria-label', 'Braço da guitarra com ' + slash(I.inv) + q.sfx + ' nas cordas ' + sets[I.set].join(', '));
@@ -3359,6 +3364,31 @@
     }).filter(Boolean).sort(function (a, b) { return a.lo - b.lo || a.hi - b.hi; });
   }
 
+  /* posições como nos livros: começam na tônica do arpejo (corda 6, 5 ou 4) e sobem; nada fica abaixo da tônica */
+  function arpWins(rootPc, qid, o, mod) {
+    var wins, basePcs = QUALITY_BY_ID[qid].iv.map(function (iv) { return (rootPc + iv) % 12; }), ovPcs = o ? QUALITY_BY_ID[o.q].iv.map(function (iv) { return (rootPc + o.off + iv) % 12; }) : [];
+    function findWins(need) {
+      var out = [];
+      [6, 5, 4].forEach(function (ws) {
+        for (var wf = 0; wf <= MAX_FRET; wf++) {
+          if (pcAt(ws, wf) !== rootPc) continue;
+          var rp0 = OPENM2[ws] + wf;
+          [3, 4].some(function (ext) {
+            var lo = Math.max(0, wf - 1), hi = Math.min(wf + ext, MAX_FRET), got = {};
+            for (var s2 = ws; s2 >= 1; s2--) for (var f2 = lo; f2 <= hi; f2++) if (OPENM2[s2] + f2 >= rp0) got[pcAt(s2, f2)] = true;
+            if (need.every(function (pc) { return got[pc]; })) { out.push({ lo: lo, hi: hi, s0: ws, f0: wf, rp: rp0 }); return true; }
+            return false;
+          });
+        }
+      });
+      return out;
+    }
+    if (mod === 'caged') return cagedArp(rootPc, basePcs, o ? ovPcs : basePcs);
+    wins = findWins(basePcs.concat(ovPcs));
+    if (!wins.length) wins = findWins(basePcs);
+    return wins.sort(function (a, b) { return a.rp - b.rp; });
+  }
+
   function renderArp(animate) {
     var A = S.a, q = QUALITY_BY_ID[A.q], root = chRoot(A.root, A.q), ovSym = function (off) { off = ((off % 12) + 12) % 12; return rtPlain(spell(root.sym, off, relLabel(q, off))); };
     if (S.reg) A.div = false;
@@ -3383,32 +3413,7 @@
     /* cor por grau do acorde: tônica, terça, quinta, sétima; o resto é tensão */
     var degOf = function (pc) { var k = q.iv.map(function (iv) { return iv % 12; }).indexOf((pc - A.root + 12) % 12); return ['r', '3', '5', '7'][k] || 'x'; };
 
-    /* posições como nos livros: começam na tônica do arpejo (corda 6, 5 ou 4) e sobem; nada fica abaixo da tônica */
-    var OPENM = { 6: 40, 5: 45, 4: 50, 3: 55, 2: 59, 1: 64 };
-    var wins = [], basePcs = q.iv.map(function (iv) { return (A.root + iv) % 12; }), allPcs = basePcs.concat(o ? oq.iv.map(function (iv) { return (oRoot + iv) % 12; }) : []);
-    function findWins(need) {
-      var out = [];
-      [6, 5, 4].forEach(function (ws) {
-        for (var wf = 0; wf <= MAX_FRET; wf++) {
-          if (pcAt(ws, wf) !== A.root) continue;
-          var rp0 = OPENM[ws] + wf;
-          [3, 4].some(function (ext) {
-            var lo = Math.max(0, wf - 1), hi = Math.min(wf + ext, MAX_FRET), got = {};
-            for (var s2 = ws; s2 >= 1; s2--) for (var f2 = lo; f2 <= hi; f2++) if (OPENM[s2] + f2 >= rp0) got[pcAt(s2, f2)] = true;
-            if (need.every(function (pc) { return got[pc]; })) { out.push({ lo: lo, hi: hi, s0: ws, f0: wf, rp: rp0 }); return true; }
-            return false;
-          });
-        }
-      });
-      return out;
-    }
-    var caged = A.mod === 'caged';
-    if (caged) wins = cagedArp(A.root, basePcs, o ? oq.iv.map(function (iv) { return (oRoot + iv) % 12; }) : basePcs);
-    else {
-      wins = findWins(allPcs);
-      if (!wins.length) wins = findWins(basePcs);
-      wins.sort(function (a, b) { return a.rp - b.rp; });
-    }
+    var caged = A.mod === 'caged', wins = arpWins(A.root, A.q, o, A.mod);
     if (A.pos >= wins.length) A.pos = 0;
     var win = A.div && wins.length ? wins[A.pos] : null;
     $('row-apos').hidden = !A.div;
@@ -3423,7 +3428,7 @@
     Object.keys(pos).forEach(function (key) {
       var p = pos[key], pc = pcAt(p.s, p.f), d = ovInfo[pc];
       if (win && (p.f < win.lo || p.f > win.hi)) { setPos(key, 'pos', ''); return; }
-      if (win && !caged && (p.s > win.s0 || OPENM[p.s] + p.f < win.rp)) { setPos(key, 'pos', ''); return; }
+      if (win && !caged && (p.s > win.s0 || OPENM2[p.s] + p.f < win.rp)) { setPos(key, 'pos', ''); return; }
       /* no desenho, uma nota do arpejo fora da digitação (altura repetida) não aparece */
       if (win && caged && d && !win.keys[key]) { setPos(key, 'pos', ''); return; }
       if (d) {
@@ -3471,15 +3476,7 @@
       box.innerHTML = '<span class="lbl">Praticar</span><div class="kst"><div class="kst-b"></div><ol class="kst-p mbar-passos"><li>Ligue a base</li><li>Suba e desça o arpejo de ' + ovName + ', uma nota por tempo</li><li>Termine a frase no ' + pouso + '</li></ol></div>';
       box.dataset.chord = baseName;
       var bx = box.querySelector('.kst-b'); bx.appendChild(PlanBase.btn('cs'));
-      var ob = document.createElement('button'); ob.type = 'button'; ob.className = 'b a-hear'; ob.textContent = 'Ouvir o arpejo';
-      ob.addEventListener('click', function () {
-        try {
-          ctxOk();
-          var low = 48 + oRoot, up = oq.iv.map(function (v) { return low + v; }).concat([low + 12]), seq = up.concat(up.slice(0, -1).reverse());
-          seq.forEach(function (m, k) { pluck(m, actx.currentTime + 0.05 + k * 0.32, 0.8, 0.9); });
-        } catch (e) { /* ok */ }
-      });
-      bx.appendChild(ob);
+      box.querySelector('.kst').appendChild(estBtn('arpejo'));
     })();
 
     /* o papel de cada nota sobre o acorde base */
@@ -4405,6 +4402,7 @@
 
   function render(animate) {
     if (hear.mode) hearStop();
+    if (EST && !EST.meu) estPara('render');
     if (S.tab !== 'chords' && window.SEC_H && window.SEC_H[S.tab] !== undefined) document.body.style.setProperty('--tb', 'oklch(0.55 0.17 ' + window.SEC_H[S.tab] + ')'); else document.body.style.removeProperty('--tb');
     document.body.dataset.tab = S.tab; gGlide.textContent = '';
     if (S.tab !== 'scales') { $('posline').hidden = true; $('hint').textContent = ''; }
@@ -4526,6 +4524,7 @@
     Au.ks[key] = buf; return buf;
   }
   function auKill() {
+    if (EST && !EST.meu) estPara('som');
     if (ipPlay) { ipPlay = null; syncStop(); if ($('c-ipop') && !$('c-ipop').hidden) buildIpop(); }
     if (typeof midiPanic === 'function') midiPanic();
     if (typeof sampStop === 'function') sampStop();
@@ -4676,7 +4675,7 @@
     fn(); Au.gb = null; try { localStorage.setItem('fretta.gtr', JSON.stringify({ g: Au.gtr, a: Au.amps, r: Au.grv })); } catch (e) { /* ok */ }
     sampWarm('guitar'); gSync();
     /* amostra curta, só quando nada está tocando */
-    if (Dru.isOn() || Cad.isOn() || Rit.isOn() || hear.mode) return;
+    if (Dru.isOn() || Cad.isOn() || Rit.isOn() || hear.mode || EST.on) return;
     var X = SAMP['g_' + Au.gtr], tocar = function () { var keep = Au.inst; auKill(); ctxOk(); Au.inst = 'guitar'; try { [[5, 3], [4, 2], [3, 0], [2, 1], [1, 0]].forEach(function (n, i) { pluck(OPENM2[n[0]] + n[1], actx.currentTime + 0.04 + i * 0.02, 0.8, 1.6, n[0]); }); } catch (e) { /* ok */ } finally { Au.inst = keep; } };
     if (GTR[Au.gtr].f && X.inst && !X.ok) { var g0 = Au.gtr; X.inst.ready.then(function () { if (Au.gtr === g0) tocar(); }, tocar); } else tocar();
   }
@@ -7148,6 +7147,102 @@
   }
   buildHear('g-hear'); buildHear('g-hear2');
 
+  /* ---------- estudo: tocar o arpejo da posição e as inversões em sequência ----------
+     Um só motor para os botões e para o playStudy. O tempo vem do relógio do áudio; os timers só acompanham. */
+  var EST = { on: null, vez: 0, timer: 0, meu: false, k: 0, f: null, volta: null };
+  function estLuz(keys) {
+    Object.keys(pos).forEach(function (k) { pos[k].g.classList.toggle('som', keys.indexOf(k) >= 0); });
+    if (keys.length) estVe(keys);
+  }
+  /* no celular o braço rola de lado: traz as casas para a área visível */
+  function estVe(keys) {
+    var ns = document.querySelector('.neck-scroll'), r = ns.getBoundingClientRect(), a = Infinity, z = -Infinity; if (ns.scrollWidth <= ns.clientWidth + 1) return;
+    keys.forEach(function (k) { var x = pos[k].g.getBoundingClientRect(); a = Math.min(a, x.left); z = Math.max(z, x.right); });
+    if (a < r.left + 8 || z > r.right - 8) ns.scrollTo({ left: ns.scrollLeft + (a + z) / 2 - (r.left + r.right) / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  function estPinta(b) {
+    var on = EST.on === b.dataset.est; b.setAttribute('aria-pressed', String(on));
+    b.innerHTML = icn(on ? 'stop' : 'play') + '<span>' + (on ? 'Parar' : b.dataset.est === 'arpejo' ? 'Ouvir o arpejo' : 'Ouvir as inversões') + '</span>';
+  }
+  function estUI() { [].forEach.call(document.querySelectorAll('.est-play'), estPinta); }
+  function estBtn(what) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'est-play'; b.dataset.est = what;
+    b.addEventListener('click', function () {
+      if (EST.on === what) estPara(); else estToca({ what: what });
+      /* abrir a posição 1 redesenha o painel: o foco do teclado continua no botão */
+      if (!b.isConnected) { var n = document.querySelector('.est-play[data-est="' + what + '"]'); if (n) n.focus({ preventScroll: true }); }
+    });
+    estPinta(b); return b;
+  }
+  /* desenha com o motor ligado, sem que o render() o interrompa */
+  function estRender() { EST.meu = true; try { render(true); } finally { EST.meu = false; } }
+  /* volta à inversão da pessoa, a não ser que ela tenha escolhido outra no meio */
+  function estVolta() {
+    var I = S.i, v = EST.volta; EST.volta = null; if (!v || I.q !== v.q || I.inv !== EST.k) return;
+    var mudou = I.root !== v.root || I.set !== v.set;
+    if (I.focus === EST.f) { I.inv = v.inv; I.focus = mudou ? null : v.focus; } else if (mudou) I.inv = v.inv;
+  }
+  /* de = quem chamou: 'render' (a tela já vai ser desenhada), 'som' (outro som vai entrar), 'fim' (acabou sozinho) */
+  function estPara(de) {
+    if (!EST || !EST.on) return;
+    var w = EST.on; EST.on = null; EST.vez++; clearTimeout(EST.timer); estLuz([]);
+    if (de === 'som') EST.volta = null; else estVolta();
+    if (de !== 'som' && !(de === 'fim' && w === 'arpejo')) auKill();
+    estUI();
+    if (w === 'inversoes' && de !== 'render' && de !== 'som' && S.tab === 'inv') estRender();
+  }
+  /* ev = [[segundo do áudio, função], ...] em ordem */
+  function estRoda(ev) {
+    var d = ev[0][0] - actx.currentTime;
+    if (d <= 0.012) { ev.shift()[1](); if (!ev.length || !EST.on) return; d = ev[0][0] - actx.currentTime; }
+    EST.timer = setTimeout(function () { estRoda(ev); }, Math.max(0, Math.min(d * 1000, 120)));
+  }
+  /* uma forma por inversão: a sequência que sobe o braço; onde não couber, a que anda menos */
+  function estFormas() {
+    var I = S.i, q = QUALITY_BY_ID[I.q], n = q.iv.length, pc = chRoot(I.root, I.q).pc, set = STR_SETS[n][I.set], best = null;
+    var L = q.iv.map(function (x, k) { return inversionShapes(pc, I.q, k, set).map(function (sh, i) { return { i: i, sh: sh, b: OPENM2[sh.notes[0].s] + sh.notes[0].f }; }); });
+    (function anda(seq, custo) {
+      if (best && custo >= best.c) return;
+      if (seq.length === n) { best = { c: custo, s: seq }; return; }
+      L[seq.length].forEach(function (x) { var d = seq.length ? x.b - seq[seq.length - 1].b : x.b / 1000; anda(seq.concat([x]), custo + (d > 0 ? d : 100 - d)); });
+    })([], 0);
+    return best.s;
+  }
+  function estToca(o) {
+    var A = S.a, I = S.i, b = 60 / (o.bpm || 80), vez, formas, notas;
+    estPara(); if (window.PlanBase) PlanBase.stop();
+    function mostra(k) { EST.k = I.inv = k; EST.f = I.focus = formas[k].i; estRender(); }
+    if (o.what === 'arpejo') {
+      if (!A.div || S.reg) { A.div = true; A.pos = 0; S.reg = 0; render(true); }
+      notas = Object.keys(pos).filter(function (k) { return /\b(sel|ext)\b/.test(pos[k].cls); }).map(function (k) { return { k: k, s: pos[k].s, m: OPENM2[pos[k].s] + pos[k].f }; })
+        .sort(function (x, y) { return x.m - y.m || x.s - y.s; }).filter(function (x, i, a) { return !i || a[i - 1].m !== x.m; });
+      if (o.direction === 'desce') notas.reverse(); else if (o.direction !== 'sobe') notas = notas.concat(notas.slice(0, -1).reverse());
+    } else { formas = estFormas(); EST.volta = { root: I.root, q: I.q, set: I.set, inv: I.inv, focus: I.focus }; }
+    EST.on = o.what; vez = ++EST.vez;
+    if (formas) mostra(0);
+    estUI(); estVe(notas ? notas.map(function (x) { return x.k; }) : formas[0].sh.notes.map(function (n) { return n.s + '-' + n.f; }));
+    sampThen(Au.inst, function () {
+      if (EST.vez !== vez) return;
+      var ev = [], t0, fim;
+      try { ctxOk(); } catch (e) { estPara(); return; }
+      t0 = actx.currentTime + 0.1;
+      if (notas) notas.forEach(function (x, i) {
+        pluck(x.m, t0 + i * b, 0.9, Math.max(b, 0.5), x.s);
+        ev.push([t0 + i * b, function () { estLuz([x.k]); }]);
+      });
+      /* cada render da aba corta o som: primeiro a tela, um instante antes do tempo, e só então o acorde */
+      else formas.forEach(function (x, i) {
+        var t = t0 + i * b;
+        ev.push([i ? t - 0.06 : 0, function () { if (i) { estLuz([]); mostra(i); } strum(x.sh.notes.map(function (n) { return [n.s, n.f]; }), Math.max(t, actx.currentTime + 0.01), 0.9, true); }]);
+        ev.push([t, function () { estLuz(x.sh.notes.map(function (n) { return n.s + '-' + n.f; })); }]);
+      });
+      fim = t0 + ((notas || formas).length - 1) * b + Math.max(b, notas ? 0.5 : 0.9);
+      ev.push([fim, function () { estPara('fim'); }]);
+      estRoda(ev);
+    });
+  }
+  $('i-study').appendChild(estBtn('inversoes'));
+
   /* =====================================================================
      METRÔNOMO
      ===================================================================== */
@@ -7808,7 +7903,7 @@
   (function () {
     if (!navigator.wakeLock) return;
     var trava = null, pedindo = false;
-    function tocando() { try { return Met.isOn() || Rit.isOn() || Cad.isOn() || Dru.isOn() || !!hear.mode || !!(BT && BT.isOn && BT.isOn()); } catch (e) { return false; } }
+    function tocando() { try { return Met.isOn() || Rit.isOn() || Cad.isOn() || Dru.isOn() || !!hear.mode || !!EST.on || !!(BT && BT.isOn && BT.isOn()); } catch (e) { return false; } }
     function tela() {
       var quer = !document.hidden && tocando();
       if (quer && !trava && !pedindo) { pedindo = true; navigator.wakeLock.request('screen').then(function (l) { trava = l; pedindo = false; l.addEventListener('release', function () { if (trava === l) trava = null; }); }, function () { pedindo = false; }); }
@@ -13113,6 +13208,7 @@
         { name: 'drumPieces', description: 'Peças da bateria: id e nome de cada uma e quantas batidas tem na grade. Consulte antes de usar uma peça que você não conhece. O que não está na lista não existe no kit.', inputSchema: none, returns: '{ok, pieces:[{id, name, hits}]}' },
         { name: 'openPanel', description: 'Abre uma janela da Bateria na tela da pessoa: melodia (piano roll), baixo, harmonia (criar acordes), escalas (a varinha: escalas para a harmonia), faixas, mixer ou som (timbre de uma faixa, com track). fechar fecha a que estiver aberta. Não toca nem muda a música.', inputSchema: obj({ panel: { type: 'string', enum: ['melodia', 'baixo', 'harmonia', 'escalas', 'faixas', 'mixer', 'som', 'fechar'] }, bar: { type: 'integer', minimum: 1, description: 'compasso, para melodia e baixo (padrão: o que está na tela)' }, track: { type: 'string', enum: ['melodia', 'baixo', 'pad', 'acordes'], description: 'faixa, para som' } }, ['panel']), returns: '{ok, panel}' },
         { name: 'openTab', description: 'Leva a pessoa para uma seção do app e já mostra o assunto: plan (Plano), chords (Acordes), scales (Escalas), prog (Progressões), inv (Inversões), arp (Arpejos), cs (Acorde × escala: que escala vai sobre o acorde), dic (Dicionário), met (Metrônomo), rit (Ritmos), dru (Bateria), cad (Cadências), ear (Intervalos), fun (Harmonia, treino de ouvido), nt (Partitura), idf (Montador de acorde), cap (Capotraste), tun (Afinador) ou train (só abre o menu de treino). Não toca nem muda a música; como na troca de aba pela tela, o que estiver tocando em outra seção para.', inputSchema: obj({ tab: { type: 'string', enum: ['plan', 'chords', 'scales', 'prog', 'inv', 'arp', 'cs', 'dic', 'met', 'rit', 'dru', 'cad', 'ear', 'fun', 'nt', 'idf', 'cap', 'tun', 'train'] }, root: { oneOf: [{ type: 'integer', minimum: 0, maximum: 11 }, { type: 'string' }], description: "tônica: 'D', 'Bb', 'Ré' ou 0 a 11 (0 = Dó). Em chords, scales, prog, inv, arp, cs e dic. Em prog é o tom" }, chord: { type: 'string', description: "cifra com a tônica, ex.: 'G7', 'Dm7'. Em chords, inv, arp, cs e dic" }, scale: { type: 'string', description: "id ou nome da escala, ex.: 'dor', 'mix', 'pmin'. Em scales e cs (em cs, só as que combinam com o acorde)" } }, ['tab']), returns: '{ok, tab, root, chord, spoken, scale, name} (o que ficou na tela; só os campos que a seção tem)' },
+        { name: 'playStudy', description: 'Toca no braço, com a nota ou a forma acesa: o arpejo de um acorde (na posição da tela) ou as inversões dele em sequência (fundamental, 1ª, 2ª e, nas tétrades, 3ª). Abre a tela no acorde. parar silencia na hora. Não muda Bateria, Cadências nem melodia.', inputSchema: obj({ what: { type: 'string', enum: ['arpejo', 'inversoes', 'parar'] }, chord: { type: 'string', description: "cifra, ex.: 'Am7' (padrão: o acorde da tela)" }, direction: { type: 'string', enum: ['sobe', 'desce', 'sobe-desce'], description: 'só no arpejo (padrão: sobe-desce)' }, position: { type: 'integer', minimum: 1, description: 'posição do arpejo no braço (padrão: a da tela)' }, strings: { type: 'integer', minimum: 1, maximum: 4, description: 'grupo de cordas das inversões, pela corda do baixo: 1 = 6ª, 2 = 5ª, 3 = 4ª, 4 = 3ª (só tríades). Padrão: o da tela' }, bpm: { type: 'number', minimum: 40, maximum: 200, description: 'uma nota ou um acorde por tempo (padrão: 80)' } }, ['what']), returns: '{ok, playing, what, chord, spoken, bpm, position, direction, strings, inversions} (position e direction no arpejo; strings e inversions nas inversões)' },
         { name: 'pinScale', description: 'Fixa uma escala na tela, numa janela com o braço que a pessoa pode arrastar, ou tira com on: false. Use os ids e as tônicas de suggestScale. Até 6 ao mesmo tempo, só no computador. Sem argumentos, lista as fixadas.', inputSchema: obj({ root: { oneOf: [{ type: 'integer', minimum: 0, maximum: 11 }, { type: 'string' }], description: "tônica: 'D', 'Bb', 'Ré' ou 0 a 11 (0 = Dó)" }, scale: { type: 'string', description: "id da escala, ex.: 'dor', 'mix', 'maj', 'alt'" }, position: { type: 'integer', minimum: 0, description: '0 = braço todo (padrão); 1 em diante = posição no braço' }, on: { type: 'boolean', description: 'false tira da tela' } }), returns: '{ok, pinned:[{root, scale, name, position}]}' },
         { name: 'suggestScale', description: 'Qual escala tocar sobre cada acorde da progressão, escolhida pelo papel do acorde (ii de um ii-V, V que resolve em menor, IV, tônica...). Traz as notas, as notas-guia (3ª e 7ª), as tensões, as notas a evitar, o porquê e escalas alternativas. O tom vem do setChords (key, padrão 0 = Dó); informe key para analisar em outro tom.', inputSchema: obj({ index: { type: 'integer', minimum: 0, description: 'posição do acorde (padrão: todos os acordes da progressão)' }, key: { type: 'integer', minimum: 0, maximum: 11, description: 'tônica do tom, 0 = Dó, 2 = Ré, 7 = Sol... (padrão: a do setChords)' } }), returns: '{ok, key, mode, chords:[{index, chord, spoken, degree, recommended:{id, name, root, notes, why, how, guideTones, tensions, avoid}, alternatives:[{id, name, notes, how}]}]}' },
         { name: 'setSound', description: 'Ambiente e toque do conjunto, não o timbre das faixas (para isso, shapeSound). Todos os campos são opcionais: reverb (seca, room, plate, hall, spring), nível do reverb de 0 a 100, timbre do baixo, humanização (desligado, leve, media, solta), quanto os pratos soam (curto, normal, longo) e suingue de 50 a 75.', inputSchema: obj({ reverb: { type: 'string', enum: ['seca', 'room', 'plate', 'hall', 'spring'] }, reverbLevel: { type: 'number', minimum: 0, maximum: 100, description: 'quantidade de reverb (50 = padrão)' }, bassTimbre: { type: 'string', enum: BS_INSTS.map(function (I) { return I.short.toLowerCase(); }), description: 'redondo (grave e macio), firme (mais corpo), rasgado (brilhante) ou acústico (contrabaixo)' }, humanize: { type: 'string', enum: ['desligado', 'leve', 'media', 'solta'] }, ring: { type: 'string', enum: ['curto', 'normal', 'longo'], description: 'quanto pratos e chimbal aberto soam' }, swing: { type: 'number', minimum: 50, maximum: 75, description: 'onde cai a segunda colcheia, em % do tempo: 50 reto, 67 tercina, 75 forte' } }), returns: '{ok, reverb, reverbLevel, bassTimbre, humanize, ring, swing}' },
@@ -13227,7 +13323,8 @@
       if (Object.prototype.hasOwnProperty.call(SCALE_BY_ID, v)) return v;
       var k = norm(v), a = k && SCALES.filter(function (x) { return norm(x.name) === k || norm(x.pt) === k; })[0]; return a ? a.id : null;
     }
-    function openTab(o) {
+    /* soVe: só confere o pedido, sem mexer na tela */
+    function openTab(o, soVe) {
       o = o || {}; var t = o.tab, T = Object.prototype.hasOwnProperty.call(OT, t) ? OT[t] : null, X, c = null, r = -1, sc = null, list, ix, out, bt, e;
       function erro(x) { return { ok: false, error: x }; }
       if (!T) return erro('tab: ' + Object.keys(OT).join(', '));
@@ -13246,6 +13343,8 @@
         sc = otScale(o.scale); if (!sc) return erro('escala não encontrada: ' + o.scale + '. Ids: ' + SCALES.map(function (x) { return x.id; }).join(', '));
         if (t === 'cs') { list = CHORD_SCALES[c ? c.q : X.q].list.map(function (x) { return x.s; }); ix = list.indexOf(sc); if (ix < 0) return erro('essa escala não está entre as que combinam com o acorde: ' + list.join(', ')); }
       }
+      if (soVe === true) return { ok: true };
+      estPara();
       /* o que estiver por cima esconderia a seção */
       drBoxClose(); if (window.FrettaNeckFull) FrettaNeckFull.leave(); if (!$('dpanel').hidden) $('dclose').click();
       bt = document.querySelector('.mscrim'); if (t !== 'train' && bt && !bt.hidden) bt.click();
@@ -13267,6 +13366,29 @@
       if (t === 'cs') sc = CHORD_SCALES[X.q].list[X.si].s; else if (t === 'scales') sc = X.id;
       if (sc) { out.scale = sc; out.name = SCALE_BY_ID[sc].name; }
       return out;
+    }
+    /* toca o arpejo da posição ou as inversões em sequência; confere tudo antes de mexer na tela */
+    function playStudy(o) {
+      o = o || {}; var w = norm(o.what), t = w === 'arpejo' ? 'arp' : w === 'inversoes' ? 'inv' : null, dir = { '': 'sobe-desce', sobe: 'sobe', desce: 'desce', sobedesce: 'sobe-desce' }[norm(o.direction)], bpm = o.bpm == null ? 80 : Number(o.bpm), X, c, q, n, v, e, ab;
+      function erro(x) { return { ok: false, error: x }; }
+      if (w === 'parar') { estPara(); return { ok: true, playing: false }; }
+      if (!t) return erro('what: arpejo, inversoes ou parar');
+      e = (t === 'arp' ? ['strings'] : ['direction', 'position']).filter(function (k) { return o[k] != null; })[0]; if (e) return erro(e + ' não vale em ' + w);
+      if (!dir) return erro('direction: sobe, desce ou sobe-desce');
+      if (!(bpm >= 40 && bpm <= 200)) return erro('bpm vai de 40 a 200');
+      e = openTab({ tab: t, chord: o.chord }, true); if (!e.ok) return e;
+      X = S[OT[t].st]; c = o.chord == null ? null : parseChord(o.chord); q = c ? c.q : X.q;
+      n = t === 'inv' ? STR_SETS[QUALITY_BY_ID[q].iv.length].length : arpWins(c ? c.pc : X.root, q, c ? null : (OVERLAYS[q] || [])[X.ov] || null, X.mod).length;
+      v = t === 'inv' ? o.strings : o.position;
+      if (v != null && !(v >= 1 && v <= n && +v === (v | 0))) return erro((t === 'inv' ? 'strings' : 'position') + ' vai de 1 a ' + n);
+      /* o que não muda fica como a pessoa deixou: posição, grupo de cordas e inversão */
+      ab = { tab: t }; if (c && (c.q !== X.q || X.ov >= 0)) ab.chord = o.chord; else if (c && c.pc !== X.root) ab.root = c.pc;
+      e = openTab(ab);
+      if (v != null) { if (t === 'inv') { X.set = v - 1; X.focus = null; } else { X.div = true; S.reg = 0; X.pos = v - 1; } render(true); }
+      estToca({ what: w, direction: dir, bpm: bpm });
+      e = { ok: true, playing: true, what: w, chord: e.chord, spoken: e.spoken, bpm: bpm };
+      if (t === 'inv') { e.strings = X.set + 1; e.inversions = QUALITY_BY_ID[q].iv.length; } else { e.position = X.pos + 1; e.direction = dir; }
+      return e;
     }
     function pinPc(v) {
       if (typeof v === 'number' || /^\d+$/.test(String(v))) return +v >= 0 && +v < 12 ? +v | 0 : -1;
@@ -13426,7 +13548,7 @@
       return { ok: true, tracks: (t ? [t] : ['ml', 'bs', 'pd', 'ch']).map(tkSom), presets: Object.keys(SY_P).map(function (k) { return { id: k, name: SY_P[k].b, family: SY_P[k].g }; }) };
     }
     /* desfazer da ponte: guarda tudo o que as ferramentas mexem, inclusive timbre, mixer e andamento */
-    var AH = [], LE = { pinScale: 1, openPanel: 1, openTab: 1, drumPieces: 1, suggestSwap: 1, styles: 1, state: 1, play: 1, stop: 1, playFrom: 1, playChords: 1, stopChords: 1, chordsState: 1, chordDrums: 1, batChords: 1, suggestNext: 1, suggestScale: 1, soundState: 1, gridState: 1, describe: 1, undo: 1, setOutput: 1 };
+    var AH = [], LE = { pinScale: 1, openPanel: 1, openTab: 1, playStudy: 1, drumPieces: 1, suggestSwap: 1, styles: 1, state: 1, play: 1, stop: 1, playFrom: 1, playChords: 1, stopChords: 1, chordsState: 1, chordDrums: 1, batChords: 1, suggestNext: 1, suggestScale: 1, soundState: 1, gridState: 1, describe: 1, undo: 1, setOutput: 1 };
     function foto() { return JSON.stringify({ dr: S.dr, bpm: S.m.bpm, cad: cadSnap() }); }
     function guarda(nome) { if (LE[nome]) return; AH.push({ n: nome, f: foto() }); if (AH.length > 30) AH.shift(); }
     function fecha(nome) { if (!LE[nome] && AH.length) AH[AH.length - 1].d = drSnap(); }
@@ -13723,7 +13845,7 @@
       suggestNext: suggestNext,
       suggestScale: suggestScale,
       pinScale: pinScale,
-      openPanel: openPanel, openTab: openTab,
+      openPanel: openPanel, openTab: function (o) { return openTab(o); }, playStudy: playStudy,
       drumPieces: drumPieces,
       suggestSwap: suggestSwap, swapChord: swapChord,
       describe: describe,

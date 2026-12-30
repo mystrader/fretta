@@ -431,6 +431,58 @@
     "signature": "openTab(tab, root, chord, scale)"
   },
   {
+    "name": "playStudy",
+    "description": "Toca no braço, com a nota ou a forma acesa: o arpejo de um acorde (na posição da tela) ou as inversões dele em sequência (fundamental, 1ª, 2ª e, nas tétrades, 3ª). Abre a tela no acorde. parar silencia na hora. Não muda Bateria, Cadências nem melodia.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "what": {
+          "type": "string",
+          "enum": [
+            "arpejo",
+            "inversoes",
+            "parar"
+          ]
+        },
+        "chord": {
+          "type": "string",
+          "description": "cifra, ex.: 'Am7' (padrão: o acorde da tela)"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "sobe",
+            "desce",
+            "sobe-desce"
+          ],
+          "description": "só no arpejo (padrão: sobe-desce)"
+        },
+        "position": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "posição do arpejo no braço (padrão: a da tela)"
+        },
+        "strings": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4,
+          "description": "grupo de cordas das inversões, pela corda do baixo: 1 = 6ª, 2 = 5ª, 3 = 4ª, 4 = 3ª (só tríades). Padrão: o da tela"
+        },
+        "bpm": {
+          "type": "number",
+          "minimum": 40,
+          "maximum": 200,
+          "description": "uma nota ou um acorde por tempo (padrão: 80)"
+        }
+      },
+      "required": [
+        "what"
+      ]
+    },
+    "returns": "{ok, playing, what, chord, spoken, bpm, position, direction, strings, inversions} (position e direction no arpejo; strings e inversions nas inversões)",
+    "signature": "playStudy(what, chord, direction, position, strings, bpm)"
+  },
+  {
     "name": "pinScale",
     "description": "Fixa uma escala na tela, numa janela com o braço que a pessoa pode arrastar, ou tira com on: false. Use os ids e as tônicas de suggestScale. Até 6 ao mesmo tempo, só no computador. Sem argumentos, lista as fixadas.",
     "inputSchema": {

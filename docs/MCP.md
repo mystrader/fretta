@@ -72,6 +72,7 @@ Pareamento (uma vez por navegador): rode `node mcp/server.mjs --codigo` e abra o
 | Ferramenta | O que faz | Parâmetros | Pedido | Argumentos |
 |---|---|---|---|---|
 | `openTab` | Abre uma seção e já mostra o assunto: `plan`, `chords`, `scales`, `prog`, `inv`, `arp`, `cs` (Acorde × escala), `dic`, `met`, `rit`, `dru`, `cad`, `ear`, `fun`, `nt`, `idf`, `cap`, `tun` ou `train` (menu de treino). `root` é a tônica (em `prog`, o tom); `chord` vale em `chords`, `inv`, `arp`, `cs` e `dic`; `scale`, em `scales` e `cs`. Não toca nem muda a música; o que estiver tocando em outra seção para. | `tab`*, `root`, `chord`, `scale` | “Me mostra Ré dórico” | `{"tab":"scales","root":"D","scale":"dor"}` |
+| `playStudy` | Toca no braço, com a casa ou a forma acesa. `arpejo`: as notas da posição, da mais grave para a mais aguda e de volta. `inversoes`: fundamental, 1ª, 2ª e, nas tétrades, 3ª. `parar` silencia na hora. Sem `chord`, usa o acorde da tela. `direction` (sobe, desce, sobe-desce) e `position` só no arpejo; `strings` só nas inversões (1 = baixo na 6ª corda, 2 = 5ª, 3 = 4ª, 4 = 3ª, só em tríades). `bpm` de 40 a 200, padrão 80. Não muda a música nem entra no `undo`. | `what`*, `chord`, `direction`, `position`, `strings`, `bpm` | “Toca as inversões de Dó maior” | `{"what":"inversoes","chord":"C"}` |
 
 ### Cadências
 

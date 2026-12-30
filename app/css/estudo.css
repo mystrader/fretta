@@ -23,7 +23,17 @@ html[data-theme="dark"] .pl-vz-sg button { border-color: rgba(143,176,234,.3); }
 .pl-res .pl-hit { background: var(--surf); box-shadow: 0 10px 24px -16px rgba(30,45,80,.35); }
 .pl-res .pl-hit:hover, .pl-res .pl-hit:focus-visible { background: color-mix(in oklab, oklch(0.62 0.13 var(--h)) 9%, var(--surf)); }
 .kst-b { display: flex; flex-wrap: wrap; gap: 8px; }
-.a-hear { min-height: 38px; padding: 0 16px; }
+/* tocar o arpejo e as inversões: play é verde e fica à direita */
+.est-play { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 188px; min-height: 40px; margin-left: auto; padding: 0 18px; border: 0; border-radius: 10px; background: #1f7a45; color: #fff; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; }
+.est-play:hover { background: #196539; }
+.est-play:focus-visible { outline: 2px solid #2fb36a; outline-offset: 2px; }
+.est-play svg { width: 16px; height: 16px; flex: none; fill: currentColor; stroke: none; }
+.est-l { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.est-l p { margin: 0; font-size: 14px; color: var(--muted); }
+/* a casa que está soando: vence a borda da tônica e a cor dos graus */
+.pos.som .dot { transform-box: fill-box; transform-origin: center; transform: scale(1.28); stroke: #2fb36a !important; stroke-width: 4 !important; stroke-opacity: 1 !important; opacity: 1; }
+#g-iset .b.two { gap: 7px; }
+@media (min-width: 1081px) { #a-study .kst { flex-wrap: nowrap; } #a-study .kst-b, #a-study .est-play { flex: none; } }
 #a-roles { margin-top: 6px; }
 .a-rh { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
 .a-rl { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 6px; }
@@ -33,7 +43,10 @@ html[data-theme="dark"] .pl-vz-sg button { border-color: rgba(143,176,234,.3); }
 .a-rl em { font-style: normal; font-weight: 600; color: var(--q); }
 .a-rl span { color: var(--muted); }
 html[data-theme="dark"] .a-rl em { color: color-mix(in oklab, var(--q) 45%, #fff); }
-@media (max-width: 560px) { .a-hear { width: 100%; min-height: 46px; } }
+/* o título das inversões ocupa sempre a mesma altura (C e C/G): a página não pula enquanto elas passam */
+@media (max-width: 1080px) { body[data-tab="inv"] .stage:not(.stuck) .chord > div:has(> #c-tones) { flex: 1 0 100%; } }
+body[data-tab="inv"] .stage:not(.stuck) .chord .pt { box-sizing: content-box; min-height: 2lh; }
+@media (max-width: 560px) { .est-play { width: 100%; min-height: 46px; } }
 /* a legenda já está logo abaixo do braço: não repetir no fim da página */
 body[data-tab="cs"] .legend { display: none; }
 /* play é sempre verde */

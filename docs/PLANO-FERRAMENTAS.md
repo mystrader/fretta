@@ -24,7 +24,7 @@ Pedido para colar na conversa nova:
 | 5 | Botão "Trocar" e antes/depois nas Cadências | Sonnet | feito (0.78.0) |
 | 6 | Peça nova: palma | Sonnet | feito (0.79.0) |
 | 7 | Gravar cantando (solfejo), em 8 passos: um por conversa | Sonnet (plano do Opus pronto) | feito (0.84.1) |
-| 8 | Navegar pelas seções conversando (`openTab`) e estudar acorde × escala, arpejo e inversão | Sonnet | parte A feita (0.85.0); parte B a fazer |
+| 8 | Navegar pelas seções conversando (`openTab`) e estudar acorde × escala, arpejo e inversão | Sonnet | feito (0.88.0) |
 | 9 | Arrastar para reposicionar (faixas da bateria, peças, blocos), sem conflito com a seleção de compasso | Opus planeja, Sonnet executa | feito (0.81.0): só o compasso da Bateria |
 | 10 | MIDI: cobrir todos os controles da tela no mapeamento e revisar a exportação `.mid` (bateria, acordes e baixo) | Sonnet | em espera (29/12/2026) |
 | 11 | Mapear botões de pedal (footswitch) para ações: play/stop, virada, pad. Não altera os mapeamentos de knob e pad já existentes | Opus planeja, Sonnet executa | em espera (29/12/2026) |
@@ -352,7 +352,9 @@ Corrigir o que aparecer e seguir a rotina de fechamento.
 
 **Feita na 0.85.0.** A tabela `OT`, no `app.js`, diz o que cada seção aceita (tipos de acorde e o que volta ao começo). `train` só abre o menu; desde a 0.86.0, as telas dentro dele também abrem (`met`, `rit`, `dru`, `cad`, `ear`, `fun`, `nt`, `idf`, `cap`, `tun`). Teste: `tools/teste-abas.mjs`.
 
-**Parte B, o que dá para fazer em cada uma (ler o código antes, pode já existir na tela):**
+**Parte B, `playStudy({what, chord, direction, position, strings, bpm})`: feita na 0.88.0.** Toca o arpejo da posição ou as inversões em sequência; os botões das duas telas usam o mesmo motor (`EST` e `estToca`, no `app.js`). Teste: `tools/teste-estudo.mjs`. Ficaram de fora: loop, metrônomo junto, sobreposições de arpejo pelo Claude e tocar escalas.
+
+**O pedido original da parte B:**
 - **Acorde × escala:** "que escala vai sobre Sol com sétima?" abre os dois juntos no braço.
 - **Arpejos:** mostrar e tocar o arpejo do acorde, subindo e descendo.
 - **Inversões:** mostrar e tocar as inversões em sequência, num conjunto de cordas.
