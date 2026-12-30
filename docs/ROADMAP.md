@@ -8,6 +8,7 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 - Service worker: `app/sw.js`. Versão exibida: ver o rodapé. Subir com `python3 tools/versao.py X.Y.Z`.
 - A tela Início da 0.68.0 foi retirada na 0.68.1: o Marcus não gostou, sobretudo de um clique já sair tocando. Está no commit 03b42ea.
 - Monte o acorde (0.93.0, etapa 2B): escadas em `ESCADAS` e textos em `FRASES` no `modelo-caged.js`; tela em `monteTela` no `app.js`. Teste: `tools/teste-monte.mjs`. 11ª como evitar sobre a 3ª: `ONZE_EVITAR` (0.93.1).
+- Baixo no resto do app (0.94.0, etapa 3): `bassOf`, `bassPut`, `bassInfo` e `bassForms` no `app.js`; favoritos em `fretta.dictfav` são `[tônica, tipo]` ou `[tônica, tipo, baixo]`. Teste: `tools/teste-baixo-app.mjs`.
 - Análise de escalas (0.25.0): `cmAna` em `app/index.html` é o motor único, usado pelo mapa (`cadMap`) e pelo `suggestScale`. Papéis em `cmRole`, tom do momento em `cmKeys`.
 - Digitações de acorde (0.25.0): tabela `VOICINGS`; pestanas em `barresOf`.
 - Grafia das notas (0.26.0): `chRoot` (acorde solto), `scRoot` (escala), `degRoot` (acorde no tom). Não usar `ROOT_BY_PC[...].sym` direto em texto de tela.

@@ -416,7 +416,7 @@
         },
         "chord": {
           "type": "string",
-          "description": "cifra com a tônica, ex.: 'G7', 'Dm7'. Em chords, inv, arp, cs e dic. Em chords o baixo depois da barra vale ('G/B', 'D/C'): o braço mostra as formas com essa nota no grave"
+          "description": "cifra com a tônica, ex.: 'G7', 'Dm7'. Em chords, inv, arp, cs e dic. Em chords e dic o baixo depois da barra vale ('G/B', 'D/C'): a tela mostra as formas com essa nota no grave. Em inv, 'G/B' abre na 1ª inversão; se o baixo não é do acorde ('D/C'), vem um aviso. Em arp o baixo é ignorado, com aviso"
         },
         "scale": {
           "type": "string",
@@ -427,7 +427,7 @@
         "tab"
       ]
     },
-    "returns": "{ok, tab, root, chord, spoken, scale, name} (o que ficou na tela; só os campos que a seção tem)",
+    "returns": "{ok, tab, root, chord, spoken, scale, name, aviso} (o que ficou na tela; só os campos que a seção tem)",
     "signature": "openTab(tab, root, chord, scale)"
   },
   {
@@ -479,7 +479,7 @@
         "what"
       ]
     },
-    "returns": "{ok, playing, what, chord, spoken, bpm, position, direction, strings, inversions} (position e direction no arpejo; strings e inversions nas inversões)",
+    "returns": "{ok, playing, what, chord, spoken, bpm, position, direction, strings, inversions, aviso} (position e direction no arpejo; strings e inversions nas inversões; aviso quando o baixo da cifra não é usado)",
     "signature": "playStudy(what, chord, direction, position, strings, bpm)"
   },
   {

@@ -2955,3 +2955,14 @@ html[data-theme="dark"] .pos.sel.nova .dot { stroke: #fff; }
   .mta-dif span { display: none; }
   .mta #mta-ext { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* baixo no Dicionário */
+.dn3 { font-size: 26px; font-weight: 500; color: var(--muted); }
+.dict.compact .dn3 { font-size: 20px; }
+.dbx { display: flex; flex-direction: column; gap: 6px; }
+.dbx[hidden], .dbn[hidden], .dbs .dc[hidden] { display: none; }
+.dbl { font-size: 13px; font-weight: 500; color: var(--muted); }
+.dbs { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 16px; background: rgba(var(--ov), .06); }
+.dbs .dc { flex: 1 1 auto; background: transparent; box-shadow: none; border-radius: 12px; text-align: center; white-space: nowrap; }
+.dbn { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
+.dbn .dc { padding: 8px 0; text-align: center; border-radius: 10px; }

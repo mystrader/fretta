@@ -2,6 +2,14 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.94.0 (30/12/2026)
+
+- Dicionário: seletor de baixo (Tônica, 3ª, 5ª, 7ª e "Outra nota") no violão e no piano, também na gaveta do celular e no dicionário flutuante. No ukulele ele fica escondido.
+- Favoritos, recentes e janelas fixadas guardam o baixo. O que já estava salvo continua valendo.
+- Montador: o botão para o Dicionário leva o baixo junto.
+- Pelo Claude: `openTab` em Inversões abre `G/B` na 1ª inversão e avisa quando o baixo não é do acorde (`D/C`); em Arpejos, avisa que o baixo foi ignorado. `playStudy` dá os mesmos avisos.
+- Monte o acorde: legendas "essencial", "opcional" e "pode somar".
+
 ## 0.93.2 (30/12/2026)
 
 - Acordes: "Tocar acorde" agora é o botão verde de play, com ícone; o botão ao lado só escolhe o som.
