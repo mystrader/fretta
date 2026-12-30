@@ -10532,6 +10532,109 @@
   /* aba do navegador escondida: o relógio engasga e o microfone não pode ficar aberto */
   document.addEventListener('visibilitychange', function () { if (document.hidden) recVzPara(); });
   window.GravaVoz = { passada: recVoz, casas: recCasas, canta: recCanta };
+  /* ---------- teclado na tela ----------
+     Janela solta sobre o editor de Melodia ou Baixo: toca e grava pelo mesmo caminho do teclado MIDI (REC.ed e REC.fila).
+     Letras pela posição da tecla (e.code), para valer em qualquer idioma. No celular fica preso embaixo da tela.
+     st: x, y = lugar; ml, bs = tecla mais grave em cada editor; f = força; p = abrir junto com o editor. ap: o que está apertado -> nota */
+  var TV_K = { KeyA: 0, KeyW: 1, KeyS: 2, KeyE: 3, KeyD: 4, KeyF: 5, KeyT: 6, KeyG: 7, KeyY: 8, KeyH: 9, KeyU: 10, KeyJ: 11, KeyK: 12, KeyO: 13, KeyL: 14, KeyP: 15, Semicolon: 16 };
+  var TV = { w: null, vz: false, ap: {}, st: { x: null, y: null, ml: 60, bs: 36, f: 75, p: false } };
+  try { Object.assign(TV.st, JSON.parse(localStorage.getItem('fretta_teclado')) || {}); } catch (e) { /* ok */ }
+  function tvSave() { try { localStorage.setItem('fretta_teclado', JSON.stringify(TV.st)); } catch (e) { /* vale só agora */ } }
+  function tvLn() { return REC.ed && REC.ed.voz ? 'ml' : 'bs'; }
+  function tvNota(on, m, ts) {
+    var E = REC.ed, at = recAt(ts), k = E && E.box.querySelector('.rl-n[data-m="' + m + '"]'); if (!E) return;
+    if (on && !REC.vz) try { ctxOk(); E.toca(m, TV.st.f, REC.on && REC.map.length ? REC.map[recCasa(at)].k : -1); rlAcende(k, 0); } catch (x) { /* ok */ }
+    if (!on) rlAcende(k, 160);
+    if (REC.on) REC.fila.push({ on: on, m: m, v: TV.st.f, at: at });
+  }
+  /* quem = o dedo, o mouse ou a letra. A mesma nota por dois caminhos só apaga quando os dois soltam */
+  function tvAperta(quem, m, ts) { if (TV.ap[quem] === m) return; tvSolta(quem, ts); TV.ap[quem] = m; tvPinta(); tvNota(true, m, ts); }
+  function tvSolta(quem, ts) {
+    var m = TV.ap[quem]; if (m === undefined) return; delete TV.ap[quem]; tvPinta();
+    if (!Object.keys(TV.ap).some(function (q) { return TV.ap[q] === m; })) tvNota(false, m, ts);
+  }
+  function tvSoltaTudo() { Object.keys(TV.ap).forEach(function (q) { tvSolta(q); }); }
+  function tvPinta() { if (!TV.w) return; var on = Object.keys(TV.ap).map(function (q) { return TV.ap[q]; }); TV.w.ks.querySelectorAll('.tv-k').forEach(function (k) { k.classList.toggle('on', on.indexOf(+k.dataset.m) >= 0); }); }
+  function tvOit(d) { var l = tvLn(), v = TV.st[l] + 12 * d; if (v < 24 || v > 84) return; tvSoltaTudo(); TV.st[l] = v; tvSave(); tvDesenha(); }
+  function tvForca(d) { TV.st.f = Math.max(10, Math.min(100, TV.st.f + 5 * d)); tvSave(); tvDesenha(); }
+  function tvDesenha() {
+    var w = TV.w, lo = TV.st[tvLn()], brancas = 0, m, i, k, pt, letra; if (!w) return;
+    w.oit.v.textContent = mlName(lo) + '\u2013' + mlName(lo + 16); w.oit.a.disabled = lo <= 24; w.oit.z.disabled = lo >= 84;
+    w.fo.v.textContent = TV.st.f; w.fo.a.disabled = TV.st.f <= 10; w.fo.z.disabled = TV.st.f >= 100;
+    w.pin.setAttribute('aria-pressed', String(!!TV.st.p));
+    w.ks.textContent = '';
+    for (i = 0; i <= 16; i++) {
+      m = lo + i; pt = [1, 3, 6, 8, 10].indexOf(i % 12) >= 0; k = hx('button', 'tv-k' + (pt ? ' preta' : ''), ''); k.type = 'button'; k.tabIndex = i ? -1 : 0; k.dataset.m = m;
+      letra = 'AWSEDFTGYHUJKOLP\u00c7'.charAt(i); k.setAttribute('aria-label', mlName(m) + ', letra ' + letra);
+      k.style.setProperty('--i', brancas); if (!pt) { k.appendChild(hx('span', '', mlName(m))); brancas++; } k.appendChild(hx('kbd', '', letra)); w.ks.appendChild(k);
+    }
+    tvPinta();
+  }
+  function tvCel() { return matchMedia('(max-width: 720px)').matches; }
+  function tvLugar(x, y) {
+    var el = TV.w.el; if (tvCel()) { el.style.left = el.style.top = ''; return; }
+    x = Math.round(Math.max(8, Math.min(document.documentElement.clientWidth - el.offsetWidth - 8, x))); y = Math.round(Math.max(8, Math.min(window.innerHeight - 52, y)));
+    el.style.left = x + 'px'; el.style.top = y + 'px'; return { x: x, y: y };
+  }
+  function tvPos() {
+    var r = REC.ed.box.getBoundingClientRect(), el = TV.w.el;
+    if (TV.st.x === null) tvLugar(r.left + 110, Math.min(r.bottom, window.innerHeight) - el.offsetHeight - 20); else tvLugar(TV.st.x, Math.min(TV.st.y, window.innerHeight - el.offsetHeight - 8)); /* abre sempre inteiro na tela */
+  }
+  function tvFecha() {
+    var w = TV.w; if (!w) return; tvSoltaTudo(); TV.w = null; TV.vz = false; w.el.remove(); w.ed.box.classList.remove('com-tv'); w.bt.setAttribute('aria-pressed', 'false');
+    window.removeEventListener('keydown', tvLetra, true); window.removeEventListener('keyup', tvLetra, true); window.removeEventListener('blur', tvSoltaTudo); window.removeEventListener('resize', tvPos); recUI();
+  }
+  /* antes dos atalhos do app: com o teclado aberto, a letra é nota */
+  function tvLetra(e) {
+    var sobe = e.type === 'keyup', t = e.target;
+    if (sobe && TV.ap[e.code] !== undefined) { e.stopPropagation(); tvSolta(e.code, e.timeStamp); return; }
+    if (sobe || e.ctrlKey || e.metaKey || e.altKey || (t.closest && t.closest('input:not([type=range]), textarea, select, [contenteditable="true"]'))) return;
+    if (t.closest && t.closest('.tv')) {
+      if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); var bt = TV.w.bt; tvFecha(); bt.focus(); return; }
+    }
+    var ac = { KeyZ: [tvOit, -1], KeyX: [tvOit, 1], KeyC: [tvForca, -1], KeyV: [tvForca, 1] }[e.code], n = TV_K[e.code];
+    if (!ac && n === undefined) return;
+    e.preventDefault(); e.stopPropagation(); if (ac) ac[0](ac[1]); else if (!e.repeat) tvAperta(e.code, TV.st[tvLn()] + n, e.timeStamp);
+  }
+  function tvAbre(bt) {
+    if (TV.w || !REC.ed) return;
+    var el = hx('section', 'tv'), hd = hx('header', 'tv-h'), ks = hx('div', 'tv-ks'), pe = hx('p', 'tv-p'), w = { el: el, ks: ks, ed: REC.ed, bt: bt }, d = null;
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Teclado');
+    function ib(cls, ic, tip, fn) { var b = hx('button', cls, ''); b.type = 'button'; b.innerHTML = ic; b.title = tip; b.setAttribute('aria-label', tip); b.addEventListener('click', fn); return b; }
+    function passo(cls, nome, rot, ics, tips, fn) {
+      var g = hx('div', 'tv-g ' + cls), v = hx('output', '', ''), a = ib('', rlIc(ics[0]), tips[0], function () { fn(-1); }), z = ib('', rlIc(ics[1]), tips[1], function () { fn(1); });
+      g.setAttribute('role', 'group'); g.setAttribute('aria-label', nome); g.appendChild(a); if (rot) g.appendChild(hx('span', '', rot)); g.appendChild(v); g.appendChild(z); return { el: g, v: v, a: a, z: z };
+    }
+    hd.innerHTML = '<svg class="tv-al" viewBox="0 0 12 18" aria-hidden="true" fill="currentColor"><circle cx="3" cy="3" r="1.400"/><circle cx="9" cy="3" r="1.400"/><circle cx="3" cy="9" r="1.400"/><circle cx="9" cy="9" r="1.400"/><circle cx="3" cy="15" r="1.400"/><circle cx="9" cy="15" r="1.400"/></svg>';
+    hd.appendChild(hx('h3', '', 'Teclado'));
+    w.oit = passo('tv-oit', 'Oitava', '', ['prev', 'next'], ['Oitava abaixo (Z)', 'Oitava acima (X)'], tvOit); hd.appendChild(w.oit.el);
+    w.fo = passo('tv-for', 'Força', 'Força', ['menos', 'mais'], ['Mais fraco (C)', 'Mais forte (V)'], tvForca); hd.appendChild(w.fo.el);
+    w.pin = ib('tv-b tv-pin', PIN_IC, 'Abrir sempre junto com o editor', function () { TV.st.p = !TV.st.p; tvSave(); tvDesenha(); }); hd.appendChild(w.pin);
+    var mn = ib('tv-b tv-min', rlIc('menos'), 'Minimizar', function () { var f = el.classList.toggle('mini'); tvSoltaTudo(); mn.innerHTML = rlIc(f ? 'up' : 'menos'); mn.title = f ? 'Mostrar as teclas' : 'Minimizar'; mn.setAttribute('aria-label', mn.title); }); hd.appendChild(mn);
+    hd.appendChild(ib('tv-b tv-x', rlIc('nao'), 'Fechar o teclado', tvFecha));
+    pe.innerHTML = '<span><kbd>Z</kbd><kbd>X</kbd>Oitava</span><span><kbd>C</kbd><kbd>V</kbd>Força</span><span>Arraste pela barra para mover</span>';
+    el.appendChild(hd); el.appendChild(ks); el.appendChild(pe);
+    /* clicar aqui não tira o foco do editor: o espaço continua tocando */
+    el.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' || e.target.closest('.tv-ks')) e.preventDefault(); }); el.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    function tecla(e) { var x = document.elementFromPoint(e.clientX, e.clientY); return x && x.closest('.tv-k'); }
+    ks.addEventListener('pointerdown', function (e) { var k = e.target.closest('.tv-k'); if (!k || e.button) return; try { ks.setPointerCapture(e.pointerId); } catch (x) { /* ok */ } tvAperta('p' + e.pointerId, +k.dataset.m, e.timeStamp); });
+    ks.addEventListener('pointermove', function (e) { if (TV.ap['p' + e.pointerId] === undefined) return; var k = tecla(e); if (k) tvAperta('p' + e.pointerId, +k.dataset.m, e.timeStamp); });
+    ['pointerup', 'pointercancel'].forEach(function (t) { ks.addEventListener(t, function (e) { tvSolta('p' + e.pointerId, e.timeStamp); }); });
+    ks.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    /* Enter e leitor de tela: o clique chega sem ponteiro */
+    ks.addEventListener('click', function (e) { var k = e.target.closest('.tv-k'); if (!k || e.detail) return; tvAperta('c', +k.dataset.m); setTimeout(function () { tvSolta('c'); }, 250); });
+    ks.addEventListener('keydown', function (e) { var a = { ArrowLeft: -1, ArrowRight: 1 }[e.key], k = e.target.closest('.tv-k'), o = a && k && ks.querySelector('[data-m="' + (+k.dataset.m + a) + '"]'); if (!o) return; e.preventDefault(); k.tabIndex = -1; o.tabIndex = 0; o.focus(); });
+    hd.addEventListener('pointerdown', function (e) { if (e.button || tvCel() || e.target.closest('button')) return; var q = el.getBoundingClientRect(); d = { x: e.clientX - q.left, y: e.clientY - q.top }; hd.setPointerCapture(e.pointerId); el.classList.add('mvg'); });
+    hd.addEventListener('pointermove', function (e) { if (d) Object.assign(TV.st, tvLugar(e.clientX - d.x, e.clientY - d.y)); });
+    ['pointerup', 'pointercancel'].forEach(function (t) { hd.addEventListener(t, function () { if (!d) return; d = null; el.classList.remove('mvg'); tvSave(); }); });
+    TV.w = w; TV.vz = false; REC.ed.box.classList.add('com-tv'); document.body.appendChild(el); tvDesenha(); tvPos(); bt.setAttribute('aria-pressed', 'true'); recUI();
+    window.addEventListener('keydown', tvLetra, true); window.addEventListener('keyup', tvLetra, true); window.addEventListener('blur', tvSoltaTudo); window.addEventListener('resize', tvPos);
+  }
+  function tvBtn() {
+    var b = rlBtn('tg rl-tv', rlIc('tecla'), 'Teclado', 'Teclado na tela: toque com o mouse, o dedo ou as letras do computador', function () { if (TV.w) tvFecha(); else tvAbre(b); }); b.setAttribute('aria-pressed', 'false');
+    if (TV.st.p) setTimeout(function () { if (b.isConnected) tvAbre(b); }, 0);
+    return b;
+  }
   /* ---------- knobs do teclado MIDI ----------
      A janela aberta registra em KN.r os controles na ordem dos knobs. O MPK mini mk2 manda CC 1 a 8; o mk3, 70 a 77.
      Clicar no número ao lado do controle troca o knob: o próximo que girar fica no lugar */
@@ -10760,8 +10863,8 @@
   /* escolhas do botão Gravar, no mesmo lugar do atraso medido (voz.js): entrada = 'midi' ou 'voz', fone = está de fone */
   function recPref() { try { return JSON.parse(localStorage.getItem('fretta_voz')) || {}; } catch (e) { return {}; } }
   function recGuarda(k, v) { var o = recPref(); o[k] = v; try { localStorage.setItem('fretta_voz', JSON.stringify(o)); } catch (e) { /* vale só agora */ } recUI(); }
-  /* no baixo, só MIDI; na melodia, a última escolha; sem Web MIDI (iPhone, iPad), voz */
-  function recEntrada() { var E = REC.ed; return E && E.voz && (!navigator.requestMIDIAccess || recPref().entrada === 'voz') ? 'voz' : 'midi'; }
+  /* com o teclado da tela aberto, é ele que grava, até a pessoa escolher Voz no menu. No baixo, só MIDI; na melodia, a última escolha; sem Web MIDI (iPhone, iPad), voz */
+  function recEntrada() { var E = REC.ed; if (TV.w && !TV.vz) return 'midi'; return E && E.voz && (!navigator.requestMIDIAccess || recPref().entrada === 'voz') ? 'voz' : 'midi'; }
   var VZ_DICA = 'Cante com lá ou tá, uma nota por vez.';
   function recTxt() { return 'Gravando em repetição. Cada nota vai para a casa mais próxima e troca a que estava ali. Toque em Gravando para parar.'; }
   function recUI() {
@@ -10770,7 +10873,8 @@
     b.lastChild.textContent = REC.ct ? String(REC.ct) : V ? (V.fim ? 'Um instante' : V.n ? 'Gravando' : 'Ouça o tom') : on ? 'Gravando' : 'Gravar';
     /* no celular o texto some: cada fase da voz precisa do seu ícone */
     var fase = V && !REC.ct ? (V.fim ? 'ampulheta' : V.n ? '' : 'nota') : ''; if ((b.dataset.fase || '') !== fase) { b.dataset.fase = fase; b.querySelectorAll(':scope > svg').forEach(function (s, i) { if (i) s.remove(); }); b.querySelector(':scope > svg').outerHTML = fase ? rlIc(fase) : REC_IC; }
-    b.title = on ? 'Parar de gravar' : voz ? 'Gravar cantando no microfone' : 'Gravar tocando no teclado MIDI'; b.setAttribute('aria-label', b.title); E.box.classList.toggle('grv', on);
+    b.title = on ? 'Parar de gravar' : voz ? 'Gravar cantando no microfone' : TV.w ? 'Gravar tocando no teclado' : 'Gravar tocando no teclado MIDI'; b.setAttribute('aria-label', b.title); E.box.classList.toggle('grv', on);
+    if (!E.voz && !navigator.requestMIDIAccess && window.matchMedia('(pointer: coarse)').matches) b.hidden = !TV.w; /* celular sem Web MIDI: o baixo só grava pelo teclado da tela */
     if (!E.menu) return; P = recPref();
     E.menu.querySelectorAll('[data-en]').forEach(function (x) { x.setAttribute('aria-checked', String(x.dataset.en === (voz ? 'voz' : 'midi'))); });
     E.menu.querySelector('.swi').setAttribute('aria-checked', String(!!P.fone)); E.menu.querySelector('.rc-vz').hidden = !voz;
@@ -10785,23 +10889,26 @@
     if (REC.on) { Dru.stop(); return; }
     if (REC.vz) { recVzPara(); return; }
     if (recEntrada() === 'voz') { var Z = REC.ed; recCanta({ fone: !!recPref().fone }).catch(function (e) { if (REC.ed === Z) Z.diz(e.message); }); return; }
+    function comeca(E) {
+      if (Dru.isOn()) Dru.stop();
+      REC.pv = null; REC.map = []; REC.fila = []; REC.seg = null; REC.mudou = false; REC.oc = null; REC.on = true; E.play(true); E.refaz(); recUI();
+    }
+    if (TV.w && REC.ed) { comeca(REC.ed); return; }
     midiEnsure(function (ok) {
       var E = REC.ed, tem = false; if (!E) return;
       if (ok) MIDI.acc.inputs.forEach(function (x) { if (x.state !== 'disconnected') tem = true; });
-      if (!ok) { E.diz(navigator.requestMIDIAccess ? 'O navegador bloqueou o MIDI. Libere no cadeado da barra de endereço e toque em Gravar de novo.' : 'Este navegador não lê teclado MIDI. Abra o Fretta no Chrome ou no Edge.'); return; }
-      if (!tem) { E.diz('Nenhum teclado MIDI encontrado. Ligue o seu por USB e toque em Gravar de novo.'); return; }
-      if (Dru.isOn()) Dru.stop();
-      REC.pv = null; REC.map = []; REC.fila = []; REC.seg = null; REC.mudou = false; REC.oc = null; REC.on = true; E.play(true); E.refaz(); recUI();
+      if (!ok) { E.diz(navigator.requestMIDIAccess ? 'O navegador bloqueou o MIDI. Libere no cadeado da barra de endereço e toque em Gravar de novo.' : 'Este navegador não lê teclado MIDI. Use o botão Teclado ou abra o Fretta no Chrome ou no Edge.'); return; }
+      if (!tem) { E.diz('Nenhum teclado MIDI encontrado. Ligue o seu por USB ou abra o Teclado, e toque em Gravar de novo.'); return; }
+      comeca(E);
     });
   }
   /* registra o editor e devolve o botão. Celular sem Web MIDI (iPhone, iPad) não mostra o botão */
   function recBtn(E) {
-    var b = rlBtn('tg rec', REC_IC, 'Gravar', 'Gravar tocando no teclado MIDI', recGo); E.btn = b; REC.ed = E; recUI();
+    var b = rlBtn('tg rec', REC_IC, 'Gravar', 'Gravar tocando no teclado MIDI', recGo); E.btn = b; REC.ed = E;
     E.diz = function (m) { E.sub.textContent = m; E.sub.classList.add('av'); E.sub.setAttribute('role', 'status'); };
-    if (!E.voz && !navigator.requestMIDIAccess && window.matchMedia('(pointer: coarse)').matches) b.hidden = true;
     /* permissão já dada antes: o teclado soa assim que o editor abre */
     try { navigator.permissions.query({ name: 'midi' }).then(function (p) { if (p.state === 'granted') midiEnsure(); }, function () { /* ok */ }); } catch (e) { /* ok */ }
-    if (!E.voz) return b;
+    if (!E.voz) { recUI(); return b; }
     var w = hx('div', 'rl-rc'); w.appendChild(b); w.appendChild(recMenu(E)); recUI(); return w;
   }
   /* ao lado do Gravar: por onde a nota entra e, para a voz, o fone e o atraso */
@@ -10812,7 +10919,7 @@
     [['midi', 'Teclado MIDI', 'tecla'], ['voz', 'Voz', 'mic']].forEach(function (x) {
       if (x[0] === 'midi' && !navigator.requestMIDIAccess) return;
       var c = hx('button', '', ''); c.type = 'button'; c.dataset.en = x[0]; c.setAttribute('role', 'radio'); c.innerHTML = rlIc(x[2]); c.appendChild(hx('span', '', x[1]));
-      c.addEventListener('click', function () { recSai(); recGuarda('entrada', x[0]); if (x[0] === 'voz') E.diz(VZ_DICA); else { d.open = false; E.refaz(); } }); p.appendChild(c);
+      c.addEventListener('click', function () { recSai(); TV.vz = x[0] === 'voz'; recGuarda('entrada', x[0]); if (x[0] === 'voz') E.diz(VZ_DICA); else { d.open = false; E.refaz(); } }); p.appendChild(c);
     });
     /* de onde vem a voz: escolhido aqui, não na barra do navegador. A lista se refaz ao abrir o menu e ao ligar ou tirar um aparelho */
     var ml = hx('label', 'rc-mi', ''), sel = document.createElement('select'), mt = hx('span', '', 'Microfone');
@@ -10950,7 +11057,7 @@
       lf.appendChild(uBtn); lf.appendChild(rlBtn('ic del', ICO_DEL, '', 'Limpar os compassos da tela', rlConfirma(function () { apply('clr'); }))); bar.appendChild(lf); rlTp(bar, [gv, pBtn]); tls.appendChild(bar);
       bar = hx('div', 'rl-bar');
       bar.appendChild(rlSeg('rl-len', 'Toque da nota nova', [[false, 'Cheia', 'l4', 'A nota soa até a próxima ou até uma pausa'], [true, 'Curta', 'l1', 'A nota soa bem curta']], dRoll.bc, function (v) { dRoll.bc = v; }));
-      bar.appendChild(hx('span', 'rl-sp', ''));
+      bar.appendChild(tvBtn()); bar.appendChild(hx('span', 'rl-sp', ''));
       function pick(id) { if (BS_JEITO[id] !== undefined) gerar(id); else if (id === 'todos') gerarTudo(); else if (id === 'som') { if (!dRoll.on && Dru.isOn()) Dru.stop(); sndBox('bs', function () { drBsBox(b); }); } else apply(id); }
       var gn = hx('div', 'rl-gen'); gn.appendChild(rlBtn('go', rlIc('gen'), 'Gerar', 'Gerar uma linha nova nos compassos da tela', function () { gerar(); }));
       gn.appendChild(rlMenu('Escolher o jeito do baixo', '', 'm0', ['Jeito do baixo', ['caminha', 'Caminhando', 'arp', 'Uma nota por tempo, como no jazz'], ['reto', 'Reto', 'free', 'Colcheias na tônica, rock e pop'], ['bossa', 'Bossa', 'riff', 'Tônica e quinta, com antecipação'], ['funk', 'Funk', 'agitada', 'Sincopado, com notas curtas'], ['bumbo', 'Junto com o bumbo', 'bmb', 'Toca onde o bumbo da grade toca']]
@@ -11189,7 +11296,7 @@
       pt.setAttribute('aria-pressed', String(dRoll.pt)); bar.appendChild(pt);
       var oc = hx('div', 'rl-g2 rl-oc'); rng = hx('span', 'rl-t', ''); oc.setAttribute('role', 'group'); oc.setAttribute('aria-label', 'Oitavas à vista');
       oc.appendChild(rlBtn('ic', rlIc('dn'), '', 'Ver notas mais graves', function () { if (dRoll.lo > 24) { dRoll.lo -= 12; build(); } })); oc.appendChild(rng); oc.appendChild(rlBtn('ic', rlIc('up'), '', 'Ver notas mais agudas', function () { if (dRoll.lo < 84) { dRoll.lo += 12; build(); } }));
-      bar.appendChild(oc); bar.appendChild(hx('span', 'rl-sp', ''));
+      bar.appendChild(oc); bar.appendChild(tvBtn()); bar.appendChild(hx('span', 'rl-sp', ''));
       function menu(nm, ic, cls, items) { return rlMenu(nm, ic, cls, items, function (id) { if (ML_JEITO[id]) gerar(id); else if (id === 'todos') gerarTudo(); else if (id === 'som') { if (S.dr.mi === 'guitar') drMlInstBox(); else sndBox('ml', function () { drRollBox(b); }); } else apply(id); }); }
       var gn = hx('div', 'rl-gen'); gn.appendChild(rlBtn('go', rlIc('gen'), 'Gerar', 'Gerar uma frase nova nos compassos da tela', function () { gerar(); }));
       gn.appendChild(menu('Escolher o jeito da frase', '', 'm0', ['Jeito da frase', ['calma', 'Calma', 'calma', 'Poucas notas, longas'], ['cantada', 'Cantada', 'cantada', 'Passos curtos, com respiro'], ['agitada', 'Agitada', 'agitada', 'Muitas notas curtas'], ['riff', 'Riff', 'riff', 'Um desenho que se repete']]
@@ -11312,7 +11419,7 @@
     }, function (row) { var d = drOkBtn(); d.addEventListener('click', drBoxClose); row.appendChild(d); });
   }
   /* fechar o editor para o que ele estava tocando */
-  (function () { var f = drBoxClose; drBoxClose = function () { recVzPara(); if (dRoll.on) Dru.stop(); REC.pv = null; REC.ed = null; KN.r = KN.box = null; KN.ap = -1; dRoll.vis = dRoll.end = null; return f.apply(this, arguments); }; })();
+  (function () { var f = drBoxClose; drBoxClose = function () { tvFecha(); recVzPara(); if (dRoll.on) Dru.stop(); REC.pv = null; REC.ed = null; KN.r = KN.box = null; KN.ap = -1; dRoll.vis = dRoll.end = null; return f.apply(this, arguments); }; })();
   /* ---------- criar acordes ----------
      cada clima tem frases de quatro acordes, em maior e em menor: semitons a partir da tônica : tipo do acorde rico.
      O acorde simples sai do rico por HC_SIM. HC_12: forma de doze compassos do blues */

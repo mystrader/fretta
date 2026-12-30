@@ -428,6 +428,7 @@ Corrigir o que aparecer e seguir a rotina de fechamento.
 
 ## Já existe: não refazer
 
+- Teclado na tela (0.87.0): `TV` e `tvAbre` no `app.js`, classe `.tv` no CSS. Usa o mesmo caminho do teclado MIDI (`REC.ed`, `REC.fila`). Teste: `tools/teste-teclado.mjs`.
 - Treino de cadências de ouvido.
 - Grau, função e cor em cada acorde das Cadências.
 - "Trocar por", com substituto de trítono.

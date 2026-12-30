@@ -91,7 +91,8 @@ A parte mais completa do produto.
 - **Gerar melodia** com um toque, em quatro jeitos: calma, cantada, agitada ou riff. Depois dá para preencher os vazios, embaralhar, variar, dobrar ou mudar de oitava.
 - **Teclado em pé** nos editores de Melodia e Baixo: clicar ou tocar numa tecla faz soar o timbre da faixa, no mouse dá para deslizar entre as teclas, e a tecla acende enquanto a nota toca. Nos Acordes, o cartão do acorde que está soando acende.
 - **Gravar** e **Ouvir** ficam no canto direito dos editores.
-- **Gravar** pelo teclado MIDI na melodia e no baixo, com contagem e metrônomo, em repetição. Precisa de Chrome ou Edge no computador ou no Android; no iPhone e no iPad o botão não aparece.
+- **Teclado na tela** (botão Teclado) na Melodia e no Baixo: 17 teclas, por mouse, toque ou letras do computador, com oitava (Z e X) e força (C e V). Soa várias notas juntas e grava pelo botão Gravar, sem MIDI; a melodia continua com uma nota por casa.
+- **Gravar** pelo teclado MIDI na melodia e no baixo, com contagem e metrônomo, em repetição. Precisa de Chrome ou Edge no computador ou no Android; no iPhone e no iPad, use o Teclado na tela.
 - **Força** de cada nota numa faixa embaixo da grade, na melodia e no baixo: arrastar de lado desenha a curva inteira. "Acentuar os tempos" e "Igualar a força" ficam em Ajustar.
 - **Pintar:** arrastar pela grade para criar várias notas de uma vez.
 - **1, 2 ou 4 compassos na mesma tela**, na melodia e no baixo, com notas que atravessam de um compasso para o outro.

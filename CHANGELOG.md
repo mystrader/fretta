@@ -2,6 +2,13 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.87.0 (30/12/2026)
+
+- Melodia e Baixo: botão "Teclado", que abre um teclado na tela. Toca com o mouse, com o dedo ou pelas letras do computador (A a Ç nas brancas, W a P nas pretas). Z e X mudam a oitava; C e V, a força.
+- O Gravar funciona com ele, sem precisar de teclado MIDI. No iPhone e no iPad, o Baixo agora também grava.
+- No computador, a janela arrasta pela barra, minimiza e pode ser fixada para abrir junto com o editor. No celular, fica presa embaixo e as ferramentas de edição saem da frente enquanto ela está aberta.
+- Com o teclado aberto, as letras são notas: os atalhos do app voltam ao fechar.
+
 ## 0.86.0 (30/12/2026)
 
 - Pelo Claude: `openTab` abre também as telas do Treino: Metrônomo, Ritmos, Bateria, Cadências, Intervalos, Harmonia, Partitura, Montador, Capotraste e Afinador.
