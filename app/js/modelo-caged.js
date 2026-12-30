@@ -47,9 +47,11 @@ const QUALITIES = [
   mk(G_TRI, 'aug', 'Aum', 'aug', 'aumentado', [0, 4, 8], 305),
   mk(G_TRI, 'sus2', 'sus2', 'sus2', 'com segunda suspensa', [0, 2, 7], 215, { lab: { 2: '2' } }),
   mk(G_TRI, 'sus4', 'sus4', 'sus4', 'com quarta suspensa', [0, 5, 7], 190),
+  mk(G_TRI, '5', '5', '5', 'power chord', [0, 7], 230),
 
   mk(G_SET, '6', '6', '6', 'com sexta', [0, 4, 7, 9], 245, { must: [0, 4, 9], lab: { 9: '6' } }),
   mk(G_SET, 'm6', 'm6', 'm6', 'menor com sexta', [0, 3, 7, 9], 10, { must: [0, 3, 9], lab: { 9: '6' } }),
+  mk(G_SET, '69', '6/9', '6/9', 'com sexta e nona', [0, 2, 4, 7, 9], 238, { must: [0, 2, 4, 9], lab: { 9: '6' } }),
   mk(G_SET, '7', '7', '7', 'com sétima', [0, 4, 7, 10], 75, { must: [0, 4, 10] }),
   mk(G_SET, 'maj7', '7M', '7M', 'com sétima maior', [0, 4, 7, 11], 175, { must: [0, 4, 11] }),
   mk(G_SET, 'm7', 'm7', 'm7', 'menor com sétima', [0, 3, 7, 10], 295, { must: [0, 3, 10] }),
@@ -63,8 +65,12 @@ const QUALITIES = [
 
   mk(G_TEN, 'add9', 'add9', 'add9', 'com nona adicionada', [0, 2, 4, 7], 152, { must: [0, 2, 4] }),
   mk(G_TEN, '9', '9', '9', 'com nona', [0, 2, 4, 7, 10], 88, { must: [0, 2, 4, 10] }),
+  mk(G_TEN, 'madd9', 'm(add9)', 'm(add9)', 'menor com nona adicionada', [0, 2, 3, 7], 35, { must: [0, 2, 3] }),
   mk(G_TEN, 'maj9', '7M(9)', '7M(9)', 'com sétima maior e nona', [0, 2, 4, 7, 11], 185, { must: [0, 2, 4, 11] }),
   mk(G_TEN, 'm9', 'm9', 'm9', 'menor com nona', [0, 2, 3, 7, 10], 282, { must: [0, 2, 3, 10] }),
+  mk(G_TEN, 'm11', 'm11', 'm11', 'menor com décima primeira', [0, 2, 3, 5, 7, 10], 270, { must: [0, 3, 5, 10], lab: { 5: '11' } }),
+  mk(G_TEN, 'maj7#11', '7M(#11)', '7M(#11)', 'com sétima maior e décima primeira aumentada', [0, 4, 6, 7, 11], 165, { must: [0, 4, 6, 11], lab: { 6: '#11' } }),
+  mk(G_TEN, '7sus49', '7sus4(9)', '7sus4(9)', 'com sétima, quarta suspensa e nona', [0, 2, 5, 7, 10], 142, { must: [0, 2, 5, 10] }),
   mk(G_TEN, '7b9', '7(b9)', '7(b9)', 'com sétima e nona menor', [0, 1, 4, 7, 10], 38, { must: [0, 1, 4, 10] }),
   mk(G_TEN, '7#9', '7(#9)', '7(#9)', 'com sétima e nona aumentada', [0, 3, 4, 7, 10], 5, { must: [0, 3, 4, 10], lab: { 3: '#9' } }),
   mk(G_TEN, '7#11', '7(#11)', '7(#11)', 'com sétima e décima primeira aumentada', [0, 4, 6, 7, 10], 125, { must: [0, 4, 6, 10], lab: { 6: '#11' } }),
@@ -140,22 +146,27 @@ function findVoicing(base, rootPc, q, major) {
 const VOICINGS = {
   E: { min: '0 2 2 0 0 0', dim: '0 1 2 0 x x', aug: '0 x 2 1 1 x', sus4: '0 2 2 2 0 0', 6: '0 x -1 1 0 x', m6: '0 x -1 0 0 x', 7: '0 2 0 1 0 0', maj7: '0 x 1 1 0 x', m7: '0 2 0 0 0 0',
     m7b5: '0 x 0 0 -1 x', dim7: '0 x -1 0 -1 x', mMaj7: '0 2 1 0 0 0', '7sus4': '0 2 0 2 0 0', '7#5': '0 x 0 1 1 x', '7b5': '0 x 0 1 -1 x', 'maj7#5': '0 x 1 1 1 x', 9: '0 2 0 1 0 2', maj9: '0 x 1 1 0 2',
-    m9: '0 2 0 0 0 2', '7b9': '0 2 0 1 0 1', '7#9': '0 2 0 1 0 3', '7#11': '0 x 0 1 -1 x', '7b13': '0 x 0 1 1 x', 13: '0 x 0 1 2 x', sus2: '0 2 4 4 0 0', add9: '0 2 4 1 0 0' },
+    m9: '0 2 0 0 0 2', '7b9': '0 2 0 1 0 1', '7#9': '0 2 0 1 0 3', '7#11': '0 x 0 1 -1 x', '7b13': '0 x 0 1 1 x', 13: '0 x 0 1 2 x', sus2: '0 2 4 4 0 0', add9: '0 2 4 1 0 0',
+    69: '0 -1 -1 -1 0 x', madd9: '0 2 4 0 0 0', m11: '0 0 0 0 0 0', 'maj7#11': '0 x 1 1 -1 x', '7sus49': '0 0 0 -1 x x', 5: '0 2 2 x x x' },
   A: { min: 'x 0 2 2 1 0', dim: 'x 0 1 2 1 x', aug: 'x 0 3 2 2 x', sus2: 'x 0 2 2 0 0', sus4: 'x 0 2 2 3 0', 6: 'x 0 2 2 2 2', m6: 'x 0 x 2 1 2', 7: 'x 0 2 0 2 0', maj7: 'x 0 2 1 2 0', m7: 'x 0 2 0 1 0',
     m7b5: 'x 0 1 0 1 x', dim7: 'x 0 1 -1 1 x', mMaj7: 'x 0 2 1 1 0', '7sus4': 'x 0 2 0 3 0', '7#5': 'x 0 x 0 2 1', '7b5': 'x 0 1 0 2 x', 'maj7#5': 'x 0 3 1 2 x', add9: 'x 0 2 4 2 0', 9: 'x 0 -1 0 0 0', maj9: 'x 0 -1 1 0 x',
-    m9: 'x 0 -2 0 0 x', '7b9': 'x 0 -1 0 -1 x', '7#9': 'x 0 -1 0 1 x', '7#11': 'x 0 1 0 2 x', '7b13': 'x 0 x 0 2 1', 13: 'x 0 2 0 2 2' },
+    m9: 'x 0 -2 0 0 x', '7b9': 'x 0 -1 0 -1 x', '7#9': 'x 0 -1 0 1 x', '7#11': 'x 0 1 0 2 x', '7b13': 'x 0 x 0 2 1', 13: 'x 0 2 0 2 2',
+    69: 'x 0 -1 -1 0 0', madd9: 'x 0 2 4 1 0', m11: 'x 0 0 0 1 0', 'maj7#11': 'x 0 1 1 2 x', '7sus49': 'x 0 0 0 0 0', 5: 'x 0 2 2 x x' },
   D: { min: 'x x 0 2 3 1', dim: 'x x 0 1 3 1', aug: 'x x 0 3 3 2', sus2: 'x x 0 2 3 0', sus4: 'x x 0 2 3 3', 6: 'x x 0 2 0 2', m6: 'x x 0 2 0 1', 7: 'x x 0 2 1 2', maj7: 'x x 0 2 2 2', m7: 'x x 0 2 1 1',
     m7b5: 'x x 0 1 1 1', dim7: 'x x 0 1 0 1', mMaj7: 'x x 0 2 2 1', '7sus4': 'x x 0 2 1 3', '7#5': 'x x 0 3 1 2', '7b5': 'x x 0 1 1 2', 'maj7#5': 'x x 0 3 2 2', add9: 'x x 0 -1 -2 0', 9: 'x x 0 -1 1 0', maj9: 'x x 0 -1 2 0',
-    m9: 'x x 0 -2 1 0', '7b9': 'x x 0 -1 1 -1', '7#9': 'x x 0 -1 1 1', '7#11': 'x x 0 1 1 2', '7b13': 'x x 0 3 1 2', 13: null },
+    m9: 'x x 0 -2 1 0', '7b9': 'x x 0 -1 1 -1', '7#9': 'x x 0 -1 1 1', '7#11': 'x x 0 1 1 2', '7b13': 'x x 0 3 1 2', 13: null,
+    69: 'x x 0 -1 0 0', madd9: null, m11: 'x x 0 0 1 1', 'maj7#11': 'x x 0 1 2 2', '7sus49': 'x x 0 0 1 0', 5: 'x x 0 2 3 x' },
   C: { min: 'x 3 1 0 1 x', dim: null, aug: 'x 3 2 1 1 x', sus2: 'x 3 0 0 1 x', sus4: 'x 3 3 0 1 x', 6: 'x 3 2 2 1 x', m6: 'x 3 1 2 1 x', 7: 'x 3 2 3 1 x', maj7: 'x 3 2 0 0 0', m7: 'x 3 1 3 1 x', m7b5: null, dim7: null,
     mMaj7: 'x 3 1 0 0 x', '7sus4': 'x 3 3 3 1 x', '7#5': 'x 3 2 3 x 4', '7b5': 'x 3 2 3 x 2', 'maj7#5': 'x 3 2 1 0 0', add9: 'x 3 2 0 3 0', 9: null, maj9: 'x 3 0 0 0 0', m9: null, '7b9': null, '7#9': null,
-    '7#11': 'x 3 2 3 x 2', '7b13': 'x 3 2 3 x 4', 13: 'x 3 2 3 3 5' },
+    '7#11': 'x 3 2 3 x 2', '7b13': 'x 3 2 3 x 4', 13: 'x 3 2 3 3 5',
+    69: null, madd9: 'x 3 1 0 3 x', m11: 'x 3 1 3 1 1', 'maj7#11': 'x 3 2 0 0 2', '7sus49': null, 5: null },
   G: { min: '3 1 0 0 3 3', dim: null, aug: '3 x 1 0 0 x', sus2: '3 0 0 0 3 3', sus4: '3 x 0 0 1 3', 6: '3 2 0 0 0 0', m6: '3 1 0 0 3 0', 7: '3 2 0 0 0 1', maj7: '3 2 0 0 0 2', m7: '3 1 0 0 x 1', m7b5: null, dim7: null,
     mMaj7: '3 1 0 0 x 2', '7sus4': '3 x 0 0 1 1', '7#5': '3 x 1 0 0 1', '7b5': null, 'maj7#5': '3 x 1 0 0 2', add9: '3 0 0 0 0 3', 9: '3 0 0 0 0 1', maj9: '3 0 0 0 0 2', m9: '3 0 0 3 3 1', '7b9': null,
-    '7#9': '3 1 0 0 0 1', '7#11': '3 4 0 0 0 1', '7b13': '3 x 1 0 0 1', 13: '3 0 2 0 0 1' },
+    '7#9': '3 1 0 0 0 1', '7#11': '3 4 0 0 0 1', '7b13': '3 x 1 0 0 1', 13: '3 0 2 0 0 1',
+    69: '3 2 0 2 0 0', madd9: null, m11: '3 x 3 3 1 1', 'maj7#11': null, '7sus49': '3 x 0 2 1 1', 5: null },
 };
 /* posição aberta: quando a forma móvel não cabe na casa zero */
-const VOICINGS_OPEN = { E: { 6: '0 2 2 1 2 0', m6: '0 2 2 0 2 0' }, A: { 9: 'x 0 2 4 2 3', '7b9': 'x 0 2 3 2 3', dim7: 'x 0 1 2 1 2' }, D: { 9: null } };
+const VOICINGS_OPEN = { E: { 6: '0 2 2 1 2 0', m6: '0 2 2 0 2 0', 69: '0 2 2 1 2 2', 'maj7#11': '0 1 1 1 0 0', '7sus49': '0 0 0 2 0 2' }, A: { 9: 'x 0 2 4 2 3', '7b9': 'x 0 2 3 2 3', dim7: 'x 0 1 2 1 2' }, D: { 9: null } };
 /** Notas da digitação usual; null se a forma não serve ali. */
 function commonVoicing(shapeId, base, rootPc, q, major) {
   if (q.id === 'maj') return major;
@@ -591,6 +602,35 @@ const CHORD_SCALES = {
     { s: 'lyddom', rule: false, use: 'Lídio dominante: a #11 faz o papel da b5.' },
     { s: 'wt', rule: false, use: 'Tons inteiros: b5 e #5 juntos.' },
     { s: 'alt', rule: false, use: 'Alterada: b9, #9, b5 e b13.' },
+  ] },
+  69: { fn: 'I6/9, acorde de repouso', list: [
+    { s: 'maj', rule: true, use: 'Padrão sobre o I em tom maior.' },
+    { s: 'lyd', rule: true, use: 'Versão aberta, com a #11.' },
+    { s: 'pmaj', rule: false, use: 'Pentatônica maior: tem exatamente as notas do 6/9.' },
+  ] },
+  madd9: { fn: 'i menor com nona, sem sétima', list: [
+    { s: 'nat', rule: true, use: 'Eólio: o menor natural, com a 9.' },
+    { s: 'dor', rule: true, use: 'Dórico: troca a b6 pela 6 maior.' },
+    { s: 'harm', rule: false, use: 'Menor harmônica: cor mais dramática, com a 7M de passagem.' },
+  ] },
+  m11: { fn: 'ii-7 ou vi-7 com a 11', list: [
+    { s: 'dor', rule: true, use: 'Padrão: 9, 11 e 13 sem nota a evitar.' },
+    { s: 'nat', rule: true, use: 'Eólio no vi e no i menor natural. A b13 é a nota mais tensa.' },
+    { s: 'pmin', rule: false, use: 'Pentatônica menor: já traz a 11, só fica sem a 9.' },
+  ] },
+  'maj7#11': { fn: 'IVmaj7 ou acorde maior lídio', list: [
+    { s: 'lyd', rule: false, use: 'Lídio: a escala do acorde, com 9 e 13.' },
+  ] },
+  '7sus49': { fn: 'V7sus4(9) ou dominante suspenso', list: [
+    { s: 'mix', rule: false, use: 'Sem terça no acorde, a 11 é nota do próprio acorde.' },
+    { s: 'dor', rule: false, use: 'Dórico da tônica: b3 de passagem, sem chocar com uma 3ª no acorde.' },
+  ] },
+  5: { fn: 'power chord, sem terça: serve ao maior e ao menor', list: [
+    { s: 'pmin', rule: false, use: 'Pentatônica menor: o som de rock.' },
+    { s: 'blues', rule: false, use: 'Blues menor: a pentatônica com a b5 de passagem.' },
+    { s: 'pmaj', rule: false, use: 'Pentatônica maior: quando a música está no maior.' },
+    { s: 'nat', rule: false, use: 'Eólio: menor natural, muito usado no metal.' },
+    { s: 'mix', rule: false, use: 'Mixolídio: maior com b7.' },
   ] },
   dim7: { fn: 'viidim7 ou dim de passagem', list: [
     { s: 'wh', rule: false, use: 'Diminuta tom-semitom: o padrão sobre o dim7, com 9, 11, b13 e 7M.' },

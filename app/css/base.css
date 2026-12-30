@@ -1694,7 +1694,7 @@ html { color-scheme: light; scrollbar-width: thin; scrollbar-color: rgba(var(--o
 }
 
 /* tipo do acorde: grupos em abas */
-#g-q { display: flex; flex-direction: column; gap: 12px; }
+#g-q, #g-cadq { display: flex; flex-direction: column; gap: 12px; }
 .kview { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
 #g-kq { display: flex; flex-direction: column; gap: 12px; }
 .qtabs { display: flex; gap: 4px 20px; flex-wrap: wrap; border-bottom: 1px solid rgba(var(--ov), .08); }

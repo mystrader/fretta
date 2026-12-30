@@ -2,6 +2,13 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.92.0 (30/12/2026)
+
+- Seis tipos de acorde novos: 6/9, m(add9), m11, 7M(#11), 7sus4(9) e 5 (power chord). Valem na aba Acordes, nas Cadências, na leitura da cifra e nas respostas ao Claude.
+- Cadências: o "Tipo" do acorde agora tem todos os tipos da aba Acordes, em abas. Entraram 7sus4, 7(#5), 7(b5), 7M(#5), 7M(9), 7(#11) e 7(b13). No celular as abas ficam todas à vista.
+- Seletor de baixo por função da nota: Tônica, 3ª (2ª ou 4ª nos sus), 5ª e 7ª (ou 6ª). As tensões ficam em "Outra nota"; no add9, a 9ª passou para lá.
+- Ao trocar o tipo do acorde, o baixo continua na mesma função (quem estava na 3ª fica na 3ª).
+
 ## 0.91.1 (30/12/2026)
 
 - Acordes: a forma com baixo agora toca sempre as notas que definem o acorde (3ª, 7ª, tensão e 5ª alterada). Antes, `C9/Db` saía sem a 3ª. Se não couber na mão, sai primeiro a tônica e depois a 5ª justa; se nem assim couber, a tela diz "Sem forma tocável com esse baixo".

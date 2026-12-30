@@ -56,6 +56,9 @@
   .qtabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 0 20px; margin: 0 -16px; padding: 0 16px 1px; scroll-padding-inline: 48px; }
   .qtabs::-webkit-scrollbar { display: none; }
   .qtab { flex: none; white-space: nowrap; }
+  /* nas Cadências as abas quebram linha: todas à vista */
+  #g-cadq .qtabs { flex-wrap: wrap; overflow: visible; gap: 0 18px; margin: 0; padding: 0; }
+  #g-cadq .qpanel.seg { flex-wrap: wrap; overflow: visible; margin: 0; padding: 2px 0; }
   .hs-a { flex: 0 0 0; width: 0; min-width: 0; padding: 0; border: 0; background: none; position: sticky; z-index: 4; overflow: visible; align-self: stretch; pointer-events: none; }
   .hs-a.p { left: 0; margin-right: -20px; }
   .hs-a.n { right: 0; margin-left: -20px; }
