@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.90.0 (30/12/2026)
+
+- Bateria: os acordes da grade guardam e mostram o baixo (G/B, D/C). O acorde soa com essa nota no grave, e `R` na linha de baixo toca o baixo da barra; 3, 5 e 7 continuam relativos ao acorde.
+- O espelho com as Cadências e o .mid exportado levam o baixo. Projetos salvos antes abrem como estavam.
+
 ## 0.89.0 (30/12/2026)
 
 - Cadências: acorde com baixo, como G/B, D/F# ou D/C, com qualquer nota no baixo. A cifra digitada ou pedida ao Claude guarda o baixo, que aparece nos cartões e soa como a nota mais grave. Com o baixo ligado, "Raiz" toca essa nota.

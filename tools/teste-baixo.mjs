@@ -87,5 +87,29 @@ for (const [nome, o] of [['computador', {}], ['celular', { viewport: { width: 37
   const s2 = await som('D D/C G/B Gm/Bb', 'root', 4);
   conferir(`${nome}: D D/C G/B Gm/Bb soa com Ré, Dó, Si, Si bemol`, igual(graves(s2), [50, 48, 47, 46]), JSON.stringify(graves(s2)));
   conferir(`${nome}: baixo "Raiz" toca o baixo da barra`, igual(s2.baixo.map((v) => v % 12), [2, 0, 11, 10]), JSON.stringify(s2.baixo));
+
+  /* ---------- Bateria ---------- */
+  const bt = await ev(() => {
+    FrettaAPI.setChords('C G/B Am D/C', { key: 0, meter: '4/4' }); const g = FrettaAPI.batChords().chords, nomes = Object.values(FrettaAPI.gridState().chords).map((c) => c.chord);
+    const troca = FrettaAPI.swapChord({ index: 1, chord: 'G/D' }), depois = FrettaAPI.batChords().chords;
+    const um = FrettaAPI.setBatChord({ bar: 1, step: 1, chord: 'F/G' }), x = FrettaAPI.setBatChord({ bar: 1, step: 1, chord: 'F/X' });
+    return { g: Object.values(g), nomes, mirrored: troca.mirrored, aviso: troca.aviso || null, depois: Object.values(depois)[1], um: um.ok, x: x.ok, casa: FrettaAPI.batChords().chords[0] };
+  });
+  conferir(`${nome}: a Bateria guarda e mostra o baixo, sem aviso`, igual(bt.g, ['0:maj', '7:maj:11', '9:min', '2:maj:0']) && igual(bt.nomes, ['C', 'G/B', 'Am', 'D/C']) && bt.mirrored && !bt.aviso && bt.depois === '7:maj:2', JSON.stringify(bt));
+  conferir(`${nome}: setBatChord aceita F/G e recusa F/X`, bt.um && !bt.x && bt.casa === '5:maj:7', JSON.stringify(bt));
+  const bs = await ev(async () => {
+    FrettaAPI.setChords('G/B D/C', { key: 0, meter: '4/4', bass: 'root', drums: 'off', loop: false }); FrettaAPI.setBatBass({ bar: 1, step: 5, notes: '3' }); FrettaAPI.setBatBass({ bar: 1, step: 9, notes: '5' });
+    FrettaAPI.setBpm(200); __midi.length = 0; FrettaAPI.play(); await __espera(2600); FrettaAPI.stop(); await __espera(200);
+    return { baixo: __midi.filter((m) => m[0] === 0x91).map((m) => m[1] % 12), acorde: __midi.filter((m) => m[0] === 0x90).map((m) => m[1]), linha: JSON.stringify(FrettaAPI.batChords().bass) };
+  });
+  conferir(`${nome}: na linha de baixo, R toca o baixo da barra; 3 e 5 seguem o acorde`, igual(bs.baixo.slice(0, 4), [11, 11, 2, 0]), JSON.stringify([bs.baixo, bs.linha]));
+  conferir(`${nome}: o acorde da Bateria soa com o baixo no grave`, bs.acorde.length > 0 && Math.min(...bs.acorde.slice(0, 4)) % 12 === 11, JSON.stringify(bs.acorde));
+  await recarrega();
+  const rb = await ev(() => Object.values(FrettaAPI.batChords().chords).slice(0, 2));
+  conferir(`${nome}: a Bateria reabre com o baixo`, igual(rb, ['7:maj:11', '2:maj:0']), JSON.stringify(rb));
+  const antigo = await ev(() => { const d = JSON.parse(localStorage.getItem('fretta_dru')); d.chords = { 0: '7:maj' }; localStorage.setItem('fretta_dru', JSON.stringify(d)); return true; });
+  await recarrega();
+  conferir(`${nome}: projeto no formato antigo abre`, antigo && await ev(() => FrettaAPI.gridState().chords[Object.keys(FrettaAPI.gridState().chords)[0]].chord) === 'G');
+  await ev(() => { FrettaAPI.setChords('C G/B Am', { key: 0 }); FrettaAPI.openTab({ tab: 'dru' }); }); await foto('bat');
 }
 await fecha();
