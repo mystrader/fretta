@@ -67,6 +67,12 @@ Pareamento (uma vez por navegador): rode `node mcp/server.mjs --codigo` e abra o
 | `batChords` | Acordes e baixo espelhados na grade da Bateria. | nenhum | “Mostra acordes e baixo da grade” | `{}` |
 | `setSound` | Som da Bateria, todos os campos opcionais: reverb (seca, room, plate, hall, spring), nível do reverb de 0 a 100, timbre do baixo, humanização (desligado, leve, media, solta) e quanto os pratos soam (curto, normal, longo). `swing` vai de 50 (reto) a 75. | `reverb`, `reverbLevel`, `bassTimbre`, `humanize`, `ring`, `swing` | “Reverb plate, pouco, com humanização leve” | `{"reverb":"plate","reverbLevel":35,"humanize":"leve"}` |
 
+### Seções do app
+
+| Ferramenta | O que faz | Parâmetros | Pedido | Argumentos |
+|---|---|---|---|---|
+| `openTab` | Abre uma seção e já mostra o assunto: `plan`, `chords`, `scales`, `prog`, `inv`, `arp`, `cs` (Acorde × escala), `dic` ou `train` (menu de treino). `root` é a tônica (em `prog`, o tom); `chord` vale em `chords`, `inv`, `arp`, `cs` e `dic`; `scale`, em `scales` e `cs`. Não toca nem muda a música; o que estiver tocando em outra seção para. | `tab`*, `root`, `chord`, `scale` | “Me mostra Ré dórico” | `{"tab":"scales","root":"D","scale":"dor"}` |
+
 ### Cadências
 
 | Ferramenta | O que faz | Parâmetros | Pedido | Argumentos |

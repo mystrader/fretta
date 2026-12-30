@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.85.0 (30/12/2026)
+
+- Pelo Claude: `openTab` abre uma seção já no assunto pedido, como "me mostra Ré dórico" ou "abre o arpejo de Lá menor com sétima". Vale para Plano, Acordes, Escalas, Progressões, Inversões, Arpejos, Acorde × escala, Dicionário e o menu de treino, no computador e no celular. Não toca nem muda a música.
+
 ## 0.84.1 (29/12/2026)
 
 - Melodia e baixo: a lixeira agora pede dois toques. O primeiro deixa o botão vermelho com "Limpar?"; o segundo apaga. Desarma sozinha em 3 s ou com um toque fora.

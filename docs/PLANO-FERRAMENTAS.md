@@ -24,7 +24,7 @@ Pedido para colar na conversa nova:
 | 5 | Botão "Trocar" e antes/depois nas Cadências | Sonnet | feito (0.78.0) |
 | 6 | Peça nova: palma | Sonnet | feito (0.79.0) |
 | 7 | Gravar cantando (solfejo), em 8 passos: um por conversa | Sonnet (plano do Opus pronto) | feito (0.84.1) |
-| 8 | Navegar pelas seções conversando (`openTab`) e estudar acorde × escala, arpejo e inversão | Sonnet | em espera (29/12/2026) |
+| 8 | Navegar pelas seções conversando (`openTab`) e estudar acorde × escala, arpejo e inversão | Sonnet | parte A feita (0.85.0); parte B a fazer |
 | 9 | Arrastar para reposicionar (faixas da bateria, peças, blocos), sem conflito com a seleção de compasso | Opus planeja, Sonnet executa | feito (0.81.0): só o compasso da Bateria |
 | 10 | MIDI: cobrir todos os controles da tela no mapeamento e revisar a exportação `.mid` (bateria, acordes e baixo) | Sonnet | em espera (29/12/2026) |
 | 11 | Mapear botões de pedal (footswitch) para ações: play/stop, virada, pad. Não altera os mapeamentos de knob e pad já existentes | Opus planeja, Sonnet executa | em espera (29/12/2026) |
@@ -349,6 +349,8 @@ Corrigir o que aparecer e seguir a rotina de fechamento.
 **Pedido (28/12):** abrir qualquer seção falando com o Claude e estudar ali em conversa.
 
 **Parte A, `openTab({tab, root, chord, scale})`:** troca de aba e já mostra o assunto. Abas: `plan` (Plano), `chords` (Acordes), `scales` (Escalas), `prog` (Progressões), `inv` (Inversões), `arp` (Arpejos), `cs` (Acorde × escala), `dic` (Dicionário), `train` (menu de treino). Não toca nem apaga nada. Conferir no computador e no celular.
+
+**Feita na 0.85.0.** A tabela `OT`, no `app.js`, diz o que cada seção aceita (tipos de acorde e o que volta ao começo). `train` só abre o menu: as telas dentro dele (Metrônomo, Afinador...) ainda não abrem pelo `openTab`. Teste: `tools/teste-abas.mjs`.
 
 **Parte B, o que dá para fazer em cada uma (ler o código antes, pode já existir na tela):**
 - **Acorde × escala:** "que escala vai sobre Sol com sétima?" abre os dois juntos no braço.

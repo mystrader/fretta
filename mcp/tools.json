@@ -372,6 +372,55 @@
     "signature": "openPanel(panel, bar, track)"
   },
   {
+    "name": "openTab",
+    "description": "Leva a pessoa para uma seção do app e já mostra o assunto: plan (Plano), chords (Acordes), scales (Escalas), prog (Progressões), inv (Inversões), arp (Arpejos), cs (Acorde × escala: que escala vai sobre o acorde), dic (Dicionário) ou train (abre o menu de treino). Não toca nem muda a música; como na troca de aba pela tela, o que estiver tocando em outra seção para.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tab": {
+          "type": "string",
+          "enum": [
+            "plan",
+            "chords",
+            "scales",
+            "prog",
+            "inv",
+            "arp",
+            "cs",
+            "dic",
+            "train"
+          ]
+        },
+        "root": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 11
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "tônica: 'D', 'Bb', 'Ré' ou 0 a 11 (0 = Dó). Em chords, scales, prog, inv, arp, cs e dic. Em prog é o tom"
+        },
+        "chord": {
+          "type": "string",
+          "description": "cifra com a tônica, ex.: 'G7', 'Dm7'. Em chords, inv, arp, cs e dic"
+        },
+        "scale": {
+          "type": "string",
+          "description": "id ou nome da escala, ex.: 'dor', 'mix', 'pmin'. Em scales e cs (em cs, só as que combinam com o acorde)"
+        }
+      },
+      "required": [
+        "tab"
+      ]
+    },
+    "returns": "{ok, tab, root, chord, spoken, scale, name} (o que ficou na tela; só os campos que a seção tem)",
+    "signature": "openTab(tab, root, chord, scale)"
+  },
+  {
     "name": "pinScale",
     "description": "Fixa uma escala na tela, numa janela com o braço que a pessoa pode arrastar, ou tira com on: false. Use os ids e as tônicas de suggestScale. Até 6 ao mesmo tempo, só no computador. Sem argumentos, lista as fixadas.",
     "inputSchema": {
