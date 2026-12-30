@@ -646,6 +646,9 @@ delete CHORD_SCALES.maj7sharp5;
 /** Nome de tensão de uma nota de escala em relação ao acorde (usa o grau da escala). */
 function tensionName(q, semis) { return funcLabel(q, semis); }
 
+/* escalas em que a 11ª bate na 3ª maior e é evitar, mesmo sem a regra do meio tom ligada para a escala inteira */
+const ONZE_EVITAR = { 7: ['phrdom', 'mixb6'], '7b9': ['phrdom'], '7b13': ['mixb6'], 'maj7#5': ['ion5'] };
+
 /** Análise acorde x escala: notas do acorde, tensões disponíveis e notas a evitar (regra do meio tom acima). */
 function analyzeChordScale(rootPc, qid, sid, rule) {
   const q = QUALITY_BY_ID[qid], sc = SCALE_BY_ID[sid];
@@ -655,7 +658,7 @@ function analyzeChordScale(rootPc, qid, sid, rule) {
     const label = funcLabel(q, sm);
     let avoid = null;
     if (!inChord && qid === '7sus4' && (sm === 3 || sm === 4)) avoid = labelOf(q, 5);
-    else if (!inChord && qid === '7b9' && sid === 'phrdom' && sm === 5) avoid = labelOf(q, 4);
+    else if (!inChord && sm === 5 && ONZE_EVITAR[qid]?.includes(sid)) avoid = labelOf(q, 4);
     else if (!inChord && rule) {
       const below = chord.find((c) => ((sm - c) % 12 + 12) % 12 === 1);
       if (below !== undefined) avoid = labelOf(q, below);

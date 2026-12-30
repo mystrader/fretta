@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.93.1 (30/12/2026)
+
+- A 11ª também aparece como nota a evitar no 7 com frígio dominante e com mixolídio b6, no 7(b13) com mixolídio b6 e no 7M(#5) com jônio #5.
+
 ## 0.93.0 (30/12/2026)
 
 - Acordes: bloco novo "Monte o acorde", abaixo do braço. Uma escada de passos (ex.: C, C7M, C7M(9)) mostra a nota que entra a cada passo, acesa em amarelo no braço, mantendo a forma e o baixo.

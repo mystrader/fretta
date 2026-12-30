@@ -72,7 +72,7 @@ Se o tipo já está na escada aberta, só muda o passo ativo.
 - Não mexer em `blues` sobre `7` e `7#9`.
 - Conferir a tela Acorde × escala e o `suggestScale`.
 
-**Pendente, não aprovado:** o mesmo choque existe em `7` + `phrdom`, `7` + `mixb6`, `7b13` + `mixb6` e `maj7#5` + `ion5`. Perguntar antes de mudar.
+**Aprovado em 30/12/2026 (0.93.1):** o mesmo choque em `7` + `phrdom`, `7` + `mixb6`, `7b13` + `mixb6` e `maj7#5` + `ion5` também marca a 11ª como evitar.
 
 ## Frases
 

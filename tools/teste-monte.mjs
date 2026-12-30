@@ -53,6 +53,8 @@ conferir('4ª suspensa ocupa a casa da 3ª', !cartas(0, '7sus4', 'sus4').include
 conferir('7(b9) em Fá mostra evitar no bloco', cartas(5, '7b9', '7').includes('11:evitar'), cartas(5, '7b9', '7'));
 const onze = analyzeChordScale(5, '7b9', 'phrdom', false).rows.find((r) => r.semis === 5);
 conferir('a análise marca a 11ª do 7(b9) no frígio dominante', onze.kind === 'avoid' && onze.avoidFrom === '3', JSON.stringify(onze));
+const choques = [['7', 'phrdom'], ['7', 'mixb6'], ['7b13', 'mixb6'], ['maj7#5', 'ion5']].filter(([q, s]) => { const r = analyzeChordScale(0, q, s, false).rows.find((x) => x.semis === 5); return !(r.kind === 'avoid' && r.avoidFrom === '3'); });
+conferir('a 11ª sobre a 3ª é evitar também em 7, 7(b13) e 7M(#5)', !choques.length, choques.join(' '));
 conferir('blues sobre 7 e 7(#9) não muda', ['7', '7#9'].every((q) => analyzeChordScale(0, q, 'blues', false).rows.every((r) => r.kind !== 'avoid')));
 
 /* textos */
