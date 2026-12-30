@@ -405,6 +405,8 @@ Corrigir o que aparecer e seguir a rotina de fechamento.
 
 **Pronto quando:** cada um dos quatro footswitches dispara a ação escolhida, e os knobs e pads de antes continuam funcionando sem mudança.
 
+**Gravar cantando pelo pedal (pedido em 29/12/2026):** um botão só. Um toque grava ou cancela; depois da passada, um toque aceita e segurar descarta. Usa um dos 4 footswitches do pedal MIDI.
+
 ## Ideias para depois (sem etapa)
 
 - **Login e permissão por seção.** Para onde o Marcus pensa em levar o esforço depois (29/12/2026), no lugar das etapas em espera.
