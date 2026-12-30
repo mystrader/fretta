@@ -2,6 +2,13 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.91.1 (30/12/2026)
+
+- Acordes: a forma com baixo agora toca sempre as notas que definem o acorde (3ª, 7ª, tensão e 5ª alterada). Antes, `C9/Db` saía sem a 3ª. Se não couber na mão, sai primeiro a tônica e depois a 5ª justa; se nem assim couber, a tela diz "Sem forma tocável com esse baixo".
+- Pelo Claude: `openTab` com `G/B` responde "G/B" e "Sol maior com baixo em Si", como está na tela.
+- Cifra com extensão que o app não conhece depois da barra (`G6/9`, `C7/11`) dá erro, em vez de virar outro acorde.
+- `CM6` é lido como Dó com sexta, e `CM7(9)` como Dó com sétima maior e nona. Antes viravam menores.
+
 ## 0.91.0 (30/12/2026)
 
 - Acordes: seletor de baixo (tônica, 3ª, 5ª, 7ª nas tétrades e "Outra nota"). O nome vira G/B ou D/C, o braço mostra a forma com essa nota no grave e dá para escolher a corda do baixo. `openTab` com cifra com barra já abre assim.

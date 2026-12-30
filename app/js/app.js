@@ -1915,6 +1915,7 @@
   });
   document.addEventListener('click', function (e) { if (e.target.isConnected && !$('c-ipick').contains(e.target) && !$('c-ipop').contains(e.target)) closeIp(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('c-ipop').hidden) { closeIp(); $('c-inst').focus({ preventScroll: true }); } });
+  var chordNow = null; /* nome do acorde que está na aba Acordes, com o baixo: { chord, spoken } */
   function renderChords(animate) {
     var q = QUALITY_BY_ID[S.c.q], root = chRoot(S.c.root, S.c.q), C = S.c;
     var insts = instances(root.pc, q.id);
@@ -1933,8 +1934,8 @@
     if (bass !== null) {
       porCorda = slashShapes(root.pc, q.id, bass);
       var cordas = Object.keys(porCorda);
-      /* automática: a forma mais perto da pestana; no empate, o baixo mais grave */
-      corda = C.bs === 'all' ? 'all' : porCorda[C.bs] ? C.bs : cordas.slice().sort(function (a, b) { return porCorda[a].hi - porCorda[b].hi || b - a; })[0];
+      /* automática: a que tem mais notas do acorde, depois a mais perto da pestana; no empate, o baixo mais grave */
+      corda = C.bs === 'all' ? 'all' : porCorda[C.bs] ? C.bs : cordas.slice().sort(function (a, b) { return (porCorda[a].cut || 0) - (porCorda[b].cut || 0) || porCorda[a].hi - porCorda[b].hi || b - a; })[0];
       sel = corda === 'all' ? cordas.map(function (k) { return porCorda[k]; }) : corda ? [porCorda[corda]] : [];
       shapeId = sel.length === 1 ? 'baixo' : 'all';
     }
@@ -1951,7 +1952,7 @@
     mark('g-cbass', C.bm !== 'o' && bass === null ? 'r' : C.bm); mark('g-cbn', C.bp); rootNames('g-cbn', function (pc) { return chRoot(pc, 'maj'); });
     if (porCorda) {
       [].forEach.call($('g-cbs').querySelectorAll('button'), function (b) { var k = b.dataset.id; b.disabled = !(k === 'auto' || k === 'all' || porCorda[k]); });
-      mark('g-cbs', C.bs);
+      mark('g-cbs', C.bs === 'all' || porCorda[C.bs] ? C.bs : 'auto');
       $('cbs-hint').textContent = corda === 'all' ? 'Uma forma para cada corda do baixo.' : corda ? 'Baixo em ' + ptName(bassName) + ' na ' + corda + 'ª corda.' : 'Sem forma tocável com esse baixo.';
     }
     chordVoice = (shapeId !== 'all' && sel.length && sel[0].notes) ? sel[0].notes : null;
@@ -1988,6 +1989,8 @@
       var x1 = x.lo === 0 ? X0 - 46 : fx(x.lo - 1), x2 = fx(x.hi);
       el('rect', { x: x1, y: TOP - 8, width: x2 - x1, height: BOT - TOP + 16, rx: 10, fill: 'var(--q)', 'fill-opacity': shapeId === 'all' ? 0.05 : 0.08, stroke: 'var(--q)', 'stroke-opacity': shapeId === 'all' ? 0.14 : 0.3 }, gTint);
     });
+    /* sem forma: o aviso fica no braço, à esquerda, onde o celular também mostra */
+    if (bass !== null && !sel.length) { svg.closest('.neck-scroll').scrollLeft = 0; el('text', { x: X0 + 24, y: (TOP + BOT) / 2, dy: '.35em', 'font-size': 17, 'font-weight': 500, style: 'fill:var(--ink);paint-order:stroke;stroke:var(--surf);stroke-width:8px;stroke-linejoin:round' }, gTint).textContent = 'Sem forma tocável com esse baixo'; }
     /* pestana (dedo deitado) e cordas que não tocam */
     var temB = false, temX = false;
     if (shapeId !== 'all') sel.forEach(function (x) {
@@ -2020,10 +2023,11 @@
 
     var tons = q.iv.map(function (iv) { var lab = labelOf(q, iv); return { label: lab, name: nameOf(iv, lab) }; });
     if (bass !== null) { tons = tons.filter(function (t) { return t.name !== bassName; }); tons.unshift({ label: bassLab, name: bassName }); }
-    var cifra = q.sfx + (bass === null ? '' : '/' + bassName);
+    var cifra = q.sfx + (bass === null ? '' : '/' + bassName), falado = root.pt + ' ' + q.pt + (bass === null ? '' : ' com baixo em ' + ptName(bassName));
+    chordNow = { chord: root.sym + cifra, spoken: falado };
     showChord({
       sym: root.sym, sfx: cifra, h: q.h, animate: animate,
-      pt: root.pt + ' ' + q.pt + (bass === null ? '' : ' com baixo em ' + ptName(bassName)),
+      pt: falado,
       tones: tons
     });
     $('btn-open').hidden = true;
@@ -2031,7 +2035,7 @@
     mark('g-root', C.root); rootNames('g-root', function (pc) { return chRoot(pc, C.q); }); mark('g-q', C.q); qTabsSync(); mark('g-shape', C.shape);
     var vb = $('g-view').querySelectorAll('button');
     for (var k = 0; k < vb.length; k++) { vb[k].setAttribute('aria-pressed', String(!!C[vb[k].dataset.id])); vb[k].hidden = bass !== null && vb[k].dataset.id !== 'all'; }
-    svg.setAttribute('aria-label', 'Braço da guitarra com ' + root.sym + cifra + ', ' + (shapeId === 'all' ? 'todas as formas' : bass !== null ? 'baixo na ' + corda + 'ª corda' : 'forma de ' + shapeId));
+    svg.setAttribute('aria-label', 'Braço da guitarra com ' + root.sym + cifra + ', ' + (shapeId === 'all' ? 'todas as formas' : bass !== null ? corda ? 'baixo na ' + corda + 'ª corda' : 'sem forma tocável' : 'forma de ' + shapeId));
     $('legend').innerHTML =
       '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--q)"/></svg>Forma escolhida</span>' +
       (temB ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="6" y="1" width="10" height="20" rx="5" fill="var(--q)" fill-opacity=".32"/></svg>Pestana</span>' : '') +
@@ -2047,7 +2051,8 @@
     return pc === S.c.root % 12 ? null : pc;
   }
   /* formas com a nota bass no grave, uma por corda do baixo (a mais baixa no braço). Nota do acorde em tríade e tétrade:
-     as inversões. Nota de fora (D/C) ou acordes maiores: baixo na 6ª, 5ª ou 4ª e o acorde nas cordas de cima, em 4 casas */
+     as inversões. Nota de fora (D/C) ou acordes maiores: baixo na 6ª, 5ª ou 4ª e as notas essenciais (must) nas cordas de cima,
+     em 4 casas e 4 dedos. Se não couber, sai a tônica e depois a 5ª justa (cut diz quantas saíram); as outras nunca saem */
   function slashShapes(rootPc, qid, bass) {
     var q = QUALITY_BY_ID[qid], n = q.iv.length, d = (bass - rootPc + 12) % 12, ix = q.iv.map(function (x) { return x % 12; }).indexOf(d), out = {};
     if (ix >= 0 && n <= 4) (STR_SETS[n] || []).forEach(function (set) {
@@ -2055,8 +2060,9 @@
       if (sh) out[set[0]] = { s: set[0], lo: sh.lo, hi: sh.hi, notes: sh.notes };
     });
     if (Object.keys(out).length) return out;
-    var up = n <= 3 ? q.iv : n === 4 ? [q.iv[0], q.iv[1], q.iv[3]] : [q.iv[1], q.iv[3], q.iv[n - 1]];
-    [6, 5, 4].forEach(function (bs) {
+    var ess = q.must.filter(function (x) { return x % 12 !== d; }), tent = [ess];
+    [0, 7].forEach(function (x) { var u = tent[tent.length - 1], v = u.filter(function (y) { return y !== x; }); if (v.length < u.length && v.length > 1) tent.push(v); });
+    [6, 5, 4].forEach(function (bs) { tent.some(function (up, cut) {
       var best = null;
       for (var f0 = 0; f0 <= 12; f0++) {
         if (pcAt(bs, f0) !== bass) continue;
@@ -2066,15 +2072,16 @@
             if (j === up.length) {
               var fr = acc.map(function (x) { return x.f; }), pr = fr.filter(function (f) { return f > 0; }), span = pr.length ? Math.max.apply(null, pr) - Math.min.apply(null, pr) : 0;
               if (span > 3) return;
+              if (barresOf(acc).reduce(function (t, r) { return t - r.n + 1; }, pr.length) > 4) return;
               var lo = Math.min.apply(null, fr), score = Math.max.apply(null, fr) * 2 + span + (bs - 1 - top);
-              if (!best || score < best.score) best = { s: bs, lo: lo, hi: Math.max.apply(null, fr), score: score, notes: acc.slice() };
+              if (!best || score < best.score) best = { s: bs, lo: lo, hi: Math.max.apply(null, fr), score: score, cut: cut, notes: acc.slice() };
               return;
             }
             var s = top - j, ant = acc[acc.length - 1], min = OPEN_ABS[ant.s] + ant.f;
             up.forEach(function (iv, i) {
               if (used[i]) return;
               for (var f = 0; f <= 15; f++) {
-                if (pcAt(s, f) !== (rootPc + iv) % 12 || OPEN_ABS[s] + f <= min) continue;
+                if (pcAt(s, f) !== (rootPc + iv) % 12 || OPEN_ABS[s] + f <= min || (f && f0 && Math.abs(f - f0) > 3)) continue;
                 used[i] = 1; acc.push({ s: s, f: f, iv: iv % 12 }); rec(j + 1, used); acc.pop(); used[i] = 0;
               }
             });
@@ -2082,7 +2089,8 @@
         })(top);
       }
       if (best) out[bs] = best;
-    });
+      return best;
+    }); });
     return out;
   }
 
@@ -13254,17 +13262,17 @@
       var a = DPRE.filter(function (x) { return norm(x.id) === k || norm(x.n) === k; })[0];
       return a || DPRE.filter(function (x) { return norm(x.n).indexOf(k) === 0; })[0] || DPRE.filter(function (x) { return norm(x.n).indexOf(k) >= 0; })[0] || null;
     }
-    var QMAP = { '': 'maj', maj: 'maj', M: 'maj', m: 'min', min: 'min', '-': 'min', '7': '7', maj7: 'maj7', M7: 'maj7', '7M': 'maj7', '\u0394': 'maj7', '\u03947': 'maj7', m7: 'm7', min7: 'm7', '-7': 'm7', m7b5: 'm7b5', 'm7(b5)': 'm7b5', '\u00f8': 'm7b5', '\u00f87': 'm7b5', dim: 'dim', o: 'dim', dim7: 'dim7', o7: 'dim7', aug: 'aug', '+': 'aug', sus4: 'sus4', sus: 'sus4', sus2: 'sus2', '6': '6', m6: 'm6', mmaj7: 'mMaj7', mM7: 'mMaj7', 'm(7M)': 'mMaj7', '7sus4': '7sus4', '9': '9', maj9: 'maj9', M9: 'maj9', '7M(9)': 'maj9', m9: 'm9', '7b9': '7b9', '7(b9)': '7b9', '7#9': '7#9', '7(#9)': '7#9', '13': '13', add9: 'add9', '7#5': '7#5', '7(#5)': '7#5', '7b5': '7b5', '7(b5)': '7b5', '7#11': '7#11', '7(#11)': '7#11', '7b13': '7b13', '7(b13)': '7b13', 'maj7#5': 'maj7#5', '7M(#5)': 'maj7#5', '7/9': '9', '7(9)': '9', '7M/9': 'maj9', 'maj7/9': 'maj9', 'm7/9': 'm9', 'm7(9)': 'm9', '/9': 'add9', '(9)': 'add9' };
+    var QMAP = { '': 'maj', maj: 'maj', M: 'maj', m: 'min', min: 'min', '-': 'min', '7': '7', maj7: 'maj7', M7: 'maj7', '7M': 'maj7', '\u0394': 'maj7', '\u03947': 'maj7', m7: 'm7', min7: 'm7', '-7': 'm7', m7b5: 'm7b5', 'm7(b5)': 'm7b5', '\u00f8': 'm7b5', '\u00f87': 'm7b5', dim: 'dim', o: 'dim', dim7: 'dim7', o7: 'dim7', aug: 'aug', '+': 'aug', sus4: 'sus4', sus: 'sus4', sus2: 'sus2', '6': '6', M6: '6', maj6: '6', m6: 'm6', mmaj7: 'mMaj7', mM7: 'mMaj7', 'm(7M)': 'mMaj7', '7sus4': '7sus4', '9': '9', maj9: 'maj9', M9: 'maj9', '7M(9)': 'maj9', m9: 'm9', '7b9': '7b9', '7(b9)': '7b9', '7#9': '7#9', '7(#9)': '7#9', '13': '13', add9: 'add9', '7#5': '7#5', '7(#5)': '7#5', '7b5': '7b5', '7(b5)': '7b5', '7#11': '7#11', '7(#11)': '7#11', '7b13': '7b13', '7(b13)': '7b13', 'maj7#5': 'maj7#5', '7M(#5)': 'maj7#5', 'M7#5': 'maj7#5', 'M7(#5)': 'maj7#5', '7/9': '9', '7(9)': '9', '7M/9': 'maj9', 'maj7/9': 'maj9', 'M7/9': 'maj9', 'M7(9)': 'maj9', 'maj7(9)': 'maj9', 'm7/9': 'm9', 'm7(9)': 'm9', '/9': 'add9', '(9)': 'add9' };
     var BASEPC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
     function notaPc(l, ac) { return (BASEPC[l.toUpperCase()] + (ac === '#' || ac === '\u266f' ? 1 : ac ? -1 : 0) + 12) % 12; }
     function parseChord(t) {
       var tx = String(t == null ? '' : t).trim(), m = /^([A-Ga-g])([#b\u266f\u266d]?)(.*)$/.exec(tx); if (!m) return null;
-      var sf = m[3].trim(), bass = null, bm, iq = function (x) { var v = QMAP.hasOwnProperty(x) ? QMAP[x] : QMAP.hasOwnProperty(x.toLowerCase()) ? QMAP[x.toLowerCase()] : QUALITY_BY_ID[x] ? x : null; return v && QUALITY_BY_ID[v] ? v : null; };
-      /* barra: nota no baixo (G/B). Número depois da barra é extensão (7/9, 6/9) e não baixo */
+      var sf = m[3].trim(), bass = null, bm, iq = function (x) { var y = /^M(?!aj|in)/i.test(x) && x[0] === 'M' ? x : x.toLowerCase(), v = QMAP.hasOwnProperty(x) ? QMAP[x] : QMAP.hasOwnProperty(y) ? QMAP[y] : QUALITY_BY_ID[x] ? x : null; /* M sozinho é maior: não vira m */ return v && QUALITY_BY_ID[v] ? v : null; };
+      /* barra: nota no baixo (G/B). Extensão com barra (7/9) só vale se o tipo existe; o que sobra é recusado, para não tocar outro acorde */
       var bar = sf.lastIndexOf('/');
       if (bar >= 0 && !iq(sf)) {
         var rab = sf.slice(bar + 1).trim(); bm = /^([A-Ga-g])([#b\u266f\u266d]?)$/.exec(rab);
-        if (bm) bass = notaPc(bm[1], bm[2]); else if (!/^\(?[#b+\-]?\d/.test(rab)) return null;
+        if (!bm) return null; bass = notaPc(bm[1], bm[2]);
         sf = sf.slice(0, bar).trim();
       }
       var pc = notaPc(m[1], m[2]), q = iq(sf); if (!q) return null;
@@ -13476,7 +13484,7 @@
       $('tab-' + t).click(); window.scrollTo({ top: 0, behavior: 'auto' });
       out = { ok: true, tab: t }; if (!T.st) return out;
       e = { pc: X.root, q: X.q }; out.root = ptName(ROOTS[X.root].sym);
-      if (T.q) { out.chord = cadSym(e); out.spoken = spoken(e); }
+      if (t === 'chords') Object.assign(out, chordNow); else if (T.q) { out.chord = cadSym(e); out.spoken = spoken(e); }
       if (t === 'cs') sc = CHORD_SCALES[X.q].list[X.si].s; else if (t === 'scales') sc = X.id;
       if (sc) { out.scale = sc; out.name = SCALE_BY_ID[sc].name; }
       return out;

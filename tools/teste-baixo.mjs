@@ -17,16 +17,19 @@ for (const [nome, o] of [['computador', {}], ['celular', { viewport: { width: 37
   };
   await p.evaluate(() => localStorage.setItem('fretta_midi', JSON.stringify({ out: 'fm1' })));
   await recarrega();
-  const foto = async (n) => { if (process.env.FOTOS) await p.screenshot({ path: `${process.env.FOTOS}/${nome}-${n}.png` }); };
+  const foto = async (n) => { if (process.env.FOTOS) await p.waitForTimeout(1200), await p.screenshot({ path: `${process.env.FOTOS}/${nome}-${n}.png` }); };
   const ev = (f, a) => p.evaluate(f, a);
 
   /* ---------- ler o acorde ---------- */
-  const lidos = await ev(() => ['G/B', 'D/F#', 'D/C', 'C/D', 'F/G', 'Am7/G', 'Gm/Bb', 'C/C', 'C', 'G6/9', 'G/X', 'G/'].map((s) => { const c = FrettaAPI.parseChord(s); return c ? [c.pc, c.q, 'bass' in c ? c.bass : null] : null; }));
+  const lidos = await ev(() => ['G/B', 'D/F#', 'D/C', 'C/D', 'F/G', 'Am7/G', 'Gm/Bb', 'C/C', 'C', 'G6/9', 'C7/11', 'G6/9/B', 'G/X', 'G/'].map((s) => { const c = FrettaAPI.parseChord(s); return c ? [c.pc, c.q, 'bass' in c ? c.bass : null] : null; }));
   conferir(`${nome}: parseChord lê o baixo, só quando difere da tônica`, igual(lidos.slice(0, 9), [[7, 'maj', 11], [2, 'maj', 6], [2, 'maj', 0], [0, 'maj', 2], [5, 'maj', 7], [9, 'm7', 7], [7, 'min', 10], [0, 'maj', null], [0, 'maj', null]]), JSON.stringify(lidos));
-  conferir(`${nome}: extensão com barra (G6/9) continua lida; baixo que não é nota é recusado`, igual(lidos.slice(9), [[7, '6', null], null, null]), JSON.stringify(lidos.slice(9)));
+  conferir(`${nome}: extensão que não existe (G6/9, C7/11) e baixo que não é nota são recusados`, igual(lidos.slice(9), [null, null, null, null, null]), JSON.stringify(lidos.slice(9)));
 
-  const tensoes = await ev(() => ['D7/9', 'C7M/9', 'Am7/9', 'C7(9)', 'Am7(9)', 'C/9', 'D7/9/F#'].map((s) => { const c = FrettaAPI.parseChord(s); return c ? c.q + (c.bass >= 0 ? '/' + c.bass : '') : null; }));
-  conferir(`${nome}: a 9ª escrita com barra ou parênteses não se perde`, igual(tensoes, ['9', 'maj9', 'm9', '9', 'm9', 'add9', '9/6']), JSON.stringify(tensoes));
+  const tensoes = await ev(() => ['D7/9', 'C7M/9', 'Am7/9', 'C7(9)', 'Am7(9)', 'C/9', 'D7/9/F#', 'CM7/9', 'CM7(9)'].map((s) => { const c = FrettaAPI.parseChord(s); return c ? c.q + (c.bass >= 0 ? '/' + c.bass : '') : null; }));
+  conferir(`${nome}: a 9ª escrita com barra ou parênteses não se perde`, igual(tensoes, ['9', 'maj9', 'm9', '9', 'm9', 'add9', '9/6', 'maj9', 'maj9']), JSON.stringify(tensoes));
+
+  const caixa = await ev(() => ['CM6', 'Cm6', 'CM', 'CM7', 'CMaj7', 'CMAJ7', 'CMIN7', 'CSUS4', 'CDIM7', 'CM6/E', 'CM7b5', 'CM7(b5)', 'CM7(#5)'].map((s) => { const c = FrettaAPI.parseChord(s); return c && c.q; }));
+  conferir(`${nome}: M maiúsculo é maior, nunca vira menor`, igual(caixa, ['6', 'm6', 'maj', 'maj7', 'maj7', 'maj7', 'm7', 'sus4', 'dim7', '6', null, null, 'maj7#5']), JSON.stringify(caixa));
 
   /* ---------- Cadências ---------- */
   const a = await ev(() => FrettaAPI.setChords('C G/B Am', { key: 0 }));
@@ -142,17 +145,51 @@ for (const [nome, o] of [['computador', {}], ['celular', { viewport: { width: 37
   conferir(`${nome}: "Outra nota" escolhe G/A`, ga.nome === 'G/A' && ga.baixo === 9 && ga.outra, JSON.stringify(ga));
   await p.click('#g-cbass [data-id="r"]');
   conferir(`${nome}: Tônica volta a G`, (await ver()).nome === 'G');
-  const todos = await ev(() => {
-    const ruim = [], notas = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'], AB = { 6: 40, 5: 45, 4: 50, 3: 55, 2: 59, 1: 64 };
-    for (const suf of ['', 'm', '7', '7M', 'm7', 'm7(b5)', 'dim', 'aug', 'sus4', 'sus2', '6', 'm6', '9', 'maj9', 'm9', '13']) for (let t = 0; t < 12; t += 5) notas.forEach((b, i) => {
-      const c = notas[t] + suf + '/' + b, r = FrettaAPI.openTab({ tab: 'chords', chord: c });
-      if (!r.ok) return;
-      const n = [...document.querySelectorAll('#neck .pos.sel')].map((g) => { const [s, f] = g.dataset.k.split('-').map(Number); return AB[s] + f; }).sort((x, y) => x - y);
-      if (i !== t && (!n.length || n[0] % 12 !== i)) ruim.push(c);
-    });
-    return ruim;
+  /* a resposta do openTab é o nome que está na tela, com o baixo, em qualquer tom das Cadências */
+  const resp = await ev(() => {
+    const ruim = [], t = (id) => document.getElementById(id).textContent, NB = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+    for (const key of [0, 4]) {
+      FrettaAPI.setChords('C', { key });
+      for (const a of ['G', 'Dbm7', 'Bb7']) for (const b of NB) { const r = FrettaAPI.openTab({ tab: 'chords', chord: a + '/' + b }), n = t('c-root') + t('c-acc') + t('c-sfx'); if (r.chord !== n || r.spoken !== t('c-pt')) ruim.push([a + '/' + b, r.chord, n, r.spoken, t('c-pt')]); }
+    }
+    const x = FrettaAPI.openTab({ tab: 'chords', chord: 'G/B' }), y = FrettaAPI.openTab({ tab: 'chords' }), z = FrettaAPI.openTab({ tab: 'chords', chord: 'G' });
+    return { ruim, x: [x.chord, x.spoken], y: y.chord, z: [z.chord, z.spoken] };
   });
-  conferir(`${nome}: todo tipo de acorde tem forma com qualquer das 12 notas no baixo`, !todos.length, todos.slice(0, 20).join(' '));
-  await ver('D/C'); await foto('acordes');
+  conferir(`${nome}: openTab responde o acorde com o baixo`, !resp.ruim.length && igual(resp.x, ['G/B', 'Sol maior com baixo em Si']) && resp.y === 'G/B' && igual(resp.z, ['G', 'Sol maior']), JSON.stringify([resp.ruim.slice(0, 4), resp.x, resp.y, resp.z]));
+
+  /* todo tipo, em toda corda oferecida: o grave é o baixo pedido, as essenciais soam e a mão alcança.
+     A tabela é escrita à mão, de propósito: não sai do modelo do app. A 5ª justa e a tônica podem faltar */
+  const mao = await ev(async (passo) => {
+    const ESS = { '': [4], m: [3], dim: [3, 6], aug: [4, 8], sus2: [2], sus4: [5], 6: [4, 9], m6: [3, 9], 7: [4, 10], '7M': [4, 11], m7: [3, 10], 'm7(b5)': [3, 6, 10], dim7: [3, 6, 9], 'm(7M)': [3, 11], '7sus4': [5, 10], '7(#5)': [4, 8, 10], '7(b5)': [4, 6, 10], '7M(#5)': [4, 8, 11],
+      add9: [4, 2], 9: [4, 10, 2], '7M(9)': [4, 11, 2], m9: [3, 10, 2], '7(b9)': [4, 10, 1], '7(#9)': [4, 10, 3], '7(#11)': [4, 10, 6], '7(b13)': [4, 10, 8], 13: [4, 10, 9] };
+    const NB = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'], AB = { 6: 40, 5: 45, 4: 50, 3: 55, 2: 59, 1: 64 }, ruim = [], semForma = [], semTonica = [];
+    const tipos = new Set([...document.querySelectorAll('#g-q .hue')].map((b) => b.dataset.id)).size; let formas = 0;
+    const le = () => [...document.querySelectorAll('#neck .pos.sel')].map((g) => { const [s, f] = g.dataset.k.split('-').map(Number); return { s, f, p: AB[s] + f }; }).sort((a, b) => a.p - b.p);
+    /* dedos: cada pestana desenhada vale por um, e nenhuma corda dentro dela pode soar mais baixo que ela */
+    const dedos = (n) => { let d = n.filter((x) => x.f).length; for (const e of document.querySelectorAll('#neck .pst title')) { const [f, a, b] = e.textContent.match(/\d+/g).map(Number), dentro = n.filter((x) => x.s <= a && x.s >= b); if (dentro.some((x) => x.f < f)) return 9; d -= dentro.filter((x) => x.f === f).length - 1; } return d; };
+    for (const suf in ESS) for (let t = 0; t < 12; t += passo) { await __espera(0); for (let b = 0; b < 12; b++) {
+      if (b === t) continue;
+      const c = NB[t] + suf + '/' + NB[b], r = FrettaAPI.openTab({ tab: 'chords', chord: c });
+      if (!r.ok) { ruim.push(c + ' recusado'); continue; }
+      const bts = [...document.querySelectorAll('#g-cbs button')].filter((x) => +x.dataset.id && !x.disabled);
+      if (!bts.length) { semForma.push(c); if (le().length || !/Sem forma tocável/.test(document.getElementById('cbs-hint').textContent) || !/Sem forma tocável/.test(document.getElementById('neck').textContent)) ruim.push(c + ' sem aviso'); continue; }
+      for (const id of ['auto', ...bts.map((x) => x.dataset.id)]) {
+        document.querySelector(`#g-cbs [data-id="${id}"]`).click(); formas++;
+        const n = le(), pc = n.map((x) => x.p % 12), pr = n.map((x) => x.f).filter(Boolean), falta = ESS[suf].filter((iv) => !pc.includes((t + iv) % 12));
+        if (!n.length || pc[0] !== b || (id !== 'auto' && n[0].s !== +id)) ruim.push(c + ' baixo ' + id);
+        if (falta.length) ruim.push(c + ' corda ' + id + ' sem ' + falta);
+        if (new Set(n.map((x) => x.s)).size !== n.length || (pr.length && Math.max(...pr) - Math.min(...pr) > 4) || (pr.length && dedos(n) > 4)) ruim.push(c + ' corda ' + id + ' não cabe: ' + n.map((x) => x.s + '-' + x.f));
+        if (id === 'auto' && !pc.includes(t)) semTonica.push(c);
+      }
+    } }
+    return { ruim, semForma, semTonica, formas, tipos, cobertos: Object.keys(ESS).length };
+  }, o.isMobile ? 5 : 1); /* no celular o cálculo é o mesmo: três tônicas bastam */
+  conferir(`${nome}: o teste cobre todos os tipos da aba Acordes`, mao.tipos === mao.cobertos, `${mao.cobertos} de ${mao.tipos}`);
+  conferir(`${nome}: em toda forma com baixo soam as notas essenciais e a mão alcança`, !mao.ruim.length, `${mao.formas} formas, ${mao.ruim.length} com defeito ${mao.ruim.slice(0, 12).join(' | ')}`);
+  console.log(`         sem forma tocável: ${mao.semForma.length} ${mao.semForma.slice(0, 12).join(' ')}; automática sem a tônica: ${mao.semTonica.length} ${mao.semTonica.slice(0, 12).join(' ')}`);
+  await ver('C9/Db'); await p.waitForTimeout(500); await ver('Gm9/F'); await p.waitForTimeout(700);
+  conferir(`${nome}: sem forma tocável, o aviso aparece inteiro no braço`, await ev(() => { const e = [...document.querySelectorAll('#neck text')].find((x) => /Sem forma/.test(x.textContent)), a = e.getBoundingClientRect(), c = e.closest('.neck-scroll').getBoundingClientRect(); return a.left >= c.left && a.right <= c.right; }));
+  await foto('acordes-sem-forma');
+  for (const tema of ['claro', 'escuro']) { await ev((t) => { document.documentElement.dataset.theme = t; }, tema === 'escuro' ? 'dark' : 'light'); await ver('C9/Db'); await foto('acordes-' + tema); }
 }
 await fecha();
