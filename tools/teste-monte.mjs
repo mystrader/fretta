@@ -110,6 +110,32 @@ for (const [nome, o] of [['computador', {}], ['celular', { viewport: { width: 37
     await p.context().close();
   }
 }
+/* aba Acordes: play verde com ícone, uma linha só acima de "Tônica" e nada tracejado em corda com × */
+for (const [nome, o] of [['computador', {}], ['celular', { viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true }]]) {
+  const p = await abre(o);
+  const r = await p.evaluate(() => {
+    FrettaAPI.openTab({ tab: 'chords', chord: 'C7' });
+    const b = document.getElementById('c-play'), e = getComputedStyle(b), linha = document.querySelector('#mta + .row'), ruins = [];
+    for (const c of ['C7', 'C7M', 'Cm7', 'C9', 'C13', 'F7b9', 'Bm7b5']) {
+      FrettaAPI.openTab({ tab: 'chords', chord: c });
+      const mudas = [...document.querySelectorAll('text.mut')].map((x) => x.getAttribute('y'));
+      for (const g of document.querySelectorAll('.pos.ghost')) if (mudas.includes(g.querySelector('.ring').getAttribute('cy'))) ruins.push(c);
+    }
+    return { vis: b.offsetParent !== null, texto: b.textContent, icone: !!b.querySelector('svg'), cor: e.backgroundColor, larg: b.getBoundingClientRect().width,
+      rotulo: getComputedStyle(document.querySelector('#c-inst .ipl')).display, mta: getComputedStyle(document.getElementById('mta')).borderBottomWidth, linha: getComputedStyle(linha).borderTopWidth,
+      ruins, ghosts: document.querySelectorAll('.pos.ghost').length, pag: document.documentElement.scrollWidth };
+  });
+  conferir(`${nome}: "Tocar acorde" é verde, com ícone e nome`, r.vis && r.icone && r.texto === 'Tocar acorde' && r.cor === 'rgb(31, 122, 69)' && r.larg > 100 && r.rotulo === 'none', JSON.stringify(r));
+  conferir(`${nome}: uma linha só acima de "Tônica"`, r.mta === '1px' && r.linha === '0px', JSON.stringify(r));
+  conferir(`${nome}: corda com × não tem nota tracejada`, !r.ruins.length, r.ruins.join(' '));
+  conferir(`${nome}: sem rolagem lateral`, r.pag <= (o.viewport?.width || 1280), String(r.pag));
+  await p.locator('#c-play').click(); await p.waitForTimeout(600);
+  const tocando = await p.locator('#c-play').textContent();
+  await p.locator('#c-play').click();
+  const parado = await p.locator('#c-play').textContent();
+  conferir(`${nome}: o botão toca e para`, tocando === 'Parar' && parado === 'Tocar acorde', tocando + ' / ' + parado);
+  await p.context().close();
+}
 const p = await abre();
 const cs = await p.evaluate(() => {
   FrettaAPI.openTab({ tab: 'cs', chord: 'F7b9' });

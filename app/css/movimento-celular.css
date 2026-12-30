@@ -18,8 +18,7 @@
   .tap-hint { display: block; margin: 0; align-self: center; font-size: 12.5px; color: var(--muted); }
   body[data-tab="chords"] .chord .cbtns { align-self: center; }
   body:not([data-tab="chords"]) .tap-hint { display: none; }
-  /* o botão "Tocar acorde" vira só o seletor de instrumento, e o toque no acorde toca */
-  body[data-tab="chords"] #c-inst .ipl { display: none; }
+  /* seletor de som ao lado do play; o toque no acorde também toca */
   body[data-tab="chords"] #c-inst { min-height: 40px; padding: 0 14px; }
 
   /* braço fixo no topo, compacto: nome do acorde numa linha e o braço em altura reduzida */

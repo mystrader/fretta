@@ -2902,6 +2902,7 @@ html[data-theme="dark"] button.b.prim { background: #1E3A8A; border-color: #1E3A
 
 /* ---------- "Monte o acorde" ---------- */
 .mta { display: flex; flex-direction: column; gap: 14px; padding-bottom: 22px; margin-bottom: 6px; border-bottom: 1px solid rgba(var(--ov),.1); min-width: 0; }
+#mta + .row { border-top: 0; } /* a linha do bloco já separa */
 .mta h3, .mta h4, .mta h5, .mta p { margin: 0; }
 .mta-h { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
 .mta-h h3 { font-size: 18px; font-weight: 600; }

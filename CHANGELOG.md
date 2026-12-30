@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.93.2 (30/12/2026)
+
+- Acordes: "Tocar acorde" agora é o botão verde de play, com ícone; o botão ao lado só escolhe o som.
+- Monte o acorde: uma linha divisória só acima de "Tônica".
+- Braço: corda marcada com × não recebe mais nota tracejada; a legenda diz que o tracejado é só referência.
+
 ## 0.93.1 (30/12/2026)
 
 - A 11ª também aparece como nota a evitar no 7 com frígio dominante e com mixolídio b6, no 7(b13) com mixolídio b6 e no 7M(#5) com jônio #5.

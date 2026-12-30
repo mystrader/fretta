@@ -52,6 +52,12 @@ body[data-tab="cs"] .legend { display: none; }
 /* play é sempre verde */
 #c-play.chplay { background: #1f7a45; border-color: #1f7a45; color: #fff; }
 #c-play.chplay svg { fill: currentColor; }
+.chpl { display: none; }
+/* aba Acordes: "Tocar acorde" é o play verde com nome; o botão ao lado só escolhe o som */
+body[data-tab="chords"] #c-inst .ipl { display: none; }
+body[data-tab="chords"] #c-play.chplay { display: inline-flex; align-items: center; justify-content: center; gap: 9px; width: auto; min-width: 0; height: 40px; aspect-ratio: auto; padding: 0 18px; border-radius: 10px; font-weight: 600; white-space: nowrap; }
+body[data-tab="chords"] #c-play.chplay svg { margin: 0; }
+body[data-tab="chords"] #c-play .chpl { display: inline; }
 .pbar .pplay, .pchips .pplay { background: #1f7a45; box-shadow: 0 3px 10px rgba(31,122,69,.35); }
 /* braço fixo no topo: levemente translúcido */
 .stage.stuck { background: transparent; }

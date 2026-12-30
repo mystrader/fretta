@@ -1875,7 +1875,7 @@
     var pb = $('c-play'); if (pb) {
       pb.classList.toggle('on', !!ipPlay);
       pb.setAttribute('aria-label', ipPlay ? 'Parar o acorde' : 'Tocar o acorde (sustentado)');
-      pb.innerHTML = ipPlay ? '<svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1.6" y="1.6" width="6.8" height="6.8" rx="1.3"/></svg>' : '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5.8v8.4l7.3-4.2z"/></svg>';
+      pb.innerHTML = ipPlay ? '<svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1.6" y="1.6" width="6.8" height="6.8" rx="1.3"/></svg><span class="chpl">Parar</span>' : '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5.8v8.4l7.3-4.2z"/></svg><span class="chpl">Tocar acorde</span>';
     }
   }
   function playVoice(list, inst, hold) {
@@ -1982,7 +1982,9 @@
     var selMap = {}, ghostMap = {};
     sel.forEach(function (x) {
       x.notes.forEach(function (n) { selMap[n.s + '-' + n.f] = n.iv; });
-      if (C.ghost && bass === null && shapeId !== 'all' && q.id !== 'maj') x.major.forEach(function (n) { ghostMap[n.s + '-' + n.f] = n.iv; });
+      /* corda com × não recebe tracejado: ali a única marca é "não tocar" */
+      var usa = {}; x.notes.forEach(function (n) { usa[n.s] = 1; });
+      if (C.ghost && bass === null && shapeId !== 'all' && q.id !== 'maj') x.major.forEach(function (n) { if (usa[n.s]) ghostMap[n.s + '-' + n.f] = n.iv; });
     });
 
     var nameCache = {};
@@ -2062,9 +2064,9 @@
     $('legend').innerHTML =
       '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--q)"/></svg>Forma escolhida</span>' +
       (temB ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="6" y="1" width="10" height="20" rx="5" fill="var(--q)" fill-opacity=".32"/></svg>Pestana</span>' : '') +
-      (temX ? '<span><b class="mutk" aria-hidden="true">×</b>Corda que não toca</span>' : '') +
+      (temX ? '<span><b class="mutk" aria-hidden="true">×</b>Não tocar a corda</span>' : '') +
       (C.all ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--q)" fill-opacity=".15" stroke="var(--q)" stroke-opacity=".5"/></svg>Notas do acorde nas outras posições</span>' : '') +
-      (C.ghost && q.id !== 'maj' ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="none" stroke="var(--q)" stroke-width="1.4" stroke-dasharray="3 3"/></svg>Forma maior de onde o acorde deriva</span>' : '');
+      (C.ghost && q.id !== 'maj' ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="none" stroke="var(--q)" stroke-width="1.4" stroke-dasharray="3 3"/></svg>Tracejado: forma maior de origem, só referência</span>' : '');
   }
 
   /* ---------- "Monte o acorde": a escada de uma nota por passo, abaixo do braço ---------- */
