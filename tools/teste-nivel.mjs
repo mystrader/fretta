@@ -1,0 +1,31 @@
+/* O microfone mostra que está ouvindo: barrinhas enquanto canta, e aviso quando não chega som. */
+import { INICIO, canta } from './voz-sintetica.mjs';
+import { abre, conferir, fecha, prepara } from './app-simulado.mjs';
+
+const voz = Array.from(canta([57, 60, 64, 62], 0.75)), mudo = new Array(48000 * 4).fill(0);
+const pagina = await abre(); await prepara(pagina, INICIO);
+await pagina.evaluate(() => {
+  window.__rec = () => document.querySelector('.dr-box .rl-b.rec'); window.__q = (s) => document.querySelector('.dr-box ' + s);
+  window.__ve = (s) => { const e = __q(s); return !!e && e.getClientRects().length > 0; }; window.__sub = () => __q('.sub').textContent;
+  localStorage.setItem('fretta_voz', JSON.stringify({ entrada: 'voz' }));
+  FrettaAPI.openPanel({ panel: 'melodia', bar: 1 });
+});
+const roda = (v, foto) => pagina.evaluate(async (v) => {
+  __rec().click(); await __canta(v); let lit = 0, aviso = false; const t0 = Date.now();
+  while (!__ve('.rl-pvb') && Date.now() - t0 < 40000) { await __espera(100); const f = document.querySelector('.dr-box .vz-f'); if (f) lit = Math.max(lit, +f.dataset.n); if (/Não estou ouvindo/.test(__sub())) aviso = true; }
+  return { lit, aviso, pronto: __ve('.rl-pvb') };
+}, v);
+const passada = roda(voz);
+if (process.argv[2]) { await pagina.waitForFunction(() => { const f = document.querySelector('.vz-f'); return f && +f.dataset.n > 0.4; }, null, { timeout: 20000 }); await pagina.screenshot({ path: process.argv[2] + '/nivel.png', clip: { x: 880, y: 110, width: 390, height: 70 } }); await pagina.evaluate(() => { document.documentElement.dataset.theme = 'dark'; }); await pagina.waitForTimeout(150); await pagina.screenshot({ path: process.argv[2] + '/nivel-escuro.png', clip: { x: 880, y: 110, width: 390, height: 70 } }); await pagina.evaluate(() => { document.documentElement.dataset.theme = ''; }); }
+const com = await passada;
+conferir('Cantando: o botão se enche e não avisa', com.lit > 0.4 && !com.aviso, JSON.stringify(com));
+await pagina.evaluate(() => { const ok = __q('.pv-ac .go2'); if (ok) ok.click(); });
+await pagina.waitForTimeout(300);
+const sem = await roda(mudo);
+conferir('Sem som: avisa na dica e o botão fica vazio', sem.aviso && sem.lit < 0.05, JSON.stringify(sem));
+await pagina.evaluate(() => { const no = __q('.pv-ac .snd2'); if (no) { const d = [...document.querySelectorAll('.dr-box .pv-ac button')].find((b) => /Descartar/.test(b.textContent)); if (d) d.click(); } __volta.delayTime.value = 0.1; __vol.gain.value = 0.6; });
+await pagina.waitForTimeout(500);
+const clique = await roda(mudo);
+conferir('Só o clique vazando: avisa mesmo assim', clique.aviso, JSON.stringify(clique));
+conferir('Menu mostra o microfone embaixo de Voz', await pagina.evaluate(() => (document.querySelector('.rc-mic') || {}).textContent || ''), '');
+await fecha();

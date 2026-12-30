@@ -10371,6 +10371,42 @@
   }
   /* o = { fone: true libera a banda }. Resolve com { casas, notas, map, atraso }, ou null se pararam no meio; rejeita com texto pronto para a tela.
      notas (hora original) e map servem para refazer a conta com outro ajuste de tempo */
+  /* enquanto canta: barrinhas no botão mostram que o microfone está ouvindo; sem som por 1,5 s, a dica avisa */
+  function recNivel(V) {
+    var quieto = 0, seguido = 0, ouviu = false, avisado = false, cheio = 0, raf = 0, fase = 0, quieta = matchMedia('(prefers-reduced-motion: reduce)').matches, fonte = V.mic ? 'Microfone: ' + V.mic + '. ' : '';
+    /* a onda: o vermelho enche o botão até o volume atual, e a borda da frente ondula como a captura de um gravador */
+    function onda() {
+      var cv = REC.ed && REC.ed.btn && REC.ed.btn.querySelector('canvas.vz-f'); if (!cv) return;
+      var r = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight, g = cv.getContext('2d'), x0 = w * cheio, amp = Math.min(10, 3 + cheio * 9), y, cor = getComputedStyle(cv).color;
+      if (cv.width !== Math.round(w * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+      g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h); fase += quieta ? 0 : 0.22;
+      if (x0 > 0.5) {
+        g.beginPath(); g.moveTo(0, 0);
+        for (y = 0; y <= h; y += 2) g.lineTo(Math.max(0, x0 - amp + Math.sin(y / 5 + fase) * amp * 0.6 + Math.sin(y / 2.6 - fase * 1.7) * amp * 0.4), y);
+        g.lineTo(0, h); g.closePath(); g.globalAlpha = 0.28; g.fillStyle = cor; g.fill();
+        g.beginPath(); for (y = 0; y <= h; y += 2) { var xx = Math.max(0, x0 - amp + Math.sin(y / 5 + fase) * amp * 0.6 + Math.sin(y / 2.6 - fase * 1.7) * amp * 0.4); if (y) g.lineTo(xx, y); else g.moveTo(xx, y); }
+        g.globalAlpha = 0.85; g.lineWidth = 1.5; g.strokeStyle = cor; g.stroke();
+      }
+      raf = requestAnimationFrame(onda);
+    }
+    (function v() {
+      var b = REC.ed && REC.ed.btn, n = Voz.nivel(), on = n > 0.008, m, alvo;
+      if (REC.vz !== V || !V.toca) { m = b && b.querySelector('.vz-f'); if (m) { m.remove(); cancelAnimationFrame(raf); } if (b) b.classList.remove('vz'); if (avisado && REC.ed) REC.ed.diz(VZ_DICA); return; }
+      if (!V.n) { setTimeout(v, 50); return; } /* na contagem ainda não é para cantar */
+      /* o botão se enche da esquerda para a direita com o volume (escala em dB: −54 a −12 dBFS) */
+      if (b) {
+        m = b.querySelector('.vz-f'); if (!m) { m = document.createElement('canvas'); m.className = 'vz-f'; m.setAttribute('aria-hidden', 'true'); b.insertBefore(m, b.firstChild); b.classList.add('vz'); if (REC.ed) REC.ed.diz(fonte + VZ_DICA); raf = requestAnimationFrame(onda); }
+        alvo = Math.max(0, Math.min(1, (20 * Math.log10(Voz.pico() + 1e-9) + 54) / 42));
+        cheio = alvo > cheio ? alvo : cheio * 0.82 + alvo * 0.18; /* sobe na hora, desce devagar */
+        m.dataset.n = cheio.toFixed(3);
+      }
+      seguido = on ? seguido + 1 : 0; if (seguido === 6) ouviu = true; /* quem já cantou e terminou antes não leva aviso */
+      quieto++;
+      if (!ouviu && quieto >= 30 && !avisado && REC.ed) { avisado = true; REC.ed.diz('Não estou ouvindo você. Aumente o volume do canto ou aproxime o microfone.'); }
+      else if (ouviu && avisado && REC.ed) { avisado = false; REC.ed.diz(fonte + VZ_DICA); }
+      setTimeout(v, 50);
+    })();
+  }
   function recVoz(o) {
     var E = REC.ed; if (!E || !E.voz) return Promise.resolve(null);
     recVzPara(); if (Dru.isOn()) Dru.stop(); hearStop(); if (Met.isOn()) Met.stop(); if (Rit.isOn()) Rit.stop();
@@ -10391,9 +10427,9 @@
       }
       Voz.abre(actx).then(function (m) {
         if (REC.vz !== V) return; if (!m) { recVzPara(); return; }
-        V.mic = m.label; recTom(E.ini());
+        V.mic = m.label; if (m.label && m.label !== recPref().mic) recGuarda('mic', m.label); recTom(E.ini());
         ate(actx.currentTime + VZ_TOM, function () {
-          auKill(); Voz.grava(); REC.map = []; V.toca = true; E.play('voz'); recUI();
+          auKill(); Voz.grava(); REC.map = []; V.toca = true; E.play('voz'); recUI(); recNivel(V);
           (function v() { if (REC.vz !== V) return; if (V.fim) ate(V.fim, cantou); else setTimeout(v, 20); })();
         });
       }).catch(falha);
@@ -10657,6 +10693,8 @@
   /* no baixo, só MIDI; na melodia, a última escolha; sem Web MIDI (iPhone, iPad), voz */
   function recEntrada() { var E = REC.ed; return E && E.voz && (!navigator.requestMIDIAccess || recPref().entrada === 'voz') ? 'voz' : 'midi'; }
   var VZ_DICA = 'Cante com lá ou tá, uma nota por vez.';
+  /* de onde vem a voz: o nome que o navegador deu ao microfone na última gravação */
+  function P_mic() { return recPref().mic || 'O microfone padrão do aparelho'; }
   function recTxt() { return 'Gravando em repetição. Cada nota vai para a casa mais próxima e troca a que estava ali. Toque em Gravando para parar.'; }
   function recUI() {
     var E = REC.ed, b = E && E.btn, V = REC.vz, on = REC.on || !!V, voz = recEntrada() === 'voz', P; if (!b) return;
@@ -10666,6 +10704,7 @@
     var fase = V && !REC.ct ? (V.fim ? 'ampulheta' : V.n ? '' : 'nota') : ''; if ((b.dataset.fase || '') !== fase) { b.dataset.fase = fase; b.firstElementChild.outerHTML = fase ? rlIc(fase) : REC_IC; }
     b.title = on ? 'Parar de gravar' : voz ? 'Gravar cantando no microfone' : 'Gravar tocando no teclado MIDI'; b.setAttribute('aria-label', b.title); E.box.classList.toggle('grv', on);
     if (!E.menu) return; P = recPref();
+    var mc = E.menu.querySelector('.rc-mic'); if (mc) mc.textContent = P_mic();
     E.menu.querySelectorAll('[data-en]').forEach(function (x) { x.setAttribute('aria-checked', String(x.dataset.en === (voz ? 'voz' : 'midi'))); });
     E.menu.querySelector('.swi').setAttribute('aria-checked', String(!!P.fone)); E.menu.querySelector('.rc-vz').hidden = !voz;
   }
@@ -10705,7 +10744,7 @@
     p.appendChild(hx('h4', '', 'Gravar com'));
     [['midi', 'Teclado MIDI', 'tecla'], ['voz', 'Voz', 'mic']].forEach(function (x) {
       if (x[0] === 'midi' && !navigator.requestMIDIAccess) return;
-      var c = hx('button', '', ''); c.type = 'button'; c.dataset.en = x[0]; c.setAttribute('role', 'radio'); c.innerHTML = rlIc(x[2]); c.appendChild(hx('span', '', x[1]));
+      var c = hx('button', '', ''); c.type = 'button'; c.dataset.en = x[0]; c.setAttribute('role', 'radio'); c.innerHTML = rlIc(x[2]); var sp = hx('span', '', x[1]); if (x[0] === 'voz') { sp.appendChild(hx('small', 'rc-mic', '')); } c.appendChild(sp);
       c.addEventListener('click', function () { recSai(); recGuarda('entrada', x[0]); if (x[0] === 'voz') E.diz(VZ_DICA); else { d.open = false; E.refaz(); } }); p.appendChild(c);
     });
     sw.type = 'button'; sw.setAttribute('role', 'switch'); sw.setAttribute('aria-label', 'Estou de fone'); sw.appendChild(hx('i', '')); sw.addEventListener('click', function () { recGuarda('fone', !recPref().fone); });

@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.82.0 (29/12/2026)
+
+- Gravar cantando: enquanto você canta, o botão Gravar se enche de vermelho da esquerda para a direita com o volume do microfone, com a borda em onda. Se nada chegar nos primeiros 1,5 s, a dica avisa para aumentar o volume ou aproximar o microfone.
+- Gravar cantando: a dica e o menu mostram o nome do microfone que está gravando.
+
 ## 0.81.0 (29/12/2026)
 
 - Bateria: arraste um compasso para mudar a posição dele. Batidas, acordes, baixo, melodia e virada vão junto, e o Desfazer volta de uma vez. No celular, segure um instante e arraste. O loop marcado não muda.

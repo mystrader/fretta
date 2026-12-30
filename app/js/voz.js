@@ -96,7 +96,7 @@
   }
 
   /* ---------- microfone ---------- */
-  var WORKLET = 'js/voz-worklet.js?v=0.81.0';
+  var WORKLET = 'js/voz-worklet.js?v=0.82.0';
   var SEM_SUPORTE = 'Este navegador não permite gravar pelo microfone.';
   var BLOQUEADO = 'Microfone bloqueado. Libere o acesso no cadeado da barra de endereço e tente de novo.';
   var NAO_ABRIU = 'Não foi possível abrir o microfone neste aparelho.';
@@ -128,8 +128,8 @@
       var fonte = ctx.createMediaStreamSource(st), no = new raiz.AudioWorkletNode(ctx, 'fretta-voz'), mudo = ctx.createGain();
       mudo.gain.value = 0; /* o grafo precisa de saída para rodar, mas o microfone não pode soar */
       fonte.connect(no); no.connect(mudo); mudo.connect(ctx.destination);
-      mic = { ctx: ctx, st: st, fonte: fonte, no: no, mudo: mudo, blocos: null };
-      no.port.onmessage = function (e) { if (mic && mic.no === no && mic.blocos) mic.blocos.push(e.data); };
+      nv.length = 0; mic = { ctx: ctx, st: st, fonte: fonte, no: no, mudo: mudo, blocos: null };
+      no.port.onmessage = function (e) { if (mic && mic.no === no) { nivelBloco(e.data.x); if (mic.blocos) mic.blocos.push(e.data); } };
       var faixa = st.getAudioTracks()[0];
       return { label: faixa ? faixa.label : '' };
     }).catch(function (e) {
@@ -139,6 +139,14 @@
       throw new Error(e && (e.name === 'NotAllowedError' || e.name === 'SecurityError') ? BLOQUEADO : NAO_ABRIU);
     });
   }
+
+  /* nível do microfone: as últimas 40 entregas (cerca de 100 ms), para a tela mostrar que o canto está chegando */
+  var nv = [];
+  function nivelBloco(x) { var s = 0, i; for (i = 0; i < x.length; i++) s += x[i] * x[i]; nv.push(Math.sqrt(s / x.length)); if (nv.length > 40) nv.shift(); }
+  /** Nível sustentado (mediana), de 0 a 1: o estalo do clique não conta. Perto do microfone, a voz passa de 0,01. */
+  function nivel() { return nv.length ? nv.slice().sort(function (a, b) { return a - b; })[nv.length >> 1] : 0; }
+  /** Pico recente, de 0 a 1, para desenhar o medidor. */
+  function pico() { return nv.reduce(function (a, b) { return Math.max(a, b); }, 0); }
 
   /** Começa a guardar o que o microfone ouve. */
   function grava() { if (mic) mic.blocos = []; }
@@ -251,5 +259,5 @@
     });
   }
 
-  raiz.Voz = { trilha: trilha, notas: notas, analisa: analisa, abre: abre, grava: grava, fecha: fecha, mede: mede, atraso: atraso, ADIANTO: ADIANTO };
+  raiz.Voz = { trilha: trilha, notas: notas, analisa: analisa, abre: abre, nivel: nivel, pico: pico, grava: grava, fecha: fecha, mede: mede, atraso: atraso, ADIANTO: ADIANTO };
 })(typeof window !== 'undefined' ? window : globalThis);
