@@ -1,6 +1,6 @@
 /* openTab: abre a seção pedida já no acorde ou na escala, sem tocar nem mudar a música. FOTOS=<pasta> guarda as telas. */
 import { abre, conferir, fecha } from './app-simulado.mjs';
-const ABAS = ['plan', 'chords', 'scales', 'prog', 'inv', 'arp', 'cs', 'dic'];
+const ABAS = ['plan', 'chords', 'scales', 'prog', 'inv', 'arp', 'cs', 'dic', 'met', 'rit', 'dru', 'cad', 'ear', 'fun', 'nt', 'idf', 'cap', 'tun'];
 /* pedido → botões que têm de ficar marcados na tela */
 const ASSUNTOS = [
   [{ tab: 'chords', chord: 'G7' }, { 'g-root': '7', 'g-q': '7' }],
@@ -16,7 +16,7 @@ const ASSUNTOS = [
 const ERROS = [
   [{}, 'plan'], [{ tab: 'xyz' }, 'plan'], [{ tab: 'chords', chord: 'H7' }, 'H7'], [{ tab: 'chords', root: 'X' }, 'root'], [{ tab: 'chords', root: 'D', chord: 'G7' }, 'root'],
   [{ tab: 'scales', scale: 'nada' }, 'dor'], [{ tab: 'scales', scale: 'toString' }, 'dor'], [{ tab: 'scales', chord: 'G7' }, 'chord'], [{ tab: 'arp', chord: 'Csus4' }, 'm7b5'], [{ tab: 'inv', chord: 'C9' }, 'maj7'], [{ tab: 'cs', chord: 'C' }, 'maj7'],
-  [{ tab: 'cs', chord: 'G7', scale: 'lyd' }, 'mix'], [{ tab: 'plan', root: 'C' }, 'root'], [{ tab: 'train', chord: 'C' }, 'chord'], [{ tab: 'prog', scale: 'maj' }, 'scale']
+  [{ tab: 'cs', chord: 'G7', scale: 'lyd' }, 'mix'], [{ tab: 'plan', root: 'C' }, 'root'], [{ tab: 'met', root: 'C' }, 'root'], [{ tab: 'train', chord: 'C' }, 'chord'], [{ tab: 'prog', scale: 'maj' }, 'scale']
 ];
 for (const [nome, o] of [['computador', {}], ['celular', { viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true, semMidi: true }]]) {
   const p = await abre(o), cel = nome === 'celular';

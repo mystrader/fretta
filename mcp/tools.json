@@ -373,7 +373,7 @@
   },
   {
     "name": "openTab",
-    "description": "Leva a pessoa para uma seção do app e já mostra o assunto: plan (Plano), chords (Acordes), scales (Escalas), prog (Progressões), inv (Inversões), arp (Arpejos), cs (Acorde × escala: que escala vai sobre o acorde), dic (Dicionário) ou train (abre o menu de treino). Não toca nem muda a música; como na troca de aba pela tela, o que estiver tocando em outra seção para.",
+    "description": "Leva a pessoa para uma seção do app e já mostra o assunto: plan (Plano), chords (Acordes), scales (Escalas), prog (Progressões), inv (Inversões), arp (Arpejos), cs (Acorde × escala: que escala vai sobre o acorde), dic (Dicionário), met (Metrônomo), rit (Ritmos), dru (Bateria), cad (Cadências), ear (Intervalos), fun (Harmonia, treino de ouvido), nt (Partitura), idf (Montador de acorde), cap (Capotraste), tun (Afinador) ou train (só abre o menu de treino). Não toca nem muda a música; como na troca de aba pela tela, o que estiver tocando em outra seção para.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -388,6 +388,16 @@
             "arp",
             "cs",
             "dic",
+            "met",
+            "rit",
+            "dru",
+            "cad",
+            "ear",
+            "fun",
+            "nt",
+            "idf",
+            "cap",
+            "tun",
             "train"
           ]
         },

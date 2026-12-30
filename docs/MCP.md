@@ -71,7 +71,7 @@ Pareamento (uma vez por navegador): rode `node mcp/server.mjs --codigo` e abra o
 
 | Ferramenta | O que faz | Parâmetros | Pedido | Argumentos |
 |---|---|---|---|---|
-| `openTab` | Abre uma seção e já mostra o assunto: `plan`, `chords`, `scales`, `prog`, `inv`, `arp`, `cs` (Acorde × escala), `dic` ou `train` (menu de treino). `root` é a tônica (em `prog`, o tom); `chord` vale em `chords`, `inv`, `arp`, `cs` e `dic`; `scale`, em `scales` e `cs`. Não toca nem muda a música; o que estiver tocando em outra seção para. | `tab`*, `root`, `chord`, `scale` | “Me mostra Ré dórico” | `{"tab":"scales","root":"D","scale":"dor"}` |
+| `openTab` | Abre uma seção e já mostra o assunto: `plan`, `chords`, `scales`, `prog`, `inv`, `arp`, `cs` (Acorde × escala), `dic`, `met`, `rit`, `dru`, `cad`, `ear`, `fun`, `nt`, `idf`, `cap`, `tun` ou `train` (menu de treino). `root` é a tônica (em `prog`, o tom); `chord` vale em `chords`, `inv`, `arp`, `cs` e `dic`; `scale`, em `scales` e `cs`. Não toca nem muda a música; o que estiver tocando em outra seção para. | `tab`*, `root`, `chord`, `scale` | “Me mostra Ré dórico” | `{"tab":"scales","root":"D","scale":"dor"}` |
 
 ### Cadências
 

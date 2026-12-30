@@ -350,7 +350,7 @@ Corrigir o que aparecer e seguir a rotina de fechamento.
 
 **Parte A, `openTab({tab, root, chord, scale})`:** troca de aba e já mostra o assunto. Abas: `plan` (Plano), `chords` (Acordes), `scales` (Escalas), `prog` (Progressões), `inv` (Inversões), `arp` (Arpejos), `cs` (Acorde × escala), `dic` (Dicionário), `train` (menu de treino). Não toca nem apaga nada. Conferir no computador e no celular.
 
-**Feita na 0.85.0.** A tabela `OT`, no `app.js`, diz o que cada seção aceita (tipos de acorde e o que volta ao começo). `train` só abre o menu: as telas dentro dele (Metrônomo, Afinador...) ainda não abrem pelo `openTab`. Teste: `tools/teste-abas.mjs`.
+**Feita na 0.85.0.** A tabela `OT`, no `app.js`, diz o que cada seção aceita (tipos de acorde e o que volta ao começo). `train` só abre o menu; desde a 0.86.0, as telas dentro dele também abrem (`met`, `rit`, `dru`, `cad`, `ear`, `fun`, `nt`, `idf`, `cap`, `tun`). Teste: `tools/teste-abas.mjs`.
 
 **Parte B, o que dá para fazer em cada uma (ler o código antes, pode já existir na tela):**
 - **Acorde × escala:** "que escala vai sobre Sol com sétima?" abre os dois juntos no braço.

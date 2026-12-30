@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.86.0 (30/12/2026)
+
+- Pelo Claude: `openTab` abre também as telas do Treino: Metrônomo, Ritmos, Bateria, Cadências, Intervalos, Harmonia, Partitura, Montador, Capotraste e Afinador.
+
 ## 0.85.0 (30/12/2026)
 
 - Pelo Claude: `openTab` abre uma seção já no assunto pedido, como "me mostra Ré dórico" ou "abre o arpejo de Lá menor com sétima". Vale para Plano, Acordes, Escalas, Progressões, Inversões, Arpejos, Acorde × escala, Dicionário e o menu de treino, no computador e no celular. Não toca nem muda a música.
