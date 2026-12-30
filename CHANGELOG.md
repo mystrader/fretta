@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.84.1 (29/12/2026)
+
+- Melodia e baixo: a lixeira agora pede dois toques. O primeiro deixa o botão vermelho com "Limpar?"; o segundo apaga. Desarma sozinha em 3 s ou com um toque fora.
+
 ## 0.84.0 (29/12/2026)
 
 - Gravar cantando: enquanto você canta, uma linha vermelha aparece na grade, na altura da nota que está chegando ao microfone, e anda junto com o cursor. É só referência: as notas de verdade saem no fim, como antes. A melodia antiga fica mais apagada enquanto isso.

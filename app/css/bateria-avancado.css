@@ -415,3 +415,7 @@ html[data-theme="dark"] .rl-b.rec .vz-f { color: oklch(0.72 0.17 25); }
 .rl-g .vz-tr { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; color: oklch(0.58 0.21 25); }
 html[data-theme="dark"] .rl-g .vz-tr { color: oklch(0.74 0.17 25); }
 .dr-box.grv:has(.vz-tr) .rl-no:not(.pv) { opacity: .38; transition: opacity var(--m2) var(--eo); }
+/* lixeira armada: o segundo toque apaga */
+.rl-b.ic.del.arm { width: auto; padding: 0 12px; gap: 6px; background: oklch(0.58 0.2 25); color: #fff; }
+.rl-b.ic.del.arm svg { color: #fff; } .rl-b.del .arm-t { font-size: 14px; font-weight: 500; white-space: nowrap; }
+html[data-theme="dark"] .rl-b.ic.del.arm { background: oklch(0.66 0.19 25); color: #1a0a08; } html[data-theme="dark"] .rl-b.ic.del.arm svg { color: #1a0a08; }

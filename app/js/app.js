@@ -10015,6 +10015,17 @@
     dbl: '<rect x="2.500" y="7" width="6" height="6" rx="1.500"/><rect x="11.500" y="7" width="6" height="6" rx="1.500"/>', half: '<path d="M7 10H2.500M5 7.500L2.500 10 5 12.500M13 10h4.500M15 7.500l2.500 2.500-2.500 2.500M10 5v10"/>'
   };
   function rlIc(k) { var s = RL_IC[k]; return s.charAt(1) === 's' ? s : '<svg class="i" viewBox="0 0 20 20" aria-hidden="true">' + s + '</svg>'; }
+  /* apagar pede dois toques: o primeiro arma o botão (vermelho, "Limpar?"), o segundo apaga. Desarma sozinho em 3 s ou com um toque fora */
+  function rlConfirma(fn) {
+    return function () {
+      var b = this, fora;
+      if (b.classList.contains('arm')) { desarma(); fn(); return; }
+      b.classList.add('arm'); b.dataset.tip0 = b.getAttribute('aria-label') || ''; b.setAttribute('aria-label', 'Toque de novo para limpar'); b.appendChild(hx('span', 'arm-t', 'Limpar?'));
+      b._arm = setTimeout(desarma, 3000);
+      fora = function (e) { if (!b.contains(e.target)) desarma(); }; b._fora = fora; document.addEventListener('pointerdown', fora, true);
+      function desarma() { clearTimeout(b._arm); document.removeEventListener('pointerdown', b._fora, true); b.classList.remove('arm'); var s = b.querySelector('.arm-t'); if (s) s.remove(); if (b.dataset.tip0) b.setAttribute('aria-label', b.dataset.tip0); }
+    };
+  }
   function rlBtn(cls, ic, txt, tip, fn) { var b = hx('button', 'rl-b' + (cls ? ' ' + cls : ''), ''); b.type = 'button'; b.innerHTML = ic; if (txt) b.appendChild(hx('span', '', txt)); if (tip) { b.title = tip; if (!txt) b.setAttribute('aria-label', tip); } b.addEventListener('click', fn); return b; }
   var RL_PLAY = '<svg class="pl" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.600v8.800a.6.6 0 0 0 .92.500l6.700-4.400a.6.6 0 0 0 0-1L3.920 1.100A.6.6 0 0 0 3 1.600z"/></svg><svg class="pa" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="1.500"/></svg>';
   function rlSeg(cls, lbl, its, cur, fn) {
@@ -10936,7 +10947,7 @@
       }
       lf.appendChild(hx('span', 'rl-sp', ''));
       uBtn = rlBtn('ic', rlIc('undo'), '', 'Desfazer', function () { if (drH.u.length <= u0) return; var p = dRoll.on; if (p) Dru.stop(); drHistGo(drH.u, drH.r); build(); if (p) play(); });
-      lf.appendChild(uBtn); lf.appendChild(rlBtn('ic del', ICO_DEL, '', 'Limpar os compassos da tela', function () { apply('clr'); })); bar.appendChild(lf); rlTp(bar, [gv, pBtn]); tls.appendChild(bar);
+      lf.appendChild(uBtn); lf.appendChild(rlBtn('ic del', ICO_DEL, '', 'Limpar os compassos da tela', rlConfirma(function () { apply('clr'); }))); bar.appendChild(lf); rlTp(bar, [gv, pBtn]); tls.appendChild(bar);
       bar = hx('div', 'rl-bar');
       bar.appendChild(rlSeg('rl-len', 'Toque da nota nova', [[false, 'Cheia', 'l4', 'A nota soa até a próxima ou até uma pausa'], [true, 'Curta', 'l1', 'A nota soa bem curta']], dRoll.bc, function (v) { dRoll.bc = v; }));
       bar.appendChild(hx('span', 'rl-sp', ''));
@@ -11170,7 +11181,7 @@
       lf.appendChild(hx('span', 'rl-sp', ''));
       lf.appendChild(seg('rl-md', 'Modo do editor', [[true, 'Guiado', 'guide', 'Só as notas da escala e dos acordes'], [false, 'Livre', 'free', 'Todas as notas']], dRoll.gd, function (v) { dRoll.gd = v; rlSave(); build(); show(); }));
       uBtn = rlBtn('ic', rlIc('undo'), '', 'Desfazer', function () { if (drH.u.length <= u0) return; var p = dRoll.on; if (p) Dru.stop(); drHistGo(drH.u, drH.r); fit(); build(); if (p) play(); });
-      lf.appendChild(uBtn); delB = rlBtn('ic del', ICO_DEL, '', 'Limpar os compassos da tela', function () { apply('clr'); }); lf.appendChild(delB);
+      lf.appendChild(uBtn); delB = rlBtn('ic del', ICO_DEL, '', 'Limpar os compassos da tela', rlConfirma(function () { apply('clr'); })); lf.appendChild(delB);
       bar.appendChild(lf); rlTp(bar, [gv, pBtn]); tls.appendChild(bar);
       bar = hx('div', 'rl-bar rl-ed');
       bar.appendChild(seg('rl-len', 'Tamanho da nota nova', [[1, 'Curta', 'l1', 'Nota nova com 1 casa'], [2, 'Média', 'l2', 'Nota nova com 2 casas'], [4, 'Longa', 'l4', 'Nota nova com 4 casas'], [0, 'Ligada', 'l0', 'Soa até a próxima nota']], dRoll.len, function (v) { dRoll.len = v; }));
