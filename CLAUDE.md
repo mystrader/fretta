@@ -6,7 +6,9 @@ App de estudo de música (braço, acordes, escalas, bateria, cadências), em Jav
 
 **Qualquer mudança de tela:** ler `docs/DESIGN.md` (gosto e regras do Marcus) e `docs/PADRAO-DAS-SECOES.md`.
 
-**Tablatura e exercícios:** `docs/TABLATURA-PLANO.md`.
+**O que fazer agora:** `docs/PROXIMO.md`.
+
+**Tablatura e exercícios:** `docs/TABLATURA-PLANO.md` (Escalas) e `docs/ARPEJOS-EXERCICIOS-PLANO.md` (Arpejos).
 
 Para "etapa N" dos acordes, ler `docs/ACORDES-ETAPAS.md` (etapas 2 a 4; não pedir anexo). Para as ferramentas do Claude, `docs/PLANO-FERRAMENTAS.md`. Para o redesenho da aba Acorde × escala, `docs/ACORDE-ESCALA-REDESENHO.md`. Ler `docs/ROADMAP.md` (decisões e próximas etapas) e a passagem mais recente em `docs/PASSAGEM-*.md` (estado, pendências de teste, plano do RAG). Conferir o `git log`, porque os documentos podem estar atrasados.
 
@@ -42,7 +44,8 @@ Para não gastar contexto:
 3. Arquivo novo do app entra em `SHELL` com o mesmo `?v=` usado no HTML, senão o modo offline quebra.
 4. Atualizar `docs/ROADMAP.md` se uma etapa mudou.
 5. Commit ao fechar cada funcionalidade, sem esperar pedido. **O push é o Marcus que dá.** Não incluir arquivos soltos que já estavam fora do git.
-6. Se a `FrettaAPI` mudar, regenerar `mcp/tools.json` com `FrettaAPI.describe()`.
+6. No fim de cada pedido, reescrever `docs/PROXIMO.md` (o que acabou, o próximo passo, o modelo e o prompt pronto) e mandar o arquivo ao Marcus, para ele não se perder.
+7. Se a `FrettaAPI` mudar, regenerar `mcp/tools.json` com `FrettaAPI.describe()`.
 
 ## Testes
 

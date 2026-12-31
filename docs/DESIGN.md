@@ -30,6 +30,7 @@ App de estudo com didática forte: limpo, alinhado, com respiro, onde a cor e o 
 
 ## Didática
 - Classificar: família, nível (Iniciante, Intermediário, Avançado) e para que serve.
+- Nível tem cor fixa no app todo: Iniciante verde, Intermediário azul, Avançado roxo. A cor vai no fundo do grupo e no nome, não só no ícone: o Marcus precisa achar o nível de relance.
 - Uma frase curta diz o que fazer; outra, por que funciona.
 - O desenho mostra o movimento (setas, arcos, linha do salto). Conferir se a seta aponta para o lado certo.
 - Padrão de digitação: 3 notas por corda, salvo exercício que peça outra.

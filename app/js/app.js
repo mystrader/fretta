@@ -98,7 +98,7 @@
   [3, 5, 7, 9, 12, 15].forEach(function (m) {
     el('text', { x: (fx(m - 1) + fx(m)) / 2, y: 322, 'text-anchor': 'middle', 'font-size': 13, fill: 'var(--bd-num)', 'font-weight': 400 }, gBoard).textContent = m;
   });
-  var gTint = el('g', {}, svg);
+  var gTint = el('g', { 'class': 'g-tint' }, svg);
   var gDots = el('g', {}, svg);
   var gBars = el('g', {}, svg);
   var pos = {};
@@ -3823,6 +3823,8 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     [].forEach.call($('c-tones').children, function (li, i) { li.setAttribute('data-dg', degOf(pcs[i])); });
     $('a-tq').querySelector('span').textContent = baseName; $('a-tk').querySelector('span').textContent = ovName;
     arpDesenho(root, q, win, baseName);
+    arpX = { raiz: oRoot, q: oq, sym: o ? ovSym(o.off) : root.sym, nome: ovName, info: {} };
+    pcs.forEach(function (pc) { var d = ovInfo[pc]; arpX.info[pc] = { cls: 'pos ' + (d.isBase ? 'sel' : 'ext') + (!o && d.rel === 0 ? ' isroot' : '') + ' dg-' + degOf(pc), lab: d.lab, nt: nameOfPc(pc) }; });
 
     /* praticar: base, escuta e roteiro */
     (function () {
@@ -4843,11 +4845,14 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     if (BT && S.tab === 'scales') BT.sync();
     handMark();
     seqSync();
+    arpSync();
   }
   /* exercícios em tablatura (js/sequencias.js): só em telas largas */
-  var SQT = null, seqDesenhos = null, seqLarga = window.matchMedia('(min-width: 960px)');
+  var SQT = null, SQA = null, seqDesenhos = null, seqLarga = window.matchMedia('(min-width: 960px)');
+  seqLarga.addEventListener('change', function () { if (SQT || SQA) render(); });
+  function seqPara() { [SQT, SQA].forEach(function (x) { if (x && x.tocando()) x.para(); }); }
   function seqSync() {
-    if (!SQT) { if (S.tab !== 'scales' || !window.SeqTela || !$('s-seq')) return; SQT = window.SeqTela(seqPonte()); seqLarga.addEventListener('change', function () { render(); }); }
+    if (!SQT) { if (S.tab !== 'scales' || !window.SeqTela || !$('s-seq')) return; SQT = window.SeqTela(seqPonte()); }
     if (S.tab !== 'scales' || !seqLarga.matches) { document.body.classList.remove('sq-dedos'); SQT.sync(null); return; }
     var sc = SCALE_BY_ID[S.s.id], semis = sc.base || sc.semis, pcs = semis.map(function (x) { return (S.s.root + x) % 12; }), pl = S.s.div ? posEscala(pcs, S.s.root) : [], ext = estendida(pcs.length);
     /* da mais grave à mais aguda, sem repetir a altura */
@@ -4860,6 +4865,43 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     var ns = pl[S.s.pos] ? ordena(pl[S.s.pos].notes).map(function (n) { var p = pos[n.s + '-' + n.f]; n.c = p.cls; n.x = p.txt; return n; }) : [];
     var modo = JSON.stringify([S.s.id, S.s.stack, S.s.overlay, S.s.avoid, S.label, S.fing, ext, S.s.div]);
     SQT.sync({ n: pcs.length, notas: ns, corrida: ext && pl[S.s.pos] ? corrida(pl[S.s.pos].notes) : null, pos: S.s.pos, raiz: S.s.root, todas: todas, modo: modo, base: modo + S.s.deg + JSON.stringify(todas) });
+  }
+  /* a mesma tablatura na aba Arpejos: as inversões da tríade do arpejo na tela, em cada grupo de três cordas vizinhas.
+     arpX vem do renderArp: a tônica e o tipo do arpejo, e a cor e o nome de cada nota (sempre em relação ao acorde de baixo) */
+  var arpX = null, arpCtx = null;
+  function arpSync() {
+    if (!SQA) { if (S.tab !== 'arp' || !window.SeqTela || !$('a-seq')) return; SQA = window.SeqTela(arpPonte()); }
+    if (S.tab !== 'arp' || !seqLarga.matches) { SQA.sync(null); return; }
+    var X = arpX, tri = triadeDe(X.q), nome = X.sym + QUALITY_BY_ID[tri].sfx;
+    var grupos = STR_SETS[3].map(function (set) {
+      var l = []; [0, 1, 2].forEach(function (inv) {
+        inversionShapes(X.raiz, tri, inv, set).forEach(function (x) {
+          var ns = x.notes.map(function (n) { return { s: n.s, f: n.f }; });
+          l.push({ inv: inv, notas: ns, meio: ns.reduce(function (a, n) { return a + n.f; }, 0) / 3, n: nome + (inv ? '/' + X.info[pcAt(ns[0].s, ns[0].f)].nt : '') });
+        });
+      });
+      return l.sort(function (a, b) { return a.notas[0].f - b.notas[0].f; });
+    });
+    arpCtx = { n: 3, notas: [], todas: [], pos: 0, raiz: X.raiz, tri: tri, nome: nome, fora: X.q.iv.length > 3 ? X.nome : '', grupos: grupos, info: X.info, label: S.label };
+    SQA.sync(arpCtx);
+  }
+  /* a tríade de dentro do acorde: tônica, 3ª e 5ª */
+  function triadeDe(q) { return { '4,7': 'maj', '3,7': 'min', '3,6': 'dim', '4,8': 'aug' }[q.iv.slice(1, 3).join()]; }
+  function arpPonte() {
+    var B = seqPonte(), mudo = B.silencia, cor = {}, daNota = function (n) { return arpX.info[pcAt(n.s, n.f)]; };
+    B.arp = true; B.cordas = STR_SETS[3];
+    B.silencia = function () { csParaSom(); mudo(); };
+    B.formas = function (r, q, g) { return arpCtx.grupos[g]; };
+    B.cifra = function (v) { return { r: arpCtx.raiz, q: arpCtx.tri, n: v.n, fn: '', rot: v.inv ? INV_NAME[v.inv] : 'Fundamental' }; };
+    B.pinta = function (n) { var x = daNota(n); return [x.cls + ' ac', S.label === 'iv' ? x.lab : x.nt]; };
+    B.cores = function (on) { svg.classList.toggle('sem-tr', on); cor = {}; };
+    /* o exercício passa por casas que o desenho da tela não mostra: a cor vem de uma bolinha de prova com a mesma classe */
+    B.nota = function (n) {
+      var pc = pcAt(n.s, n.f), x = daNota(n);
+      if (!cor[pc]) { var g = el('g', { 'class': x.cls }, svg), d = getComputedStyle(el('circle', { 'class': 'dot' }, g)), t = getComputedStyle(el('text', { 'class': 't' }, g)); cor[pc] = { f: d.fill, s: d.stroke, t: t.fill, nome: S.label === 'iv' ? 'Grau ' + x.lab : x.nt }; g.remove(); }
+      return cor[pc];
+    };
+    return B;
   }
   /* um acorde da tablatura aberto no braço: as notas da forma acendem e a escala recua. Sai antes de qualquer redesenho */
   var formaFim = null, corGrau = grauDe;
@@ -4877,8 +4919,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     return out.sort(function (a, b) { return a.meio - b.meio; });
   }
   function seqPonte() {
-    var an = null, grauDe = null;
-    return {
+    var an = null, grauDe = null, B = {
       formas: formasDe, toca: dictStrum,
       forma: function (a, v, fim) {
         if (!a) { formaSai(); return; }
@@ -4887,10 +4928,12 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
         v.notas.forEach(function (n) { tem[n.s + '-' + n.f] = n; });
         Object.keys(pos).forEach(function (k) {
           var n = tem[k], x = antes[k], iv = n && (pcAt(n.s, n.f) - a.r + 12) % 12, l = n && relLabel(q, iv);
-          if (n) setPos(k, 'pos sel ac dg-' + corGrau(iv, l), S.label === 'iv' ? l : scNm(SCALE_BY_ID[S.s.id], scRoot(a.raiz, S.s.id).sym, pcAt(n.s, n.f)));
+          if (n && B.pinta) { var c = B.pinta(n); setPos(k, c[0], c[1]); }
+          else if (n) setPos(k, 'pos sel ac dg-' + corGrau(iv, l), S.label === 'iv' ? l : scNm(SCALE_BY_ID[S.s.id], scRoot(a.raiz, S.s.id).sym, pcAt(n.s, n.f)));
           else setPos(k, x[0] === 'pos' ? 'pos' : x[0] + ' fora', x[1]);
         });
-        formaFim = function () { Object.keys(antes).forEach(function (k) { setPos(k, antes[k][0], antes[k][1]); }); fim(); };
+        svg.classList.add('com-forma');
+        formaFim = function () { svg.classList.remove('com-forma'); Object.keys(antes).forEach(function (k) { setPos(k, antes[k][0], antes[k][1]); }); fim(); };
         formaFim.antes = antes;
       },
       casas: MAX_FRET, ctx: ctxOk, braco: function () { return svg; }, redesenha: function () { render(); },
@@ -4924,6 +4967,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
         an.style.transform = 'translate(' + cxOf(n.f) + 'px,' + YS[n.s] + 'px)';
       }
     };
+    return B;
   }
   /* traço fino paralelo à pestana: marca onde a mão fica quando a posição vai até as cordas soltas */
   function handMark() {
@@ -5033,7 +5077,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     Au.ks[key] = buf; return buf;
   }
   function auKill() {
-    if (SQT && SQT.tocando()) SQT.para();
+    seqPara();
     if (EST && !EST.meu) estPara('som');
     if (ipPlay) { ipPlay = null; syncStop(); if ($('c-ipop') && !$('c-ipop').hidden) buildIpop(); }
     if (typeof midiPanic === 'function') midiPanic();
@@ -7600,7 +7644,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
   }
   function hearClear() { hear.timers.forEach(clearTimeout); hear.timers = []; }
   function hearStop() {
-    if (SQT) SQT.para();
+    seqPara();
     var was = hear.mode; hearClear(); hear.mode = null;
     if (was) auKill();
     hearUI();
@@ -7784,7 +7828,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
   }
   function estToca(o) {
     var A = S.a, I = S.i, b = 60 / (o.bpm || 80), vez, formas, notas;
-    estPara(); if (window.PlanBase) PlanBase.stop();
+    estPara(); seqPara(); if (window.PlanBase) PlanBase.stop();
     function mostra(k) { EST.k = I.inv = k; EST.f = I.focus = formas[k].i; estRender(); }
     if (o.what === 'arpejo') {
       if (!A.div || S.reg) { A.div = true; A.pos = 0; S.reg = 0; render(true); }

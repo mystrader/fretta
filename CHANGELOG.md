@@ -2,6 +2,14 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.133.0 (31/12/2026)
+
+- Arpejos no computador: exercícios em tablatura logo abaixo do braço. O primeiro estudo são os micro arpejos em 3 cordas: as inversões da tríade, da pestana até a casa 15, no grupo de cordas escolhido.
+- Quatro exercícios: Em ordem, Ida e volta, Pula a do meio e Zigue-zague. Tocando, a forma inteira acende no braço e muda junto com a música.
+- Em cima de cada forma vai a cifra com o baixo (C, C/E, C/G) e o nome da inversão. Clicar na cifra prende a forma no braço, toca, e as setas passam pelas outras do mesmo grupo de cordas.
+- O exercício é sempre do arpejo que está na tela, também na sobreposição. Em acordes de quatro notas, a 7ª fica de fora, e a tela avisa.
+- Exercícios em tablatura, em Escalas e Arpejos: cada nível tem a sua cor, a mesma do Plano (verde, azul e roxo), para achar Iniciante, Intermediário e Avançado de relance.
+
 ## 0.132.0 (31/12/2026)
 
 - Exercícios em tablatura: a cifra virou botão. Passar o mouse mostra o acorde no braço e a escala recua; o clique prende o acorde, toca e abre as setas para ver as outras formas, da pestana para o corpo. Fecha no X, no Esc, ao tocar o exercício ou ao mudar de posição. Pelo teclado, Enter abre e as setas trocam a forma.

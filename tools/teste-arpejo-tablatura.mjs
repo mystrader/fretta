@@ -1,0 +1,82 @@
+/* Arpejos, exercícios em tablatura (micro arpejos em 3 cordas): as inversões pela teoria, a ordem das notas e a tela. FOTO=<pasta> salva as telas. */
+import { abre, fecha } from './app-simulado.mjs';
+import fs from 'fs'; import vm from 'vm';
+let falhas = 0; const ok = (n, v, x) => { console.log((v ? 'ok       ' : 'FALHOU   ') + n + (v ? '' : ' ' + JSON.stringify(x))); if (!v) falhas++; };
+const w = { matchMedia: () => ({}) }; vm.runInNewContext(fs.readFileSync('app/js/sequencias.js', 'utf8'), { window: w, document: {}, Math, Array });
+const M = w.SeqMotor, c = (i) => M.CEL_ARP.find((x) => x.id === i), SOLTA = { 6: 40, 5: 45, 4: 50, 3: 55, 2: 59, 1: 64 }, alt = (n) => SOLTA[n.s] + n.f;
+
+/* o motor: quatro formas de mentira, notas 10 a 12, 20 a 22... */
+const F = [1, 2, 3, 4].map((k) => ({ notas: [0, 1, 2].map((y) => k * 10 + y) })), le = (i, d) => M.inversoes(c(i), F, d).map((N) => (N.ini ? '|' : ' ') + N.n).join('').slice(1);
+[['i123', 'a', '10 11 12|20 21 22|30 31 32|40 41 42'], ['i123', 'd', '42 41 40|32 31 30|22 21 20|12 11 10'], ['i123', 'u', '10 11 12|20 21 22|30 31 32|40 41 42|32 31 30|22 21 20'],
+  ['i1232', 'a', '10 11 12 11|20 21 22 21|30 31 32 31|40 41 42 41'], ['i132', 'd', '42 40 41|32 30 31|22 20 21|12 10 11'], ['izig', 'a', '10 11 12|22 21 20|30 31 32|42 41 40'], ['izig', 'd', '42 41 40|30 31 32|22 21 20|10 11 12'], ['izig', 'u', '10 11 12|22 21 20|30 31 32|42 41 40|30 31 32|22 21 20']].forEach(([i, d, e]) => ok(`motor: ${c(i).n}, ${d}`, le(i, d) === e, le(i, d)));
+
+const p = await abre({ viewport: { width: 1440, height: 900 } });
+/* 12 tons e os 8 tipos: em cada grupo de cordas, só notas da tríade, as três inversões e nada depois da casa 15. As notas são lidas da tela */
+const IV = { '': [0, 4, 7], m: [0, 3, 7], '7M': [0, 4, 7], 7: [0, 4, 7], m7: [0, 3, 7], 'm7(b5)': [0, 3, 6], dim7: [0, 3, 6], 'm(7M)': [0, 3, 7] }, TOM = { C: 0, Db: 1, D: 2, Eb: 3, E: 4, F: 5, 'F#': 6, G: 7, Ab: 8, A: 9, Bb: 10, B: 11 };
+const lido = await p.evaluate(async ([tipos, tons]) => {
+  const q = (s) => document.querySelector('#a-seq ' + s), out = [];
+  for (const t of tipos) for (const r of tons) { const x = FrettaAPI.openTab({ tab: 'arp', chord: r + t }); await __espera(30); if (!q('.sq-tab svg')) await __espera(500);
+    for (const g of [0, 1, 2, 3]) { q('.sq-cg [data-s="' + g + '"]').click(); out.push({ a: r + t, r, t, g, ok: x.ok, cif: [...document.querySelectorAll('#a-seq .sq-cif')].map((e) => e.textContent), rot: [...document.querySelectorAll('#a-seq .sq-pn')].map((e) => e.textContent), n: [...document.querySelectorAll('#a-seq .sq-n title')].map((e) => /corda (\d), casa (\d+)/.exec(e.textContent).slice(1).map(Number)) }); } }
+  return out;
+}, [Object.keys(IV), Object.keys(TOM)]);
+const GR = [[6, 5, 4], [5, 4, 3], [4, 3, 2], [3, 2, 1]], ruins = lido.filter((x) => {
+  const f = []; for (let i = 0; i < x.n.length; i += 3) f.push(x.n.slice(i, i + 3).map(([s, k]) => ({ s, f: k })));
+  const pc = (n) => (alt(n) - TOM[x.r] + 120) % 12, iv = IV[x.t], inv = f.map((v) => iv.indexOf(pc(v[0]))), NM = ['Fundamental', '1ª inversão', '2ª inversão'];
+  return !(x.ok && f.length >= 3 && new Set(inv).size === 3 && x.rot.join() === inv.map((i) => NM[i]).join() && x.cif.every((e, i) => e.includes('/') === inv[i] > 0)
+    && f.every((v, i) => v.map((n) => n.s).join() === GR[x.g].join() && v.every((n) => n.f >= 0 && n.f <= 15) && new Set(v.map(pc)).size === 3 && v.every((n) => iv.includes(pc(n))) && alt(v[0]) < alt(v[1]) && alt(v[1]) < alt(v[2]) && alt(v[2]) - alt(v[0]) < 12 && Math.max(...v.map((n) => n.f)) - Math.min(...v.map((n) => n.f)) <= 4
+      /* de uma forma para a outra, cada corda anda para a nota seguinte do acorde: nenhuma inversão é pulada */
+      && (!i || inv[i] === (inv[i - 1] + 1) % 3 && v[0].f > f[i - 1][0].f)));
+});
+ok(`teoria: ${lido.length} combinações de tom, tipo e grupo de cordas`, lido.length === 384 && !ruins.length, ruins.slice(0, 3));
+
+const r = await p.evaluate(async () => {
+  const q = (s) => document.querySelector('#a-seq ' + s), qa = (s) => [...document.querySelectorAll('#a-seq ' + s)], cl = (s) => q(s).click(), r = {}, ve = (e) => !!e && e.getClientRects().length > 0, cif = () => qa('.sq-cif').map((e) => e.textContent).join(' '), nums = () => qa('.sq-n text').map((e) => e.textContent).join(' ');
+  const foto = () => [...document.querySelectorAll('#neck .pos')].map((e) => e.getAttribute('class') + e.textContent).join('|'), aceso = () => [...document.querySelectorAll('#neck .pos.ac')].map((e) => e.dataset.k).sort().join(' '), clica = (e) => e.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+  FrettaAPI.openTab({ tab: 'arp', chord: 'C7M' }); await __espera(400); const antes = foto(); cl('.sq-cg [data-s="3"]'); await __espera(50);
+  r.abre = ve(q('.sq-tab svg')) && ve(q('.sq-so')) && !ve(document.getElementById('s-seq')); r.semSobras = ['.sq-perc', '.sq-cic', '.sq-lig', '.sq-ger', '.sq-cq', '.sq-mont', '.sq-lg'].every((s) => !ve(q(s)));
+  r.cifras = cif() === 'C/G C C/E C/G' || cif(); r.casas = nums() === '0 1 0 5 5 3 9 8 8 12 13 12' || nums(); r.setima = /a 7ª do C7M fica de fora/.test(q('.sq-dica').textContent);
+  const cor = (e) => getComputedStyle(e).fill; await __espera(500); r.cores = qa('.sq-n').every((g) => { const m = /corda (\d), casa (\d+)/.exec(g.querySelector('title').textContent), d = document.querySelector('#neck .pos[data-k="' + m[1] + '-' + m[2] + '"]'); return !d.classList.contains('sel') || cor(g.querySelector('rect')) === cor(d.querySelector('.dot')) && cor(g.querySelector('text')) === cor(d.querySelector('.t')); }) && new Set(qa('.sq-n rect').map(cor)).size === 3;
+  /* tocar: a forma inteira acende, muda junto com a música, e ao parar o braço volta ao que era */
+  cl('.sq-play'); await __espera(500); const f1 = aceso(); r.acende = f1.split(' ').length === 3 && !!q('.sq-cur.on') && !!document.querySelector('.sq-anel') && document.getElementById('neck').classList.contains('com-forma'); await __espera(900); r.muda = aceso() !== f1 && aceso().split(' ').length === 3;
+  const svg = q('.sq-tab svg'); document.getElementById('g-apos').children[2].click(); await __espera(500); r.reguaNaoPara = !!q('.sq-cur.on') && q('.sq-tab svg') === svg && aceso().split(' ').length === 3; document.getElementById('g-apos').children[0].click(); await __espera(50); cl('.sq-play'); await __espera(50); r.para = foto() === antes && !document.querySelector('.sq-anel') && !document.getElementById('neck').classList.contains('com-forma');
+  /* cifra: abre a própria inversão, e as setas andam pelas outras do mesmo grupo de cordas */
+  clica(qa('.sq-cb')[1]); await __espera(50); r.cifra = aceso() === '1-3 2-5 3-5' && q('.sq-acb b').textContent === 'C' && q('.sq-acb small').textContent === '2 de 4'; q('.sq-acb .prx').click(); r.cifraSeta = q('.sq-acb b').textContent === 'C/E' && aceso() === '1-8 2-8 3-9'; q('.sq-acb .sai').click(); r.cifraFecha = foto() === antes;
+  clica(qa('.sq-cb')[2]); cl('.sq-play'); await __espera(400); clica(qa('.sq-cb')[3]); const f3 = aceso(); await __espera(900); r.presoTocando = aceso() === f3 && !!q('.sq-cur.on'); q('.sq-acb .sai').click(); await __espera(600); r.voltaAcender = !!aceso(); cl('.sq-play');
+  /* os dois tocadores da aba não soam juntos */
+  document.getElementById('a-modos').querySelector('[data-m="arp"]').click(); cl('.sq-play'); await __espera(300); document.getElementById('a-play').click(); await __espera(700); r.umPorVez = !q('.sq-cur.on') && document.getElementById('a-play').classList.contains('on'); cl('.sq-play'); await __espera(400); r.umPorVez2 = !!q('.sq-cur.on') && !document.getElementById('a-play').classList.contains('on'); cl('.sq-play');
+  /* exercícios, sentido e ritmo */
+  cl('[data-i=i1232]'); await __espera(50); r.quatro = nums().startsWith('0 1 0 1 5 5 3 5') && q('.sq-rit').value === '4'; cl('[data-i=izig]'); await __espera(50); r.zigue = nums().startsWith('0 1 0 3 5 5 9 8 8') && q('.sq-rit').value === '3'; cl('[data-i=i123]'); cl('[data-d=d]'); await __espera(50); r.desce = nums().startsWith('12 13 12 8 8 9') && cif() === 'C/G C/E C C/G'; cl('[data-d=u]'); await __espera(50); r.volta = qa('.sq-cif').length === 6; cl('[data-d=a]');
+  /* sobreposição: o exercício é do arpejo que está no braço */
+  document.getElementById('a-tk').click(); document.getElementById('g-aov').children[1].click(); await __espera(300); r.sobre = /^Em/.test(cif()) && /do Em7/.test(q('.sq-dica').textContent) || cif(); cl('.sq-play'); await __espera(500); r.sobreAcende = aceso().split(' ').length === 3; cl('.sq-play');
+  FrettaAPI.openTab({ tab: 'arp', chord: 'Bb7' }); await __espera(300); r.bemol = cif().includes('Bb/D') && cif().includes('Bb/F') && !cif().includes('#') || cif(); FrettaAPI.openTab({ tab: 'arp', chord: 'Am' }); await __espera(300); r.triade = !/7ª/.test(q('.sq-dica').textContent) && cif().includes('Am/C');
+  /* trocar de aba para o som; Escalas segue com a dela */
+  cl('.sq-play'); await __espera(300); FrettaAPI.openTab({ tab: 'scales', root: 'C', scale: 'maj' }); await __espera(500); r.troca = !document.querySelector('.sq-anel') && !ve(document.getElementById('a-seq')) && ve(document.getElementById('s-seq')) && !aceso() && document.querySelectorAll('#s-seq .sq-fam button').length === 6 && !document.querySelector('#s-seq .sq-cor');
+  FrettaAPI.openTab({ tab: 'inv' }); await __espera(300); r.outraAba = !ve(document.getElementById('a-seq')) && !ve(document.getElementById('s-seq')); r.larg = document.documentElement.scrollWidth <= innerWidth; return r;
+});
+Object.keys(r).forEach((k) => ok('tela: ' + k, r[k] === true, r[k]));
+
+/* a escolha fica para a próxima visita, separada da de Escalas */
+const guarda = await p.evaluate(() => [JSON.parse(localStorage.getItem('fretta.seq.arp')).fam, JSON.parse(localStorage.getItem('fretta.seq') || '{}').fam]); ok('guarda separada da de Escalas', guarda[0] === 'inv' && guarda[1] !== 'inv', guarda);
+for (const [larg, alt_] of [[1440, 900], [1280, 800], [1100, 800], [980, 800]]) for (const escuro of [false, true]) {
+  const n = await abre({ viewport: { width: larg, height: alt_ } });
+  const v = await n.evaluate(async (escuro) => {
+    const q = (s) => document.querySelector('#a-seq ' + s); if (escuro) document.getElementById('btn-theme').click(); FrettaAPI.openTab({ tab: 'arp', chord: 'C7M' }); await __espera(700); q('.sq-play').click(); await __espera(1600);
+    const y = (e) => { const b = e.getBoundingClientRect(); return b.top + b.height / 2; };
+    return { linha: Math.abs(y(q('.sq-so')) - y(q('.sq-play'))) < 4, fim: Math.round(q('.sq-rol').getBoundingClientRect().bottom - innerHeight), braco: document.getElementById('neck').getBoundingClientRect().bottom > 200, sobra: document.documentElement.scrollWidth - innerWidth };
+  }, escuro);
+  ok(`tela ${larg} ${escuro ? 'escuro' : 'claro'}: braço e tablatura juntos, sem rolagem lateral`, v.fim <= 0 && v.braco && v.sobra <= 0 && (larg < 1240 || v.linha), v);
+  if (process.env.FOTO) await n.screenshot({ path: `${process.env.FOTO}/arp-${larg}-${escuro ? 'escuro' : 'claro'}.png` });
+  await n.context().close();
+}
+/* os três níveis se distinguem pela cor, com nome legível, no claro e no escuro */
+const nv = await abre({ viewport: { width: 1440, height: 900 } }), cores = await nv.evaluate(async () => {
+  const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), px = (...cs) => { cv.clearRect(0, 0, 1, 1); cs.forEach((c) => { cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); }); return [...cv.getImageData(0, 0, 1, 1).data].slice(0, 3); }, lum = (v) => v.map((x) => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }).reduce((s, x, i) => s + x * [.2126, .7152, .0722][i], 0), out = [];
+  for (const base of ['#e9ebf0', '#1c1d22']) { if (base === '#1c1d22') document.getElementById('btn-theme').click();
+    for (const [aba, id, fam] of [['scales', 's-seq', 'onda'], ['arp', 'a-seq']]) { FrettaAPI.openTab(fam ? { tab: aba, root: 'C', scale: 'maj' } : { tab: aba, chord: 'C7M' }); await __espera(600); const c = document.getElementById(id); if (fam) c.querySelector('[data-f=' + fam + ']').click(); await __espera(300);
+      const l = [...c.querySelectorAll('.sq-nv')].map((e) => { const f = px(base, getComputedStyle(e).backgroundColor), a = lum(f), b = lum(px(getComputedStyle(e.querySelector('.sq-nvt')).color)); return { f: f.join(), k: (Math.max(a, b) + .05) / (Math.min(a, b) + .05) }; });
+      out.push({ aba, base, cores: new Set(l.map((x) => x.f)).size, k: Math.min(...l.map((x) => x.k)), linha: c.querySelector('.sq-cels').getBoundingClientRect().height < 50 }); } }
+  return out;
+});
+cores.forEach((x) => ok(`níveis em ${x.aba}, fundo ${x.base}: três cores, contraste ${x.k.toFixed(1)}, uma linha`, x.cores === 3 && x.k >= 4.5 && x.linha, x));
+const m = await abre({ viewport: { width: 390, height: 812 }, hasTouch: true, isMobile: true, semMidi: true }); ok('celular: não aparece, e Arpejos continua igual', await m.evaluate(async () => { FrettaAPI.openTab({ tab: 'arp', chord: 'C7M' }); await __espera(500); return !document.getElementById('a-seq').offsetHeight && document.querySelectorAll('#neck .pos.sel').length > 0; }));
+if (falhas) process.exitCode = 1; await fecha();
