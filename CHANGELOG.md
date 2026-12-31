@@ -2,6 +2,13 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.125.0 (31/12/2026)
+
+- Escalas no computador: exercícios em tablatura logo abaixo do braço, com som, cursor e a mesma nota acesa no braço.
+- Seis famílias: Dedos (1-2-3-4, 1-3-2-4, aranha), Em ordem, Saltos, Ondas, Arpejos e Minha célula. Cada exercício tem nível, desenho do movimento e para que serve.
+- Gerar cria um exercício novo; em Minha célula dá para montar os graus, o passo e o ritmo, e guardar até 12.
+- Sobe, desce ou vai e volta; ritmo de colcheia a sextina; metrônomo; clique num número para tocar dali.
+
 ## 0.124.0 (31/12/2026)
 
 - Bateria, menu de estilos: índice de famílias ao lado (no celular, em cima) com marcador que desliza junto com a rolagem; tocar numa família leva até ela.

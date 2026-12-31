@@ -1,6 +1,6 @@
 # Tablatura e exercícios em sequência (plano)
 
-Leia este arquivo e o `CLAUDE.md`; não precisa das fotos nem da conversa anterior. Status em 31/12/2026 (v0.124.0): **nada construído no app**, só o protótipo visual aprovado pelo Marcus.
+Leia este arquivo e o `CLAUDE.md`; não precisa das fotos nem da conversa anterior. Status em 31/12/2026 (v0.125.0): **etapa 1 pronta**, mais a célula própria da etapa 2 e a família Dedos. Motor e tela em `app/js/sequencias.js`; ponte com o braço e o som em `seqPonte`, no `app/js/app.js`; teste em `tools/teste-tablatura.mjs`. Falta: as 5 posições em sequência e as etapas 3, 4 e 5.
 
 ## Decisões do Marcus
 - Só no computador (o celular não ganha tablatura).
@@ -37,12 +37,13 @@ Regras conferidas contra as tablaturas enviadas (Lá menor pentatônica, posiç�
 | Onda de 6 | 0 -1 -2 -3 -4 -5 -6 -5 -4 -3 -2 -1 | -2 | tercina |
 
 - Há também 1-2-4 (`0 1 3`, passo +1, tercina). Na página enviada aparece um Fá# que não pertence à escala e não segue a regra; parece erro de impressão. No app, seguir a regra.
-- Subindo ou descendo: para o sentido oposto, trocar o sinal dos deslocamentos e do passo.
+- Sentido oposto: a célula é tocada de trás para a frente e o passo troca de sinal (1-3-4 subindo vira 4-3-1 descendo). É assim que as tablaturas enviadas descem.
+- Família Dedos: um dedo por casa, corda por corda, sem escala. Níveis: 1 Iniciante, 2 Intermediário, 3 Avançado.
 - Consequência de tela: além dos prontos, deixar a pessoa **montar a própria célula** (escolhe os graus, o passo e a figura).
 
 ## Etapas
-1. **Motor e tablatura em Escalas.** Reta, grupos de 3 e 4, terças, sextas, tríades e as células da tabela. Direção: sobe, desce, vai e volta. Som, cursor na tablatura e anel na nota do braço, sincronizados. Famílias na tela: Em ordem, Saltos, Ondas, Arpejos.
-2. **Célula própria** e as 5 posições em sequência (a mesma célula subindo pelo braço).
+1. (feita) **Motor e tablatura em Escalas.** Reta, grupos de 3 e 4, terças, sextas, tríades e as células da tabela. Direção: sobe, desce, vai e volta. Som, cursor na tablatura e anel na nota do braço, sincronizados. Famílias na tela: Em ordem, Saltos, Ondas, Arpejos.
+2. **Célula própria** (feita) e as 5 posições em sequência (a mesma célula subindo pelo braço).
 3. **Ciclo:** seletor "Tons" (só este, quartas como padrão, quintas), na mesma região ou andando pelo braço. Sempre o desenho mais próximo da região atual. O círculo de quintas mostra o tom atual e o próximo.
 4. **Microarpejos pelo ciclo diatônico** (regra abaixo), com cifra e função (T, S, D) sobre cada grupo e sentido da palheta.
 5. **Ligados** (arcos) e desenhos estendidos de 3 notas por corda na pentatônica.

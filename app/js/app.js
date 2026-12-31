@@ -4832,6 +4832,38 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     mark('g-label', fgOk && S.a.fing ? '' : S.label);
     if (BT && S.tab === 'scales') BT.sync();
     handMark();
+    seqSync();
+  }
+  /* exercícios em tablatura (js/sequencias.js): só em telas largas */
+  var SQT = null, seqLarga = window.matchMedia('(min-width: 960px)');
+  function seqSync() {
+    if (!SQT) { if (S.tab !== 'scales' || !window.SeqTela || !$('s-seq')) return; SQT = window.SeqTela(seqPonte()); seqLarga.addEventListener('change', function () { render(); }); }
+    if (S.tab !== 'scales' || !seqLarga.matches) { document.body.classList.remove('sq-dedos'); SQT.sync(null); return; }
+    var sc = SCALE_BY_ID[S.s.id], pcs = (sc.base || sc.semis).map(function (x) { return (S.s.root + x) % 12; }), vis = {}, ns = [];
+    if (S.s.div) { var pl = scalePos(pcs, pcs.length, S.s.root); (pl[S.s.pos] ? pl[S.s.pos].notes : []).slice().sort(function (a, b) { return OPENM2[a.s] + a.f - OPENM2[b.s] - b.f || b.s - a.s; }).forEach(function (n) { var m = OPENM2[n.s] + n.f, p = pos[n.s + '-' + n.f]; if (!vis[m]) { vis[m] = 1; ns.push({ s: n.s, f: n.f, c: p.cls, x: p.txt }); } }); }
+    SQT.sync({ n: pcs.length, notas: ns });
+  }
+  function seqPonte() {
+    var an = null;
+    return {
+      casas: MAX_FRET, ctx: ctxOk, braco: function () { return svg; }, redesenha: function () { render(); },
+      silencia: function () { hearStop(); auKill(); if (Met.isOn()) Met.stop(); if (Rit.isOn()) Rit.stop(); if (typeof Dru !== 'undefined' && Dru && Dru.isOn()) Dru.stop(); },
+      cala: function () { auKill(); }, som: function (n, t, v, d) { pluck(OPENM2[n.s] + n.f, t, v, d, n.s); }, clique: click,
+      /* a cor do número é a mesma da bolinha no braço; sem transição na hora de ler, senão viria a cor do meio do caminho */
+      cores: function (on) { svg.classList.toggle('sem-tr', on); },
+      nota: function (n) { var p = pos[n.s + '-' + n.f], d = getComputedStyle(p.g.querySelector('.dot')), t = getComputedStyle(p.t); return { f: d.fill, s: d.stroke, t: t.fill, nome: S.label === 'iv' ? 'Grau ' + p.txt : p.txt }; },
+      posicoes: function () { S.s.div = true; S.s.auto = true; S.reg = 0; render(true); },
+      dedos: function (casa, vai) {
+        Object.keys(pos).forEach(function (k) { var p = pos[k], d = p.f - casa + 1; if (p.f >= casa && d <= 4) setPos(k, 'pos sel dd-' + d, String(d)); else setPos(k, 'pos', ''); });
+        gTint.textContent = ''; var x1 = fx(casa - 1) + 2; el('rect', { x: x1, y: TOP - 8, width: fx(casa + 3) - 2 - x1, height: BOT - TOP + 16, rx: 10, fill: 'var(--q)', 'fill-opacity': 0.07, stroke: 'var(--q)', 'stroke-opacity': 0.3 }, gTint);
+        $('posline').hidden = false; $('posline').innerHTML = '<span>Exercício de dedos</span><small>, casas ' + casa + ' a ' + (casa + 3) + '. Use as setas do braço para mudar de casa e outra família para voltar à escala</small>'; neckNav(casa - 1, MAX_FRET - 3, function (d) { vai(Math.max(1, Math.min(MAX_FRET - 3, casa + d))); }, (casa === 1 ? 'e' : '') + (casa === MAX_FRET - 3 ? 'd' : ''));
+      },
+      anel: function (n) {
+        if (!n) { if (an) { an.remove(); an = null; } return; }
+        if (!an || !an.isConnected) an = el('circle', { 'class': 'sq-anel', r: 18, cx: 0, cy: 0 }, svg);
+        an.style.transform = 'translate(' + cxOf(n.f) + 'px,' + YS[n.s] + 'px)';
+      }
+    };
   }
   /* traço fino paralelo à pestana: marca onde a mão fica quando a posição vai até as cordas soltas */
   function handMark() {
@@ -4941,6 +4973,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     Au.ks[key] = buf; return buf;
   }
   function auKill() {
+    if (SQT && SQT.tocando()) SQT.para();
     if (EST && !EST.meu) estPara('som');
     if (ipPlay) { ipPlay = null; syncStop(); if ($('c-ipop') && !$('c-ipop').hidden) buildIpop(); }
     if (typeof midiPanic === 'function') midiPanic();
@@ -7505,6 +7538,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
   }
   function hearClear() { hear.timers.forEach(clearTimeout); hear.timers = []; }
   function hearStop() {
+    if (SQT) SQT.para();
     var was = hear.mode; hearClear(); hear.mode = null;
     if (was) auKill();
     hearUI();
