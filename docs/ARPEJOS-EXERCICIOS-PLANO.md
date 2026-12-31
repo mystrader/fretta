@@ -1,6 +1,6 @@
 # Exercícios em Arpejos: micro arpejos e II-V-I (plano)
 
-Leia este arquivo, o `CLAUDE.md`, o `docs/DESIGN.md` e o `docs/TABLATURA-PLANO.md`. Escrito em 31/12/2026, na v0.132.0. Etapa 1 pronta na 0.133.0 e etapa 2 na 0.134.0; faltam a 3 e a 4.
+Leia este arquivo, o `CLAUDE.md`, o `docs/DESIGN.md` e o `docs/TABLATURA-PLANO.md`. Escrito em 31/12/2026, na v0.132.0. Etapa 1 pronta na 0.133.0, etapa 2 na 0.134.0 e etapa 3 na 0.135.0; falta a 4.
 
 ## O que o Marcus decidiu
 - Quer exercícios em tablatura também na aba Arpejos: **micro arpejos** e o estudo **II-V-I**.
@@ -9,13 +9,13 @@ Leia este arquivo, o `CLAUDE.md`, o `docs/DESIGN.md` e o `docs/TABLATURA-PLANO.m
 - Os exercícios precisam fazer sentido tocados sozinhos.
 
 ## Na tela
-Aba Arpejos, o mesmo bloco de tablatura das Escalas, embaixo do braço. Um bloco só, com os estudos em botões, como as famílias em Escalas: `Micro arpejos` e `II-V-I`. Play, ritmo, ligados e cifra clicável são os mesmos. A pessoa escolhe o acorde como já faz hoje e dá play. Só no computador, como em Escalas; no celular, Arpejos continua como está.
+Aba Arpejos, o mesmo bloco de tablatura das Escalas, embaixo do braço. Um bloco só, com os estudos em botões, como as famílias em Escalas: `Micro arpejos`, `Em 2 cordas` e `II-V-I`. Play, ritmo, ligados e cifra clicável são os mesmos. A pessoa escolhe o acorde como já faz hoje e dá play. Só no computador, como em Escalas; no celular, Arpejos continua como está.
 
 ## O que já existe e deve ser reaproveitado
 - `SeqTela` / `SeqMotor` (`sequencias.js`): tablatura, som, cursor, ligados, ritmo, cifra que abre no braço.
 - **A mesma tela roda em Arpejos desde a 0.133.0.** `SeqTela(P)` com `P.arp` monta em `#a-seq`, com estado próprio (`fretta.seq.arp`). No motor: `FAM_ARP` (estudos), `CEL_ARP` (exercícios) e `inversoes()`. No `app.js`: `arpSync()` monta as formas (`arpCtx.grupos`), `arpPonte()` troca na ponte a cor, a cifra e as formas, e `arpX`, preenchido no `renderArp`, diz a cor e o nome de cada nota.
 - **Para um estudo novo:** uma linha em `FAM_ARP` (com dois, o título vira botões sozinho), os exercícios em `CEL_ARP` e a fonte de notas em `calcula()`. `calcula` e `dica` separam os estudos por `ehCad()` (II-V-I) e o resto (inversões). O seletor de cordas é só dos micro arpejos; o de casas, só do II-V-I.
-- Pelo braço, Ligados e Gerar estão escondidos em Arpejos (`pinta()`); o Ciclo aparece só no II-V-I. Ligados volta na etapa 3, porque com uma nota por corda não há o que ligar.
+- Pelo braço, Ligados e Gerar estão escondidos em Arpejos (`pinta()`); o Ciclo aparece só no II-V-I. Ligados aparece só no estudo em 2 cordas, porque com uma nota por corda não há o que ligar.
 - Tocando, `P.forma()` acende a forma inteira e apaga o resto; no II-V-I, acende o arpejo do compasso na região.
 - `inversionShapes(tonica, tipo, inversao, cordas)`: tríades fechadas em 3 cordas vizinhas, em todo o braço. `STR_SETS[3]` tem os quatro grupos.
 - `relLabel(q, semitons)`: o grau de uma nota em relação ao acorde.
@@ -23,8 +23,14 @@ Aba Arpejos, o mesmo bloco de tablatura das Escalas, embaixo do braço. Um bloco
 ## Etapas (uma por conversa, um commit cada)
 1. (feita, 0.133.0) **Tablatura em Arpejos, com micro arpejos em 3 cordas.** `SeqTela` passa a rodar em Arpejos com outra fonte de notas. Exercício: as três inversões da tríade subindo pelo braço, num grupo de cordas escolhido. Desenvolve achar o acorde em qualquer região. Modelo: Opus (mexe na ponte e no motor).
 2. (feita, 0.134.0) **II-V-I em arpejos** (regra abaixo).
-3. **Micro arpejos em 2 cordas**, duas notas numa corda e uma na outra, e a passagem de um grupo de cordas para o outro. Modelo: Sonnet.
+3. (feita, 0.135.0) **Micro arpejos em 2 cordas**, duas notas numa corda e uma na outra, e a passagem de um par de cordas para o outro.
 4. **Double stops, em Escalas.** Terças e sextas da escala, duas notas ao mesmo tempo. O motor hoje toca e desenha uma nota por vez (`notas[i].n`): precisa aceitar um grupo por tempo no som, na tablatura e no anel do braço. Modelo: Opus.
+
+### Como o estudo em 2 cordas foi feito
+- Família `duo`. Motor: `duplas(raiz, iv, par, casas)` dá as inversões num par, com uma digitação fixa por inversão (até cinco casas; seis só nas cordas 3 2, por causa da afinação). `diagonais()` junta a mesma forma nos pares 6 5, 4 3 e 2 1 (anda 2 casas, depois 3) e `pelasCordas()` toca essa passagem.
+- As formas chegam em `C.duos`; `formasVez()` diz quais as setas da cifra percorrem. O par fica em `E.par`.
+- `liga()` só liga notas da mesma forma (`v`): ao mudar de forma a mão anda, então palheta.
+- Nas cordas 3 2, em poucos tons (como Si maior), uma inversão passa da casa 15. A tela avisa.
 
 ### Como o II-V-I foi feito
 - Motor: `regioes5(raiz)` dá as cinco regiões (cinco casas seguidas, que têm todas as alturas); `naRegiao()`, as notas do arpejo; `compasso()` anda com a célula e vira na ponta; `linha()` testa todos os caminhos e fica com o de menor custo. Os pesos (preferir meio tom, cair na 3ª, não repetir a nota) estão nela.

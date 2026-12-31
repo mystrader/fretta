@@ -2,6 +2,13 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.135.0 (31/12/2026)
+
+- Arpejos no computador: estudo "Em 2 cordas". As inversões da tríade num par de cordas vizinhas, com duas notas numa corda e uma na outra, da pestana até a casa 15.
+- Quatro exercícios: Em ordem, Ida e volta, Zigue-zague e Pelas cordas. Pelas cordas leva o mesmo desenho pelos pares 6 5, 4 3 e 2 1, uma oitava acima a cada par.
+- "Ligados" também em Arpejos, nesse estudo: hammer-on e pull-off dentro da forma, palheta ao trocar de corda e ao mudar de forma.
+- Os controles da tablatura em Arpejos continuam numa linha só, com o play sempre à direita.
+
 ## 0.134.0 (31/12/2026)
 
 - Arpejos no computador: estudo II-V-I em tablatura, no tom do acorde da tela. Um compasso por acorde (Dm7, G7, C7M), sem sair da região de cinco casas escolhida. Na troca, a linha anda meio tom ou um tom até uma nota do acorde novo, e é isso que faz a harmonia aparecer.

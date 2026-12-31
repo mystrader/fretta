@@ -4866,33 +4866,30 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     var modo = JSON.stringify([S.s.id, S.s.stack, S.s.overlay, S.s.avoid, S.label, S.fing, ext, S.s.div]);
     SQT.sync({ n: pcs.length, notas: ns, corrida: ext && pl[S.s.pos] ? corrida(pl[S.s.pos].notes) : null, pos: S.s.pos, raiz: S.s.root, todas: todas, modo: modo, base: modo + S.s.deg + JSON.stringify(todas) });
   }
-  /* a mesma tablatura na aba Arpejos: as inversões da tríade do arpejo na tela, em cada grupo de três cordas vizinhas.
+  /* a mesma tablatura na aba Arpejos: as inversões da tríade do arpejo na tela, em cada grupo de três cordas vizinhas (grupos) e em cada par (duos).
      arpX vem do renderArp: a tônica e o tipo do arpejo, e a cor e o nome de cada nota (sempre em relação ao acorde de baixo) */
-  var arpX = null, arpCtx = null;
+  var arpX = null, arpCtx = null, PARES = [[6, 5], [5, 4], [4, 3], [3, 2], [2, 1]];
   function arpSync() {
     if (!SQA) { if (S.tab !== 'arp' || !window.SeqTela || !$('a-seq')) return; SQA = window.SeqTela(arpPonte()); }
     if (S.tab !== 'arp' || !seqLarga.matches) { SQA.sync(null); return; }
     var X = arpX, tri = triadeDe(X.q), nome = X.sym + QUALITY_BY_ID[tri].sfx;
+    function rotula(v) { v.meio = v.notas.reduce(function (a, n) { return a + n.f; }, 0) / 3; v.n = nome + (v.inv ? '/' + X.info[pcAt(v.notas[0].s, v.notas[0].f)].nt : ''); return v; }
     var grupos = STR_SETS[3].map(function (set) {
       var l = []; [0, 1, 2].forEach(function (inv) {
-        inversionShapes(X.raiz, tri, inv, set).forEach(function (x) {
-          var ns = x.notes.map(function (n) { return { s: n.s, f: n.f }; });
-          l.push({ inv: inv, notas: ns, meio: ns.reduce(function (a, n) { return a + n.f; }, 0) / 3, n: nome + (inv ? '/' + X.info[pcAt(ns[0].s, ns[0].f)].nt : '') });
-        });
+        inversionShapes(X.raiz, tri, inv, set).forEach(function (x) { l.push(rotula({ inv: inv, notas: x.notes.map(function (n) { return { s: n.s, f: n.f }; }) })); });
       });
       return l.sort(function (a, b) { return a.notas[0].f - b.notas[0].f; });
-    });
-    arpCtx = { n: 3, notas: [], todas: SeqMotor.regioes5(S.a.root), pos: 0, raiz: S.a.root, ra: X.raiz, modo: S.label + S.a.q, maior: S.a.q === 'maj' || S.a.q === 'maj7', tela: chRoot(S.a.root, S.a.q).sym + QUALITY_BY_ID[S.a.q].sfx, tri: tri, nome: nome, fora: X.q.iv.length > 3 ? X.nome : '', grupos: grupos, info: X.info, label: S.label };
+    }), duos = PARES.map(function (par) { return SeqMotor.duplas(X.raiz, QUALITY_BY_ID[tri].iv, par, MAX_FRET).map(rotula); });
+    arpCtx = { n: 3, notas: [], todas: SeqMotor.regioes5(S.a.root), pos: 0, raiz: S.a.root, ra: X.raiz, modo: S.label + S.a.q, maior: S.a.q === 'maj' || S.a.q === 'maj7', tela: chRoot(S.a.root, S.a.q).sym + QUALITY_BY_ID[S.a.q].sfx, tri: tri, nome: nome, fora: X.q.iv.length > 3 ? X.nome : '', grupos: grupos, duos: duos, info: X.info, label: S.label };
     var w = S.a.div && arpWins(S.a.root, S.a.q, (OVERLAYS[S.a.q] || [])[S.a.ov] || null, S.a.mod)[S.a.pos];
     SQA.sync(arpCtx, w ? { k: S.a.mod + S.a.pos, casa: (w.lo + w.hi) / 2 } : null);
   }
   /* a tríade de dentro do acorde: tônica, 3ª e 5ª */
   function triadeDe(q) { return { '4,7': 'maj', '3,7': 'min', '3,6': 'dim', '4,8': 'aug' }[q.iv.slice(1, 3).join()]; }
   function arpPonte() {
-    var B = seqPonte(), mudo = B.silencia, cor = {}, todas = B.formas, daNota = function (n, v) { return (v && v.info || arpX.info)[pcAt(n.s, n.f)]; };
-    B.arp = true; B.cordas = STR_SETS[3];
+    var B = seqPonte(), mudo = B.silencia, cor = {}, daNota = function (n, v) { return (v && v.info || arpX.info)[pcAt(n.s, n.f)]; };
+    B.arp = true; B.cordas = STR_SETS[3]; B.pares = PARES;
     B.silencia = function () { csParaSom(); mudo(); };
-    B.formas = function (r, q, g, cf) { return cf && cf.info ? todas(r, q) : arpCtx.grupos[g]; };
     /* II-V-I do tom maior: os três acordes e, em so, o arpejo que nasce na 3ª de cada um. info: cor, grau e nome de cada nota em relação ao acorde da harmonia */
     B.cadencia = function (raiz) {
       var sc = SCALE_BY_ID.maj, sym = scRoot(raiz, 'maj').sym, nt = function (pc) { return scNm(sc, sym, pc); };

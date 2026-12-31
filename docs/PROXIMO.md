@@ -1,29 +1,28 @@
 # Próximo passo
 
-Atualizado em 31/12/2026, na v0.134.0. Este arquivo é reescrito no fim de cada pedido: diz o que acabou, o que vem agora e o prompt pronto.
+Atualizado em 31/12/2026, na v0.135.0. Este arquivo é reescrito no fim de cada pedido: diz o que acabou, o que vem agora e o prompt pronto.
 
 ## Acabou de ficar pronto
-Etapa 2: estudo II-V-I em Arpejos, com Sobreposto e Ciclo (0.134.0). Junto, dois consertos na tablatura: os três níveis voltaram a caber numa linha em tela larga, e a barra de rolagem não corta mais a última nota.
+Etapa 3: estudo "Em 2 cordas" em Arpejos, com Ligados (0.135.0). Os micro arpejos estão completos.
 
-**Antes de seguir:** dar o push e testar em Arpejos, II-V-I, com o som ligado:
-1. Play em "Em linha" e ouvir se a troca de acorde aparece sem nada soando embaixo.
-2. Ligar o Sobreposto e comparar.
-3. Trocar as casas, ligar o Ciclo e ver o acorde da tela acompanhar.
+**Antes de seguir:** dar o push e testar em Arpejos, Em 2 cordas, com a guitarra na mão:
+1. Em ordem, cordas 2 1, com Ligados: ver se os ligados caem bem nos dedos.
+2. Cordas 3 2: é o par em que a mão mais abre. Dizer se alguma forma fica ruim de tocar.
+3. Pelas cordas, em Vai e volta: uma inversão sobe, a seguinte desce.
 
-## Agora: etapa 3, micro arpejos em 2 cordas
-Modelo: **Sonnet**. Conversa nova, com a pasta do Fretta conectada. Colar:
+## Agora: etapa 4, double stops em Escalas
+Modelo: **Opus**. Conversa nova, com a pasta do Fretta conectada. Colar:
 
-> Projeto Fretta, na pasta conectada. Leia CLAUDE.md, docs/PROXIMO.md, docs/DESIGN.md, docs/TABLATURA-PLANO.md e docs/ARPEJOS-EXERCICIOS-PLANO.md. Faça a etapa 3 (micro arpejos em 2 cordas, com Ligados). Commit no fim, sem push, me diga a versão e atualize o docs/PROXIMO.md.
+> Projeto Fretta, na pasta conectada. Leia CLAUDE.md, docs/PROXIMO.md, docs/DESIGN.md, docs/TABLATURA-PLANO.md e docs/ARPEJOS-EXERCICIOS-PLANO.md. Faça a etapa 4 (double stops em Escalas: terças e sextas, duas notas ao mesmo tempo). Commit no fim, sem push, me diga a versão e atualize o docs/PROXIMO.md.
 
 ## Fila
 
 | Ordem | O quê | Modelo | Plano |
 |---|---|---|---|
-| 1 | Micro arpejos em 2 cordas | Sonnet | `ARPEJOS-EXERCICIOS-PLANO.md`, etapa 3 |
-| 2 | Double stops, em Escalas | Opus | o mesmo, etapa 4 |
-| 3 | Tela inicial nova (rascunho primeiro) | Opus | `TELA-INICIAL-PLANO.md` |
-| 4 | Escrever a melodia da Bateria em tablatura | Opus | `TABLATURA-MELODIA-PLANO.md` |
-| 5 | II-V-I menor (Bm7(b5), E7, Am7) | Opus | `ARPEJOS-EXERCICIOS-PLANO.md`, regra do II-V-I |
+| 1 | Double stops, em Escalas | Opus | `ARPEJOS-EXERCICIOS-PLANO.md`, etapa 4 |
+| 2 | Tela inicial nova (rascunho primeiro) | Opus | `TELA-INICIAL-PLANO.md` |
+| 3 | Escrever a melodia da Bateria em tablatura | Opus | `TABLATURA-MELODIA-PLANO.md` |
+| 4 | II-V-I menor (Bm7(b5), E7, Am7) | Opus | `ARPEJOS-EXERCICIOS-PLANO.md`, regra do II-V-I |
 
 A tela inicial não depende das outras e pode passar na frente. Para isso, colar:
 

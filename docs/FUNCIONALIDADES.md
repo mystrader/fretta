@@ -40,7 +40,7 @@ Versão de referência: **0.53.0** (25/12/2026). Documento de apoio para apresen
 - Dicionário também para **piano e ukulele**.
 - **Capotraste** com sugestões e mini diagramas.
 - **Inversões** e **drop 2 / drop 3**.
-- **Arpejos:** cinco desenhos no modelo CAGED, número do dedo em cada nota, papel de cada nota sobre o acorde, roteiro para praticar e base para tocar junto. No computador, micro arpejos em tablatura: as inversões da tríade por todo o braço, em cada grupo de três cordas, com a forma acesa enquanto toca. Também o estudo II-V-I, um compasso por acorde numa região só, puro ou com arpejos sobrepostos, nos 12 tons.
+- **Arpejos:** cinco desenhos no modelo CAGED, número do dedo em cada nota, papel de cada nota sobre o acorde, roteiro para praticar e base para tocar junto. No computador, micro arpejos em tablatura: as inversões da tríade por todo o braço, em cada grupo de três cordas, com a forma acesa enquanto toca. Em 2 cordas, as mesmas inversões em cada par, com ligados, ou um desenho só atravessando da 6ª à 1ª corda. Também o estudo II-V-I, um compasso por acorde numa região só, puro ou com arpejos sobrepostos, nos 12 tons.
 - **Acorde × escala:** mostra qual escala serve para o acorde, onde pousar, o que evitar e as tensões. Tem base do próprio acorde em loop e três passos para praticar.
 
 ## 4. Cadências e harmonia
