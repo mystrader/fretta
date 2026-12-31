@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.132.0 (31/12/2026)
+
+- Exercícios em tablatura: a cifra virou botão. Passar o mouse mostra o acorde no braço e a escala recua; o clique prende o acorde, toca e abre as setas para ver as outras formas, da pestana para o corpo. Fecha no X, no Esc, ao tocar o exercício ou ao mudar de posição. Pelo teclado, Enter abre e as setas trocam a forma.
+- Tudo entra e sai com animação curta, que respeita a preferência de menos movimento.
+
 ## 0.131.1 (31/12/2026)
 
 - Braço: posições junto da pestana não pulam mais nota. Quando a nota seguinte fica abaixo da corda solta de baixo, ela continua na mesma corda (em Dó# pentatônica menor, a 6ª corda passa a ter Mi, Fá# e Sol#). O mesmo acontecia em alguns tons de outras escalas.

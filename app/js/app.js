@@ -4828,6 +4828,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
   }
 
   function render(animate) {
+    formaSai();
     if (hear.mode) hearStop();
     if (EST && !EST.meu) estPara('render');
     if (S.tab !== 'chords' && window.SEC_H && window.SEC_H[S.tab] !== undefined) document.body.style.setProperty('--tb', 'oklch(0.55 0.17 ' + window.SEC_H[S.tab] + ')'); else document.body.style.removeProperty('--tb');
@@ -4860,9 +4861,38 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     var modo = JSON.stringify([S.s.id, S.s.stack, S.s.overlay, S.s.avoid, S.label, S.fing, ext, S.s.div]);
     SQT.sync({ n: pcs.length, notas: ns, corrida: ext && pl[S.s.pos] ? corrida(pl[S.s.pos].notes) : null, pos: S.s.pos, raiz: S.s.root, todas: todas, modo: modo, base: modo + S.s.deg + JSON.stringify(todas) });
   }
+  /* um acorde da tablatura aberto no braço: as notas da forma acendem e a escala recua. Sai antes de qualquer redesenho */
+  var formaFim = null, corGrau = grauDe;
+  function formaSai() { var f = formaFim; formaFim = null; if (f) f(); }
+  /* as formas de um acorde ao longo do braço, da pestana para o corpo: as cinco do CAGED e, onde o tipo não cabe nelas, blocos em cordas vizinhas com a tônica no baixo */
+  function formasDe(r, qid) {
+    var q = QUALITY_BY_ID[qid], out = [], vis = {};
+    function poe(ns) {
+      var fr = ns.map(function (n) { return n.f; }).filter(Boolean), sig = ns.map(function (n) { return n.s + '-' + n.f; }).sort().join();
+      if (vis[sig] || ns.length < 3 || fr.length && Math.max.apply(null, fr) - Math.min.apply(null, fr) > 4) return;
+      vis[sig] = 1; out.push({ notas: ns, meio: ns.reduce(function (a, n) { return a + n.f; }, 0) / ns.length });
+    }
+    SHAPES.forEach(function (sh) { for (var b = (r - sh.key + 12) % 12; b <= MAX_FRET; b += 12) { var v = voicingAt(sh.id, b, r, qid); if (v) poe(v.notes); } });
+    if (out.length < 3) STR_SETS[q.iv.length].forEach(function (set) { inversionShapes(r, qid, 0, set).forEach(function (x) { poe(x.notes); }); });
+    return out.sort(function (a, b) { return a.meio - b.meio; });
+  }
   function seqPonte() {
     var an = null, grauDe = null;
     return {
+      formas: formasDe, toca: dictStrum,
+      forma: function (a, v, fim) {
+        if (!a) { formaSai(); return; }
+        var antes = formaFim && formaFim.antes, q = QUALITY_BY_ID[a.q], tem = {};
+        if (!antes) { antes = {}; Object.keys(pos).forEach(function (k) { antes[k] = [pos[k].cls, pos[k].txt]; }); }
+        v.notas.forEach(function (n) { tem[n.s + '-' + n.f] = n; });
+        Object.keys(pos).forEach(function (k) {
+          var n = tem[k], x = antes[k], iv = n && (pcAt(n.s, n.f) - a.r + 12) % 12, l = n && relLabel(q, iv);
+          if (n) setPos(k, 'pos sel ac dg-' + corGrau(iv, l), S.label === 'iv' ? l : scNm(SCALE_BY_ID[S.s.id], scRoot(a.raiz, S.s.id).sym, pcAt(n.s, n.f)));
+          else setPos(k, x[0] === 'pos' ? 'pos' : x[0] + ' fora', x[1]);
+        });
+        formaFim = function () { Object.keys(antes).forEach(function (k) { setPos(k, antes[k][0], antes[k][1]); }); fim(); };
+        formaFim.antes = antes;
+      },
       casas: MAX_FRET, ctx: ctxOk, braco: function () { return svg; }, redesenha: function () { render(); },
       silencia: function () { hearStop(); auKill(); if (Met.isOn()) Met.stop(); if (Rit.isOn()) Rit.stop(); if (typeof Dru !== 'undefined' && Dru && Dru.isOn()) Dru.stop(); },
       cala: function () { auKill(); }, /* ligada: sem palheta, a nota entra macia e um pouco mais baixa */
@@ -4873,7 +4903,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
       acorde: function (ns, acha, raiz) {
         var m = ns.map(function (n) { return OPENM2[n.s] + n.f; }), a = acha(m.map(function (x) { return x % 12; }), Math.min.apply(null, m) % 12); if (!a) return null;
         var rz = raiz === undefined ? S.s.root : raiz, tom = { maj: 'maj', nat: 'min', harm: 'min', mel: 'min' }[S.s.id]; /* função só onde há tom: nos modos ela não se aplica */
-        return { n: scNm(SCALE_BY_ID[S.s.id], scRoot(rz, S.s.id).sym, a.r) + QUALITY_BY_ID[a.q].sfx, x: a.x, fn: tom ? funcGrau((a.r - rz + 12) % 12, a.q, tom === 'min') : '' };
+        return { r: a.r, q: a.q, raiz: rz, n: scNm(SCALE_BY_ID[S.s.id], scRoot(rz, S.s.id).sym, a.r) + QUALITY_BY_ID[a.q].sfx, x: a.x, fn: tom ? funcGrau((a.r - rz + 12) % 12, a.q, tom === 'min') : '' };
       },
       vai: function (i, raiz) { S.s.pos = i; S.s.root = raiz; S.s.auto = false; S.s.anchor = null; render(); },
       desenhos: function (raiz) { return seqDesenhos(raiz); }, pcs: function (raiz) { var sc = SCALE_BY_ID[S.s.id]; return (sc.base || sc.semis).map(function (x) { return (raiz + x) % 12; }); }, tom: function (pc) { return scRoot(pc, S.s.id).sym; },

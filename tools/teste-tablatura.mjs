@@ -138,5 +138,23 @@ for (const [w, h] of [[1440, 900], [1280, 800]]) {
   ok('tela ' + w + ': controles em uma linha e ritmo à vista', v.linha && v.fim <= 0 && v.braco, v);
 }
 Object.keys(r).forEach((k) => ok('tela: ' + k, r[k]));
+/* a cifra abre o acorde no braço */
+const k = await abre({ viewport: { width: 1440, height: 900 } });
+const kr = await k.evaluate(async () => {
+  const q = (s) => document.querySelector('.sq ' + s), qa = (s) => [...document.querySelectorAll('.sq ' + s)], r = {}, foto = () => [...document.querySelectorAll('#neck .pos')].map((e) => e.getAttribute('class') + e.textContent).join('|'), aceso = () => [...document.querySelectorAll('#neck .pos.ac')].map((e) => e.dataset.k).join(' ');
+  const clica = (e) => e.dispatchEvent(new MouseEvent('click', { bubbles: true })), rato = (e, t) => e.dispatchEvent(new PointerEvent(t, { pointerType: 'mouse' })), tecla = (e, key) => e.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+  FrettaAPI.openTab({ tab: 'scales', root: 'C', scale: 'maj' }); await __espera(600); q('[data-f=arp]').click(); q('[data-i=tet]').click(); await __espera(100); const antes = foto(), cb = qa('.sq-cb');
+  rato(cb[1], 'pointerenter'); await __espera(200); r.mostra = !!aceso() && !q('.sq-acb') && !!document.querySelector('#neck .pos.fora'); rato(cb[1], 'pointerleave'); await __espera(200); r.solta = foto() === antes;
+  __sons.length = 0; clica(cb[1]); await __espera(150); const f1 = aceso(); r.prende = !!f1 && cb[1].getAttribute('aria-pressed') === 'true' && q('.sq-acb b').textContent === cb[1].querySelector('.sq-cif').textContent; r.soa = __sons.length >= 3;
+  rato(cb[3], 'pointerenter'); await __espera(200); r.presoFica = aceso() === f1; const n = +q('.sq-acb small').textContent.split(' de ')[1], vis = new Set(); while (!q('.sq-acb .ant').disabled) q('.sq-acb .ant').click(); for (let i = 0; i < n; i++) { vis.add(aceso()); q('.sq-acb .prx').click(); } r.setas = n > 1 && vis.size === n && q('.sq-acb .prx').disabled;
+  tecla(document.activeElement, 'Escape'); r.esc = foto() === antes && !q('.sq-acb') && document.activeElement === cb[1];
+  tecla(cb[2], 'Enter'); r.teclado = !!q('.sq-acb') && q('.sq-acb').contains(document.activeElement); const i0 = q('.sq-acb small').textContent; tecla(document.activeElement, 'ArrowRight'); tecla(document.activeElement, 'ArrowRight'); r.setaTecla = q('.sq-acb small').textContent !== i0 || q('.sq-acb .prx').disabled; q('.sq-acb .sai').click(); r.fecha = foto() === antes;
+  clica(cb[2]); q('.sq-play').click(); await __espera(300); r.tocarFecha = !aceso() && !q('.sq-acb'); clica(qa('.sq-cb')[2]); r.tocandoAbre = !!aceso() && !!q('.sq-cur.on'); q('.sq-play').click(); clica(qa('.sq-cb')[2]);
+  clica(qa('.sq-cb')[0]); document.querySelector('.nnav.prx').click(); await __espera(300); r.posicaoFecha = !aceso() && !q('.sq-acb'); clica(qa('.sq-cb')[0]); FrettaAPI.openTab({ tab: 'chords' }); await __espera(300); r.abaFecha = !document.querySelector('#neck .fora');
+  /* toda cifra, em toda escala e tom, tem pelo menos duas formas, só com notas do acorde */
+  const faltas = []; for (const sc of ['maj', 'nat', 'harm', 'mel']) for (const root of ['C', 'F#', 'Bb']) for (const i of ['tet', 'tri']) { FrettaAPI.openTab({ tab: 'scales', root, scale: sc }); await __espera(120); const b = q('[data-f=arp]'); if (b.hidden) continue; b.click(); const x = q('[data-i=' + i + ']'); if (x) x.click(); await __espera(30); for (const c of qa('.sq-cb').slice(0, 7)) { clica(c); const t = q('.sq-acb small'); if (!t || +t.textContent.split(' de ')[1] < 2) faltas.push([sc, root, c.textContent, t && t.textContent]); q('.sq-acb .sai')?.click(); } }
+  r.formas = !faltas.length || JSON.stringify(faltas.slice(0, 6)); return r;
+});
+Object.keys(kr).forEach((x) => ok('cifra no braço: ' + x, kr[x] === true, kr[x]));
 const m = await abre({ viewport: { width: 390, height: 812 }, hasTouch: true, isMobile: true, semMidi: true }); ok('celular: não aparece', await m.evaluate(async () => { FrettaAPI.openTab({ tab: 'scales' }); await __espera(500); return !document.getElementById('s-seq').offsetHeight; }));
 if (falhas) process.exitCode = 1; await fecha();

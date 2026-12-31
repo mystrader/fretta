@@ -1,6 +1,6 @@
 # Tablatura e exercícios em sequência (plano)
 
-Leia este arquivo e o `CLAUDE.md`; não precisa das fotos nem da conversa anterior. Status em 31/12/2026 (v0.131.1): **as cinco etapas estão prontas**, mais a família Dedos. Motor e tela em `app/js/sequencias.js`; ponte com o braço e o som em `seqPonte`, no `app/js/app.js`; teste em `tools/teste-tablatura.mjs`.
+Leia este arquivo e o `CLAUDE.md`; não precisa das fotos nem da conversa anterior. Status em 31/12/2026 (v0.132.0): **as cinco etapas estão prontas**, mais a família Dedos. Motor e tela em `app/js/sequencias.js`; ponte com o braço e o som em `seqPonte`, no `app/js/app.js`; teste em `tools/teste-tablatura.mjs`.
 
 ## Decisões do Marcus
 - Só no computador (o celular não ganha tablatura).
@@ -51,6 +51,9 @@ Regras conferidas contra as tablaturas enviadas (Lá menor pentatônica, posiç�
 5. (feita) **Ligados e desenho estendido.** Botão "Ligados": `liga()` no motor marca cada nota com `l` ('H' hammer-on, 'P' pull-off) quando a anterior está na mesma corda e posição, em outra casa. O resto é palhetado, inclusive a primeira nota ao dar play. Na tela, um arco (`.sq-arc`) com a letra; a volta continua sendo a faixa (`.sq-fx`). No som, `Au.lig` tira o ataque da guitarra gravada. Microarpejos não têm ligados: o assunto deles é a palheta.
    Desenho estendido: opção "Estendida (3 por corda)" em Digitação, só nas pentatônicas e só na aba Escalas (`S.s.ext`; `S.fing` continua valendo para Acorde × escala). São duas posições vizinhas juntas: a terceira nota de cada corda tem a mesma altura da primeira da corda seguinte. A Reta toca as 18 notas (`corrida`); as outras células usam cada altura uma vez, e `cordas()` escolhe a corda que menos obriga a mão a trocar (`u` é a mesma altura na outra corda).
    Na pestana, uma corda pode levar uma nota a mais (`scalePositions`), para a posição não pular nota.
+
+### Cifra que abre o acorde no braço (0.132.0)
+`cifraViva()` e `barraAc()` em `sequencias.js`; na ponte, `P.formas(r, q)` lista as formas e `P.forma(a, v, fim)` acende uma delas. As notas do braço são guardadas ao abrir e devolvidas ao fechar; `render()` chama `formaSai()` antes de redesenhar. Com o exercício tocando, passar o mouse não faz nada e o clique mostra o acorde sem som.
 
 ### Regra dos microarpejos
 Quatro tétrades descendo 7-5-3-1, fundamentais caindo em quartas (C, G, D, A); sobe um grau; quatro subindo 1-3-5-7, fundamentais subindo em quartas (B, E, A, D); sobe um grau e repete, numa região mais alta. Digitação: 4 notas em 3 cordas. Descendo 2-1-1 (palheta baixo, cima, cima, cima); subindo 1-1-2 (baixo, baixo, baixo, cima). O exercício de origem vai até a casa 20 e o braço do Fretta mostra até a 15.
