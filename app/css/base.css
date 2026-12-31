@@ -3458,3 +3458,13 @@ section.controls.t-sec { padding: 0; border: 0; background: none; box-shadow: no
 html[data-theme] body .t-sec button.b.playbtn { background: #1f7a45; border-color: #1f7a45; color: #fff; }
 @media (max-width: 720px) { .t-g #g-flevel.seg { flex-wrap: wrap; margin: 0; padding: 4px; overflow: visible; } }
 @media (max-width: 720px) { .t-rit { position: sticky; top: 8px; z-index: 30; padding: 12px 14px; background: var(--surf); box-shadow: 0 14px 24px -14px rgba(var(--shd), .3); } .t-rit .rtop { gap: 4px; padding-bottom: 0; } .t-rit .rtop .rcard { padding: 0; background: none; } .t-rit .rinfo { text-align: center; } .t-rit .rinfo .fh { margin: 0; font-size: 17px; font-weight: 600; } .t-rit .rtempo { margin-top: 8px; gap: 8px 10px; } }
+/* Cadências: escolhas de um só viram um controle único */
+.cc:not(.cc-rep) .seg:has(> button.b + button.b) { width: fit-content; max-width: 100%; box-sizing: border-box; gap: 3px; padding: 4px; border-radius: 14px; background: color-mix(in oklab, var(--ink) 7%, transparent); }
+.cc:not(.cc-rep) .seg:has(> button.b + button.b) > button.b { border: 0; border-radius: 11px; background: none; box-shadow: none; }
+.cc:not(.cc-rep) .seg > button.b[aria-pressed="true"], .cc:not(.cc-rep) .seg:has(> button.b + button.b) > button.b[aria-pressed="true"] { background: var(--pri); border-color: var(--pri); color: #fff; box-shadow: none; }
+#panel-cad .ctp .cc { background: var(--ctl); }
+#cad-play { background: #1f7a45; border-color: #1f7a45; color: #fff; }
+@media (max-width: 720px) { .cc:not(.cc-rep) .seg:has(> button.b + button.b) { flex-wrap: wrap; margin: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; } .cc-rep .seg { flex-wrap: wrap; } }
+html[data-theme] body #cad-play.b { background: #1f7a45; border-color: #1f7a45; color: #fff; }
+html[data-theme] body :is(#g-cadmeter, #g-cadq) button.b[aria-pressed="true"] { background: var(--pri); border-color: var(--pri); color: #fff; }
+@media (max-width: 720px) { html body #panel-cad .cc.cc-rep .seg { flex-wrap: wrap; } }

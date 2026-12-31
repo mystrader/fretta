@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.111.0 (31/12/2026)
+
+- Cadências: ritmo, suingue, bateria, volume e baixo deixam de ser filas de botões e viram um controle por escolha.
+- Selecionados em azul escuro também no modo escuro, onde o texto ficava difícil de ler; play no verde do app.
+
 ## 0.110.0 (31/12/2026)
 
 - Partitura, Intervalos e Harmonia: o exercício abre a tela; nível, clave, tom e direção ficam em "Ajustes do treino".
