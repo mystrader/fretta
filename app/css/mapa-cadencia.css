@@ -85,14 +85,3 @@ html[data-theme="dark"] .cm-msg { background: oklch(0.32 0.05 80); color: oklch(
 .dg-7 { --dg: #7c4dbe; }
 .dg-x { --dg: #67707c; }
 /* arpejos: mesma cor por grau no braço e nas fichas do acorde */
-body[data-tab="arp"] .pos.sel[class*="dg-"] .dot { fill: var(--dg); stroke: var(--dg); }
-body[data-tab="arp"] .pos.sel.dg-r .dot { stroke: var(--ink); stroke-width: 2.6; stroke-opacity: 1; r: 15px; }
-body[data-tab="arp"] .pos.ext[class*="dg-"] .dot { stroke: var(--dg); }
-body[data-tab="arp"] .pos.ext[class*="dg-"] .t { fill: var(--ink); }
-body[data-tab="arp"] #c-tones li[data-dg] { background: var(--dg-bg, var(--dg)); }
-body[data-tab="arp"] #c-tones li[data-dg] .iv, body[data-tab="arp"] #c-tones li[data-dg] .nt { color: #fff; }
-#c-tones li[data-dg="r"] { --dg: #c2410c; }
-#c-tones li[data-dg="3"] { --dg: #0b7a5c; }
-#c-tones li[data-dg="5"] { --dg: #2563b8; }
-#c-tones li[data-dg="7"] { --dg: #7c4dbe; }
-#c-tones li[data-dg="x"] { --dg: #67707c; }

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Arpejos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{ e.raiz }}">
+<div style="max-width: 1384px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+
+<sc-if value="{{ pc }}" hint-placeholder-val="{{ true }}">
+<nav aria-label="Seções" style="display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.5); align-self: flex-start; max-width: 100%; box-sizing: border-box; overflow-x: auto">
+<sc-for list="{{ abas }}" as="a" hint-placeholder-count="8"><button type="button" aria-current="{{ a.atual }}" style="{{ a.estilo }}">{{ a.nome }}</button></sc-for>
+</nav>
+</sc-if>
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
+<svg width="38" height="30" viewBox="0 0 38 30" fill="none" stroke="#2f8a3f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 25 11 6l8 17 8-17 8 19"></path></svg>
+<div style="flex: 1 1 200px"><h1 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2">Arpejos</h1><div style="font-size: 13.5px; color: #5b6069">Notas do acorde tocadas uma a uma</div></div>
+<div role="group" aria-label="Rótulo das notas" style="display: flex; gap: 6px">
+<button type="button" onClick="{{ verIv }}" aria-pressed="{{ ehIv }}" style="{{ e.iv }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4v8M13.500 4v8M5 8h6M6.500 6.200 4.800 8l1.700 1.800M9.500 6.200 11.200 8 9.500 9.800"></path></svg>Intervalos</button>
+<button type="button" onClick="{{ verNt }}" aria-pressed="{{ ehNt }}" style="{{ e.nt }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 12V3.500l6-1.300v8"></path><circle cx="4.700" cy="12" r="1.800"></circle><circle cx="10.700" cy="10.200" r="1.800"></circle></svg>Notas</button>
+</div>
+</header>
+
+<section aria-label="Acorde e arpejo" style="{{ e.topo }}">
+<div style="{{ e.esq }}">
+<div style="{{ e.frase }}">
+<span>Sobre</span>
+<button type="button" onClick="{{ abrirAc }}" aria-expanded="{{ acAberto }}" style="{{ e.gAc }}"><span>C7M</span><svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.500 6 8l3.500-3.500"></path></svg></button>
+<span>toque o arpejo de</span>
+<button type="button" onClick="{{ abrirOv }}" aria-expanded="{{ ovAberto }}" style="{{ e.gOv }}"><span>{{ ovNome }}</span><svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4.500 6 8l3.500-3.500"></path></svg></button>
+</div>
+<div style="{{ e.linhaTon }}">
+<span id="l-ton" style="font-size: 13.5px; font-weight: 600">Tônica</span>
+<div role="group" aria-labelledby="l-ton" style="{{ e.gradeTon }}">
+<sc-for list="{{ tonicas }}" as="t" hint-placeholder-count="12"><button type="button" aria-pressed="{{ t.on }}" style="{{ t.estilo }}">{{ t.nome }}</button></sc-for>
+</div>
+</div>
+</div>
+<sc-if value="{{ pc }}" hint-placeholder-val="{{ true }}">
+<div style="{{ e.func }}">
+<button type="button" role="switch" onClick="{{ trocaTodo }}" aria-checked="{{ todo }}" style="{{ e.sw }}"><span>Braço todo</span><span aria-hidden="true" style="{{ e.swTodo }}"><span style="{{ e.boTodo }}"></span></span></button>
+<sc-if value="{{ temDedo }}" hint-placeholder-val="{{ true }}">
+<button type="button" role="switch" onClick="{{ trocaDedo }}" aria-checked="{{ dedo }}" style="{{ e.sw }}"><span>Mostrar dedos</span><span aria-hidden="true" style="{{ e.swDedo }}"><span style="{{ e.boDedo }}"></span></span></button>
+</sc-if>
+<sc-if value="{{ todo }}" hint-placeholder-val="{{ false }}">
+<select aria-label="Faixa de casas" onChange="{{ mudaReg }}" style="{{ e.sel }}"><option value="0-15">Todas as casas</option><option value="1-5">Casas 1 a 5</option><option value="5-9">Casas 5 a 9</option><option value="8-12">Casas 8 a 12</option><option value="12-15">Casa 12 em diante</option></select>
+</sc-if>
+<sc-if value="{{ emForma }}" hint-placeholder-val="{{ true }}">
+<select aria-label="Tipo de desenho" onChange="{{ mudaMod }}" style="{{ e.sel }}"><option value="caged">5 desenhos (CAGED)</option><option value="root">A partir da tônica</option></select>
+</sc-if>
+</div>
+<div style="{{ e.diag }}">
+<svg width="124" height="132" viewBox="0 0 124 132" role="img" aria-label="Desenho do C7M" style="flex: none">
+<text x="8" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="#15171b">{{ dg.casa }}</text>
+<sc-for list="{{ dg.linhas }}" as="l" hint-placeholder-count="11"><line x1="{{ l.x1 }}" y1="{{ l.y1 }}" x2="{{ l.x2 }}" y2="{{ l.y2 }}" stroke="#a5aab3" stroke-width="1"></line></sc-for>
+<sc-for list="{{ dg.pontos }}" as="p" hint-placeholder-count="4"><g><circle cx="{{ p.x }}" cy="{{ p.y }}" r="8" fill="{{ p.cor }}"></circle><text x="{{ p.x }}" y="{{ p.ty }}" text-anchor="middle" font-size="10" font-weight="700" fill="{{ p.tx }}">{{ p.dedo }}</text><text x="{{ p.x }}" y="122" text-anchor="middle" font-size="11" font-weight="600" fill="#15171b">{{ p.nome }}</text></g></sc-for>
+</svg>
+<div><div style="font-size: 14px; font-weight: 600">C7M, tônica na {{ dg.corda }}ª corda</div><div style="font-size: 13px; color: #5b6069">casa {{ dg.casa }}, 4 notas</div>
+<div style="display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 13px; color: #5b6069"><button type="button" onClick="{{ dgAnt }}" aria-label="Desenho anterior" style="{{ e.seta }}"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.500 2.500 4 6l3.500 3.500"></path></svg></button><span>{{ dg.n }} de 3</span><button type="button" onClick="{{ dgProx }}" aria-label="Próximo desenho" style="{{ e.seta }}"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.500 2.500 8 6 4.500 9.500"></path></svg></button></div></div>
+</div>
+</sc-if>
+<sc-if value="{{ acAberto }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1 1 100%; border-top: 1px solid rgba(21,23,27,.08); padding-top: 18px"><div style="font-size: 13.5px; font-weight: 600; margin-bottom: 10px">Tipo do acorde</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ tipos }}" as="t" hint-placeholder-count="8"><button type="button" aria-pressed="{{ t.on }}" style="{{ t.estilo }}">{{ t.nome }}</button></sc-for></div></div>
+</sc-if>
+<sc-if value="{{ ovAberto }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1 1 100%; border-top: 1px solid rgba(21,23,27,.08); padding-top: 18px"><div style="font-size: 13.5px; font-weight: 600; margin-bottom: 10px">Arpejos que soam bem sobre C7M</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px"><sc-for list="{{ ovs }}" as="o" hint-placeholder-count="7"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="{{ o.estilo }}"><span style="font-size: 16px; font-weight: 600">{{ o.nome }}</span><span style="font-size: 13.5px">{{ o.sub }}</span></button></sc-for></div></div>
+</sc-if>
+</section>
+
+<section aria-label="Braço da guitarra">
+<div style="position: relative">
+<button type="button" onClick="{{ irEsq }}" aria-label="Forma à esquerda" style="position: absolute; top: calc(50% + 8px); left: {{ e.fora }}; transform: translateY(-50%); z-index: 1; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(21,23,27,.18); display: grid; place-items: center; cursor: pointer; color: #15171b"><svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.500 2.500 4 6l3.500 3.500"></path></svg></button>
+<button type="button" onClick="{{ irDir }}" aria-label="Forma à direita" style="position: absolute; top: calc(50% + 8px); right: {{ e.fora }}; transform: translateY(-50%); z-index: 1; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(21,23,27,.18); display: grid; place-items: center; cursor: pointer; color: #15171b"><svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.500 2.500 8 6 4.500 9.500"></path></svg></button>
+<div ref="{{ rolo }}" style="overflow-x: auto; scrollbar-width: none">
+<div style="{{ e.braco }}">
+<div role="group" aria-label="Forma no braço" style="position: relative; height: 40px; margin-bottom: 8px">
+<sc-for list="{{ regua }}" as="r" hint-placeholder-count="5"><button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.on }}" aria-label="{{ r.aria }}" style="{{ r.estilo }}">{{ r.nome }}</button></sc-for>
+</div>
+<svg viewBox="0 0 1000 292" role="img" aria-label="{{ bracoAria }}" style="display: block; width: 100%; height: auto">
+<rect x="80" y="10" width="905" height="252" rx="5" fill="#f5f6f8"></rect>
+<sc-if value="{{ emForma }}" hint-placeholder-val="{{ true }}"><rect x="{{ jan.x }}" y="4" width="{{ jan.w }}" height="264" rx="8" fill="#1b2f5b" fill-opacity=".08"></rect></sc-if>
+<sc-for list="{{ trastes }}" as="t" hint-placeholder-count="15"><line x1="{{ t.x }}" y1="10" x2="{{ t.x }}" y2="262" stroke="#b9bdc5" stroke-width="1"></line></sc-for>
+<sc-for list="{{ marcas }}" as="m" hint-placeholder-count="7"><circle cx="{{ m.x }}" cy="{{ m.y }}" r="4.500" fill="#c9cdd4"></circle></sc-for>
+<sc-for list="{{ cordas }}" as="c" hint-placeholder-count="6"><g><line x1="30" y1="{{ c.y }}" x2="985" y2="{{ c.y }}" stroke="#858a94" stroke-width="{{ c.w }}"></line><text x="10" y="{{ c.ty }}" text-anchor="middle" font-size="11" fill="#6b7079">{{ c.nome }}</text></g></sc-for>
+<rect x="77" y="9" width="4" height="254" fill="#15171b"></rect>
+<sc-for list="{{ numeros }}" as="n" hint-placeholder-count="6"><text x="{{ n.x }}" y="287" text-anchor="middle" font-size="13" fill="#5b6069">{{ n.n }}</text></sc-for>
+<sc-for list="{{ notas }}" as="n" hint-placeholder-count="10"><g opacity="{{ n.op }}"><circle cx="{{ n.x }}" cy="{{ n.y }}" r="{{ n.r }}" fill="{{ n.cor }}" stroke="{{ n.linha }}" stroke-width="1.500" stroke-dasharray="{{ n.traco }}"></circle><text x="{{ n.x }}" y="{{ n.ty }}" text-anchor="middle" font-size="12.500" font-weight="700" fill="{{ n.texto }}">{{ n.t }}</text></g></sc-for>
+</svg>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 12px; font-size: 14px; color: #50555e; min-height: 24px">
+<sc-for list="{{ legenda }}" as="l" hint-placeholder-count="2"><span style="display: inline-flex; align-items: center; gap: 7px"><span style="{{ l.bola }}"></span>{{ l.nome }}</span></sc-for>
+<sc-if value="{{ temNova }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 7px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #f4dfa8; box-shadow: inset 0 0 0 1.5px #c79a2b"></span>Tensão que o {{ ovNome }} acrescenta</span></sc-if>
+<sc-if value="{{ temOv }}" hint-placeholder-val="{{ false }}"><button type="button" role="switch" onClick="{{ trocaBase }}" aria-checked="{{ base }}" style="{{ e.swL }}"><span>Mostrar o C7M junto</span><span aria-hidden="true" style="{{ e.swBase }}"><span style="{{ e.boBase }}"></span></span></button></sc-if>
+</div>
+</section>
+
+<sc-if value="{{ celular }}" hint-placeholder-val="{{ false }}">
+<section aria-label="Opções do braço" style="{{ e.topo }}">
+<div style="{{ e.func }}">
+<button type="button" role="switch" onClick="{{ trocaTodo }}" aria-checked="{{ todo }}" style="{{ e.sw }}"><span>Braço todo</span><span aria-hidden="true" style="{{ e.swTodo }}"><span style="{{ e.boTodo }}"></span></span></button>
+<sc-if value="{{ temDedo }}" hint-placeholder-val="{{ true }}">
+<button type="button" role="switch" onClick="{{ trocaDedo }}" aria-checked="{{ dedo }}" style="{{ e.sw }}"><span>Mostrar dedos</span><span aria-hidden="true" style="{{ e.swDedo }}"><span style="{{ e.boDedo }}"></span></span></button>
+</sc-if>
+<sc-if value="{{ todo }}" hint-placeholder-val="{{ false }}">
+<select aria-label="Faixa de casas" onChange="{{ mudaReg }}" style="{{ e.sel }}"><option value="0-15">Todas as casas</option><option value="1-5">Casas 1 a 5</option><option value="5-9">Casas 5 a 9</option><option value="8-12">Casas 8 a 12</option><option value="12-15">Casa 12 em diante</option></select>
+</sc-if>
+<sc-if value="{{ emForma }}" hint-placeholder-val="{{ true }}">
+<select aria-label="Tipo de desenho" onChange="{{ mudaMod }}" style="{{ e.sel }}"><option value="caged">5 desenhos (CAGED)</option><option value="root">A partir da tônica</option></select>
+</sc-if>
+</div>
+<div style="{{ e.diag }}">
+<svg width="124" height="132" viewBox="0 0 124 132" role="img" aria-label="Desenho do C7M" style="flex: none">
+<text x="8" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="#15171b">{{ dg.casa }}</text>
+<sc-for list="{{ dg.linhas }}" as="l" hint-placeholder-count="11"><line x1="{{ l.x1 }}" y1="{{ l.y1 }}" x2="{{ l.x2 }}" y2="{{ l.y2 }}" stroke="#a5aab3" stroke-width="1"></line></sc-for>
+<sc-for list="{{ dg.pontos }}" as="p" hint-placeholder-count="4"><g><circle cx="{{ p.x }}" cy="{{ p.y }}" r="8" fill="{{ p.cor }}"></circle><text x="{{ p.x }}" y="{{ p.ty }}" text-anchor="middle" font-size="10" font-weight="700" fill="{{ p.tx }}">{{ p.dedo }}</text><text x="{{ p.x }}" y="122" text-anchor="middle" font-size="11" font-weight="600" fill="#15171b">{{ p.nome }}</text></g></sc-for>
+</svg>
+<div><div style="font-size: 14px; font-weight: 600">C7M, tônica na {{ dg.corda }}ª corda</div><div style="font-size: 13px; color: #5b6069">casa {{ dg.casa }}, 4 notas</div>
+<div style="display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 13px; color: #5b6069"><button type="button" onClick="{{ dgAnt }}" aria-label="Desenho anterior" style="{{ e.seta }}"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.500 2.500 4 6l3.500 3.500"></path></svg></button><span>{{ dg.n }} de 3</span><button type="button" onClick="{{ dgProx }}" aria-label="Próximo desenho" style="{{ e.seta }}"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.500 2.500 8 6 4.500 9.500"></path></svg></button></div></div>
+</div>
+</section>
+</sc-if>
+
+<div style="{{ e.duo }}">
+<section aria-labelledby="t-papel" style="{{ e.caixa }}">
+<h2 id="t-papel" style="margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.01em">O que cada nota faz</h2>
+<p style="margin: 2px 0 14px; font-size: 14.5px; color: #5b6069">{{ frasePapel }}</p>
+<div style="flex: 1; display: grid; grid-auto-rows: 1fr; gap: 8px">
+<sc-for list="{{ papeis }}" as="p" hint-placeholder-count="4"><button type="button" onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" style="{{ p.estilo }}"><span style="{{ p.ficha }}">{{ p.nome }}</span><span style="width: 34px; font-size: 14px; font-weight: 600; color: #50555e">{{ p.grau }}</span><span style="flex: 1; font-size: 15px">{{ p.txt }}</span></button></sc-for>
+</div>
+</section>
+<section aria-labelledby="t-ouvir" style="{{ e.caixa }}">
+<h2 id="t-ouvir" style="margin: 0 0 14px; font-size: 18px; font-weight: 600; letter-spacing: -.01em">Ouvir e praticar</h2>
+<div role="group" aria-labelledby="t-ouvir" style="{{ e.modos }}">
+<sc-for list="{{ modos }}" as="m" hint-placeholder-count="3"><button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="{{ m.estilo }}"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{ m.d }}"></path></svg><span>{{ m.nome }}</span></button></sc-for>
+</div>
+<p style="margin: 14px 0; font-size: 14.5px; color: #5b6069">{{ dica }}</p>
+<sc-if value="{{ ehBase }}" hint-placeholder-val="{{ true }}">
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px">
+<sc-for list="{{ passos }}" as="p" hint-placeholder-count="3"><li style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: rgba(27,47,91,.1); color: #1b2f5b; font-size: 12px; font-weight: 700">{{ p.n }}</span>{{ p.t }}</li></sc-for>
+</ol>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: auto; padding-top: 18px">
+<label style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px">Som<select style="{{ e.sel2 }}"><option>Guitarra</option><option>Piano</option><option>Órgão</option><option>Violão de nylon</option></select></label>
+<button type="button" style="{{ e.aj }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4.500h7M12.500 4.500H14M2 11.500h1.500M7 11.500h7"></path><circle cx="10.700" cy="4.500" r="1.700"></circle><circle cx="5.200" cy="11.500" r="1.700"></circle></svg>Ajustar guitarra</button>
+<button type="button" onClick="{{ tocar }}" aria-label="{{ rotuloPlay }}" style="margin-left: auto; flex: none; width: 54px; height: 54px; border: 0; border-radius: 50%; background: #1f7a45; color: #fff; display: grid; place-items: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="{{ iconePlay }}"></path></svg></button>
+</div>
+</section>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"cel":{"editor":null,"default":false},"ov":{"editor":null,"default":0},"paleta":{"editor":"enum","options":["papel","grau"],"default":"papel"},"$preview":{"width":1440,"height":1290}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { ov: (p && +p.ov) || 0, pos: 3, todo: false, dedo: false, base: false, lab: 'iv', mod: 'caged', reg: '0-15', painel: '', nota: null, modo: 'base', toca: false, passo: -1 }; this.caixa = null; this.rolo = (n) => { this.caixa = n; this.rolar(); }; }
+  componentDidUpdate(a, b) { const c = this.state.mod + this.state.pos; if (c !== this.ult) { this.ult = c; this.rolar(); } }
+  componentWillUnmount() { clearInterval(this.tm); }
+  rolar() { const c = this.caixa; if (!c || !this.janela) return; const k = c.scrollWidth / 1000, w = this.janela; c.scrollLeft = Math.max(0, (w.x + w.w / 2) * k - c.clientWidth / 2); }
+  renderVals() {
+    const S = this.state, cel = !!this.props.cel, set = (o) => this.setState(o);
+    const AZ = '#1b2f5b', AC = '#3e66b5', INK = '#15171b';
+    const G = { 0: ['R', 'C', 'o chão: é onde a frase descansa'], 2: ['9', 'D', 'cor suave, pode sustentar'], 4: ['3', 'E', 'define o som maior'], 6: ['#11', 'F#', 'tensão marcante: resolva na vizinha'], 7: ['5', 'G', 'dá firmeza, mas tem pouca cor'], 9: ['13', 'A', 'cor aberta e doce'], 11: ['7', 'B', 'sétima maior: som sofisticado'] };
+    const ACORDE = [0, 4, 7, 11], AB = { 1: 64, 2: 59, 3: 55, 4: 50, 5: 45, 6: 40 };
+    const pcDe = (s, f) => (AB[s] + f) % 12;
+    /* corda-casa-dedo, extraído do app */
+    const D = {
+      c: ['1-0-0 1-3-3 2-0-0 2-1-1 3-0-0 4-2-2 5-2-2 5-3-3 6-0-0 6-3-3', '1-3-2 2-5-4 3-4-3 3-5-4 4-2-1 4-5-4 5-2-1 5-3-2 6-3-2', '1-7-3 1-8-4 2-5-1 2-8-4 3-5-1 4-5-1 5-7-3 6-7-3 6-8-4', '1-7-1 1-8-2 2-8-2 3-9-3 4-9-3 4-10-4 5-7-1 5-10-4 6-7-1 6-8-2', '1-12-3 2-12-3 2-13-4 3-12-3 4-10-1 5-10-1 6-12-3'],
+      e: ['1-0-0 1-3-3 2-0-0 2-3-3 3-0-0 4-0-0 4-2-2 5-2-2 6-0-0 6-3-3', '1-3-2 2-3-2 2-5-4 3-4-3 4-2-1 4-5-4 5-2-1 5-5-4 6-3-2', '1-7-3 2-5-1 2-8-4 3-7-3 4-5-1 5-5-1 5-7-3 6-7-3', '1-7-1 1-10-4 2-8-2 3-7-1 3-9-3 4-9-3 5-7-1 5-10-4 6-7-1 6-10-4', '1-10-1 1-12-3 2-12-3 3-12-3 4-12-3 5-10-1 6-10-1 6-12-3'],
+      g: ['1-2-2 1-3-3 2-0-0 2-3-3 3-0-0 4-0-0 5-2-2 6-2-2 6-3-3', '1-2-1 1-3-2 2-3-2 3-4-3 4-4-3 4-5-4 5-2-1 5-5-4 6-2-1 6-3-2', '1-7-3 2-7-3 2-8-4 3-7-3 4-5-1 5-5-1 6-7-3', '1-7-1 1-10-4 2-7-1 2-8-2 3-7-1 4-9-3 5-9-3 5-10-4 6-7-1 6-10-4', '1-10-1 2-12-3 3-11-2 3-12-3 4-12-3 5-10-1 6-10-1'],
+      b: ['1-2-2 2-0-0 2-3-3 3-2-2 4-0-0 5-0-0 5-2-2 6-2-2', '1-2-1 1-5-4 2-3-2 3-2-1 3-4-3 4-4-3 5-2-1 5-5-4 6-2-1 6-5-4', '1-5-1 1-7-3 2-7-3 3-7-3 4-7-3 5-5-1 6-5-1 6-7-3', '1-7-1 1-10-4 2-7-1 2-10-4 3-7-1 4-7-1 4-9-3 5-9-3 6-7-1 6-10-4', '1-10-1 2-10-1 2-12-3 3-11-2 4-12-3 5-12-3 6-10-1'],
+      a: ['1-0-0 1-3-3 2-1-1 3-0-0 3-2-2 4-2-2 5-0-0 5-3-3 6-0-0 6-3-3', '1-3-2 1-5-4 2-5-4 3-2-1 3-5-4 4-2-1 4-5-4 5-3-2 6-3-2 6-5-4', '1-5-1 1-8-4 2-5-1 2-8-4 3-5-1 4-5-1 4-7-3 5-7-3 6-5-1 6-8-4', '1-8-2 2-8-2 2-10-4 3-9-3 4-7-1 4-10-4 5-7-1 5-10-4 6-8-2', '1-12-3 2-10-1 2-13-4 3-12-3 4-10-1 5-10-1 5-12-3 6-12-3']
+    };
+    const OV = [['C7M', 'As notas do próprio acorde', [0, 4, 7, 11], 'c'], ['Em7', 'Parte da 3ª e soa como C7M com nona', [4, 7, 11, 2], 'e'], ['G', 'Parte da 5ª e acrescenta a nona', [7, 11, 2], 'g'], ['G7M', 'Parte da 5ª e traz a cor lídia', [7, 11, 2, 6], 'g'], ['Bm7', 'Parte da 7ª e só tem a 7 do acorde', [11, 2, 6, 9], 'b'], ['D', 'Parte da 9ª: só tensões', [2, 6, 9], 'b'], ['Am7', 'Parte da 6ª e soa como C6', [9, 0, 4, 7], 'a']];
+    const o = OV[S.ov], pcs = o[2], temOv = S.ov > 0, nova = (pc) => ACORDE.indexOf(pc) < 0;
+    const larg = []; let soma = 0; for (let i = 0; i < 15; i++) { larg.push(100 - i * 2.4); soma += larg[i]; }
+    const fx = (n) => { if (n <= 0) return 80; let x = 80; for (let i = 0; i < n; i++) x += larg[i] * 905 / soma; return x; };
+    const cx = (f) => f === 0 ? 48 : (fx(f - 1) + fx(f)) / 2, cy = (s) => 31 + (s - 1) * 42, esq = (f) => f === 0 ? 26 : fx(f - 1);
+    const caged = S.mod === 'caged';
+    const jans = caged ? [['C', 0, 3], ['A', 2, 5], ['G', 5, 8], ['E', 7, 10], ['D', 10, 13]].map((w) => ({ nome: 'Forma ' + w[0], lo: w[1], hi: w[2] })) : [[5, 3], [6, 8], [4, 10]].map((w) => ({ nome: w[0] + 'ª corda, casa ' + w[1], lo: w[1] - 1, hi: w[1] + 3, s0: w[0], rp: AB[w[0]] + w[1] }));
+    const k = Math.min(S.pos, jans.length - 1), J = jans[k]; this.janela = { x: esq(J.lo), w: fx(J.hi) - esq(J.lo) };
+    let lista = [];
+    const todos = (f) => { for (let s = 1; s <= 6; s++) for (let c = 0; c <= 15; c++) if (f(s, c)) lista.push([s, c, '']); };
+    const r = S.reg.split('-').map(Number);
+    if (S.todo) todos((s, c) => pcs.indexOf(pcDe(s, c)) >= 0 && c >= r[0] && c <= r[1]);
+    else if (caged) lista = D[o[3]][k].split(' ').map((x) => x.split('-').map(Number)).filter((x) => pcs.indexOf(pcDe(x[0], x[1])) >= 0);
+    else todos((s, c) => pcs.indexOf(pcDe(s, c)) >= 0 && c >= J.lo && c <= J.hi && s <= J.s0 && AB[s] + c >= J.rp);
+    const temDedo = !S.todo && caged, dedo = temDedo && S.dedo;
+    const tem = {}; lista.forEach((x) => { tem[x[0] + '-' + x[1]] = 1; });
+    const sub = (temOv && S.base) ? (() => { const out = []; for (let s = 1; s <= 6; s++) for (let c = 0; c <= 15; c++) if (!tem[s + '-' + c] && ACORDE.indexOf(pcDe(s, c)) >= 0 && pcs.indexOf(pcDe(s, c)) < 0 && (S.todo ? c >= r[0] && c <= r[1] : c >= J.lo && c <= J.hi)) out.push([s, c]); return out; })() : [];
+    const asc = lista.slice().sort((a, b) => (AB[a[0]] + a[1]) - (AB[b[0]] + b[1]));
+    const seq = asc.concat(asc.slice(1, -1).reverse()), viva = S.toca && S.modo === 'arp' && seq.length ? seq[((S.passo % seq.length) + seq.length) % seq.length] : null;
+    const grau = this.props.paleta === 'grau', TOM = { 4: [AC, AC, '#fff'], 7: ['#bcd0f2', '#8eabdd', AZ], 11: ['#6a57b8', '#6a57b8', '#fff'] };
+    const cor = (pc) => pc === 0 ? [AZ, AZ, '#fff'] : nova(pc) ? ['#f4dfa8', '#c79a2b', '#553b00'] : grau ? TOM[pc] : [AC, AC, '#fff'];
+    const notas = sub.map((x) => ({ x: cx(x[1]), y: cy(x[0]), ty: cy(x[0]) + 4.5, r: 13, cor: '#f5f6f8', linha: AC, traco: '3 3', texto: '#33548f', t: G[pcDe(x[0], x[1])][S.lab === 'iv' ? 0 : 1], op: S.nota === null ? 1 : .25 }))
+      .concat(lista.map((x) => { const pc = pcDe(x[0], x[1]), c = cor(pc), v = viva && viva[0] === x[0] && viva[1] === x[1]; return { x: cx(x[1]), y: cy(x[0]), ty: cy(x[0]) + 4.5, r: v ? 18 : 14.5, cor: c[0], linha: c[1], traco: 'none', texto: c[2], t: dedo ? String(x[2]) : G[pc][S.lab === 'iv' ? 0 : 1], op: viva ? (v ? 1 : .45) : S.nota !== null && S.nota !== pc ? .18 : 1 }; }));
+    /* desenho do C7M */
+    const cor2 = cor, DG = [[5, 3, { 5: 3, 4: 5, 3: 4, 2: 5 }, { 5: 1, 4: 3, 3: 2, 2: 4 }], [6, 8, { 6: 8, 4: 9, 3: 9, 2: 8 }, { 6: 1, 4: 3, 3: 4, 2: 2 }], [4, 10, { 4: 10, 3: 12, 2: 12, 1: 12 }, { 4: 1, 3: 2, 2: 3, 1: 4 }]];
+    const di = caged ? [0, 0, 1, 1, 2][k] : k, dd = DG[di], px = (s) => 24 + (6 - s) * 17, linhas = [];
+    for (let i = 0; i < 6; i++) linhas.push({ x1: 24 + i * 17, x2: 24 + i * 17, y1: 14, y2: 106 });
+    for (let i = 0; i < 5; i++) linhas.push({ x1: 24, x2: 109, y1: 14 + i * 23, y2: 14 + i * 23 });
+    const dg = { casa: dd[1], corda: dd[0], n: di + 1, linhas, pontos: Object.keys(dd[2]).map(Number).map((s) => { const y = 14 + (dd[2][s] - dd[1] + .5) * 23, pc = pcDe(s, dd[2][s]); return { x: px(s), y, ty: y + 3.6, cor: cor2(pc)[0], tx: cor2(pc)[2], dedo: dd[3][s], nome: G[pc][1] }; }) };
+    const irDg = (d) => { const n = (di + d + 3) % 3; set({ pos: caged ? [1, 3, 4][n] : n, todo: false }); };
+    /* estilos */
+    const bt = 'font: inherit; border: 0; cursor: pointer; ', br = 'background: #fff; box-shadow: 0 1px 2px rgba(21,23,27,.12); ', on = 'background: ' + AZ + '; color: #fff; ';
+    const gat = (a) => bt + 'display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 4px 18px; border-radius: 14px; font-weight: 600; ' + (a ? on : br + 'color: ' + AZ + '; ') + (cel ? 'width: 100%; box-sizing: border-box; ' : '');
+    const trilho = (v) => 'flex: none; width: 44px; height: 26px; border-radius: 999px; position: relative; background: ' + (v ? '#2e9e5b' : '#8c919b') + '; transition: background-color .2s';
+    const bola = (v) => 'position: absolute; top: 3px; left: ' + (v ? 21 : 3) + 'px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: left .2s';
+    const seta = 'url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 fill=%27none%27 stroke=%27%235b6069%27 stroke-width=%271.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M2.5 4.5 6 8l3.5-3.5%27/%3E%3C/svg%3E") no-repeat right 12px center / 12px';
+    const sel = 'font: inherit; font-size: 14.5px; color: ' + INK + '; -webkit-appearance: none; appearance: none; border: 0; border-radius: 10px; min-height: 40px; padding: 0 34px 0 14px; cursor: pointer; box-shadow: 0 1px 2px rgba(21,23,27,.12); background: #fff ' + seta + '; ';
+    const lb = (a) => bt + 'display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 10px; font-size: 14.5px; ' + (a ? on : br);
+    const chip = (a) => bt + 'min-width: 0; min-height: ' + (cel ? 44 : 40) + 'px; padding: 0; border-radius: 10px; font-size: 15px; ' + (a ? on : br);
+    const sw = bt + 'background: none; padding: 0; color: inherit; font-size: 14.5px; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; ';
+    const novas = pcs.filter(nova).length;
+    return {
+      pc: !cel, celular: cel, rolo: this.rolo, notas, dg, temDedo, dedo, temOv, temNova: novas > 0, base: S.base, todo: S.todo, emForma: !S.todo, ovNome: o[0], jan: this.janela,
+      acAberto: S.painel === 'ac', ovAberto: S.painel === 'ov', ehIv: S.lab === 'iv', ehNt: S.lab === 'nt', ehBase: S.modo === 'base',
+      verIv: () => set({ lab: 'iv', dedo: false }), verNt: () => set({ lab: 'nt', dedo: false }),
+      abrirAc: () => set({ painel: S.painel === 'ac' ? '' : 'ac' }), abrirOv: () => set({ painel: S.painel === 'ov' ? '' : 'ov' }),
+      trocaTodo: () => set({ todo: !S.todo }), trocaDedo: () => set({ dedo: !S.dedo }), trocaBase: () => set({ base: !S.base }),
+      mudaReg: (ev) => set({ reg: ev.target.value }), mudaMod: (ev) => set({ mod: ev.target.value, pos: 0 }),
+      irEsq: () => set({ todo: false, pos: (k - 1 + jans.length) % jans.length }), irDir: () => set({ todo: false, pos: (k + 1) % jans.length }),
+      dgAnt: () => irDg(-1), dgProx: () => irDg(1),
+      legenda: (grau ? [['Tônica', 0], ['3ª', 4], ['5ª', 7], ['7ª', 11]].filter((x) => pcs.indexOf(x[1]) >= 0) : [['Tônica', 0], ['Nota do acorde', 4]]).map((x) => ({ nome: x[0], bola: 'width: 12px; height: 12px; border-radius: 50%; background: ' + cor(x[1])[0] })),
+      abas: ['Plano', 'Acordes', 'Escalas', 'Progressões', 'Inversões', 'Arpejos', 'Acorde × escala', 'Dicionário', 'Treino'].map((n) => ({ nome: n, atual: n === 'Arpejos' ? 'page' : 'false', estilo: bt + 'min-height: 40px; padding: 0 20px; border-radius: 999px; font-size: 15px; white-space: nowrap; ' + (n === 'Arpejos' ? 'background: #fff; font-weight: 600; box-shadow: inset 0 -2px 0 #2f8a3f;' : 'background: none; color: #50555e;') })),
+      tonicas: ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'].map((n) => ({ nome: n, on: n === 'C', estilo: chip(n === 'C') })),
+      tipos: ['Maior', 'Menor', '7M', '7', 'm7', 'm7(b5)', 'dim7', 'm(7M)'].map((n) => ({ nome: n, on: n === '7M', estilo: lb(n === '7M') })),
+      ovs: OV.map((x, i) => ({ nome: x[0], sub: x[1], on: i === S.ov, pick: () => set({ ov: i, painel: '', nota: null }), estilo: bt + 'display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 10px 16px; min-height: 60px; border-radius: 12px; line-height: 1.35; ' + (i === S.ov ? on : br) })),
+      regua: jans.map((w, i) => { const a = !S.todo && i === k, l = esq(w.lo), d = i + 1 < jans.length ? Math.min(esq(jans[i + 1].lo), fx(w.hi)) : fx(w.hi); return { nome: w.nome, on: a, aria: w.nome + ', casas ' + w.lo + ' a ' + w.hi, pick: () => set({ pos: i, todo: false }), estilo: bt + 'position: absolute; top: 0; height: 40px; padding: 0 4px; border-radius: 10px; font-size: 13.5px; white-space: nowrap; overflow: hidden; left: ' + l / 10 + '%; width: calc(' + (d - l) / 10 + '% - 4px); ' + (a ? on + 'font-weight: 600' : 'background: rgba(21,23,27,.08); color: ' + INK) }; }),
+      trastes: Array.from({ length: 15 }, (_, i) => ({ x: fx(i + 1) })),
+      marcas: [3, 5, 7, 9, 15].map((f) => ({ x: cx(f), y: 136 })).concat([{ x: cx(12), y: 94 }, { x: cx(12), y: 178 }]),
+      cordas: ['E', 'B', 'G', 'D', 'A', 'E'].map((n, i) => ({ nome: n, y: cy(i + 1), ty: cy(i + 1) + 4, w: 1 + i * .3 })),
+      numeros: [3, 5, 7, 9, 12, 15].map((n) => ({ n, x: cx(n) })),
+      bracoAria: 'Braço com o arpejo de ' + o[0] + ' sobre C7M',
+      frasePapel: novas === 0 ? (temOv ? 'Todas já são do C7M. Toque numa nota para vê-la no braço.' : 'Toque numa nota para vê-la no braço.') : novas + (novas > 1 ? ' notas são novas' : ' nota é nova') + ' sobre o C7M. Toque numa para vê-la no braço.',
+      papeis: pcs.map((pc) => { const c = cor(pc), a = S.nota === pc; return { nome: G[pc][1], grau: G[pc][0], txt: G[pc][2], on: a, pick: () => set({ nota: a ? null : pc }), ficha: 'flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 19px; font-weight: 500; background: ' + c[0] + '; color: ' + c[2], estilo: bt + 'display: flex; align-items: center; gap: 14px; text-align: left; padding: 7px 16px 7px 7px; border-radius: 16px; color: ' + INK + '; background: ' + (a ? '#fff' : 'rgba(21,23,27,.04)') + '; box-shadow: ' + (a ? 'inset 0 0 0 2px ' + AZ : 'none') + '; opacity: ' + (S.nota !== null && !a ? .6 : 1) }; }),
+      modos: [['base', 'Base para solar', 'M3 8a5 4 0 0 1 5-4h3.500M9.500 2l2 2-2 2M13 8a5 4 0 0 1-5 4H4.500M6.500 14l-2-2 2-2'], ['arp', 'Só o arpejo', 'M1.500 12 5 4l3 7 3-7 3.500 8'], ['ac', 'Só o acorde', 'M4 3.500h8M4 8h8M4 12.500h8']].map((m) => ({ nome: m[1], d: m[2], on: S.modo === m[0], pick: () => { clearInterval(this.tm); set({ modo: m[0], toca: false }); }, estilo: bt + 'display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border-radius: 13px; font-size: 15px; text-align: left; ' + (S.modo === m[0] ? on : 'background: none; color: ' + INK + '; box-shadow: inset 0 0 0 1px rgba(21,23,27,.2)') })),
+      dica: { base: 'O C7M toca em loop e você sola por cima.', arp: 'O arpejo sobe e desce pela forma escolhida, e cada nota acende no braço.', ac: 'O acorde soando, para fixar a cor dele no ouvido.' }[S.modo],
+      passos: ['Ligue a base', 'Suba e desça o arpejo de ' + o[0] + ', uma nota por tempo', 'Termine a frase no Dó ou no Mi'].map((t, i) => ({ n: i + 1, t })),
+      rotuloPlay: S.toca ? 'Parar' : 'Tocar', iconePlay: S.toca ? 'M2 2h6v6H2z' : 'M2.4 1.2v7.600l6.400-3.800z',
+      tocar: () => { clearInterval(this.tm); if (S.toca) { set({ toca: false }); return; } set({ toca: true, passo: 0, nota: null }); if (S.modo === 'arp') this.tm = setInterval(() => this.setState((s) => ({ passo: s.passo + 1 })), 420); },
+      e: {
+        raiz: "min-height: 100%; box-sizing: border-box; background: #e4e6ea; color: " + INK + "; font-family: 'Manrope', system-ui, sans-serif; font-weight: 400; font-size: 15px; line-height: 1.45; padding: " + (cel ? '20px 16px 32px' : '28px clamp(14px, 2vw, 28px) 40px'),
+        iv: lb(S.lab === 'iv' && !dedo), nt: lb(S.lab === 'nt' && !dedo),
+        topo: 'display: flex; flex-wrap: wrap; align-items: center; gap: ' + (cel ? '16px' : '18px 32px') + '; padding: ' + (cel ? '16px' : '22px 26px') + '; border-radius: 20px; background: rgba(255,255,255,.62)',
+        esq: 'flex: 999 1 ' + (cel ? '100%' : '560px') + '; min-width: 0; display: flex; flex-direction: column; gap: 16px',
+        frase: 'display: flex; ' + (cel ? 'flex-direction: column; align-items: stretch; gap: 8px; font-size: 21px' : 'flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: clamp(22px, 2.3vw, 32px)') + '; font-weight: 300; letter-spacing: -.02em; line-height: 1.25; color: #5b6069',
+        gAc: gat(S.painel === 'ac'), gOv: gat(S.painel === 'ov'),
+        linhaTon: 'display: flex; ' + (cel ? 'flex-direction: column; gap: 8px' : 'align-items: center; gap: 14px'),
+        gradeTon: 'flex: 1; display: grid; gap: 6px; max-width: 760px; grid-template-columns: repeat(' + (cel ? 6 : 12) + ', minmax(0, 1fr))',
+        func: 'flex: ' + (cel ? '1 1 100%' : '0 0 190px') + '; display: flex; flex-direction: column; gap: 6px',
+        diag: 'display: flex; align-items: center; gap: 14px; ' + (cel ? 'flex: 1 1 100%' : 'flex: none'),
+        sw, swL: sw + 'gap: 10px; margin-left: auto; font-size: 14px;', sel: sel + 'width: 100%;', sel2: sel,
+        swTodo: trilho(S.todo), boTodo: bola(S.todo), swDedo: trilho(dedo), boDedo: bola(dedo), swBase: trilho(S.base), boBase: bola(S.base),
+        seta: bt + 'width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: rgba(27,47,91,.1); color: ' + INK,
+        fora: cel ? '2px' : '-12px',
+        braco: 'min-width: ' + (cel ? 800 : 780) + 'px',
+        duo: 'display: grid; gap: 16px; grid-template-columns: ' + (cel ? 'minmax(0, 1fr)' : 'repeat(auto-fit, minmax(min(420px, 100%), 1fr))'),
+        caixa: 'display: flex; flex-direction: column; min-width: 0; box-sizing: border-box; padding: ' + (cel ? '18px 16px' : '24px 26px') + '; border-radius: 20px; background: rgba(255,255,255,.62)',
+        modos: 'display: grid; gap: 8px; grid-template-columns: ' + (cel ? 'minmax(0, 1fr)' : 'repeat(3, minmax(0, 1fr))'),
+        aj: bt + br + 'display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 10px; font-size: 15px'
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

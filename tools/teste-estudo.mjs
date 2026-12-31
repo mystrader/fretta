@@ -18,7 +18,7 @@ for (const [nome, o] of [['computador', {}], ['celular', { viewport: { width: 37
     const ABERTA = { 6: 40, 5: 45, 4: 50, 3: 55, 2: 59, 1: 64 };
     window.__est = (a) => FrettaAPI.playStudy ? FrettaAPI.playStudy(a) : { ok: false, error: 'playStudy não existe' };
     window.__aba = () => document.body.dataset.tab;
-    window.__marca = (id) => [...document.querySelectorAll('#' + id + ' .b[aria-pressed="true"]')].map((b) => b.dataset.id).join();
+    window.__marca = (id) => [...document.querySelectorAll('#' + id + ' button[aria-pressed="true"]')].map((b) => b.dataset.id).join();
     /* as casas estão no braço em ordem: 16 por corda, da 1ª à 6ª */
     const casas = [...document.querySelectorAll('#neck .pos')]; window.__casas = (sel) => casas.map((g, i) => g.matches(sel) ? ((i >> 4) + 1) + '-' + (i & 15) : '').filter(Boolean).sort();
     window.__alt = (k) => { const [s, f] = k.split('-').map(Number); return ABERTA[s] + f; };
@@ -50,7 +50,7 @@ for (const [nome, o] of [['computador', {}], ['celular', { viewport: { width: 37
     const r = {}, toca = async (a) => { __limpa(); const x = __est({ bpm: 200, ...a }); await __fim(); return { x, pos: __marca('g-apos'), alt: __luz.map((l) => __alt(l.k[0])), tela: __casas('.pos.sel').length }; };
     r.sobe = await toca({ what: 'arpejo', direction: 'sobe', position: 3 });
     r.mesma = await toca({ what: 'arpejo', chord: 'Am7', direction: 'desce' });
-    document.querySelector('#g-aview [data-id="div"]').click(); r.inteiro = __casas('.pos.sel').length;
+    document.getElementById('a-todo').click(); r.inteiro = __casas('.pos.sel').length;
     r.todo = await toca({ what: 'arpejo', direction: 'sobe' });
     return r;
   });
@@ -115,7 +115,7 @@ for (const [nome, o] of [['computador', {}], ['celular', { viewport: { width: 37
   conferir(`${nome}: pedido errado não interrompe o que toca`, igual(segue, [false, 'true', '9']), JSON.stringify(segue));
 
   /* ---------- botões ---------- */
-  for (const [aba, acorde, texto] of [['arp', 'Am7', 'Ouvir o arpejo'], ['inv', 'C', 'Ouvir as inversões']]) for (const tema of ['light', 'dark']) {
+  for (const [aba, acorde, texto] of /* o play do arpejo é conferido em teste-arpejo */ [['inv', 'C', 'Ouvir as inversões']]) for (const tema of ['light', 'dark']) {
     const r = await p.evaluate(async ([aba, acorde, tema]) => {
       document.documentElement.dataset.theme = tema; FrettaAPI.openTab({ tab: aba, chord: acorde }); __limpa(); let b = __bt(); if (!b) return { sem: true };
       const caixa = () => { const c = b.getBoundingClientRect(), l = b.closest('.row').getBoundingClientRect(), s = getComputedStyle(b); return { txt: b.textContent.trim(), svg: !!b.querySelector('svg'), cor: s.backgroundColor, letra: s.color, alt: Math.round(c.height), larg: Math.round(c.width), dir: Math.round(l.right - c.right), cabe: document.documentElement.scrollWidth <= innerWidth }; };
@@ -125,8 +125,6 @@ for (const [nome, o] of [['computador', {}], ['celular', { viewport: { width: 37
     await p.evaluate(() => __est({ what: 'parar' }));
     conferir(`${nome}, ${tema}: botão "${texto}" verde, com ícone, à direita, vira "Parar"`, !r.sem && r.parado.txt === texto && r.tocando.txt === 'Parar' && r.luz > 0 && [r.parado, r.tocando].every((c) => c.svg && c.cor === 'rgb(31, 122, 69)' && c.letra === 'rgb(255, 255, 255)' && c.dir <= 1 && c.cabe && c.alt >= (nome === 'celular' ? 44 : 38)) && r.parado.larg === r.tocando.larg && r.pulou <= 1, JSON.stringify(r));
   }
-  const alinhado = await p.evaluate(() => { FrettaAPI.openTab({ tab: 'arp', chord: 'Am7' }); const a = document.querySelector('#a-study .pl-base').getBoundingClientRect(), b = __bt().getBoundingClientRect(); return [Math.round(a.top + a.height / 2 - b.top - b.height / 2), Math.round(b.left - a.right)]; });
-  if (nome === 'computador') conferir(`${nome}: o botão do arpejo fica na linha da base`, Math.abs(alinhado[0]) <= 1 && alinhado[1] > 0, alinhado.join());
   for (const a of [{ what: 'inversoes', chord: 'C', strings: 1 }, { what: 'arpejo', chord: 'Am7', position: 5, direction: 'sobe' }]) {
     const r = await p.evaluate(async (a) => {
       window.scrollTo(0, 0); __limpa(); __est({ ...a, bpm: 60 }); const casas = [...document.querySelectorAll('#neck .pos')], v = []; await __espera(900);

@@ -2,6 +2,14 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.103.0 (31/12/2026)
+
+- Arpejos: frase no topo, régua de formas, "O que cada nota faz" clicável e "Ouvir e praticar" com um play só.
+- Cores por grau: tônica, 3ª, 5ª, 7ª e tensão, nos temas claro e escuro.
+- "Mostrar dedos" sai do cabeçalho e fica junto do braço, só quando se aplica.
+- Intervalos e Notas ganham ícone em todas as abas.
+- Corrigido: em Acorde × escala, as setas ao lado do braço andavam fora da ordem das formas.
+
 ## 0.102.0 (30/12/2026)
 
 - Corrigido: as posições sem nota apareciam como bolas azuis no braço.
