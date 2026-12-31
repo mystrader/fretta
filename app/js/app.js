@@ -8892,9 +8892,13 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     });
   }
   /* ---------- menu de estilos: colunas por grupo no computador, gaveta no celular ---------- */
-  var DMG_IC = { Favoritos: 'dfav', Jazz: 'drd', Rock: 'ds', 'Punk e metal': 'dk', 'Fusão': 'drb', 'Bossa nova': 'dx', Brasil: 'du', Balada: 'dp', 'Pop e dança': 'dh', 'Hip-hop e soul': 'da', Latino: 'dt', Outros: 'dc', 'Meus padrões': 'dfl' }, dMgG = '';
+  var DMG_IC = { Favoritos: 'dfav', Jazz: 'drd', Rock: 'ds', 'Punk e metal': 'dk', 'Fusão': 'drb', 'Bossa nova': 'dx', Brasil: 'du', Balada: 'dp', 'Pop e dança': 'dh', 'Hip-hop e soul': 'da', Latino: 'dt', Outros: 'dc', 'Meus padrões': 'dfl', 'Reggae e ska': 'dt', 'Compassos ímpares': 'dh', 'Mais ritmos': 'dc' };
+  /* ordem e parentesco das famílias no menu: a cor junta quem soa parecido */
+  var DMG_OR = [['Favoritos', 'fav'], ['Meus padrões', 'meu'], ['Rock', 'roc'], ['Punk e metal', 'roc'], ['Pop e dança', 'pop'], ['Hip-hop e soul', 'pop'], ['Balada', 'bal'], ['Bossa nova', 'bra'], ['Brasil', 'bra'], ['Latino', 'bra'], ['Reggae e ska', 'bra'], ['Jazz', 'jaz'], ['Fusão', 'jaz'], ['Compassos ímpares', 'out'], ['Mais ritmos', 'out']];
+  function dMgCap(p) { return p.g !== 'Outros' ? p.g : /^(54|78|98)$/.test(p.m) ? 'Compassos ímpares' : /reggae|^ska/i.test(p.n) ? 'Reggae e ska' : 'Mais ritmos'; }
+  function dMgPos(c) { for (var i = 0; i < DMG_OR.length; i++) if (DMG_OR[i][0] === c) return i; return 99; }
   function drMenu() {
-    var bar = $('d-bar'), cel = window.matchMedia('(max-width: 720px)').matches, q = null, ls, tabs, box, ids = [];
+    var bar = $('d-bar'), cel = window.matchMedia('(max-width: 720px)').matches, q = null, ls, tabs, ind, box, ids = [], atual = '', trava = 0, calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var nrm = function (t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
     function ouvir(id) {
       var eu = Dru.isOn() && drCurPre() === id; if (Dru.isOn()) Dru.stop();
@@ -8908,38 +8912,64 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
         o.innerHTML = toca ? '<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="1.500"/></svg>' : ICO_OU; o.setAttribute('aria-label', (toca ? 'Parar ' : 'Ouvir ') + DPRE_BY[r.dataset.id].n);
       });
     }
-    function paint() {
-      var t = nrm(q.value.trim()), gs = groupBy(DPRE, function (p) { return p.g; }), fv = DPRE.filter(function (p) { return DFAV.indexOf(p.id) >= 0; });
+    function familias() {
+      var gs = groupBy(DPRE, dMgCap), fv = DPRE.filter(function (p) { return DFAV.indexOf(p.id) >= 0; });
       if (fv.length) gs.unshift({ cap: 'Favoritos', items: fv });
-      ls.textContent = ''; ids = [];
-      gs.forEach(function (g) {
-        var its = g.items.filter(function (p) { return !t || nrm(p.n + ' ' + p.g + ' ' + (p.rg ? p.rg + (p.rg === 'MS' ? ' Mato Grosso do Sul' : '') + ' ' : '') + DM[p.m].name + ' ' + p.bpm).indexOf(t) >= 0; }); if (!its.length || (cel && !t && dMgG && dMgG !== g.cap)) return;
-        var s = hx('section', 'mg-g'), h = hx('h4', '', ''); if (g.cap === 'Favoritos') s.classList.add('fav'); h.appendChild(drIcn24(DMG_IC[g.cap] || 'dc')); h.appendChild(hx('span', '', g.cap)); s.appendChild(h);
+      var rg = ['Rio', 'Nordeste', 'Bahia', 'MS', 'Sul'];
+      gs.forEach(function (g) { if (g.cap === 'Brasil') g.items = g.items.slice().sort(function (a, b) { return rg.indexOf(a.rg) - rg.indexOf(b.rg); }); });
+      return gs.sort(function (a, b) { return dMgPos(a.cap) - dMgPos(b.cap); });
+    }
+    /* o índice acompanha a rolagem: o marcador desliza até a família que está no topo */
+    function marca(c, seco) {
+      if (!c) { ind.style.opacity = 0; atual = ''; tabs.querySelectorAll('button').forEach(function (b) { b.removeAttribute('aria-current'); }); return; }
+      if (c === atual && !seco) return; atual = c;
+      tabs.querySelectorAll('button').forEach(function (b) {
+        var eu = b.dataset.g === c; if (!eu) { b.removeAttribute('aria-current'); return; } b.setAttribute('aria-current', 'true');
+        ind.style.transition = seco || ind.style.opacity === '0' ? 'none' : ''; ind.style.opacity = 1; ind.style.width = b.offsetWidth + 'px'; ind.style.height = b.offsetHeight + 'px'; ind.style.transform = 'translate(' + b.offsetLeft + 'px,' + b.offsetTop + 'px)';
+        var o = cel ? { left: b.offsetLeft - (tabs.clientWidth - b.offsetWidth) / 2 } : { top: b.offsetTop - (tabs.clientHeight - b.offsetHeight) / 2 }; o.behavior = seco || calmo ? 'auto' : 'smooth'; tabs.scrollTo(o);
+      });
+    }
+    function secao(c) { return [].filter.call(ls.children, function (s) { return s.dataset.g === c; })[0]; }
+    function espia() {
+      if (Date.now() < trava) return; var c = '', y = ls.scrollTop + 40;
+      [].forEach.call(ls.children, function (s) { if (s.dataset.g && (!c || s.offsetTop <= y)) c = s.dataset.g; }); marca(c);
+    }
+    function vaiPara(c) { var s = secao(c); if (!s) return; trava = Date.now() + 700; marca(c); ls.scrollTo({ top: Math.max(0, s.offsetTop - 4), behavior: calmo ? 'auto' : 'smooth' }); }
+    function paint() {
+      var t = nrm(q.value.trim()), n = {}; ls.textContent = ''; ids = [];
+      familias().forEach(function (g) {
+        var its = g.items.filter(function (p) { return !t || nrm(p.n + ' ' + p.g + ' ' + g.cap + ' ' + (p.rg ? p.rg + (p.rg === 'MS' ? ' Mato Grosso do Sul' : '') + ' ' : '') + DM[p.m].name + ' ' + p.bpm).indexOf(t) >= 0; }); n[g.cap] = its.length; if (!its.length) return;
+        var s = hx('section', 'mg-g'), h = hx('h4', '', ''), gr = hx('div', 'mg-gr'); s.dataset.g = g.cap; s.dataset.f = (DMG_OR[dMgPos(g.cap)] || [0, 'out'])[1];
+        h.appendChild(drIcn24(DMG_IC[g.cap] || 'dc')); h.appendChild(hx('span', '', g.cap)); h.appendChild(hx('small', '', String(its.length))); s.appendChild(h); s.appendChild(gr);
         its.forEach(function (p) {
           var r = hx('div', 'mg-i'), b = hx('button', 'pk', ''), o = hx('button', 'ou', ''); b.type = o.type = 'button'; r.dataset.id = p.id; ids.push(p.id);
-          b.appendChild(hx('span', '', p.n)); b.appendChild(hx('small', '', (p.m === '44' ? '' : DM[p.m].name.replace('4/4 ', '') + ' · ') + p.bpm)); b.title = p.tip || p.n;
+          b.appendChild(hx('span', '', p.n)); b.appendChild(hx('small', '', (p.rg ? p.rg + ' · ' : '') + (p.m === '44' ? '' : DM[p.m].name.replace('4/4 ', '') + ' · ') + p.bpm + ' BPM')); b.title = p.tip || p.n;
           b.addEventListener('click', function () { drBoxClose(); drPick(p.id); }); o.title = 'Ouvir sem fechar'; o.addEventListener('click', function () { ouvir(p.id); });
-          r.appendChild(b); r.appendChild(o); s.appendChild(r);
+          r.appendChild(b); r.appendChild(o); gr.appendChild(r);
         });
         ls.appendChild(s);
       });
-      if (!ls.firstChild) ls.appendChild(hx('p', 'sub', 'Nenhum estilo com esse nome. Tente parte do nome, o grupo ou o compasso.'));
-      if (tabs) { tabs.hidden = !!t; tabs.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.g === dMgG)); }); }
-      sync();
+      if (!ls.firstChild) ls.appendChild(hx('p', 'sub', 'Nenhum estilo com esse nome. Tente parte do nome, a família ou o compasso.'));
+      tabs.querySelectorAll('button').forEach(function (b) { b.disabled = !n[b.dataset.g]; b.lastChild.textContent = n[b.dataset.g] || 0; });
+      ls.scrollTop = 0; trava = 0; atual = ''; espia(); if (!ids.length) marca(''); sync();
     }
     $('d-pbtn').setAttribute('aria-expanded', 'true');
     drBox('Estilos', '', function (bx) {
       box = bx; bx.classList.add('mega', 'deck');
       q = hx('input', 'mg-q', ''); q.type = 'search'; q.placeholder = 'Buscar estilo'; q.setAttribute('aria-label', 'Buscar estilo'); q.addEventListener('input', paint);
       q.addEventListener('keydown', function (e) { if (e.key === 'Enter' && ids.length) { e.preventDefault(); drBoxClose(); drPick(ids[0]); } }); bx.appendChild(q);
-      if (cel) {
-        tabs = hx('div', 'mg-t'); var caps = [''].concat(DFAV.length ? ['Favoritos'] : [], groupBy(DPRE, function (p) { return p.g; }).map(function (g) { return g.cap; }));
-        if (caps.indexOf(dMgG) < 0) dMgG = ''; caps.forEach(function (c) { var b = hx('button', '', c || 'Todos'); b.type = 'button'; b.dataset.g = c; b.addEventListener('click', function () { dMgG = c; paint(); ls.scrollTop = 0; b.scrollIntoView({ inline: 'center', block: 'nearest' }); }); tabs.appendChild(b); }); bx.appendChild(tabs);
-      }
-      ls = hx('div', 'mg-l'); bx.appendChild(ls);
-      if (!cel) { if (bar.getBoundingClientRect().bottom > window.innerHeight * 0.24) window.scrollBy({ top: bar.getBoundingClientRect().top - 12, behavior: 'instant' }); var r = bar.getBoundingClientRect(), top = Math.max(12, Math.min(r.bottom + 8, window.innerHeight * 0.3)); bx.style.left = r.left + 'px'; bx.style.width = r.width + 'px'; bx.style.top = top + 'px'; bx.style.maxHeight = window.innerHeight - top - 16 + 'px'; }
+      tabs = hx('nav', 'mg-t'); tabs.setAttribute('aria-label', 'Famílias de estilos'); ind = hx('i', 'mg-ind', ''); ind.style.opacity = 0; tabs.appendChild(ind);
+      familias().forEach(function (g) {
+        var b = hx('button', '', ''); b.type = 'button'; b.dataset.g = g.cap; b.dataset.f = (DMG_OR[dMgPos(g.cap)] || [0, 'out'])[1];
+        b.appendChild(drIcn24(DMG_IC[g.cap] || 'dc')); b.appendChild(hx('span', '', g.cap)); b.appendChild(hx('small', '', '')); b.addEventListener('click', function () { vaiPara(g.cap); }); tabs.appendChild(b);
+      });
+      bx.appendChild(tabs);
+      ls = hx('div', 'mg-l'); ls.addEventListener('scroll', espia, { passive: true }); ['wheel', 'touchstart', 'pointerdown'].forEach(function (e) { ls.addEventListener(e, function () { trava = 0; }, { passive: true }); }); bx.appendChild(ls);
+      if (!cel) { if (bar.getBoundingClientRect().bottom > window.innerHeight * 0.24) window.scrollBy({ top: bar.getBoundingClientRect().top - 12, behavior: 'instant' }); var r = bar.getBoundingClientRect(), top = Math.max(12, Math.min(r.bottom + 8, window.innerHeight * 0.3)); bx.style.left = r.left + 'px'; bx.style.width = r.width + 'px'; bx.style.top = top + 'px'; bx.style.height = bx.style.maxHeight = window.innerHeight - top - 16 + 'px'; }
     }, function (row) { row.remove(); });
-    paint(); setTimeout(function () { if (cel) { var c = box.querySelector('.dx-x'); if (document.activeElement === q) q.blur(); if (c && c.offsetParent) c.focus(); } else q.focus(); }, 10);
+    paint();
+    /* abre já na família do estilo em uso */
+    (function () { var c = ls.querySelector('.mg-i.on'), s = c && c.closest('.mg-g'); if (s) { var y = c.getBoundingClientRect().top - ls.getBoundingClientRect().top + ls.scrollTop; ls.scrollTop = y + c.offsetHeight + 50 > s.offsetTop + ls.clientHeight ? y - ls.clientHeight / 2 : s.offsetTop > 60 ? s.offsetTop - 4 : 0; } atual = ''; espia(); marca(atual, true); })(); setTimeout(function () { if (cel) { var c = box.querySelector('.dx-x'); if (document.activeElement === q) q.blur(); if (c && c.offsetParent) c.focus(); } else q.focus(); }, 10);
   }
   function drStSync() {
     var p = drPartNow().i, o = Dru.isOn() && DQ.vo !== undefined ? DQ.vo : -1;

@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.124.0 (31/12/2026)
+
+- Bateria, menu de estilos: índice de famílias ao lado (no celular, em cima) com marcador que desliza junto com a rolagem; tocar numa família leva até ela.
+- Cada parentesco musical tem uma cor, os estilos viraram cartões com nome, região, compasso e andamento, e o play fica sempre à vista.
+- "Outros" foi dividido em Reggae e ska, Compassos ímpares e Mais ritmos. O menu abre já no estilo em uso.
+
 ## 0.123.0 (31/12/2026)
 
 - Progressões no computador: play ao lado dos acordes, faixa do topo mais baixa e braço mais perto do topo. O player flutuante só aparece depois de rolar a página.
