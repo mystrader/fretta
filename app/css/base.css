@@ -1080,8 +1080,8 @@ html[data-theme="dark"] .dr-star.on { background: color-mix(in oklab, oklch(0.8 
 html[data-theme="dark"] .dr-star.on svg { fill: oklch(0.84 0.16 85); stroke: oklch(0.9 0.14 88); }
 .cad-head #cad-play { background: oklch(0.66 0.15 150); border-color: oklch(0.66 0.15 150); color: #fff; }
 .cad-head #cad-play:hover:not(:disabled) { background: oklch(0.62 0.15 150); border-color: oklch(0.62 0.15 150); }
-#m-play, #r-play { background: oklch(0.66 0.15 150); border-color: oklch(0.66 0.15 150); color: #fff; }
-#m-play:hover:not(:disabled), #r-play:hover:not(:disabled) { background: oklch(0.62 0.15 150); border-color: oklch(0.62 0.15 150); }
+
+
 .dr-psel { height: 40px; min-width: 0; max-width: 150px; padding: 0 28px 0 12px; border-radius: 10px; border: 1.5px solid color-mix(in oklab, var(--ink) 16%, transparent); background: var(--surf); color: var(--ink); font: inherit; font-size: 13px; }
 @media (max-width: 720px) { .dr-psel { display: none; } }
 .dr-mb[aria-label^="Silenciar"] { color: oklch(0.5 0.18 25); background: color-mix(in oklab, oklch(0.66 0.17 25) 16%, var(--surf)); }
@@ -1654,10 +1654,7 @@ html { color-scheme: light; scrollbar-width: thin; scrollbar-color: rgba(var(--o
 /* Ouvido e Partitura: o braço vai para uma coluna ao lado */
 .side { display: none; }
 @media (min-width: 1180px) {
-  #panel-ear:not([hidden]), #panel-nt:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) 540px; column-gap: 40px; align-content: start; }
-  #panel-ear > :not(.side), #panel-nt > :not(.side) { grid-column: 1; }
-  #panel-ear > .side, #panel-nt > .side { display: block; grid-column: 2; grid-row: 1 / span 8; padding: 8px 0 0 40px; border-left: 1px solid rgba(var(--ov), .07); }
-  #panel-ear > .side .fh, #panel-nt > .side .fh { margin: 14px 0 12px; font-size: 20px; font-weight: 400; }
+  #panel-ear .side, #panel-nt .side { display: flex; }
   body.neck-side .stage { display: none; }
   .side .neck-scroll { margin: 0; }
 }
@@ -3014,7 +3011,7 @@ html[data-theme="dark"] :is(#g-ks, #g-aov, #g-iset) button.b.csc.av svg { stroke
 /* Acorde × escala: cores por papel, iguais no braço, nas barras e na legenda */
 body:is([data-tab="cs"], [data-tab="arp"], [data-tab="inv"], [data-tab="chords"], [data-tab="prog"], [data-tab="scales"]) { --cs-r: #1b2f5b; --cs-rt: #fff; --cs-a: #3e66b5; --cs-at: #fff; --cs-tf: #f4dfa8; --cs-tl: #c79a2b; --cs-tt: #553b00; --cs-ef: #fff; --cs-el: #c2402f; --cs-et: #a62f20; --cs-aro: #15171b; }
 html[data-theme="dark"] body:is([data-tab="cs"], [data-tab="arp"], [data-tab="inv"], [data-tab="chords"], [data-tab="prog"], [data-tab="scales"]) { --cs-r: #e8eefc; --cs-rt: #12213f; --cs-a: #4a74c9; --cs-at: #fff; --cs-tf: #57450f; --cs-tl: #d9ad45; --cs-tt: #ffe6a8; --cs-ef: #241a1c; --cs-el: #ef7a68; --cs-et: #ffab9d; --cs-aro: #fff; }
-body:is([data-tab="cs"], [data-tab="arp"], [data-tab="inv"], [data-tab="chords"], [data-tab="prog"], [data-tab="scales"]) :is(:is(#cs-bar, #a-bar, #i-bar, #c-bar, #p-bar, #s-bar), main.stage, :is(#cs-under, #a-under, #i-under, #c-under, #p-under, #s-under), :is(#panel-cs, #panel-arp, #panel-inv, #panel-chords, #panel-prog, #panel-scales)) { --q: var(--pri); --qd: var(--pri); }
+body:is([data-tab="cs"], [data-tab="arp"], [data-tab="inv"], [data-tab="chords"], [data-tab="prog"], [data-tab="scales"]) :is(:is(#cs-bar, #a-bar, #i-bar, #c-bar, #p-bar, #s-bar), main.stage, :is(#cs-under, #a-under, #i-under, #c-under, #p-under, #s-under), :is(#panel-cs, #panel-arp, #panel-inv, #panel-chords, #panel-prog, #panel-scales, #panel-met, #panel-rit, #panel-ear, #panel-nt, #panel-fun)) { --q: var(--pri); --qd: var(--pri); }
 body:is([data-tab="cs"], [data-tab="arp"], [data-tab="inv"], [data-tab="chords"], [data-tab="prog"], [data-tab="scales"]) #neck .pos:is(.sel, .tone) .dot { opacity: 1; fill-opacity: 1; stroke-opacity: 1; stroke-width: 1.6; }
 body:is([data-tab="cs"], [data-tab="arp"], [data-tab="inv"], [data-tab="chords"], [data-tab="prog"], [data-tab="scales"]) #neck .pos.sel .dot { fill: var(--cs-a); stroke: var(--cs-a); }
 body:is([data-tab="cs"], [data-tab="arp"], [data-tab="inv"], [data-tab="chords"], [data-tab="prog"], [data-tab="scales"]) #neck .pos.sel .t { fill: var(--cs-at); opacity: 1; font-weight: 700; }
@@ -3054,7 +3051,7 @@ body:is([data-tab="cs"], [data-tab="arp"], [data-tab="inv"], [data-tab="chords"]
 /* Acorde × escala: braço na largura toda, dois blocos iguais e o resto fechado no fim */
 body:is([data-tab="cs"], [data-tab="arp"], [data-tab="inv"], [data-tab="chords"], [data-tab="prog"], [data-tab="scales"]) main.stage { grid-template-columns: minmax(0, 1fr); }
 body:is([data-tab="cs"], [data-tab="arp"], [data-tab="inv"], [data-tab="chords"], [data-tab="prog"], [data-tab="scales"]) main.stage .chord { display: none !important; }
-:is(#panel-cs, #panel-arp, #panel-inv, #panel-chords, #panel-prog, #panel-scales):not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+:is(#panel-cs, #panel-arp, #panel-inv, #panel-chords, #panel-prog, #panel-scales, #panel-met, #panel-rit, #panel-ear, #panel-nt, #panel-fun):not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .cs-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; margin-bottom: 8px; }
 .cs-box { display: flex; flex-direction: column; min-width: 0; padding: 20px; border-radius: 20px; background: color-mix(in oklab, var(--ink) 4%, transparent); }
 .cs-ouvir .cs-h { margin-bottom: 14px; }
@@ -3106,7 +3103,7 @@ body:is([data-tab="cs"], [data-tab="arp"], [data-tab="inv"], [data-tab="chords"]
 }
 
 /* Acorde × escala: acabamento. Um nível de cartão só, braço junto da régua, legenda e opções na mesma linha */
-body:is([data-tab="cs"], [data-tab="arp"], [data-tab="inv"], [data-tab="chords"], [data-tab="prog"], [data-tab="scales"]) :is(#panel-cs, #panel-arp, #panel-inv, #panel-chords, #panel-prog, #panel-scales) { padding: 0; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+body:is([data-tab="cs"], [data-tab="arp"], [data-tab="inv"], [data-tab="chords"], [data-tab="prog"], [data-tab="scales"]) :is(#panel-cs, #panel-arp, #panel-inv, #panel-chords, #panel-prog, #panel-scales, #panel-met, #panel-rit, #panel-ear, #panel-nt, #panel-fun) { padding: 0; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .cs-box, .cs-mais { background: var(--ctl); }
 .cs-box { padding: 24px 26px; }
 .cs-duo { margin-bottom: 4px; }
@@ -3427,3 +3424,37 @@ body[data-tab="scales"] #neck .pos.bg .dot { opacity: 1; stroke-opacity: 1; } .s
 @media (max-width: 720px) { .s-form .ivbar { gap: 1px; } .s-form .ivc { flex-basis: 24px; padding: 8px 0; border-radius: 9px; } .s-form .ivc .nt { font-size: 15.5px; } .s-form .ivc .iv { font-size: 12px; } .s-form .ivs { min-width: 11px; font-size: 11px; } }
 @media (max-width: 720px) { .s-campo #f-cards { gap: 6px; } .s-campo #f-cards button.b { padding: 10px 1px; } .s-campo #f-cards .cn { font-size: 13.5px; letter-spacing: -.02em; } .s-form .ivc { flex: 1 1 18px; } .s-form .ivs { min-width: 9px; } }
 #mod-sheet .cs-mais summary { padding: 0 60px 0 4px; } #mod-sheet .cs-mais > div { padding: 2px 4px 16px; } #mod-sheet .cs-mais { background: none; }
+
+/* Treino: o exercício primeiro, os ajustes juntos depois. Cada ajuste é um controle só, não uma fila de botões */
+.t-sec .cs-duo { margin-bottom: 0; } .t-h { display: flex; align-items: center; gap: 10px; } .t-h svg { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; }
+.t-gs { display: flex; flex-wrap: wrap; gap: 18px 36px; margin-top: 16px; } .cs-duo .t-gs { flex-direction: column; flex-wrap: nowrap; }
+.t-g { display: grid; justify-items: start; align-content: start; gap: 8px; min-width: 0; } .t-g[hidden] { display: none; } .t-l { font-size: 14px; font-weight: 600; }
+.t-g .seg:not(.t-tg):not(.qpanel) { display: flex; flex-wrap: wrap; gap: 3px; max-width: 100%; box-sizing: border-box; padding: 4px; border-radius: 14px; background: color-mix(in oklab, var(--ink) 7%, transparent); }
+.t-g .seg:not(.t-tg):not(.qpanel) > button.b { min-height: 40px; padding: 0 16px; border: 0; border-radius: 11px; background: none; box-shadow: none; } .t-g .seg:not(.t-tg):not(.qpanel) > button.b:hover:not([aria-pressed="true"]) { background: color-mix(in oklab, var(--ink) 7%, transparent); }
+.t-g .seg:not(.t-tg):not(.qpanel) > button.b[aria-pressed="true"] { background: var(--pri); color: #fff; }
+.t-par { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; } .t-par > span { min-width: 62px; font-size: 14.5px; color: var(--muted); }
+.t-dica { margin: 12px 0 0; font-size: 14.5px; color: var(--muted); text-align: center; }
+.t-sec .ear { max-width: none; gap: 16px; } .t-sec .ear .score { margin: 0; } .t-sec .ear .cs-h { margin: 0; }
+.t-sec .playbtn { min-height: 48px; padding: 0 24px; background: #1f7a45; border-color: #1f7a45; color: #fff; border-radius: 14px; font-weight: 600; } .t-sec .playbtn:hover:not(:disabled) { background: #1b6b3c; border-color: #1b6b3c; }
+.t-met { gap: 6px; } .t-met .mhead { border: 0; } .t-met .mbtns { flex-direction: row; } .t-met #m-tap { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; } #m-tap svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
+.t-met .mdots { justify-content: center; margin-top: 14px; }
+.t-rit .rtempo { display: flex; align-items: center; gap: 20px; margin-top: 18px; } .t-rit .rtempo .rng { flex: 1; min-width: 0; }
+.t-um .t-g { justify-items: stretch; } .t-um .t-g > .seg { justify-self: start; }
+@media (max-width: 720px) { .t-gs { flex-direction: column; flex-wrap: nowrap; } .t-g .seg:not(.t-tg):not(.qpanel) > button.b { padding: 0 12px; min-height: 44px; } .t-rit .rtempo { flex-wrap: wrap; } .t-rit .rtempo .rng { flex: 1 0 100%; order: 3; } .t-rit .playbtn { margin-left: auto; } }
+section.controls.t-sec { padding: 0; border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.t-sec button.b.playbtn { background: #1f7a45; border-color: #1f7a45; color: #fff; } .t-sec button.b.playbtn:hover:not(:disabled) { background: #1b6b3c; border-color: #1b6b3c; }
+@media (max-width: 1179px) { #panel-ear .side, #panel-nt .side { display: none; } #panel-ear .cs-duo, #panel-nt .cs-duo { grid-template-columns: minmax(0, 1fr); } }
+.t-gs, .t-um .t-g { min-width: 0; } .t-um .t-g { grid-template-columns: minmax(0, 1fr); }
+.t-g .seg.t-tg { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+.t-g .seg:not(.t-tg):not(.qpanel) { margin: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+.t-met .mdots { border: 0; padding-bottom: 6px; } .t-rit .rtempo .rng { max-width: none; } .t-rit .rtop { padding-top: 0; } .t-sec .ear .rcard svg { display: block; width: 100%; max-height: 190px; }
+#panel-ear .eans:not(.wide) { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); } #panel-fun .eans, #panel-fun .fguide { max-width: 900px; } #panel-fun .eans:has(> button > svg.fi) { grid-template-columns: repeat(auto-fit, minmax(212px, 1fr)); }
+.t-sec .fguide { font-size: 15.5px; }
+@media (max-width: 720px) {
+  .t-sec .qpanel.seg { flex-wrap: wrap; overflow: visible; margin: 0; padding: 2px 0; -webkit-mask-image: none; mask-image: none; } .t-sec .qtabs { margin: 0; padding: 0 0 1px; } .t-sec .grps { min-width: 0; max-width: 100%; }
+  .t-rit .rtempo { gap: 14px 10px; } .t-rit .tempo.sm .bpmv { min-width: 78px; } .t-rit .playbtn { padding: 0 18px; } #panel-fun .eans:has(> button > svg.fi) { grid-template-columns: minmax(0, 1fr); } #panel-ear .eans:not(.wide) { grid-template-columns: 1fr 1fr; }
+  .t-sec .eans.nn { gap: 4px; } .t-sec .eans.nn button.b { min-width: 0; padding: 14px 0; font-size: 16px; }
+}
+html[data-theme] body .t-sec button.b.playbtn { background: #1f7a45; border-color: #1f7a45; color: #fff; }
+@media (max-width: 720px) { .t-g #g-flevel.seg { flex-wrap: wrap; margin: 0; padding: 4px; overflow: visible; } }
+@media (max-width: 720px) { .t-rit { position: sticky; top: 8px; z-index: 30; padding: 12px 14px; background: var(--surf); box-shadow: 0 14px 24px -14px rgba(var(--shd), .3); } .t-rit .rtop { gap: 4px; padding-bottom: 0; } .t-rit .rtop .rcard { padding: 0; background: none; } .t-rit .rinfo { text-align: center; } .t-rit .rinfo .fh { margin: 0; font-size: 17px; font-weight: 600; } .t-rit .rtempo { margin-top: 8px; gap: 8px 10px; } }

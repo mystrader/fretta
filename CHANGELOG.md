@@ -2,6 +2,13 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.110.0 (31/12/2026)
+
+- Partitura, Intervalos e Harmonia: o exercício abre a tela; nível, clave, tom e direção ficam em "Ajustes do treino".
+- Metrônomo: andamento e play em destaque, compasso e som em dois blocos.
+- Ritmos: partitura, andamento e play juntos; a escolha do ritmo ao lado do som.
+- Botão de play verde em todas; no celular nada passa da largura.
+
 ## 0.109.0 (31/12/2026)
 
 - Escalas: frase com a escala e a tônica, régua com as posições (e o modo de cada uma) e vista do braço em interruptores.

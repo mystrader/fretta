@@ -35,3 +35,4 @@ A tarefa principal muda em cada seção. Copiar a hierarquia, não a frase nem o
 2. **Acordes:** feita na 0.107.0.
 3. **Progressões:** feita na 0.108.0. A régua virou a trilha dos acordes, colorida pela função (repouso, afasta, tensão).
 4. **Escalas:** feita na 0.109.0. A régua são as posições; blocos: fórmula, ouvir, acordes que nascem dela, tocar junto e modos.
+5. **Treino:** Metrônomo, Ritmos, Partitura, Intervalos e Harmonia feitas na 0.110.0; bloco de som das Cadências na 0.111.0. O exercício vem primeiro e os ajustes ficam juntos depois (`.t-aj`, `.t-g`): cada ajuste é um controle só, não uma fila de botões. Montador, Capotraste e Afinador ficaram como estavam: já têm uma ação principal clara. Bateria e Dicionário não entram.

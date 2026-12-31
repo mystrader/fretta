@@ -14961,7 +14961,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
       b.addEventListener('click', function () { fAnswer(o.id); });
       host.appendChild(b);
     });
-    $('f-guide').textContent = F_GUIDE[S.f.level];
+    $('f-guide').textContent = F_GUIDE[S.f.level]; $('f-perg').textContent = ['', 'O que este acorde faz?', 'Que acorde é este?', 'Que cadência é esta?', 'Que progressão é esta?'][S.f.level];
     var lg = $('f-leg'); lg.textContent = '';
     ['T', 'S', 'D'].forEach(function (k) { var e = hx('span', 'fk f' + k); e.appendChild(fSvg(k, 14)); e.appendChild(document.createTextNode(F_FUN[k].n)); lg.appendChild(e); });
   }
