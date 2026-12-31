@@ -15,7 +15,7 @@ for (const [nome, o] of [['computador', { viewport: { width: 1440, height: 900 }
     modo('scale').click(); $('cs-play').click(); await __espera(900); modo('chord').click(); await __espera(300); r.troca = tocando();
     $('cs-som').value = 'piano'; $('cs-som').dispatchEvent(new Event('change')); await __espera(200); r.piano = $('cs-aj').hidden;
     $('cs-som').value = 'guitar'; $('cs-som').dispatchEvent(new Event('change')); await __espera(200); r.guitarra = !$('cs-aj').hidden;
-    r.fechados = [...document.querySelectorAll('.cs-mais')].map((d) => [d.querySelector('summary').textContent, d.open, d.querySelector('div').textContent.trim().length > 40]);
+    r.fechados = [...document.querySelectorAll('#panel-cs .cs-mais')].map((d) => [d.querySelector('summary').textContent, d.open, d.querySelector('div').textContent.trim().length > 40]);
     const [a, b] = [...document.querySelectorAll('.cs-box')].map((x) => x.getBoundingClientRect());
     r.alturas = [Math.round(a.height), Math.round(b.height)];
     r.cartao = document.querySelector('.stage .chord').offsetParent !== null;
@@ -31,6 +31,6 @@ for (const [nome, o] of [['computador', { viewport: { width: 1440, height: 900 }
   conferir(`${nome}: três blocos fechados, com conteúdo`, r.fechados.length === 3 && r.fechados.every((f) => !f[1] && f[2]));
   conferir(`${nome}: braço na largura toda, sem cartão e sem rolagem lateral`, !r.cartao && r.sobra <= 0 && r.braco >= Math.min(r.palco - 80, 780), `${r.braco}/${r.palco}`);
   if (nome === 'computador') conferir(`${nome}: blocos da mesma altura`, r.alturas[0] === r.alturas[1], r.alturas.join('/'));
-  conferir(`${nome}: "Ver a escala completa" leva às Escalas; Acordes mantém o cartão`, r.escala === 'scales' && r.cartaoAcordes);
+  conferir(`${nome}: "Ver a escala completa" leva às Escalas; Acordes também sem o cartão grande`, r.escala === 'scales' && !r.cartaoAcordes);
 }
 await fecha();

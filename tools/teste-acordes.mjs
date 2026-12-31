@@ -16,7 +16,7 @@ for (const [nome, o] of [['computador', { viewport: { width: 1440, height: 900 }
     const cont = (x, y) => { x = lum(x); y = lum(y); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
     r.v = []; for (const c of ['C', 'F7b9', 'F13b9', 'Csus2', 'C5', 'Cm7(b5)', 'Gadd9', 'Eb9', 'D/C']) { const x = FrettaAPI.openTab({ tab: 'chords', chord: c }); await __espera(350); r.v.push([c, x.ok, +Math.min(...t('#neck .pos.sel').map((g) => cont(getComputedStyle(g.querySelector('.t')).fill, getComputedStyle(g.querySelector('.dot')).fill)), ...t('.mta li:not(.cabe) div').map((b) => cont(getComputedStyle(b).color, getComputedStyle(b).backgroundColor))).toFixed(2), document.documentElement.scrollWidth - innerWidth, t('#mta .mta-p, #mta .mta-p strong, #mta .mta-p span, #mta h2, #c-under button, #c-bar button').filter((e) => ve(e) && e.scrollWidth > e.clientWidth + 1 && e.clientWidth).map((e) => e.textContent.slice(0, 20)).join('|'), ve($('c-play')) && ve(document.querySelector('#c-shape .dcard'))]); }
     r.fantasmas = t('#neck .pos:not(.sel):not(.tone):not(.vazia) .dot').filter((e) => +getComputedStyle(e).opacity > .01).length; r.cartao = ve(document.querySelector('.stage .chord'));
-    FrettaAPI.openTab({ tab: 'scales' }); r.fora = ve($('c-bar')) || ve($('c-under')) || ve($('g-shape')) || !document.querySelector('.chord .cbtns #c-ipick');
+    FrettaAPI.openTab({ tab: 'scales' }); r.fora = ve($('c-bar')) || ve($('c-under')) || ve($('g-shape')) || $('c-ipick').parentNode.id !== 's-tocar';
     return r;
   }, escuro);
   console.log(q, JSON.stringify(r));
