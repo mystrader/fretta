@@ -34,4 +34,4 @@ A tarefa principal muda em cada seção. Copiar a hierarquia, não a frase nem o
 1. **Inversões:** feita na 0.106.0.
 2. **Acordes:** feita na 0.107.0.
 3. **Progressões:** feita na 0.108.0. A régua virou a trilha dos acordes, colorida pela função (repouso, afasta, tensão).
-4. **Escalas:** a maior (acordes da escala, dissonâncias, tocar junto).
+4. **Escalas:** feita na 0.109.0. A régua são as posições; blocos: fórmula, ouvir, acordes que nascem dela, tocar junto e modos.

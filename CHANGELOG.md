@@ -2,6 +2,13 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.109.0 (31/12/2026)
+
+- Escalas: frase com a escala e a tônica, régua com as posições (e o modo de cada uma) e vista do braço em interruptores.
+- Fórmula em tons e semitons, com a nota que dá a cor; acordes que nascem da escala com as notas coloridas por grau.
+- Corrigido: "Tocar acorde" em Escalas tocava o último acorde da aba Acordes.
+- Escalas sem campo harmônico mostram o desenho e o som do acorde da tônica.
+
 ## 0.108.0 (31/12/2026)
 
 - Progressões: frase com a progressão e o tom, e a trilha dos acordes em cores de repouso, afastamento e tensão.

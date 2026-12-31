@@ -13,7 +13,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -4 40 40'%3E%3Cpath d='M20 6C31 6 38 11.5 38 18.5C38 21.5 36.8 23.4 35 24.6A6.6 6.6 0 0 0 26.4 33.2C24.7 34.7 22.8 35 21 35C10.6 35 2 28.5 2 19.6C2 11.4 10 6 20 6Z' fill='%239F6000' fill-opacity='.17'/%3E%3Cg fill='none' stroke='%23222' stroke-linecap='round'%3E%3Cpath d='M15.4 21V1.9M33 26.2V-0.2' stroke-width='2.2'/%3E%3Cpath d='M13.4 1.8L35 -0.4' stroke-width='3.6'/%3E%3C/g%3E%3Cellipse cx='11' cy='22' rx='4.6' ry='3.4' transform='rotate%28-22 11 22%29' fill='%23222'/%3E%3Cellipse cx='28.6' cy='27.2' rx='4.6' ry='3.4' transform='rotate%28-22 28.6 27.2%29' fill='%239F6000'/%3E%3C/svg%3E">
 <title>Fretta · o braço da guitarra, por dentro</title>
-<link rel="stylesheet" href="css/base.css?v=0.108.0">
+<link rel="stylesheet" href="css/base.css?v=0.109.0">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-300.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-400.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-600.woff2">
@@ -80,8 +80,8 @@ html[data-theme="dark"] #btn-theme { color: oklch(0.66 0.17 262); }
 .outpop #btn-theme svg { width: 20px; height: 20px; }
 .outpop #btn-font b { font-size: 16px; }
 </style>
-<link rel="stylesheet" href="css/usuario.css?v=0.108.0" id="fx-usuario">
-<link rel="stylesheet" href="css/claude.css?v=0.108.0">
+<link rel="stylesheet" href="css/usuario.css?v=0.109.0" id="fx-usuario">
+<link rel="stylesheet" href="css/claude.css?v=0.109.0">
 <style id="fx-trk">
 .pl-trk { flex: 1 1 0; min-width: 60px; max-width: 520px; margin: 0 6px 0 auto; height: 4px; border-radius: 99px; background: rgba(var(--ov), .1); overflow: hidden; }
 .pl-trk[hidden] { display: none; }
@@ -99,7 +99,7 @@ html[data-theme="dark"] .pl-trk i { background: linear-gradient(90deg, oklch(.5 
 .usr-medal svg { width: 62%; height: 62%; fill: none; stroke: oklch(0.99 0.01 80); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .usr-btn .usr-medal svg, .usr-av .usr-medal svg { width: 62%; height: 62%; stroke-width: 2.2; }
 </style>
-<link rel="stylesheet" href="css/separadores.css?v=0.108.0" id="fx-sep">
+<link rel="stylesheet" href="css/separadores.css?v=0.109.0" id="fx-sep">
 <style id="fx-mais">
 /* menu Mais: itens entram em sequência e o selo aparece por último */
 @keyframes msItem { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -115,7 +115,7 @@ html[data-theme="dark"] .pl-trk i { background: linear-gradient(90deg, oklch(.5 
 }
 @media (prefers-reduced-motion: reduce) { .msheet > *, .msheet em { animation: none !important; } }
 </style>
-<link rel="stylesheet" href="css/alto-falante.css?v=0.108.0" id="spk-css">
+<link rel="stylesheet" href="css/alto-falante.css?v=0.109.0" id="spk-css">
 <script id="fretta-swipe">
 /* cortina: puxar para baixo fecha, em qualquer ponto, se o conteúdo estiver no topo; segue o dedo,
    decide pela distância e pela velocidade, volta com mola se não for fechar */
@@ -175,7 +175,7 @@ window.frettaSwipe = function (sh, o) {
   sh.addEventListener('touchend', up); sh.addEventListener('touchcancel', up);
 };
 </script>
-<link rel="stylesheet" href="css/bateria-avancado.css?v=0.108.0" id="m-adv">
+<link rel="stylesheet" href="css/bateria-avancado.css?v=0.109.0" id="m-adv">
 <style id="m-pdcx">
 .st-hv.pd-cx { flex-direction: column; align-items: stretch; gap: 2px; width: 300px; padding: 8px; }
 .pd-cx .hv-b { justify-content: flex-start; }
@@ -183,7 +183,7 @@ window.frettaSwipe = function (sh, o) {
 .pd-cx .cx-g { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 4px 4px; }
 .pd-cx .cx-c { min-height: 34px; padding: 0 10px; font-size: 13px; }
 </style>
-<link rel="stylesheet" href="css/movimento.css?v=0.108.0" id="m-motion">
+<link rel="stylesheet" href="css/movimento.css?v=0.109.0" id="m-motion">
 <script id="fretta-motion">
 /* movimento: três durações e uma curva; nada que ande junto com o som */
 (function () {
@@ -350,6 +350,13 @@ window.frettaSwipe = function (sh, o) {
     </div>
   </section>
 
+  <section class="csbar ink" id="s-bar" aria-label="Escala e tônica" hidden>
+    <div class="csf">
+      <span class="csf-g">Estude <button type="button" class="cst" id="s-tq" aria-expanded="false" aria-controls="s-pq"><span></span><svg class="cst-v" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.500L6 8l3.500-3.500"/></svg></button></span>
+    </div>
+    <div class="cston"><span class="cs-l" id="l-sroot">Tônica</span><div class="seg" role="group" aria-labelledby="l-sroot" id="g-sroot"></div></div>
+    <div class="csp" id="s-pq" hidden><div role="group" aria-label="Escala" id="g-scale"></div></div>
+  </section>
   <section class="csbar ink" id="p-bar" aria-label="Progressão e tom" hidden>
     <div class="csf">
       <span class="csf-g">Siga <button type="button" class="cst" id="p-tq" aria-expanded="false" aria-controls="p-pq"><span></span><svg class="cst-v" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.500L6 8l3.500-3.500"/></svg></button></span>
@@ -365,11 +372,11 @@ window.frettaSwipe = function (sh, o) {
   <div id="stage-ph" aria-hidden="true"></div>
   <main class="stage">
     <section class="neck-scroll" aria-label="Braço da guitarra">
-      <div class="ivbar" id="ivbar" hidden></div>
       <div class="pbar" id="pbar" hidden></div>
       <div id="cs-rule" role="group" aria-label="Forma do acorde no braço" hidden></div>
       <div id="g-apos" role="group" aria-label="Posição do arpejo no braço" hidden></div>
       <div id="i-rule" role="group" aria-label="Inversões no braço" hidden></div>
+      <div id="s-regua" role="group" aria-label="Posição da escala no braço" hidden></div>
       <div id="g-shape" role="group" aria-label="Forma do acorde no braço" hidden></div>
       <svg id="neck" viewBox="0 0 1000 336" role="img" aria-label="Braço da guitarra"></svg>
             <div class="tpanel" id="tpanel" hidden>
@@ -389,7 +396,6 @@ window.frettaSwipe = function (sh, o) {
       <div>
         <p class="pt" id="c-pt">Mi menor</p>
         <p class="csum" id="c-cs" hidden></p>
-      <p class="ton" id="c-ton" hidden></p>
         <ul class="tones" id="c-tones"></ul>
       </div>
       <div class="cbtns"><div class="ipick" id="c-ipick" hidden><button type="button" class="b ipbtn" id="c-inst" aria-haspopup="true" aria-expanded="false" title="Som do acorde"><span class="ipl">Tocar acorde</span><span class="ipv" id="c-instv"></span></button><div class="ipop" id="c-ipop" hidden></div><button type="button" class="b chplay" id="c-play" aria-label="Tocar o acorde (sustentado)" title="Tocar o acorde"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5.8v8.4l7.3-4.2z"/></svg><span class="chpl">Tocar acorde</span></button><button type="button" class="b ipstop" id="c-ipstop" aria-label="Parar som" hidden><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1.5" width="7" height="7" rx="1.2"/></svg><span>Parar</span></button></div><button type="button" class="b go" id="btn-open" hidden>Ver formas no braço</button></div>
@@ -432,6 +438,22 @@ window.frettaSwipe = function (sh, o) {
         <button type="button" class="b semr" id="c-semr" aria-pressed="false" title="Tira a tônica do acorde: mais fácil de montar, quando há um baixo tocando" hidden><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6.5"/></svg>Sem tônica</button>
       </div>
       <div class="kshape-w open" id="c-shape" hidden></div>
+    </div>
+  </section>
+
+  <section class="csunder" id="s-under" aria-label="Vista do braço" hidden>
+    <div class="cs-leg" id="s-leg"></div>
+    <div class="a-opc" id="s-opc">
+      <div class="csu-op" id="s-op">
+        <label class="cs-sel"><span>Braço</span><select id="s-ver" aria-label="Parte do braço"></select></label>
+        <label class="cs-sel" id="s-fw"><span>Digitação</span><select id="s-fing" aria-label="Digitação"></select></label>
+        <button type="button" class="cs-sw" role="switch" id="s-overlay" aria-checked="false"><span>Acorde na escala</span><i aria-hidden="true"></i></button>
+        <button type="button" class="cs-sw" role="switch" id="s-bghost" aria-checked="false"><span>Escala de base</span><i aria-hidden="true"></i></button>
+        <button type="button" class="cs-sw" role="switch" id="s-others" aria-checked="false"><span>Outras posições</span><i aria-hidden="true"></i></button>
+        <button type="button" class="cs-sw" role="switch" id="s-blue" aria-checked="false"><span>Blue note</span><i aria-hidden="true"></i></button>
+        <button type="button" class="cs-sw" role="switch" id="s-avoid" aria-checked="false"><span>Notas a evitar</span><i aria-hidden="true"></i></button>
+      </div>
+      <div class="kshape-w open" id="s-shape" hidden></div>
     </div>
   </section>
 
@@ -689,7 +711,38 @@ window.frettaSwipe = function (sh, o) {
   </section>
 
   <section class="controls" id="panel-scales" role="tabpanel" aria-labelledby="tab-scales" hidden>
-    <div class="row wide" id="row-bt"><button type="button" class="lbl bt-tg" id="bt-tg" aria-expanded="false" aria-controls="bt" data-tip="Mostrar ou ocultar as faixas para tocar junto"><span>Tocar junto</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg><i class="bt-dot" aria-hidden="true"></i></button>
+    <div class="cs-duo">
+      <div class="cs-box s-form">
+        <h2 class="cs-h">A fórmula da escala</h2><div id="s-fixa"></div>
+        <p class="cs-sub">T é um tom, ½ é meio tom. A distância entre as notas é o que dá o som.</p>
+        <div class="ivbar" id="ivbar" hidden></div>
+        <p class="s-org" id="f-sub" hidden></p>
+        <p class="s-mac k-bas" id="f-tip" hidden></p>
+        <button type="button" class="b" id="f-base" hidden></button>
+      </div>
+      <div class="cs-box cs-ouvir">
+        <h2 class="cs-h" id="s-ot">Ouvir e praticar</h2>
+        <div class="cs-modos" id="s-modos" role="group" aria-labelledby="s-ot"></div>
+        <p class="cs-dica" id="s-dica"></p>
+        <p class="cs-dica" id="hear-note" hidden></p>
+        <div id="s-study"><div id="mode-bar" hidden></div></div>
+        <div class="cs-tocar">
+          <label class="cs-sel">Som<select id="s-som"></select></label>
+          <button type="button" class="b" id="s-aj" hidden><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 4.5h7M12.500 4.500H14M2 11.500h1.500M7 11.500h7"/><circle cx="10.700" cy="4.500" r="1.7"/><circle cx="5.200" cy="11.500" r="1.7"/></svg>Ajustar guitarra</button>
+          <button type="button" class="cs-sw" role="switch" id="s-loop" aria-checked="false">Repetir<i aria-hidden="true"></i></button>
+          <button type="button" id="s-play"></button>
+        </div>
+      </div>
+    </div>
+    <div class="cs-box s-campo" id="s-campo">
+      <div class="s-topo"><div><h2 class="cs-h" id="f-title"></h2><p class="cs-sub" id="s-csub"></p></div><div class="seg" role="group" aria-label="Tamanho dos acordes" id="g-stack"></div></div>
+      <ul class="cards" id="f-cards" aria-label="Acordes da escala"></ul>
+      <p class="note" id="f-note" hidden></p>
+      <p class="ton" id="c-ton" hidden></p>
+      <div class="s-ac" id="s-ac"><div class="s-nts" id="s-nts"></div><div class="s-tocar" id="s-tocar"><button type="button" class="b" id="s-open"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v10H2zM6 3v10M10 3v10M2 8h12"/></svg>Ver formas no braço</button></div></div>
+    </div>
+    <div class="cs-box s-junto k-tem">
+    <div class="row wide" id="row-bt"><button type="button" class="lbl bt-tg" id="bt-tg" aria-expanded="false" aria-controls="bt" data-tip="Mostrar ou ocultar as faixas para tocar junto"><span class="s-ji"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11v-1a7 7 0 0 1 14 0v1M3 11h2.500v5H4.500A1.500 1.500 0 0 1 3 14.500zM17 11h-2.500v5h1a1.500 1.500 0 0 0 1.500-1.500z"/></svg></span><span>Tocar junto<small>Faixas prontas para solar por cima</small></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg><i class="bt-dot" aria-hidden="true"></i></button>
       <div class="bt" id="bt">
         <div class="bt-main">
           <button type="button" class="bt-play" id="bt-play" aria-pressed="false" aria-label="Tocar" data-tip="Tocar ou pausar a faixa"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8a.6.6 0 0 0 .9.5l8.6-5.4a.6.6 0 0 0 0-1L5.4 2.1a.6.6 0 0 0-.9.5z"/></svg><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.2" y="2.5" width="3.4" height="11" rx="1"/><rect x="9.4" y="2.5" width="3.4" height="11" rx="1"/></svg></button>
@@ -704,29 +757,15 @@ window.frettaSwipe = function (sh, o) {
         <p class="hintline nogrid" id="bt-hint"></p>
       </div>
     </div>
-    <div class="row"><span class="lbl" id="l-sroot">Tônica</span><div class="seg ink" role="group" aria-labelledby="l-sroot" id="g-sroot"></div></div>
-    <div class="row wide"><span class="lbl" id="l-scale">Escala</span><div class="grps ink" role="group" aria-labelledby="l-scale" id="g-scale"></div></div>
-    <div class="row" id="mode-bar" hidden></div>
-    <div class="row" id="row-stack"><span class="lbl" id="l-stack">Acordes</span><div class="seg" role="group" aria-labelledby="l-stack" id="g-stack"></div></div>
-    <div class="row" id="row-sview"><span class="lbl" id="l-sview">Exibir</span><div class="seg" role="group" aria-labelledby="l-sview" id="g-sview"></div></div>
-    <div class="row" id="row-sfing"><span class="lbl" id="l-sfing">Digitação</span><div class="seg" role="group" aria-labelledby="l-sfing" id="g-sfing"></div></div>
-    <div class="row" id="row-reg"><span class="lbl" id="l-reg">Região <small>(casas)</small></span><div class="seg" role="group" aria-labelledby="l-reg" id="g-reg"></div></div>
-    <div class="row" id="row-pos" hidden><span class="lbl" id="l-pos">Posição</span><div class="seg" role="group" aria-labelledby="l-pos" id="g-pos"></div></div>
-    <div class="row" id="row-hear"><span class="lbl">Ouvir</span><div><div class="seg" role="group" aria-label="Ouvir" id="g-hear"></div><p class="hintline nogrid" id="hear-note"></p></div></div>
-    <section class="modes" id="modes" hidden aria-labelledby="m-title">
-      <h2 class="fh" id="m-title"></h2>
-      <ul class="mlist" id="m-list"></ul>
-    </section>
-    <div class="field">
-      <h2 class="fh" id="f-title"></h2>
-      <button type="button" class="b tgl" id="f-base" hidden></button>
-      <p class="fsub" id="f-sub" hidden></p>
-      <p class="fsub" id="f-tip" hidden></p>
-      <ul class="scalenotes" id="f-notes" aria-label="Notas da escala"></ul>
-      <div class="cardsw"><ul class="cards" id="f-cards" aria-label="Campo harmônico"></ul></div>
-      <p class="note" id="f-note" hidden></p>
-      <details class="acc" id="acc-apply" hidden><summary>Como aplicar este modo</summary><div class="accb" id="apply-body"></div></details>
     </div>
+    <details class="cs-mais k-esc" id="modes" open hidden>
+      <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 16h3.500v-4H10V8h3.500V4H17"/></svg><span id="m-title"></span></summary>
+      <div><ul class="mlist" id="m-list"></ul></div>
+    </details>
+    <details class="cs-mais k-bas" id="acc-apply" hidden>
+      <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.500 15.500h5M8.500 18h3M10 2.500a5 5 0 0 0-3 9c.6.5.8 1 .8 1.700h4.400c0-.7.2-1.200.8-1.700a5 5 0 0 0-3-9z"/></svg><span>Como aplicar este modo</span></summary>
+      <div class="accb" id="apply-body"></div>
+    </details>
   </section>
 
   <section class="controls" id="panel-inv" role="tabpanel" aria-labelledby="tab-inv" hidden>
@@ -896,7 +935,7 @@ window.frettaSwipe = function (sh, o) {
   </section>
 
   <p class="legend" id="legend"></p>
-  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.108.0 · 31/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
+  <p class="credit"><a href="https://mystrader.github.io/portifolio_marcuscunha/index.html" target="_blank" rel="noopener">Criado por Marcus Cunha</a><i aria-hidden="true"></i><a href="changelog.html" data-tip="Ver o histórico de mudanças">v0.109.0 · 31/12/2026</a><span class="beta" data-tip="Versão beta: em teste, pode ter ajustes e imperfeições">beta</span></p>
 <details class="lic">
     <summary>Créditos e licenças</summary>
     <ul>
@@ -925,25 +964,25 @@ window.frettaSwipe = function (sh, o) {
 </aside>
 <button type="button" class="totop" id="totop" aria-label="Voltar ao topo" title="Voltar ao topo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg></button>
 
-<script src="js/smplr.js?v=0.108.0"></script>
-<script src="js/modelo-caged.js?v=0.108.0"></script>
-<script src="js/app.js?v=0.108.0"></script>
-<script src="js/voz.js?v=0.108.0"></script>
+<script src="js/smplr.js?v=0.109.0"></script>
+<script src="js/modelo-caged.js?v=0.109.0"></script>
+<script src="js/app.js?v=0.109.0"></script>
+<script src="js/voz.js?v=0.109.0"></script>
 <script>
 /* PWA: instala na tela inicial e abre offline (só em http/https) */
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { /* sem offline, tudo segue igual */ }); });
 }
 </script>
-<script src="js/celular-menu.js?v=0.108.0"></script>
-<link rel="stylesheet" href="css/cadencias.css?v=0.108.0" id="cad-redesign">
-<script src="js/cadencias-tela.js?v=0.108.0"></script>
-<link rel="stylesheet" href="css/movimento-celular.css?v=0.108.0" id="mobile-motion">
-<script src="js/toque-acordes.js?v=0.108.0"></script>
+<script src="js/celular-menu.js?v=0.109.0"></script>
+<link rel="stylesheet" href="css/cadencias.css?v=0.109.0" id="cad-redesign">
+<script src="js/cadencias-tela.js?v=0.109.0"></script>
+<link rel="stylesheet" href="css/movimento-celular.css?v=0.109.0" id="mobile-motion">
+<script src="js/toque-acordes.js?v=0.109.0"></script>
 
-<link rel="stylesheet" href="css/celular.css?v=0.108.0" id="m-polish">
+<link rel="stylesheet" href="css/celular.css?v=0.109.0" id="m-polish">
 
-<script src="js/celular.js?v=0.108.0"></script>
+<script src="js/celular.js?v=0.109.0"></script>
 
 <style id="m-tips">
 #tips-fab, #tips-sheet, #tips-scrim { display: none; }
@@ -1261,7 +1300,7 @@ Promise.all(an).then(function(){setTimeout(go,300)});setTimeout(go,6500)})();</s
     </div>
   </div>
 </div>
-<script src="js/usuario.js?v=0.108.0" id="fx-usuario"></script>
+<script src="js/usuario.js?v=0.109.0" id="fx-usuario"></script>
 <div class="cl-lb" id="cl-lb" hidden>
   <div class="cl-card" role="dialog" aria-modal="true" aria-labelledby="cl-t">
     <button type="button" class="usr-x cl-x" id="cl-x" aria-label="Fechar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
@@ -1286,7 +1325,7 @@ Promise.all(an).then(function(){setTimeout(go,300)});setTimeout(go,6500)})();</s
     <button type="button" class="cl-out" id="cl-out" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.500 2.500h-3v11h3M7 8h6.500M11 5.500 13.500 8 11 10.500"/></svg>Sair</button>
   </div>
 </div>
-<script src="js/claude.js?v=0.108.0"></script>
+<script src="js/claude.js?v=0.109.0"></script>
 <script id="fx-sep">
 (function () {
   /* nas telas largas as linhas dos painéis em duas colunas vão até a borda do container do lado em que estão */
@@ -1306,7 +1345,7 @@ Promise.all(an).then(function(){setTimeout(go,300)});setTimeout(go,6500)})();</s
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
-<link rel="stylesheet" href="css/estudo.css?v=0.108.0" id="m-study">
+<link rel="stylesheet" href="css/estudo.css?v=0.109.0" id="m-study">
 <style id="m-dock">
 /* dock de reprodução (só desktop): o que está tocando, agora e depois */
 .fdk { display: none; }
@@ -1339,7 +1378,7 @@ Promise.all(an).then(function(){setTimeout(go,300)});setTimeout(go,6500)})();</s
 button.pl-base, button.pl-base.on { background: #1f7a45; border-color: #1f7a45; color: #fff; }
 @media (prefers-reduced-motion: reduce) { .fdk { transition: none !important; } }
 </style>
-<script src="js/dock.js?v=0.108.0" id="j-dock"></script>
+<script src="js/dock.js?v=0.109.0" id="j-dock"></script>
 <style id="m-vidro">
 /* vidro: janelas translúcidas sobre manchas suaves de cor. O desfoque fica só no dock, que cobre conteúdo */
 :root { --vidro: rgba(255,255,255,.42); --vidro-b: rgba(255,255,255,.7); --vidro-s: 0 18px 44px -18px rgba(53,58,86,.22), inset 0 1px 0 rgba(255,255,255,.85); --m1c: rgba(110,150,235,.24); --m2c: rgba(232,140,100,.2); --pe: 31,58,104; --pe-a: .2; }
@@ -1367,7 +1406,7 @@ html[data-theme="dark"] .cb.add, html[data-theme="dark"] .cb .pad { box-shadow: 
 html[data-theme="dark"] .cb.add span, html[data-theme="dark"] .cb .pad span { color: #8fb0ea; }
 html[data-theme="dark"] .cb.add:hover, html[data-theme="dark"] .cb .pad:hover { border-color: #8fb0ea; }
 </style>
-<link rel="stylesheet" href="css/mapa-cadencia.css?v=0.108.0" id="m-cmap">
+<link rel="stylesheet" href="css/mapa-cadencia.css?v=0.109.0" id="m-cmap">
 <style id="m-cxsel">
 .cad-ctx .cx-tabs[hidden] { display: none; }
 .cad-ctx .cx-sel { display: block; box-sizing: border-box; width: calc(100% - 24px); margin: 8px 12px 4px; height: 38px; padding: 0 36px 0 12px; border: 0; border-radius: 10px; color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer; -webkit-appearance: none; appearance: none;
@@ -1401,8 +1440,8 @@ html[data-theme="dark"] .gtx-s button:focus-visible { outline-color: #8fb0ea; }
 .gtx-p { margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
 @media (max-width: 959px) { .gtx-s button { height: 44px; } }
 </style>
-<link rel="stylesheet" href="css/toque.css?v=0.108.0" id="m-toque">
-<link rel="stylesheet" href="css/estrutura.css?v=0.108.0" id="m-estrutura">
+<link rel="stylesheet" href="css/toque.css?v=0.109.0" id="m-toque">
+<link rel="stylesheet" href="css/estrutura.css?v=0.109.0" id="m-estrutura">
 <style id="m-reverb">
 .gtx-v { display: grid; grid-template-columns: auto minmax(0, 1fr) 40px; gap: 10px; align-items: center; min-height: 36px; }
 .gtx-v[hidden], .htim[hidden] { display: none !important; }
@@ -1489,6 +1528,6 @@ html[data-theme="dark"] .pst rect { fill-opacity: .5; }
 <style id="m-copy">
 .cad-cif #cad-copy { margin-left: auto; }
 </style>
-<link rel="stylesheet" href="css/identidade.css?v=0.108.0" id="m-identidade">
+<link rel="stylesheet" href="css/identidade.css?v=0.109.0" id="m-identidade">
 </body>
 </html>
