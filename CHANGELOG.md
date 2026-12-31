@@ -2,6 +2,13 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.131.0 (31/12/2026)
+
+- Exercícios em tablatura: botão "Ligados". Só a nota que troca de corda é palhetada; as outras ganham um arco com H (hammer-on) ou P (pull-off) e soam sem o ataque da palheta. Vale em todas as famílias, menos em Microarpejos, que treina a palheta.
+- Pentatônicas: digitação "Estendida (3 por corda)", que junta duas posições vizinhas. Aparece no braço e na tablatura, também com "Pelo braço" e "Ciclo".
+- Digitação: nas escalas de 5 e 6 notas, a primeira opção agora se chama "2 notas por corda", que é o que ela sempre mostrou.
+- Os botões Ligados, Ciclo e Gerar ficaram mais juntos, para os exercícios continuarem numa linha só.
+
 ## 0.130.0 (31/12/2026)
 
 - Exercícios em tablatura, Arpejos, nível Avançado: Microarpejos. Quatro tétrades descem (7-5-3-1) com as fundamentais em quartas, sobe um grau e quatro voltam subindo (1-3-5-7), sempre quatro notas em três cordas.

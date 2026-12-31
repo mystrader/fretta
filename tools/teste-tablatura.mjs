@@ -40,6 +40,17 @@ ok('microarpejos: palheta baixo-cima-cima-cima descendo e baixo-baixo-baixo-cima
 ok('microarpejos: nos 12 tons cabe no braço, dentro da escala e, menos em Ab, A e Bb, passa pelo 1º grau', todos.every(([e, r, vs]) => vs.length && (M.escada(vs).some((v) => v.g === 0) || r >= 8 && r <= 10) && vs.every((v) => v.notas.every((n) => n.f >= 0 && n.f <= 15 && ESC[e].includes((alt(n) - r + 24) % 12)))));
 ok('microarpejos: desce, sobe, e os dois', M.gera(c('micro'), 32, 'd').flat().join() === [...Array(16).keys()].join() && M.gera(c('micro'), 32, 'a').flat()[0] === 16 && M.gera(c('micro'), 32, 'u').length === 8);
 
+/* ligados: só na mesma corda, na mesma posição, com casa diferente */
+const N = (s, f, p) => ({ n: { s, f }, p }), li = (...x) => M.liga(x).map((n) => (n ? n.l || '-' : '_')).join('');
+ok('ligados: sobe com H, desce com P, troca de corda palheta', li(N(6, 5), N(6, 8), N(5, 5), N(5, 7), N(5, 5)) === '-H-HP', li(N(6, 5), N(6, 8), N(5, 5), N(5, 7), N(5, 5)));
+ok('ligados: não ligam nota repetida, pausa nem troca de posição', li(N(6, 5), N(6, 5), null, N(6, 8), N(6, 10, 1)) === '--_--', li(N(6, 5), N(6, 5), null, N(6, 8), N(6, 10, 1)));
+/* desenho estendido: três por corda e a última igual à primeira da corda seguinte (menos na pestana, quando essa altura fica abaixo da corda solta) */
+const mc = vm.runInNewContext(fs.readFileSync('app/js/modelo-caged.js', 'utf8') + ';({ e: scalePositions })', { window: {}, Math, Array, Set, Object }), penta = [[0, 3, 5, 7, 10], [0, 2, 4, 7, 9]];
+let nExt = 0; const extOk = penta.every((e) => Array.from({ length: 12 }, (_, r) => r).every((r) => mc.e(e.map((x) => (x + r) % 12), 2, true).filter((x) => x.full).every((x) => { nExt++; const k = [6, 5, 4, 3, 2, 1].map((s) => x.notes.filter((n) => n.s === s)); return k.every((c, i) => c.length === 3 && (!i || alt(k[i - 1][2]) === alt(c[0]) || c[0].f - (alt(c[0]) - alt(k[i - 1][2])) < 0) && c[2].f - c[0].f <= 5) && x.hi - x.lo <= 7; })));
+ok('desenho estendido: 3 por corda, com a nota repetida na corda seguinte', extOk && nExt > 60, nExt);
+ok('desenho normal da pentatônica não muda', mc.e([9, 0, 2, 4, 7], 2).every((x) => !x.full || x.notes.length === 12));
+const ca2 = M.cordas([{ n: { s: 5, f: 7 } }, { n: { s: 6, f: 10, u: { s: 5, f: 5 } } }, { n: { s: 5, f: 7 } }]); ok('nota em duas cordas fica onde a mão está', ca2[1].n.s === 5, ca2);
+
 const p = await abre({ viewport: { width: 1440, height: 900 } });
 const r = await p.evaluate(async () => {
   const q = (s) => document.querySelector('.sq ' + s), qa = (s) => [...document.querySelectorAll('.sq ' + s)], cl = (s) => q(s).click(), braco = () => [...document.querySelectorAll('#neck .pos .t')].map((e) => e.textContent).join(''), r = {};
@@ -99,6 +110,16 @@ const r = await p.evaluate(async () => {
   for (let i = 0; i < 40; i++) document.querySelectorAll('.sq .sq-bpm button')[0].click(); for (let i = 0; i < 20; i++) document.querySelectorAll('.sq .sq-bpm button')[1].click();
   const reta = await ouve(); r.reta = reta.g.length > 3 && reta.g.every((x) => Math.abs(x - 30 / 140) < .01) && reta.k[0] === 1900;
   rt('s'); await __espera(50); const sw = await ouve(); r.swing = sw.g.length > 3 && sw.g.every((x, i) => Math.abs(x - 60 / 140 * (i % 2 ? 1 - .6467 : .6467)) < .01) && !sw.k.includes(1900) && sw.k.length > 0; r.swingTela = qa('.sq-ace').length === 6 && q('.sq-rit').value === 's'; rt('2');
+  /* ligados e desenho estendido, na pentatônica de Lá */
+  const arcos = () => qa('.sq-hp').map((e) => e.textContent).join(''), dig = async (v) => { fg.value = v; fg.dispatchEvent(new Event('change')); await __espera(250); }; rt('2'); cl('[data-i=reta]'); cl('[data-d=a]'); await __espera(50); r.semLigado = !arcos() && !q('.sq-arc');
+  cl('.sq-lig'); await __espera(80); r.ligado = arcos() === 'HHHHHH' && qa('.sq-lg .hp').length === 1 && /ao trocar de corda/.test(q('.sq-dica').textContent); cl('[data-d=u]'); await __espera(80); r.ligadoVolta = arcos() === 'HHHHHH' + 'PPPPPP' && qa('.sq-lg .hp').length === 2; cl('[data-d=a]');
+  r.opcoes = [...fg.options].map((o) => o.value).join() === '3nps,ext,box' && /^2 notas/.test(fg.options[0].textContent); await dig('ext'); cl('[data-i=reta]'); await __espera(80);
+  r.estendida = nums() === '5 8 10 5 7 10 5 7 10 5 7 9 5 8 10 5 8 10' && arcos() === 'H'.repeat(12) && document.querySelectorAll('#neck .pos.tone, #neck .pos.sel').length === 18 && q('.sq-rit').value === '3';
+  __sons.length = 0; cl('.sq-play'); await __espera(1200); cl('.sq-play'); r.estendidaToca = __sons.filter((x) => !x.clique).length > 3;
+  cl('[data-i=g3]'); await __espera(80); r.estendidaCelula = nums().startsWith('5 8 10 8 10 7 5 7 10') || nums().startsWith('5 8 10 8 5 7 5 7 10') ? true : nums();
+  cl('.sq-perc'); await __espera(150); r.estendidaBraco = qa('.sq-pn').length === 5 && qa('.sq-n rect').every((e) => getComputedStyle(e).fill !== 'none'); cl('.sq-cic'); await __espera(200); r.estendidaCiclo = qa('.sq-pn').length === 12 && arcos().length > 50; cl('.sq-cic'); cl('.sq-perc'); await __espera(100);
+  FrettaAPI.openTab({ tab: 'scales', root: 'C', scale: 'maj' }); await __espera(300); r.opcoes7 = [...fg.options].map((o) => o.value).join() === '3nps,box' && /^3 notas/.test(fg.options[0].textContent) && fg.value === '3nps'; cl('[data-f=arp]'); cl('[data-i=micro]'); await __espera(100); r.microSemLigado = q('.sq-lig').disabled && !arcos() && !!pal();
+  cl('[data-i=tet]'); await __espera(50); FrettaAPI.openTab({ tab: 'scales', root: 'A', scale: 'pmin' }); await __espera(300); r.estendidaVolta = fg.value === 'ext'; await dig('3nps'); cl('.sq-lig'); cl('[data-f=ordem]'); await __espera(80); r.desliga = !arcos() && qa('.sq-n').length > 0;
   cl('.sq-ger'); await __espera(50); r.gera = q('[data-f=meu]').getAttribute('aria-pressed') === 'true' && qa('.sq-ce button').length >= 3; cl('.sq-fav'); await __espera(50); r.guarda = qa('.sq-sal').length === 1 && q('.sq-fav').disabled; cl('.sq-tira'); r.tira = !qa('.sq-sal').length;
   cl('.sq-ac button'); cl('.sq-gr button:nth-of-type(8)'); await __espera(50); r.monta = q('.sq-ce').textContent === 'Célula18' && nums().length > 0; r.larg = document.documentElement.scrollWidth <= innerWidth; return r;
 });
@@ -106,7 +127,7 @@ const r = await p.evaluate(async () => {
 for (const [w, h] of [[1440, 900], [1280, 800]]) {
   const n = await abre({ viewport: { width: w, height: h } });
   const v = await n.evaluate(async () => {
-    const q = (s) => document.querySelector('.sq ' + s); FrettaAPI.openTab({ tab: 'scales', root: 'C', scale: 'maj' }); await __espera(600); q('[data-f=arp]').click(); q('.sq-perc').click(); q('.sq-rit').value = 's'; q('.sq-rit').dispatchEvent(new Event('change')); await __espera(100);
+    const q = (s) => document.querySelector('.sq ' + s); FrettaAPI.openTab({ tab: 'scales', root: 'C', scale: 'maj' }); await __espera(600); q('[data-f=arp]').click(); q('.sq-perc').click(); q('.sq-lig').click(); q('.sq-rit').value = 's'; q('.sq-rit').dispatchEvent(new Event('change')); await __espera(100);
     const y = (e) => { const b = e.getBoundingClientRect(); return b.top + b.height / 2; }, linha = Math.abs(y(q('.sq-fam')) - y(q('.sq-play'))) < 4; q('.sq-play').click(); await __espera(1500);
     return { linha, fim: Math.round(q('.sq-rol').getBoundingClientRect().bottom - innerHeight), braco: document.getElementById('neck').getBoundingClientRect().bottom > 200 };
   });

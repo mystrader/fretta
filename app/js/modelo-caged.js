@@ -378,10 +378,11 @@ function harmonize(scale, rootSym) {
 /**
  * Posições da escala no braço: 3 notas por corda (2 em escalas de 5 ou 6 notas), encadeadas de uma corda
  * para a seguinte. Há uma posição por nota da escala (a que começa nela na corda 6).
+ * estica: na pentatônica, soma uma terceira nota em cada corda, que repete o som da primeira da corda seguinte (desenho estendido).
  * Ordenadas ao longo do braço; as que passam do nut ou da casa 15 aparecem parcialmente (full = false).
  */
 const OPEN_ABS = { 6: 40, 5: 45, 4: 50, 3: 55, 2: 59, 1: 64 };
-function scalePositions(pcs, per) {
+function scalePositions(pcs, per, estica) {
   const has = new Set(pcs);
   const out = [];
   pcs.forEach((startPc, k) => {
@@ -392,9 +393,9 @@ function scalePositions(pcs, per) {
       if (s === 6) f = (((startPc - 4) % 12) + 12) % 12;
       else { f = 0; while (OPEN_ABS[s] + f <= last || !has.has((OPEN_ABS[s] + f) % 12)) f++; }
       let c = 0;
-      while (c < per) {
+      while (c < per + (estica ? 1 : 0)) {
         const pc = (OPEN_ABS[s] + f) % 12;
-        if (has.has(pc)) { raw.push({ s, f, pc }); last = OPEN_ABS[s] + f; c++; }
+        if (has.has(pc)) { raw.push({ s, f, pc }); if (c < per) last = OPEN_ABS[s] + f; c++; }
         f++;
       }
     }
