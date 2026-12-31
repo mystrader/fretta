@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.120.0 (31/12/2026)
+
+- Círculo de quintas: a explicação agora olha o acorde que vem em seguida na sequência e diz se resolveu ou se foi surpresa.
+- Janela com mais respiro, legenda em pontos de cor e animações suaves ao abrir e ao tocar num acorde (desligadas com "reduzir movimento").
+
 ## 0.119.0 (31/12/2026)
 
 - Círculo de quintas (Progressões e Cadências): tocar num acorde aceso explica em uma frase por que ele está ali (campo do tom, dominante secundário, substituição de trítono, empréstimo, diminuto), com uma linha até o acorde que ele prepara.

@@ -3597,3 +3597,24 @@ html[data-theme="dark"] .cq-bt[aria-expanded="true"] { box-shadow: 0 0 0 2px #7e
 .cq-exp.vazia { border-left: 0; background: none; padding: 4px 0 0; text-align: center; font-size: 13.5px; color: color-mix(in oklab, var(--ink) 70%, transparent); } .cq-l + .cq-l, .cq-exp + .cq-l { font-size: 12.5px; }
 .cq-s .f.sel { stroke: var(--ink); stroke-width: 3; } .cq-s .rota { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 5 4; pointer-events: none; } .cq-s .ponta { fill: var(--ink); pointer-events: none; }
 .cq-s svg { padding: 6px 0; } .cq-s .rota { stroke-linejoin: round; }
+
+/* Círculo de quintas: respiro e movimento */
+.cq-pop { --cq-campo: color-mix(in oklab, #3e66b5 24%, var(--cq-bg)); width: 372px; padding: 20px 24px 22px; border-radius: 26px; }
+.cq-h { margin-bottom: 14px; } .cq-h h3 { font-size: 18px; }
+.cq-s .f.campo { fill: var(--cq-campo); } .cq-s .f { transition: fill .18s, stroke .18s; }
+.cq-l { margin-top: 12px; } .cq-l.cq-leg { gap: 8px 16px; margin-top: 16px; padding-top: 14px; border-top: 1px solid color-mix(in oklab, var(--ink) 10%, transparent); font-size: 13px; }
+.cq-leg span { display: inline-flex; align-items: center; gap: 6px; } .cq-leg i { width: 10px; height: 10px; border-radius: 3px; }
+.cq-exp { display: grid; gap: 6px; align-content: center; min-height: 92px; box-sizing: border-box; margin-top: 16px; padding: 14px 16px; border-radius: 16px; line-height: 1.5; }
+.cq-exp b { justify-self: start; margin: 0; font-size: 18px; line-height: 1.2; }
+.cq-exp small { display: flex; gap: 8px; align-items: flex-start; margin-top: 4px; font-size: 14px; font-weight: 600; } .cq-exp small svg { flex: none; width: 16px; height: 16px; margin-top: 2px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cq-exp small.sim { color: #0d7a68; } .cq-exp small.nao { color: #955000; } html[data-theme="dark"] .cq-exp small.sim { color: #5fd0b8; } html[data-theme="dark"] .cq-exp small.nao { color: #f0c069; }
+.cq-exp.vazia { min-height: 92px; padding: 0 8px; border: 1.5px dashed color-mix(in oklab, var(--ink) 16%, transparent); text-align: center; }
+@keyframes cq-entra { from { opacity: 0; transform: translateY(-8px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes cq-sobe { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes cq-surge { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes cq-veu { from { opacity: 0; } to { opacity: 1; } }
+.cq-pop { transform-origin: 20% 0; animation: cq-entra .2s cubic-bezier(.2, .8, .3, 1) both; } .cq-veu { animation: cq-veu .25s ease both; }
+.cq-exp.novo { animation: cq-surge .26s cubic-bezier(.2, .8, .3, 1) both; } .cq-s svg.novo :is(.rota, .ponta) { animation: cq-veu .4s .06s ease both; }
+@media (max-width: 720px) { .cq-pop { width: auto; padding: 18px 20px calc(22px + env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0; animation: cq-sobe .3s cubic-bezier(.2, .8, .3, 1) both; } .cq-h { margin-bottom: 10px; } .cq-s svg { max-width: 300px; } .cq-exp { min-height: 88px; margin-top: 12px; } }
+@media (prefers-reduced-motion: reduce) { .cq-pop, .cq-veu, .cq-exp.novo, .cq-s svg.novo :is(.rota, .ponta) { animation: none; } .cq-s .f { transition: none; } }
+.cq-leg:has(span:nth-child(3)) { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; justify-items: start; gap: 8px 24px; }
