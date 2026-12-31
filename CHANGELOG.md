@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.128.0 (31/12/2026)
+
+- Tablatura com a divisão rítmica desenhada: haste em cada nota e barra juntando o tempo (uma na colcheia e na tercina, duas da semicolcheia em diante).
+- Ritmo "Colcheia swing": a primeira colcheia dura mais, a segunda atrasa e leva o acento, e o metrônomo marca o 2 e o 4, como no jazz. Acima de 120 BPM o swing vai ficando mais reto.
+
 ## 0.127.0 (31/12/2026)
 
 - Exercícios em tablatura: em Arpejos, a cifra da tríade ou tétrade aparece em cima de cada arco (C, Dm, Em...), com o nome certo para o tom.

@@ -49,9 +49,25 @@ const r = await p.evaluate(async () => {
   cl('[data-f=dedo]'); await __espera(100); r.percursoDedos = q('.sq-perc').hidden && !qa('.sq-pn').length; cl('[data-f=ordem]'); await __espera(100);
   const fg = document.getElementById('s-fing'); fg.value = 'box'; fg.dispatchEvent(new Event('change')); await __espera(200); r.percursoCaged = /Forma [CAGED]/.test(rot()) && qa('.sq-n').length > 40; fg.value = '3nps'; fg.dispatchEvent(new Event('change')); await __espera(100);
   cl('.sq-perc'); await __espera(100); r.percursoDesliga = !qa('.sq-pn').length && qa('.sq-n').length === 12;
+  const rt = (v) => { q('.sq-rit').value = v; q('.sq-rit').dispatchEvent(new Event('change')); }, porTempo = () => [qa('.sq-br').length, qa('.sq-hs').length];
+  rt('4'); await __espera(50); r.barras = porTempo().join() === '6,12'; rt('2'); await __espera(50); r.barraColcheia = porTempo().join() === '6,12' && !q('.sq-ace');
+  const ouve = async () => { __sons.length = 0; cl('.sq-play'); await __espera(1800); cl('.sq-play'); const t = [...new Set(__sons.filter((x) => !x.clique).map((x) => +x.t.toFixed(3)))].sort((x, y) => x - y), g = t.slice(1).map((x, i) => x - t[i]).filter((x) => x > .05); return { g, k: __sons.map((x) => x.clique).filter(Boolean) }; };
+  for (let i = 0; i < 40; i++) document.querySelectorAll('.sq .sq-bpm button')[0].click(); for (let i = 0; i < 20; i++) document.querySelectorAll('.sq .sq-bpm button')[1].click();
+  const reta = await ouve(); r.reta = reta.g.length > 3 && reta.g.every((x) => Math.abs(x - 30 / 140) < .01) && reta.k[0] === 1900;
+  rt('s'); await __espera(50); const sw = await ouve(); r.swing = sw.g.length > 3 && sw.g.every((x, i) => Math.abs(x - 60 / 140 * (i % 2 ? 1 - .6467 : .6467)) < .01) && !sw.k.includes(1900) && sw.k.length > 0; r.swingTela = qa('.sq-ace').length === 6 && q('.sq-rit').value === 's'; rt('2');
   cl('.sq-ger'); await __espera(50); r.gera = q('[data-f=meu]').getAttribute('aria-pressed') === 'true' && qa('.sq-ce button').length >= 3; cl('.sq-fav'); await __espera(50); r.guarda = qa('.sq-sal').length === 1 && q('.sq-fav').disabled; cl('.sq-tira'); r.tira = !qa('.sq-sal').length;
   cl('.sq-ac button'); cl('.sq-gr button:nth-of-type(8)'); await __espera(50); r.monta = q('.sq-ce').textContent === 'Célula18' && nums().length > 0; r.larg = document.documentElement.scrollWidth <= innerWidth; return r;
 });
+/* em tela de notebook: controles numa linha só e, tocando, o ritmo inteiro à vista */
+for (const [w, h] of [[1440, 900], [1280, 800]]) {
+  const n = await abre({ viewport: { width: w, height: h } });
+  const v = await n.evaluate(async () => {
+    const q = (s) => document.querySelector('.sq ' + s); FrettaAPI.openTab({ tab: 'scales', root: 'C', scale: 'maj' }); await __espera(600); q('[data-f=arp]').click(); q('.sq-perc').click(); q('.sq-rit').value = 's'; q('.sq-rit').dispatchEvent(new Event('change')); await __espera(100);
+    const y = (e) => { const b = e.getBoundingClientRect(); return b.top + b.height / 2; }, linha = Math.abs(y(q('.sq-fam')) - y(q('.sq-play'))) < 4; q('.sq-play').click(); await __espera(1500);
+    return { linha, fim: Math.round(q('.sq-rol').getBoundingClientRect().bottom - innerHeight), braco: document.getElementById('neck').getBoundingClientRect().bottom > 200 };
+  });
+  ok('tela ' + w + ': controles em uma linha e ritmo à vista', v.linha && v.fim <= 0 && v.braco, v);
+}
 Object.keys(r).forEach((k) => ok('tela: ' + k, r[k]));
 const m = await abre({ viewport: { width: 390, height: 812 }, hasTouch: true, isMobile: true, semMidi: true }); ok('celular: não aparece', await m.evaluate(async () => { FrettaAPI.openTab({ tab: 'scales' }); await __espera(500); return !document.getElementById('s-seq').offsetHeight; }));
 if (falhas) process.exitCode = 1; await fecha();
