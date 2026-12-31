@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.118.0 (31/12/2026)
+
+- Cadências: o tom também se escolhe no círculo de quintas. Os acordes da sequência acendem na cor da função, os de fora do tom em roxo, e o que está tocando fica contornado.
+- A janela do círculo abre para cima quando não há espaço embaixo.
+
 ## 0.117.0 (31/12/2026)
 
 - O botão Tom abre o círculo de quintas (janela no computador, painel de baixo no celular), no lugar da fileira de 12 tons. Tocar numa fatia muda o tom.

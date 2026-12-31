@@ -3591,3 +3591,5 @@ html[data-theme="dark"] .cq-bt[aria-expanded="true"] { box-shadow: 0 0 0 2px #7e
 .cq-l { display: flex; justify-content: center; gap: 6px 16px; flex-wrap: wrap; margin: 8px 0 0; font-size: 13px; line-height: 1.45; text-align: center; color: color-mix(in oklab, var(--ink) 70%, transparent); }
 @media (max-width: 720px) { .cq-bt { align-self: flex-start; } .cq-pop { position: fixed; left: 0; right: 0; bottom: 0; width: auto; max-height: 92vh; overflow: auto; border-radius: 24px 24px 0 0; padding: 16px 20px calc(20px + env(safe-area-inset-bottom)); z-index: 1200; } .cq-veu { position: fixed; inset: 0; z-index: 1190; background: rgba(10, 16, 30, .45); } }
 .cq-pop:focus { outline: none; }
+#g-cadkey { display: none !important; } .cq-s .f.tocando { stroke: var(--ink); stroke-width: 3; }
+#cq-cad { justify-self: start; align-self: flex-start; width: max-content; }
