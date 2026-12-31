@@ -180,6 +180,10 @@ const VOICINGS = {
     69: '3 2 0 2 0 0', madd9: null, m11: '3 x 3 3 1 1', 'maj7#11': null, '7sus49': '3 x 0 2 1 1', 5: null,
     '13b9': null, 'm13': null, 'maj13': null, '7b9b13': null, '7#9b13': null, '9#11': null, '13#11': null, 'm69': null, 'm9b5': null },
 };
+/** A mesma forma sem a tônica (o baixo toca): raiz = onde ela ficaria, só para o desenho. */
+function semTonica(inst) {
+  return Object.assign({}, inst, { notes: inst.notes.filter((n) => n.iv % 12 !== 0), raiz: inst.notes.filter((n) => n.iv % 12 === 0) });
+}
 /* posição aberta: quando a forma móvel não cabe na casa zero */
 const VOICINGS_OPEN = { E: { 6: '0 2 2 1 2 0', m6: '0 2 2 0 2 0', 69: '0 2 2 1 2 2', 'maj7#11': '0 1 1 1 0 0', '7sus49': '0 0 0 2 0 2' }, A: { 9: 'x 0 2 4 2 3', '7b9': 'x 0 2 3 2 3', dim7: 'x 0 1 2 1 2' }, D: { 9: null } };
 /** Notas da digitação usual; null se a forma não serve ali. */
@@ -833,6 +837,6 @@ function vozDiferenca(voz, antes, de, para) {
 if (typeof module !== 'undefined') {
   module.exports = { SHAPES, QUALITIES, QUALITY_BY_ID, ROOTS, OPEN_PC, LABELS, MAX_FRET, instances, autoShape, pcAt,
     spell, ptName, labelOf, SCALES, SCALE_BY_ID, scaleNotes, harmonize, findVoicing, scalePositions, scalePositionsBox, voicingAt, inversionShapes, OVERLAYS, OVERLAY_NOTE, CHORD_SCALES, funcLabel, analyzeChordScale,
-    CM_FALL, ESCADAS, escadaDe, casaDe, novaNota, monteAcorde, nomeGrau, textoSair, fraseMonte, FRASE_TRIADE, FRASE_EVITAR, vozDiferenca };
+    CM_FALL, ESCADAS, escadaDe, casaDe, novaNota, monteAcorde, nomeGrau, textoSair, fraseMonte, FRASE_TRIADE, FRASE_EVITAR, vozDiferenca, semTonica };
 }
 

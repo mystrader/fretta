@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.96.0 (30/12/2026)
+
+- Acordes: botão "Sem tônica" nos acordes de jazz, abaixo de "Tocar acorde". Tira a tônica da forma e do som, e ela fica como bolinha vazia no braço. Some quando há outra nota no baixo.
+
 ## 0.95.1 (30/12/2026)
 
 - Digitações mais fáceis, sem a 5ª: `13` e `m13` na forma A, `m13` na forma E.

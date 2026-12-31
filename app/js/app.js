@@ -1969,6 +1969,10 @@
     /* baixo numa tensão (a 9ª do add9) é "Outra nota" */
     if (+C.bm && q.iv[+C.bm] !== undefined && slots.indexOf(+C.bm) < 0) { C.bp = (C.root + q.iv[+C.bm]) % 12; C.bm = 'o'; }
     var bass = chordBass(), porCorda = null, corda = null;
+    /* "Sem tônica": só nos acordes de jazz e com o baixo na tônica */
+    var podeSemR = q.group === G_JAZ && bass === null, semR = podeSemR && !!C.semr;
+    $('c-semr').hidden = !podeSemR; $('c-semr').setAttribute('aria-pressed', String(semR));
+    if (semR) sel = sel.map(semTonica);
     if (bass !== null) {
       porCorda = slashShapes(root.pc, q.id, bass);
       var cordas = Object.keys(porCorda);
@@ -1995,8 +1999,9 @@
     chordVoice = (shapeId !== 'all' && sel.length && sel[0].notes) ? sel[0].notes : null;
     $('c-ipick').hidden = !chordVoice; if (!chordVoice) closeIp();
 
-    var selMap = {}, ghostMap = {};
+    var selMap = {}, ghostMap = {}, vazia = {};
     sel.forEach(function (x) {
+      (x.raiz || []).forEach(function (n) { vazia[n.s + '-' + n.f] = 1; });
       x.notes.forEach(function (n) { selMap[n.s + '-' + n.f] = n.iv; });
       /* corda com × não recebe tracejado: ali a única marca é "não tocar" */
       var usa = {}; x.notes.forEach(function (n) { usa[n.s] = 1; });
@@ -2020,6 +2025,7 @@
         var gv = ghostMap[key];
         text = S.label === 'iv' ? LABELS[gv] : nameOf(gv, LABELS[gv]);
       }
+      if (vazia[key] && !isSel) { cls = 'pos vazia'; text = S.label === 'iv' ? labelOf(q, 0) : nameOf(0, labelOf(q, 0)); }
       setPos(key, cls, text);
     });
 
@@ -2071,14 +2077,15 @@
       tones: tons
     });
     $('btn-open').hidden = true;
-    monteTela({ root: root, q: q, esc: esc, passo: passo, nova: nova, voz: sel.length ? sel[0] : null, forma: shapeId, bass: bass, corda: corda });
+    monteTela({ root: root, q: q, esc: esc, passo: passo, nova: nova, voz: sel.length ? sel[0] : null, forma: shapeId, bass: bass, corda: corda, semR: semR });
 
     mark('g-root', C.root); rootNames('g-root', function (pc) { return chRoot(pc, C.q); }); mark('g-q', C.q); qTabsSync(); mark('g-shape', C.shape);
     var vb = $('g-view').querySelectorAll('button');
     for (var k = 0; k < vb.length; k++) { vb[k].setAttribute('aria-pressed', String(!!C[vb[k].dataset.id])); vb[k].hidden = bass !== null && vb[k].dataset.id !== 'all'; }
-    svg.setAttribute('aria-label', 'Braço da guitarra com ' + root.sym + cifra + ', ' + (shapeId === 'all' ? 'todas as formas' : bass !== null ? corda ? 'baixo na ' + corda + 'ª corda' : 'sem forma tocável' : 'forma de ' + shapeId));
+    svg.setAttribute('aria-label', 'Braço da guitarra com ' + root.sym + cifra + ', ' + (shapeId === 'all' ? 'todas as formas' : bass !== null ? corda ? 'baixo na ' + corda + 'ª corda' : 'sem forma tocável' : 'forma de ' + shapeId) + (semR ? ', sem tônica' : ''));
     $('legend').innerHTML =
       '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--q)"/></svg>Forma escolhida</span>' +
+      (semR ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8.5" fill="none" stroke="var(--q)" stroke-width="2"/></svg>Bolinha vazia: tônica, quem toca é o baixo</span>' : '') +
       (temB ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="6" y="1" width="10" height="20" rx="5" fill="var(--q)" fill-opacity=".32"/></svg>Pestana</span>' : '') +
       (temX ? '<span><b class="mutk" aria-hidden="true">×</b>Não tocar a corda</span>' : '') +
       (C.all ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--q)" fill-opacity=".15" stroke="var(--q)" stroke-opacity=".5"/></svg>Notas do acorde nas outras posições</span>' : '') +
@@ -2139,6 +2146,7 @@
     if (x.bass === null) antes = instances(x.root.pc, de).filter(function (y) { return y.shape === x.voz.shape && y.base === x.voz.base; })[0];
     else if ((x.bass - x.root.pc + 12) % 12 === x.nova) antes = instances(x.root.pc, de)[0];
     else antes = slashShapes(x.root.pc, de, x.bass)[x.voz.s];
+    if (x.semR && antes) antes = semTonica(antes);
     var um = vozDiferenca(voz, antes && antes.notes, de, x.q.id);
     sampThen(inst, function () {
       if (vez !== mtaVez) return;
@@ -2150,6 +2158,8 @@
       }, 1500);
     });
   });
+
+  $('c-semr').addEventListener('click', function () { mtaPara(); auKill(); S.c.semr = !S.c.semr; render(); });
 
   /* classe de altura do baixo escolhido, ou null quando é a tônica */
   function chordBass() { return bassOf(S.c, S.c.root, QUALITY_BY_ID[S.c.q]); }
