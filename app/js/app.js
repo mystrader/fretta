@@ -330,7 +330,7 @@
     { id: 'avoid', text: 'Notas a evitar', aria: 'Destacar em vermelho as notas a evitar sobre o acorde' }
   ], function (id) { S.s[id] = !S.s[id]; if (id === 'div') { S.s.anchor = null; S.s.auto = true; S.reg = 0; } render(true); }, 'tgl');
   var FING = [{ id: '3nps', text: '3 notas por corda', aria: 'Três notas por corda, em diagonal' }, { id: 'box', text: 'Vertical (4 casas)', aria: 'Caixa vertical, como no violão clássico' }];
-  ['g-sfing', 'g-kfing'].forEach(function (g) { buildSeg(g, FING, function (id) { S.fing = id; S.s.auto = true; S.s.pos = 0; render(true); }); });
+  ['g-sfing'].forEach(function (g) { buildSeg(g, FING, function (id) { S.fing = id; S.s.auto = true; S.s.pos = 0; render(true); }); });
   /* Modelos CAGED: para cada forma do acorde da tônica, janela de 5 casas que começa uma casa abaixo da forma */
   function cagedWin(pcs, w) {
     var has = {}; pcs.forEach(function (x) { has[x] = 1; });
@@ -446,7 +446,7 @@
     $('tab-cs').setAttribute('aria-selected', String(t === 'cs'));
     $('panel-arp').hidden = t !== 'arp';
     $('panel-cs').hidden = t !== 'cs';
-    $('cs-bar').hidden = t !== 'cs'; if (t !== 'cs') csShow('');
+    $('cs-bar').hidden = t !== 'cs'; $('cs-under').hidden = t !== 'cs'; $('cs-rule').hidden = t !== 'cs'; if (t !== 'cs') csShow('');
     $('tab-prog').setAttribute('aria-selected', String(t === 'prog'));
     $('panel-prog').hidden = t !== 'prog';
     if (t !== 'prog') stopProg();
@@ -3833,7 +3833,26 @@
       btn.setAttribute('aria-pressed', String(on));
     };
   })();
-  buildSeg('g-kv', [{ id: 'bloco', text: 'Em bloco', aria: 'Uma posição do acorde com a escala ao redor' }, { id: 'todo', text: 'Braço todo' }], function (id) { S.k.view = id; render(true); });
+  /* Braço todo e digitação, na linha sob o braço */
+  $('cs-todo').addEventListener('click', function () { S.k.view = S.k.view === 'todo' ? 'bloco' : 'todo'; render(true); });
+  FING.forEach(function (x) { var o = document.createElement('option'); o.value = x.id; o.textContent = x.text; $('cs-fing').appendChild(o); });
+  $('cs-fing').addEventListener('change', function () { S.fing = this.value; S.s.auto = true; S.s.pos = 0; render(true); });
+  /* régua de formas: cada uma sobre a sua região do braço */
+  function csRule(insts, K) {
+    var host = $('cs-rule'); host.textContent = '';
+    var l = insts.map(function (x, i) { return { x: x, i: i }; }).sort(function (a, b) { return a.x.lo - b.x.lo || a.x.hi - b.x.hi; });
+    var esq = function (lo) { return lo ? fx(lo - 1) : X0 - 46; };
+    l.forEach(function (o, k) {
+      var x = o.x, a = esq(x.lo), prox = l[k + 1] ? esq(l[k + 1].x.lo) : fx(x.hi), z = Math.min(1000, Math.max(prox, a + 70));
+      var b = document.createElement('button'); b.type = 'button'; b.dataset.i = o.i; b.textContent = 'Forma ' + x.shape;
+      b.style.left = (a / 10) + '%'; b.style.width = 'calc(' + ((z - a) / 10) + '% - 4px)';
+      b.setAttribute('aria-pressed', String(K.view === 'bloco' && K.pos === o.i));
+      b.title = x.lo ? 'Casas ' + x.lo + ' a ' + x.hi : 'Com cordas soltas';
+      b.setAttribute('aria-label', 'Forma de ' + x.shape + ', ' + b.title.toLowerCase());
+      b.addEventListener('click', function () { K.pos = o.i; K.view = 'bloco'; render(true); var n = $('cs-rule').querySelector('[data-i="' + o.i + '"]'); if (n) n.focus({ preventScroll: true }); });
+      host.appendChild(b);
+    });
+  }
   $('k-open').addEventListener('click', function () {
     var it = CHORD_SCALES[S.k.q].list[S.k.si];
     S.s.root = S.k.root; S.s.id = it.s; S.s.deg = 0; S.s.pos = 0; S.s.anchor = null; S.s.div = true; S.s.auto = true;
@@ -4085,10 +4104,9 @@
     var kb = $('g-kav').children; kb[0].setAttribute('aria-pressed', String(!!K.land)); kb[1].setAttribute('aria-pressed', String(!!K.avoid)); kb[1].hidden = !hasAv; if (window.syncHl) window.syncHl();
     var CHAR = { maj: [], dor: [9], phr: [1], lyd: [6], mix: [10], nat: [8], loc: [1, 6], ion5: [8], dor4: [6], dorb2: [1], lyd2: [3], mel: [9, 11], harm: [8, 11], alt: [1, 3, 6, 8], lyddom: [6, 10], phrdom: [1, 4], mixb6: [8], locn2: [2], locn6: [9], lydaug: [6, 8], blues: [6], bluesmaj: [3] };
     an.rows.forEach(function (r) { r.col = r.kind === 'tension' && (CHAR[it.s] || []).indexOf(r.semis) >= 0; });
-    mark('g-kfing', S.fing); $('row-kfing').hidden = !blk;
-    var pb = $('g-kp'); pb.textContent = ''; pb.hidden = !blk;
-    insts.forEach(function (x, i) { pb.appendChild(mkBtn({ id: i, text: 'Forma ' + x.shape + ' · ' + (x.lo || 'solta') + (x.lo ? '–' + x.hi : ''), aria: 'Forma de ' + x.shape + ', casas ' + x.lo + ' a ' + x.hi }, '', function (v) { K.pos = +v; render(true); })); });
-    mark('g-kroot', K.root); rootNames('g-kroot', function (pc) { return chRoot(pc, K.q); }); mark('g-kq', K.q); kTabsSync(); mark('g-ks', K.si); mark('g-kv', K.view); mark('g-kp', K.pos); mark('g-kinfo', K.info);
+    $('cs-fing').value = S.fing; $('row-kfing').hidden = !blk; $('cs-todo').setAttribute('aria-checked', String(!blk));
+    csRule(insts, K);
+    mark('g-kroot', K.root); rootNames('g-kroot', function (pc) { return chRoot(pc, K.q); }); mark('g-kq', K.q); kTabsSync(); mark('g-ks', K.si); mark('g-kinfo', K.info);
     $('k-why').hidden = K.info !== 'why'; $('k-tips').hidden = K.info !== 'tips'; $('k-gen').hidden = K.info !== 'gen';
     renderCsTips(K, root);
 
@@ -4134,7 +4152,7 @@
       cs2.hidden = !cs2.innerHTML;
     })();
 
-    /* desenho do acorde (estilo cifra) com a forma escolhida em "Vista"; os tons que ele já mostra saem dos chips */
+    /* desenho do acorde (estilo cifra) com a forma escolhida na régua; os tons que ele já mostra saem dos chips */
     (function () {
       var shp = $('k-shape'), chips = $('c-tones').children, inst = insts.length ? insts[K.pos] : null;
       shp.textContent = '';

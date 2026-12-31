@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.98.0 (30/12/2026)
+
+- Acorde × escala: a régua de formas fica em cima do braço e substitui a linha "Vista".
+- Sob o braço: "Braço todo" (interruptor), "Digitação" e o desenho do acorde.
+
 ## 0.97.0 (30/12/2026)
 
 - Acorde × escala (redesenho, etapa 1): acima do braço, a frase "Sobre C7M toque Maior (Jônio)". Cada nome abre o seu painel, um por vez.
