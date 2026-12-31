@@ -2981,7 +2981,6 @@ html[data-theme="dark"] .cst:not([aria-expanded="true"]) { color: var(--ink); }
 html[data-theme="dark"] #g-ks button.b.csc svg { stroke: oklch(0.8 0.13 150); }
 html[data-theme="dark"] #g-ks button.b.csc.av svg { stroke: oklch(0.76 0.14 27); }
 #g-ks button.b.csc[aria-pressed="true"] svg { stroke: currentColor; }
-@media (min-width: 1180px) { #panel-cs.cols > .field { grid-row: 3 / 14; } }
 @media (max-width: 720px) {
   .csbar { padding: 16px; }
   .csf { flex-direction: column; align-items: stretch; }
@@ -3054,3 +3053,36 @@ body[data-tab="cs"] .kleg i.f { background: none; box-shadow: inset 0 0 0 2px va
 .cs-regua button:focus-visible { outline: 2.5px solid var(--pri); outline-offset: 2px; }
 .cs-exp { margin: 14px 0 0; min-height: 3em; max-width: 62ch; font-size: 16px; }
 .cs-falta { margin: 0; font-size: 14.5px; color: var(--muted); }
+
+/* Acorde × escala: braço na largura toda, dois blocos iguais e o resto fechado no fim */
+body[data-tab="cs"] main.stage { grid-template-columns: minmax(0, 1fr); }
+body[data-tab="cs"] main.stage .chord { display: none !important; }
+#panel-cs:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.cs-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; margin-bottom: 8px; }
+.cs-box { display: flex; flex-direction: column; min-width: 0; padding: 20px; border-radius: 20px; background: color-mix(in oklab, var(--ink) 4%, transparent); }
+.cs-ouvir .cs-h { margin-bottom: 14px; }
+.cs-modos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cs-modos button { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border: 1px solid color-mix(in oklab, var(--ink) 18%, transparent); border-radius: 13px; background: none; color: var(--ink); font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+.cs-modos button[aria-pressed="true"] { background: var(--pri); border-color: var(--pri); color: var(--onpri); }
+.cs-modos svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.cs-modos svg .f { fill: currentColor; stroke: none; }
+.cs-dica { margin: 14px 0; color: var(--muted); font-size: 14.5px; }
+#k-study > .lbl, #k-study .pl-base .bl, #k-study .pl-base > svg { display: none; }
+#k-study button.pl-base, #k-study button.pl-base.on { pointer-events: none; padding: 0; min-height: 0; width: auto; border: 0; background: none; box-shadow: none; color: var(--ink); }
+#k-study .kst { display: grid; gap: 10px; }
+.cs-tocar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: auto; padding-top: 16px; }
+.cs-tocar .cs-sel { display: inline-flex; align-items: center; gap: 8px; }
+#cs-aj { display: inline-flex; align-items: center; gap: 8px; }
+#cs-aj[hidden], #cs-loop[hidden] { display: none; }
+#cs-aj svg { width: 16px; height: 16px; }
+#cs-play { display: grid; place-items: center; flex: none; width: 54px; height: 54px; margin-left: auto; border: 0; border-radius: 50%; background: #1f7a45; color: #fff; cursor: pointer; }
+#cs-play svg { width: 20px; height: 20px; fill: currentColor; }
+#cs-play:focus-visible, .cs-modos button:focus-visible, .cs-mais summary:focus-visible { outline: 2.5px solid var(--pri); outline-offset: 2px; }
+.cs-mais { border-radius: 16px; background: color-mix(in oklab, var(--ink) 4%, transparent); }
+.cs-mais summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 0 20px; font-weight: 600; cursor: pointer; list-style: none; }
+.cs-mais summary::-webkit-details-marker { display: none; }
+.cs-mais summary::after { content: ""; flex: none; width: 8px; height: 8px; border: solid currentColor; border-width: 0 1.8px 1.8px 0; transform: rotate(45deg) translate(-2px, -2px); }
+.cs-mais[open] summary::after { transform: rotate(225deg) translate(-2px, -2px); }
+.cs-mais > div { padding: 2px 20px 20px; }
+@media (max-width: 900px) { .cs-duo { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) { .cs-box { padding: 16px; } .cs-tocar .cs-sel { flex: 1 1 100%; } .cs-tocar .cs-sel select { flex: 1; } }

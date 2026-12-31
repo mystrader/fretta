@@ -378,11 +378,11 @@
 
 
   /* controles: linhas longas ocupam a largura toda; as curtas dividem a linha em duas colunas */
-  ['panel-chords', 'panel-scales', 'panel-inv', 'panel-arp', 'panel-cs', 'panel-prog'].forEach(function (pid) {
+  ['panel-chords', 'panel-scales', 'panel-inv', 'panel-arp', 'panel-prog'].forEach(function (pid) {
     var p = $(pid); p.classList.add('cols');
     Array.prototype.forEach.call(p.children, function (r) {
-      var side = pid === 'panel-scales' || pid === 'panel-cs' || pid === 'panel-arp';
-      if (r.classList.contains('row') && r.querySelector(side ? '.grps, [id$="root"], #g-aq' : '.grps, [id$="root"], #g-pid, #g-pgrp, #g-aq, #g-hear, #g-hear2, #g-pos, #g-apos')) r.classList.add('wide');
+      var side = pid === 'panel-scales' || pid === 'panel-arp';
+      if (r.classList.contains('row') && r.querySelector(side ? '.grps, [id$="root"], #g-aq' : '.grps, [id$="root"], #g-pid, #g-pgrp, #g-aq, #g-hear, #g-pos, #g-apos')) r.classList.add('wide');
     });
   });
 
@@ -1755,6 +1755,7 @@
         var on = baseKey === b.dataset.base; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
         b.querySelector('.bl').textContent = baseLabel(on);
       });
+      csSom();
     }
     function baseMark(n) {
       [].forEach.call(document.querySelectorAll('button.pl-base'), function (b) {
@@ -1891,6 +1892,7 @@
   var ipPlay = null, ipTimer = 0;
   function syncStop() {
     var b = $('c-ipstop'); if (b) b.hidden = !ipPlay;
+    csSom();
     var pb = $('c-play'); if (pb) {
       pb.classList.toggle('on', !!ipPlay);
       pb.setAttribute('aria-label', ipPlay ? 'Parar o acorde' : 'Tocar o acorde (sustentado)');
@@ -3956,12 +3958,11 @@
     ['Uma pentatônica atravessa vários acordes', 'A mesma pentatônica funciona sobre mais de um acorde. Em Dó, Em e Am pentatônicas servem sobre Dm7, G7 e Cmaj7.'],
     ['Pentatônica "de outro lugar"', 'A pentatônica da 3ª maior sobre maj7 e a da 3ª menor sobre o dominante alterado dão sons modernos com o mesmo desenho que você já sabe.']
   ];
-  buildSeg('g-kinfo', [{ id: 'why', text: 'Raciocínio' }, { id: 'tips', text: 'Macetes do acorde' }, { id: 'gen', text: 'Dicas gerais' }], function (id) { S.k.info = id; render(); });
   function renderCsTips(K, root) {
     var n = function (semis) { var d = ((semis % 12) + 12) % 12; return rtPlain(spell(root.sym, d, d === 6 ? 'b5' : DEG_LB[d])); };
     var box = $('k-tips'); box.textContent = '';
     var fn = TIPS[K.q], list = fn ? fn(n) : [];
-    var h = document.createElement('h3'); h.textContent = 'Opções para ' + n(0) + QUALITY_BY_ID[K.q].sfx + ' além da escala escolhida'; box.appendChild(h);
+    $('cs-outras').textContent = 'Outras ideias para ' + n(0) + QUALITY_BY_ID[K.q].sfx;
     var ul = document.createElement('ul'); ul.className = 'reason';
     list.forEach(function (it) {
       var li = document.createElement('li'); if (it[0] === 'Escala') li.className = 'tn';
@@ -4117,8 +4118,7 @@
     an.rows.forEach(function (r) { r.col = r.kind === 'tension' && (CHAR[it.s] || []).indexOf(r.semis) >= 0; });
     $('cs-fing').value = S.fing; $('row-kfing').hidden = !blk; $('cs-todo').setAttribute('aria-checked', String(!blk));
     csRule(insts, K);
-    mark('g-kroot', K.root); rootNames('g-kroot', function (pc) { return chRoot(pc, K.q); }); mark('g-kq', K.q); kTabsSync(); mark('g-ks', K.si); mark('g-kinfo', K.info);
-    $('k-why').hidden = K.info !== 'why'; $('k-tips').hidden = K.info !== 'tips'; $('k-gen').hidden = K.info !== 'gen';
+    mark('g-kroot', K.root); rootNames('g-kroot', function (pc) { return chRoot(pc, K.q); }); mark('g-kq', K.q); kTabsSync(); mark('g-ks', K.si);
     renderCsTips(K, root);
 
     var byPc = {}, nm = {};
@@ -4126,7 +4126,6 @@
     var chave = K.root + K.q + it.s; if (K.notaDe !== chave) { K.notaDe = chave; K.nota = null; }
     csRegua(an, nm, K);
     hearCtx = hearFor({ semis: an.rows.map(function (r) { return r.semis; }) }, K.root, q.iv);
-    $('hear-note2').textContent = 'O acorde é ' + chordName + ' e a escala sobe e desce por cima dele, para você ouvir onde tensiona ou resolve.';
     Object.keys(pos).forEach(function (key) {
       var p = pos[key], pc = pcAt(p.s, p.f), r = byPc[pc];
       if (!r || (blk && (sset ? !sset[key] : (p.f < bLo || p.f > bHi)))) { setPos(key, 'pos', ''); return; }
@@ -4230,7 +4229,8 @@
       var cor = an.rows.filter(function (r) { return r.col; })[0] || an.rows.filter(function (r) { return r.kind === 'tension'; })[0];
       box.innerHTML = '<span class="lbl">Praticar</span><div class="kst"><div class="kst-b"></div><ol class="kst-p mbar-passos"><li>Ligue a base</li><li>Sole com ' + sc.name + '</li><li>Descanse no <b>' + nome(tom) + '</b>' + (ter ? ' ou no ' + nome(ter) : '') + '</li></ol>' + (cor ? '<p class="mbar-key"><span>' + (cor.col ? 'A cor vem do ' + nome(cor) + ': toque e volte ao ' + nome(tom) : 'Para dar cor, sustente o ' + nome(cor) + ' (tensão)') + '</span></p>' : '') + '</div>';
       box.dataset.chord = chordName;
-      box.querySelector('.kst-b').appendChild(PlanBase.btn('cs'));
+      var bb = PlanBase.btn('cs'); bb.tabIndex = -1; box.querySelector('.kst-b').appendChild(bb);
+      csSom();
     })();
     $('k-title').textContent = sc.name + ' de ' + ptName(root.sym) + ' sobre ' + chordName;
     var org = originText(sc, K.root, root.sym);
@@ -7404,6 +7404,7 @@
     hearUI();
   }
   function hearUI() {
+    csSom();
     [].forEach.call(document.querySelectorAll('.htim'), function (b) { b.hidden = Au.inst !== 'guitar'; });
     var bs = document.querySelectorAll('.hbtn');
     for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', String(bs[i].dataset.id === hear.mode));
@@ -7468,7 +7469,59 @@
     });
     var lp = mkBtn({ id: 'loop', text: 'Repetir' }, 'tgl hloop', function () { hear.loop = !hear.loop; hearUI(); }); lp.style.marginLeft = '10px'; g2.appendChild(lp); g2.appendChild(tm);
   }
-  buildHear('g-hear'); buildHear('g-hear2');
+  buildHear('g-hear');
+
+  /* Acorde × escala: quatro jeitos de ouvir e um play só */
+  var CS_MODOS = [
+    { id: 'base', text: 'Base para solar', icone: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 4 0 0 1 5-4h3.500M9.500 2l2 2-2 2M13 8a5 4 0 0 1-5 4H4.500M6.500 14l-2-2 2-2"/></svg>', dica: 'A base toca em loop e você sola por cima.' },
+    { id: 'chord', text: 'Só o acorde', icone: ICON.chord, dica: 'O acorde soando, para fixar a cor dele no ouvido.' },
+    { id: 'scale', text: 'Só a escala', icone: ICON.scale, dica: 'A escala sobe e desce sozinha.' },
+    { id: 'both', text: 'Escala no acorde', icone: ICON.both, dica: 'A escala sobe e desce por cima do acorde: ouça onde tensiona e onde resolve.' }
+  ];
+  function csModo() { return S.k.modo || 'base'; }
+  function csTocando() {
+    var m = csModo();
+    if (m === 'base') return !!window.PlanBase && PlanBase.playing() === 'cs';
+    if (m === 'chord') return !!ipPlay || hear.mode === 'chord';
+    return hear.mode === m;
+  }
+  function csSom() {
+    var play = $('cs-play'); if (!play || !S.k || !$('cs-modos').children.length) return;
+    var m = csModo(), on = csTocando();
+    [].forEach.call($('cs-modos').children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.m === m)); });
+    $('cs-dica').textContent = CS_MODOS.filter(function (x) { return x.id === m; })[0].dica;
+    $('k-study').hidden = m !== 'base';
+    $('cs-som').value = Au.inst; $('cs-aj').hidden = Au.inst !== 'guitar';
+    $('cs-loop').hidden = m !== 'scale' && m !== 'both'; $('cs-loop').setAttribute('aria-checked', String(hear.loop));
+    play.classList.toggle('on', on); play.setAttribute('aria-label', on ? 'Parar' : 'Tocar');
+    play.innerHTML = on ? '<svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1.8" y="1.8" width="6.4" height="6.4" rx="1.2"/></svg>' : '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.4 1.2v7.6l6.4-3.8z"/></svg>';
+  }
+  function csParaSom() {
+    if (window.PlanBase && PlanBase.playing() === 'cs') PlanBase.stop();
+    hearStop(); auKill();
+  }
+  (function () {
+    CS_MODOS.forEach(function (it) {
+      var b = document.createElement('button'); b.type = 'button'; b.dataset.m = it.id; b.innerHTML = it.icone + '<span></span>'; b.querySelector('span').textContent = it.text;
+      b.addEventListener('click', function () { if (csModo() !== it.id) csParaSom(); S.k.modo = it.id; csSom(); });
+      $('cs-modos').appendChild(b);
+    });
+    CH_INSTS.forEach(function (it) { var o = document.createElement('option'); o.value = it.id; o.textContent = it.text; $('cs-som').appendChild(o); });
+    $('cs-som').addEventListener('change', function () { var v = this.value; csParaSom(); instPick(v); csSom(); });
+    $('cs-loop').addEventListener('click', function () { hear.loop = !hear.loop; hearUI(); });
+    $('cs-aj').addEventListener('click', function () {
+      csParaSom();
+      drBox('Guitarra', 'Vale para o app todo', function (bx) { bx.classList.add('wide'); gtrUI(bx, null, true); }, function (row) { var d = drOkBtn(); d.addEventListener('click', drBoxClose); row.appendChild(d); });
+    });
+    $('cs-play').addEventListener('click', function () {
+      var m = csModo();
+      if (m === 'base') { var bb = $('k-study').querySelector('button.pl-base'); if (bb) bb.click(); }
+      else if (csTocando()) csParaSom();
+      else if (m === 'chord' && chordVoice) sampThen(Au.inst || 'guitar', function () { playVoice(chordVoice, Au.inst || 'guitar', true); });
+      else { if (m === 'both') sampWarm('pad'); sampThen(Au.inst, function () { hearPlay(m); }); }
+      csSom();
+    });
+  })();
 
   /* ---------- estudo: tocar o arpejo da posição e as inversões em sequência ----------
      Um só motor para os botões e para o playStudy. O tempo vem do relógio do áudio; os timers só acompanham. */

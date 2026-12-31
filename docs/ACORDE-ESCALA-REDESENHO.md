@@ -59,7 +59,7 @@ Um commit por etapa, com versão nova e teste só do que mudou.
 1. Frase de controle com os dois painéis. **Feita na 0.97.0.**
 2. Régua de formas em cima do braço e linha sob ele. **Feita na 0.98.0.**
 3. "Onde pousar" e as cores novas, nos dois temas. **Feita na 0.99.0.**
-4. "Ouvir e praticar" num bloco só e os blocos fechados no fim.
+4. "Ouvir e praticar" num bloco só e os blocos fechados no fim. **Feita na 0.100.0.**
 5. Celular (375 px): o braço rola de lado e já abre na forma escolhida, sem rolagem lateral na página. Revisão geral.
 
 ## Onde mexer

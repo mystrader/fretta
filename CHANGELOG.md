@@ -2,6 +2,13 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.100.0 (30/12/2026)
+
+- "Ouvir e praticar": Base para solar, Só o acorde, Só a escala e Escala no acorde, com um play verde.
+- Os dois blocos ficam lado a lado, com a mesma altura.
+- "Por que essa escala combina", "Outras ideias" e "Dicas de estudo" ficam fechados no fim.
+- O cartão do acorde sai desta aba e o braço ocupa a largura toda.
+
 ## 0.99.0 (30/12/2026)
 
 - Barras "Onde pousar": a altura mostra o papel da nota; tocar numa destaca no braço e explica.
