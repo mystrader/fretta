@@ -757,7 +757,7 @@
     var FL = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'], SH = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
     var PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
     var C = { txt: 'G Em C D', capo: 0, tr: 0 };
-    try { var sv = JSON.parse(localStorage.getItem('fretta.cap') || 'null'); if (sv) { if (typeof sv.txt === 'string') C.txt = sv.txt; if (sv.capo >= 0 && sv.capo <= 9) C.capo = sv.capo; if (typeof sv.tr === 'number') C.tr = sv.tr; } } catch (e) { /* ok */ }
+    try { var sv = JSON.parse(localStorage.getItem('fretta.cap') || 'null'); if (sv) { if (typeof sv.txt === 'string') C.txt = sv.txt; if (typeof sv.tr === 'number') C.tr = sv.tr; } } catch (e) { /* ok */ }
     function save() { try { localStorage.setItem('fretta.cap', JSON.stringify(C)); } catch (e) { /* ok */ } }
     function rootOf(str) {
       var m = /^([A-Ga-g])([#b♯♭]?)/.exec(str); if (!m) return null;
@@ -848,7 +848,7 @@
       var sharp = P.sharp; res.textContent = '';
       $('cp-ts').textContent = (tr > 0 ? '+' : tr < 0 ? '−' : '') + Math.abs(tr);
       $('cp-trn').textContent = tr === 0 ? 'tom original' : (Math.abs(tr) === 1 ? 'meio tom' : Math.abs(tr) / 2 === Math.round(Math.abs(tr) / 2) ? Math.abs(tr) / 2 + ' tom(ns)' : Math.abs(tr) + ' meios tons') + (tr > 0 ? ' acima' : ' abaixo');
-      mark('g-cpf', C.capo);
+      chain(sharp); mark('g-cpf', C.capo);
       var sg = $('cp-sug'); sg.textContent = '';
       var opts = []; for (var k = 0; k <= 9; k++) opts.push({ k: k, sc: score(good, tr - k) });
       var bestK = opts.slice().sort(function (a, b) { return b.sc - a.sc || a.k - b.k; })[0].k, n = good.length;
@@ -864,7 +864,6 @@
       res.firstChild.textContent = C.capo ? 'Com o capotraste na ' + C.capo + 'ª casa, toque estas formas' : 'Sem capotraste, toque como está escrito';
       if (C.capo !== bestK) { res.lastChild.textContent = LO + ' de ' + n + (LO === 1 ? ' fica fácil. ' : ' ficam fáceis. '); var ir = hx('button', 'b', (bestK ? 'Ir para a ' + bestK + 'ª casa: ' : 'Tirar o capotraste: ') + opts[bestK].sc + (opts[bestK].sc === 1 ? ' fácil' : ' fáceis')); ir.type = 'button'; ir.addEventListener('click', function () { C.capo = bestK; save(); render(); }); res.lastChild.appendChild(ir); }
       var sh3 = tr - C.capo, pn = hx('div', 'cp-panel', ''), row = hx('div', 'cp-row', '');
-      var HUE = { '': 250, m: 300, '7': 55, m7: 335, maj7: 185 };
       good.forEach(function (c, i) {
         var shp = shapeOf(((c.pc + sh3) % 12 + 12) % 12, c.sfx), q = qcls(c.sfx), ez = easy(c, sh3);
         var t = document.createElement('button'); t.type = 'button'; t.className = 'cp-tile' + (ez ? ' ez' : ''); t.style.setProperty('--h', q !== null && HUE.hasOwnProperty(q) ? HUE[q] : 150);
@@ -882,10 +881,41 @@
       var fa = hx('span', 'li fx', ''); fa.appendChild(hx('i', 'ez', '')); fa.appendChild(document.createTextNode('forma aberta fácil')); lgd.appendChild(fa);
       pn.appendChild(row); pn.appendChild(lgd); sg.appendChild(pn);
     }
-    var items = []; for (var i = 0; i <= 9; i++) items.push({ id: i, text: i === 0 ? 'Sem' : String(i) });
+    /* a música vira uma corrente: cada acorde é um elo, na cor do seu tipo */
+    var HUE = { '': 250, m: 300, '7': 55, m7: 335, maj7: 185 };
+    var SEP = /[\s,;|]+(?![^()]*\))/, TIPO = { '': 'maior', m: 'menor', '7': 'com 7ª', m7: 'menor com 7ª', maj7: 'com 7ª maior' };
+    var ELO = '<svg viewBox="0 0 20 12" aria-hidden="true"><rect x="1" y="2.500" width="11" height="7" rx="3.500"/><rect x="8" y="2.500" width="11" height="7" rx="3.500"/></svg>';
+    function toks() { return C.txt.split(SEP).filter(Boolean); }
+    function guarda(l) { C.txt = l.join(' '); save(); render(); }
+    function chain(sharp) {
+      var box = $('cp-chain'), inp = $('cp-in'), l = toks(), list = parse(C.txt).list;
+      [].slice.call(box.querySelectorAll('.cp-it')).forEach(function (n) { n.remove(); });
+      list.forEach(function (c, i) {
+        var it = hx('span', 'cp-it', ''), q = c.bad ? null : qcls(c.sfx), ch = hx('span', 'cp-chip' + (c.bad ? ' bad' : ''), ''), tx = hx('span', 'cp-ch-t', ''), x = hx('button', 'cp-x', '×');
+        if (i) { var e = hx('span', 'cp-elo', ''); e.innerHTML = ELO; it.appendChild(e); }
+        if (!c.bad) ch.style.setProperty('--h', q !== null && HUE.hasOwnProperty(q) ? HUE[q] : 150);
+        tx.appendChild(hx('b', '', c.bad ? c.raw : fmt(c, 0, sharp)));
+        tx.appendChild(hx('small', '', c.bad ? 'não reconheci' : C.tr ? 'vira ' + fmt(c, C.tr, sharp) : q !== null ? TIPO[q] : 'outro tipo'));
+        x.type = 'button'; x.setAttribute('aria-label', 'Tirar ' + l[i]); x.addEventListener('click', function () { var n = toks(); n.splice(i, 1); guarda(n); $('cp-in').focus(); });
+        ch.appendChild(tx); ch.appendChild(x); it.appendChild(ch); box.insertBefore(it, inp);
+      });
+      inp.placeholder = l.length ? '+ acorde' : 'Ex.: Am, depois Enter'; $('cp-limpa').hidden = !l.length;
+    }
+    function fecha(tudo) {
+      var inp = $('cp-in'), p = inp.value.split(SEP), resto = tudo ? '' : p.pop(), novos = p.filter(Boolean);
+      if (!novos.length) { if (tudo) inp.value = ''; return; }
+      inp.value = resto || ''; guarda(toks().concat(novos));
+    }
+    var items = []; for (var i = 0; i <= 9; i++) items.push({ id: i, text: i === 0 ? 'Sem capo' : String(i) });
     buildSeg('g-cpf', items, function (id) { C.capo = +id; save(); render(); });
-    $('cp-in').value = C.txt;
-    $('cp-in').addEventListener('input', function () { C.txt = this.value; save(); render(); });
+    $('cp-in').addEventListener('input', function () { fecha(false); });
+    $('cp-in').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); fecha(true); }
+      else if (e.key === 'Backspace' && !this.value) { var l = toks(); if (l.length) { e.preventDefault(); l.pop(); guarda(l); } }
+    });
+    $('cp-in').addEventListener('blur', function () { fecha(true); });
+    $('cp-limpa').addEventListener('click', function () { $('cp-in').value = ''; guarda([]); $('cp-in').focus(); });
+    $('cp-chain').addEventListener('click', function (e) { if (e.target === this) $('cp-in').focus(); });
     $('cp-m').addEventListener('click', function () { C.tr = Math.max(-11, C.tr - 1); save(); render(); });
     $('cp-p').addEventListener('click', function () { C.tr = Math.min(11, C.tr + 1); save(); render(); });
     render();

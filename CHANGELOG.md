@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.116.0 (31/12/2026)
+
+- Os acordes da música viram selos ligados por elos, cada um na cor do tipo, com o nome do tipo (ou o que ele vira ao mudar o tom). Enter ou espaço cria o selo, × tira um e Limpar tira todos.
+- "Sem capo" agora é um cartão clicável, e a casa escolhida ganha moldura. A melhor casa é marcada com estrela.
+- A tela abre sempre sem capotraste.
+
 ## 0.115.0 (31/12/2026)
 
 - Bateria: os estilos prontos mostram o desenho da batida (prato, caixa e bumbo), o compasso e o andamento. A grade não mudou.
