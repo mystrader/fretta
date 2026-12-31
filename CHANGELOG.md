@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.115.0 (31/12/2026)
+
+- Bateria: os estilos prontos mostram o desenho da batida (prato, caixa e bumbo), o compasso e o andamento. A grade não mudou.
+- Cadências: tom, compasso e tônica em controles únicos, dica mais curta e play no verde do app também no tema claro.
+
 ## 0.114.0 (31/12/2026)
 
 - Dicionário: tônica, 3ª, 5ª, 7ª e tensões com as mesmas cores do resto do app, no nome e nos desenhos.

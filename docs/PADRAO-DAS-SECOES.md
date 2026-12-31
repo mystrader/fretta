@@ -35,4 +35,7 @@ A tarefa principal muda em cada seção. Copiar a hierarquia, não a frase nem o
 2. **Acordes:** feita na 0.107.0.
 3. **Progressões:** feita na 0.108.0. A régua virou a trilha dos acordes, colorida pela função (repouso, afasta, tensão).
 4. **Escalas:** feita na 0.109.0. A régua são as posições; blocos: fórmula, ouvir, acordes que nascem dela, tocar junto e modos.
-5. **Treino:** Metrônomo, Ritmos, Partitura, Intervalos e Harmonia feitas na 0.110.0; bloco de som das Cadências na 0.111.0. O exercício vem primeiro e os ajustes ficam juntos depois (`.t-aj`, `.t-g`): cada ajuste é um controle só, não uma fila de botões. Montador, Capotraste e Afinador ficaram como estavam: já têm uma ação principal clara. Bateria e Dicionário não entram.
+5. **Treino:** Metrônomo, Ritmos, Partitura, Intervalos e Harmonia na 0.110.0; Cadências na 0.111.0 e 0.115.0; Montador na 0.112.0; Capotraste e Afinador na 0.113.0; estilos da Bateria (só a parte de baixo) na 0.115.0. O exercício vem primeiro e os ajustes ficam juntos depois (`.t-aj`, `.t-g`): cada ajuste é um controle só, não uma fila de botões.
+6. **Dicionário:** feito na 0.114.0. Fora do braço, as cores por grau vêm da classe `.g-cor` no bloco e de `grauDe(iv, nome)` no JS.
+
+Atenção: o tema claro não põe `data-theme` na página. Regra que vale nos dois temas não pode depender de `html[data-theme]`; conferir sempre claro e escuro.

@@ -3444,7 +3444,7 @@ section.controls.t-sec { padding: 0; border: 0; background: none; box-shadow: no
   .t-rit .rtempo { gap: 14px 10px; } .t-rit .tempo.sm .bpmv { min-width: 78px; } .t-rit .playbtn { padding: 0 18px; } #panel-fun .eans:has(> button > svg.fi) { grid-template-columns: minmax(0, 1fr); } #panel-ear .eans:not(.wide) { grid-template-columns: 1fr 1fr; }
   .t-sec .eans.nn { gap: 4px; } .t-sec .eans.nn button.b { min-width: 0; padding: 14px 0; font-size: 16px; }
 }
-html[data-theme] body .t-sec button.b.playbtn { background: #1f7a45; border-color: #1f7a45; color: #fff; }
+html:is([data-theme], :not([data-theme])) body .t-sec button.b.playbtn { background: #1f7a45; border-color: #1f7a45; color: #fff; }
 @media (max-width: 720px) { .t-g #g-flevel.seg { flex-wrap: wrap; margin: 0; padding: 4px; overflow: visible; } }
 @media (max-width: 720px) { .t-rit { position: sticky; top: 8px; z-index: 30; padding: 12px 14px; background: var(--surf); box-shadow: 0 14px 24px -14px rgba(var(--shd), .3); } .t-rit .rtop { gap: 4px; padding-bottom: 0; } .t-rit .rtop .rcard { padding: 0; background: none; } .t-rit .rinfo { text-align: center; } .t-rit .rinfo .fh { margin: 0; font-size: 17px; font-weight: 600; } .t-rit .rtempo { margin-top: 8px; gap: 8px 10px; } }
 /* Cadências: escolhas de um só viram um controle único */
@@ -3454,8 +3454,8 @@ html[data-theme] body .t-sec button.b.playbtn { background: #1f7a45; border-colo
 #panel-cad .ctp .cc { background: var(--ctl); }
 #cad-play { background: #1f7a45; border-color: #1f7a45; color: #fff; }
 @media (max-width: 720px) { .cc:not(.cc-rep) .seg:has(> button.b + button.b) { flex-wrap: wrap; margin: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; } .cc-rep .seg { flex-wrap: wrap; } }
-html[data-theme] body #cad-play.b { background: #1f7a45; border-color: #1f7a45; color: #fff; }
-html[data-theme] body :is(#g-cadmeter, #g-cadq) button.b[aria-pressed="true"] { background: var(--pri); border-color: var(--pri); color: #fff; }
+html:is([data-theme], :not([data-theme])) body #cad-play.b { background: #1f7a45; border-color: #1f7a45; color: #fff; }
+html:is([data-theme], :not([data-theme])) body :is(#g-cadmeter, #g-cadq) button.b[aria-pressed="true"] { background: var(--pri); border-color: var(--pri); color: #fff; }
 @media (max-width: 720px) { html body #panel-cad .cc.cc-rep .seg { flex-wrap: wrap; } }
 
 /* cores por grau fora do braço: Montador e Dicionário (as mesmas de Acordes) */
@@ -3504,7 +3504,7 @@ html[data-theme="dark"] .tun[data-ok="1"] :is(.tun-note, .tun-msg) { color: #57c
 
 /* Dicionário: escolhas no azul do app e notas na cor do grau */
 .dict.g-cor { --q: var(--cs-r) !important; } .dict.g-cor .dn2, .dict.g-cor .dn3 { color: var(--ar-3); } html[data-theme="dark"] .dict.g-cor :is(.dn2, .dn3) { color: #a9c2f5; }
-html[data-theme] body :is(.dict, #dic-sheet .dict) .dc[aria-pressed="true"], html[data-theme] body .dict .dvf .dc[aria-pressed="true"], body .dict[data-inst] .dc[aria-pressed="true"] { background: var(--pri); color: #fff; }
+html:is([data-theme], :not([data-theme])) body :is(.dict, #dic-sheet .dict) .dc[aria-pressed="true"], html:is([data-theme], :not([data-theme])) body .dict .dvf .dc[aria-pressed="true"], body .dict[data-inst] .dc[aria-pressed="true"] { background: var(--pri); color: #fff; }
 body .dict[data-inst] .dcard { background: var(--surf); } .dict .dfind { color: var(--ink); background: none; border: 1px solid color-mix(in oklab, var(--ink) 20%, transparent); }
 .dict.g-cor .dnp[class*="dg-"] { background: var(--f); box-shadow: inset 0 0 0 1.5px var(--l); } .dict.g-cor .dnp[class*="dg-"] :is(em, b) { color: var(--g); }
 .dict.g-cor .dcard .d[class*="dg-"] { fill: var(--f); stroke: var(--l); stroke-width: 1.4; } .dict.g-cor .dcard .dt[class*="dg-"] { fill: var(--g); } .dict.g-cor .dcard .mk[class*="dg-"] { stroke: var(--l); stroke-width: 2.2; } .dict.g-cor .dcard .bar { fill: color-mix(in oklab, var(--ar-3) 30%, var(--surf)); }
@@ -3521,3 +3521,26 @@ html body .dict[data-inst] .dvf .dc[aria-pressed="true"] { background: var(--pri
 @media (max-width: 720px) { #dict-main .dfs span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #dict-main .dfs { min-width: 46px; min-height: 46px; justify-content: center; } }
 @media (min-width: 1180px) { #dict-main.dict { grid-template-rows: repeat(8, auto) 1fr; column-gap: 12px; } }
 @media (max-width: 720px) { #dict-main .dhead { gap: 14px; } #dict-main .dn1 { font-size: 54px; } #dict-main .dn2 { font-size: 22px; } #dict-main .dnt { gap: 4px; } #dict-main .dnp { min-width: 32px; padding: 3px 6px 4px; } #dict-main .dpt { font-size: 15px; } }
+
+/* Bateria, embaixo: cada estilo mostra a batida, não só o nome */
+#panel-dru > .d-est { display: block; margin-top: 16px; padding: 20px 22px 22px !important; border-radius: 20px; background: var(--ctl); } #panel-dru > .d-est::before { display: none; } .d-est .cs-h { margin: 0; } .d-est .grps { margin-top: 14px; }
+.d-key { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; } .d-key span { display: inline-flex; align-items: center; gap: 6px; } .d-key span::before { content: ''; width: 11px; height: 11px; border-radius: 3px; background: var(--d); }
+.dm-h { --d: #8b93a3; } .dm-s { --d: #b8486b; } .dm-k { --d: #1f3a68; } html[data-theme="dark"] .dm-h { --d: #a7afbe; } html[data-theme="dark"] .dm-s { --d: #f08fae; } html[data-theme="dark"] .dm-k { --d: #8fb0ea; }
+#g-dsty .qpanel.seg { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 10px; padding: 12px 0 0; } #g-dsty .qpanel.seg[hidden] { display: none; }
+#g-dsty button.d-mini { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; justify-items: start; gap: 10px 8px; height: auto; min-height: 0; padding: 12px 14px 13px; border: 1px solid color-mix(in oklab, var(--ink) 14%, transparent); border-radius: 14px; background: var(--surf); box-shadow: none; color: var(--ink); opacity: 1; font-size: 15px; font-weight: 500; text-align: left; white-space: normal; line-height: 1.25; }
+#g-dsty .d-mini svg { order: 3; grid-column: 1 / -1; width: 100%; height: 38px; } #g-dsty .d-mini small { font-size: 12.5px; font-weight: 400; color: var(--muted); white-space: nowrap; }
+#g-dsty .d-mini path { fill: var(--d); } #g-dsty .d-mini .dm-0 { fill: color-mix(in oklab, var(--ink) 7%, transparent); } #g-dsty .d-mini .f1 { opacity: .4; } #g-dsty .d-mini .f2 { opacity: .7; }
+#g-dsty button.d-mini:hover { border-color: color-mix(in oklab, var(--ink) 34%, transparent); } #g-dsty button.d-mini[aria-pressed="true"] { border-color: transparent; box-shadow: inset 0 0 0 2px var(--pri); background: color-mix(in oklab, var(--pri) 9%, var(--surf)); color: var(--ink); font-weight: 650; }
+#g-dsty .qpanel.seg:not([hidden]) { animation: none; } #g-dsty button.d-mini { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 2px; align-items: start; height: 100%; } #g-dsty .d-mini svg { margin-top: 10px; align-self: end; } #g-dsty .qtab::after { background: var(--pri); }
+/* Cadências: tom, compasso, tônica e tipo como controles únicos */
+@media (min-width: 721px) {
+  #panel-cad .cad-set, #panel-cad .cad-fold { background: var(--ctl); border-radius: 20px; } #panel-cad .cad-set { padding: 20px 22px; gap: 22px; } #panel-cad .cad-set > .row > .lbl { font-size: 15px; font-weight: 600; color: var(--ink); }
+  #panel-cad .cad-ed { border-radius: 20px; padding: 14px 22px 18px; } #panel-cad .cad-fold > summary { padding: 0 22px; min-height: 58px; font-size: 16px; } #panel-cad .cad-fold > .fb { padding: 2px 22px 22px; }
+  #panel-cad .cad-ed > .row { display: block; padding: 14px 0 0; border: 0; } #panel-cad .cad-ed > .row::before { display: none; } #panel-cad .cad-ed > .row > .lbl { display: block; margin-bottom: 8px; font-size: 14px; }
+}
+#panel-cad :is(#g-cadkey, #g-cadr) { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; padding: 4px; margin: 0; border-radius: 14px; background: color-mix(in oklab, var(--ink) 7%, transparent); overflow: visible; -webkit-mask-image: none; mask-image: none; } #panel-cad #g-cadkey { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+#panel-cad #g-cadmeter { display: inline-flex; gap: 3px; padding: 4px; border-radius: 14px; background: color-mix(in oklab, var(--ink) 7%, transparent); }
+#panel-cad :is(#g-cadkey, #g-cadr, #g-cadmeter) > button.b { min-width: 0; min-height: 40px; padding: 0 4px; border: 0; border-radius: 11px; background: none; box-shadow: none; } #panel-cad #g-cadmeter > button.b { padding: 0 16px; }
+html:is([data-theme], :not([data-theme])) body #panel-cad :is(#g-cadkey, #g-cadr, #g-cadmeter) > button.b[aria-pressed="true"], #panel-cad :is(#g-cadkey, #g-cadr, #g-cadmeter) > button.b[aria-pressed="true"] { background: var(--pri); color: #fff; box-shadow: none; }
+#panel-cad .cad-hint { font-size: 13.5px; } #panel-cad .cad-meta { gap: 16px; } #panel-cad .cad-ed .cad-edh strong { font-weight: 500; }
+@media (max-width: 720px) { #panel-cad :is(#g-cadkey, #g-cadr) { grid-template-columns: repeat(6, minmax(0, 1fr)); } #panel-cad :is(#g-cadkey, #g-cadr, #g-cadmeter) > button.b { min-height: 44px; } }

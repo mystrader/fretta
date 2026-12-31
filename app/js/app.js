@@ -14450,11 +14450,25 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     if (url) { ui('wait'); open(); }
   })();
   (function () { var sel = $('d-psel'); if (!sel) return; function fill() { sel.textContent = ''; var ph = document.createElement('option'); ph.value = ''; ph.textContent = 'Padrão…'; ph.disabled = true; sel.appendChild(ph); groupBy(DPRE, function (p) { return p.g; }).forEach(function (g) { var og = document.createElement('optgroup'); og.label = g.cap; g.items.forEach(function (p) { var o = document.createElement('option'); o.value = p.id; o.textContent = p.n; og.appendChild(o); }); sel.appendChild(og); }); sel.value = S.dr.pre; } fill(); sel.addEventListener('change', function () { if (!sel.value) return; drPick(sel.value); sel.value = drCurPre(); }); window.drPselSync = function () { sel.value = drCurPre(); }; window.drPselFill = fill; })();
+  /* desenho do primeiro compasso do estilo: prato, caixa e bumbo, como na grade */
+  function drMini(b) {
+    var p = DPRE_BY[b.dataset.id]; if (!p || !p.r) return;
+    var linhas = [['h', ['h', 'rd', 'rb', 'a', 'hm', 'p', 'c']], ['s', ['s', 'x', 'fl', 't', 'u']], ['k', ['k']]].map(function (l) {
+      return l[1].map(function (k) { var v = p.r[k]; return Array.isArray(v) ? v.filter(function (x) { return /[^.\s]/.test(x || ''); })[0] || '' : v || ''; });
+    }), n = Math.max.apply(null, linhas.map(function (l) { return Math.max.apply(null, l.map(function (x) { return x.length; })); }));
+    if (!n) return;
+    /* um traço por cor e força, em vez de um retângulo por casa: são 66 estilos na página */
+    var tr = {};
+    linhas.forEach(function (l, y) { for (var i = 0; i < n; i++) { var f = 0; l.forEach(function (x) { var c = x.charAt(i); if (c && c !== '.') f = Math.max(f, c === 'o' || c === 'g' ? 1 : c === 'x' ? 2 : 3); }); var k = f ? 'dm-' + 'hsk'.charAt(y) + ' f' + f : 'dm-0'; tr[k] = (tr[k] || '') + 'M' + (i * 6) + ' ' + (y * 7) + 'h5v6h-5z'; } });
+    var g = Object.keys(tr).map(function (k) { return '<path class="' + k + '" d="' + tr[k] + '"/>'; }).join('');
+    b.classList.add('d-mini'); b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 ' + (n * 6 - 1) + ' 20" preserveAspectRatio="none" aria-hidden="true">' + g + '</svg><small>' + (p.m ? p.m.charAt(0) + '/' + p.m.charAt(1) + (/t$/.test(p.m) ? ' ternário' : '') + ', ' : '') + p.bpm + ' BPM</small>');
+  }
   function drPresetsBuild() {
     var groups = groupBy(DPRE, function (p) { return p.g; }).map(function (g) { return { cap: g.cap, items: g.items.map(function (p) { return { id: p.id, text: p.n }; }) }; });
     var fv = DPRE.filter(function (p) { return DFAV.indexOf(p.id) >= 0; });
     if (fv.length) groups.unshift({ cap: 'Favoritos', items: fv.map(function (p) { return { id: p.id, text: p.n }; }) });
     dTabs = mkTabs('g-dsty', groups, S.dr, 'gtab', drCurPre, function (id) { drPick(id); });
+    [].forEach.call(document.querySelectorAll('#g-dsty .qpanel button'), drMini);
     if (window.drPselFill) window.drPselFill();
   }
   function drSaveBox() {
