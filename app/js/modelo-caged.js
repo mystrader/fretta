@@ -377,7 +377,7 @@ function harmonize(scale, rootSym) {
 
 /**
  * Posições da escala no braço: 3 notas por corda (2 em escalas de 5 ou 6 notas), encadeadas de uma corda
- * para a seguinte. Há uma posição por nota da escala (a que começa nela na corda 6).
+ * para a seguinte. Há uma posição por nota da escala (a que começa nela na corda 6). Perto da pestana, uma corda pode levar uma nota a mais.
  * estica: na pentatônica, soma uma terceira nota em cada corda, que repete o som da primeira da corda seguinte (desenho estendido).
  * Ordenadas ao longo do braço; as que passam do nut ou da casa 15 aparecem parcialmente (full = false).
  */
@@ -392,12 +392,11 @@ function scalePositions(pcs, per, estica) {
       let f;
       if (s === 6) f = (((startPc - 4) % 12) + 12) % 12;
       else { f = 0; while (OPEN_ABS[s] + f <= last || !has.has((OPEN_ABS[s] + f) % 12)) f++; }
-      let c = 0;
-      while (c < per + (estica ? 1 : 0)) {
-        const pc = (OPEN_ABS[s] + f) % 12;
-        if (has.has(pc)) { raw.push({ s, f, pc }); if (c < per) last = OPEN_ABS[s] + f; c++; }
-        f++;
-      }
+      const proxima = () => { let m = last + 1; while (!has.has(m % 12)) m++; return m; };
+      const poe = () => { while (!has.has((OPEN_ABS[s] + f) % 12)) f++; raw.push({ s, f, pc: (OPEN_ABS[s] + f) % 12 }); f++; return OPEN_ABS[s] + f - 1; };
+      /* se a próxima nota fica abaixo da corda solta seguinte, ela continua nesta corda (senão a posição pularia uma nota) */
+      for (let c = 0; c < per || (s > 1 && proxima() < OPEN_ABS[s - 1]); c++) last = poe();
+      if (estica) poe();
     }
     let best = null;
     for (const sh of [-12, 0, 12]) {

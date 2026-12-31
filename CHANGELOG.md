@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.131.1 (31/12/2026)
+
+- Braço: posições junto da pestana não pulam mais nota. Quando a nota seguinte fica abaixo da corda solta de baixo, ela continua na mesma corda (em Dó# pentatônica menor, a 6ª corda passa a ter Mi, Fá# e Sol#). O mesmo acontecia em alguns tons de outras escalas.
+
 ## 0.131.0 (31/12/2026)
 
 - Exercícios em tablatura: botão "Ligados". Só a nota que troca de corda é palhetada; as outras ganham um arco com H (hammer-on) ou P (pull-off) e soam sem o ataque da palheta. Vale em todas as famílias, menos em Microarpejos, que treina a palheta.

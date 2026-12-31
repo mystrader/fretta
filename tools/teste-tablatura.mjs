@@ -44,11 +44,15 @@ ok('microarpejos: desce, sobe, e os dois', M.gera(c('micro'), 32, 'd').flat().jo
 const N = (s, f, p) => ({ n: { s, f }, p }), li = (...x) => M.liga(x).map((n) => (n ? n.l || '-' : '_')).join('');
 ok('ligados: sobe com H, desce com P, troca de corda palheta', li(N(6, 5), N(6, 8), N(5, 5), N(5, 7), N(5, 5)) === '-H-HP', li(N(6, 5), N(6, 8), N(5, 5), N(5, 7), N(5, 5)));
 ok('ligados: não ligam nota repetida, pausa nem troca de posição', li(N(6, 5), N(6, 5), null, N(6, 8), N(6, 10, 1)) === '--_--', li(N(6, 5), N(6, 5), null, N(6, 8), N(6, 10, 1)));
-/* desenho estendido: três por corda e a última igual à primeira da corda seguinte (menos na pestana, quando essa altura fica abaixo da corda solta) */
-const mc = vm.runInNewContext(fs.readFileSync('app/js/modelo-caged.js', 'utf8') + ';({ e: scalePositions })', { window: {}, Math, Array, Set, Object }), penta = [[0, 3, 5, 7, 10], [0, 2, 4, 7, 9]];
-let nExt = 0; const extOk = penta.every((e) => Array.from({ length: 12 }, (_, r) => r).every((r) => mc.e(e.map((x) => (x + r) % 12), 2, true).filter((x) => x.full).every((x) => { nExt++; const k = [6, 5, 4, 3, 2, 1].map((s) => x.notes.filter((n) => n.s === s)); return k.every((c, i) => c.length === 3 && (!i || alt(k[i - 1][2]) === alt(c[0]) || c[0].f - (alt(c[0]) - alt(k[i - 1][2])) < 0) && c[2].f - c[0].f <= 5) && x.hi - x.lo <= 7; })));
+/* desenho estendido: três ou mais por corda, e a última igual à primeira da corda seguinte */
+const mc = vm.runInNewContext(fs.readFileSync('app/js/modelo-caged.js', 'utf8') + ';({ e: scalePositions, S: SCALES })', { window: {}, Math, Array, Set, Object }), penta = [[0, 3, 5, 7, 10], [0, 2, 4, 7, 9]];
+let nExt = 0; const extOk = penta.every((e) => Array.from({ length: 12 }, (_, r) => r).every((r) => mc.e(e.map((x) => (x + r) % 12), 2, true).filter((x) => x.full).every((x) => { nExt++; const k = [6, 5, 4, 3, 2, 1].map((s) => x.notes.filter((n) => n.s === s)); return k.every((c, i) => c.length >= 3 && c.length <= 4 && (!i || alt(k[i - 1][k[i - 1].length - 1]) === alt(c[0]))) && x.hi - x.lo <= 8; })));
 ok('desenho estendido: 3 por corda, com a nota repetida na corda seguinte', extOk && nExt > 60, nExt);
 ok('desenho normal da pentatônica não muda', mc.e([9, 0, 2, 4, 7], 2).every((x) => !x.full || x.notes.length === 12));
+/* posição inteira não pula nota da escala, mesmo encostada na pestana */
+const furos = []; mc.S.forEach((sc) => Array.from({ length: 12 }, (_, r) => { const S = (sc.base || sc.semis).map((x) => (x + r) % 12); mc.e(S, S.length >= 7 ? 3 : 2).filter((x) => x.full).forEach((x) => { const a = [...new Set(x.notes.map(alt))].sort((i, j) => i - j); a.slice(1).forEach((n, i) => { for (let m = a[i] + 1; m < n; m++) if (S.includes(m % 12)) furos.push([sc.id, r, m % 12]); }); }); }));
+ok('posições: nenhuma inteira pula nota, em todas as escalas e tons', !furos.length, furos.slice(0, 5));
+ok('Dó# pentatônica menor na pestana: a 6ª corda leva o Sol#', mc.e([1, 4, 6, 8, 11], 2).some((x) => x.notes.filter((n) => n.s === 6).map((n) => n.f).join() === '0,2,4'));
 const ca2 = M.cordas([{ n: { s: 5, f: 7 } }, { n: { s: 6, f: 10, u: { s: 5, f: 5 } } }, { n: { s: 5, f: 7 } }]); ok('nota em duas cordas fica onde a mão está', ca2[1].n.s === 5, ca2);
 
 const p = await abre({ viewport: { width: 1440, height: 900 } });
