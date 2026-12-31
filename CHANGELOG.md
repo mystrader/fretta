@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.117.0 (31/12/2026)
+
+- O botão Tom abre o círculo de quintas (janela no computador, painel de baixo no celular), no lugar da fileira de 12 tons. Tocar numa fatia muda o tom.
+- Os acordes da progressão acendem na cor da função (repouso, afasta, tensão), numerados na ordem de tocar; em volta do tom, o campo harmônico.
+- Vale para progressões menores.
+
 ## 0.116.0 (31/12/2026)
 
 - Os acordes da música viram selos ligados por elos, cada um na cor do tipo, com o nome do tipo (ou o que ele vira ao mudar o tom). Enter ou espaço cria o selo, × tira um e Limpar tira todos.

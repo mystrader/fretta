@@ -3573,3 +3573,21 @@ html[data-theme="dark"] .cp-chip:not(.bad) { background: oklch(0.34 0.06 var(--h
 .cp-limpa.b { display: inline-flex; align-items: center; gap: 7px; flex: none; min-height: 36px; margin-top: 8px; padding: 0 12px; font-size: 14px; } .cp-limpa[hidden] { display: none; } .cp-limpa svg { width: 15px; height: 15px; fill: none; stroke: #c0392b; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; } html[data-theme="dark"] .cp-limpa svg { stroke: #ff8a7a; }
 @media (max-width: 720px) { .cp-chain { padding: 8px; row-gap: 8px; } .cp-elo { width: 18px; } .cp-elo svg { width: 15px; height: 10px; } .cp-chip { min-height: 48px; gap: 2px; padding: 4px 2px 4px 12px; } .cp-ch-t b { font-size: 18px; } .cp-ch-t small { font-size: 11.5px; } .cp-x { width: 30px; height: 36px; } .cp-novo { min-width: 90px; margin-left: 6px; font-size: 17px; } .cp-ch-pe { flex-wrap: wrap; gap: 0; } }
 @media (max-width: 720px) { #g-cpf button.b:first-child { white-space: normal; line-height: 1.05; font-size: 12px; } }
+
+/* Progressões: botão do tom e círculo de quintas */
+#g-proot { display: none !important; }
+.cq-bt { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 16px 0 10px; border: 0; border-radius: 14px; background: var(--surf); box-shadow: 0 2px 8px -3px rgba(0, 0, 0, .25); color: var(--ink); font: inherit; cursor: pointer; }
+.cq-bt svg { width: 28px; height: 28px; fill: none; stroke-width: 4.5; } .cq-bt b { font-size: 19px; font-weight: 700; } .cq-bt span { font-size: 14px; color: color-mix(in oklab, var(--ink) 70%, transparent); } .cq-bt[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--pri); }
+html[data-theme="dark"] .cq-bt[aria-expanded="true"] { box-shadow: 0 0 0 2px #7ea2e8; }
+.cq-pop { --cq-bg: #fff; position: absolute; z-index: 90; width: 344px; box-sizing: border-box; padding: 14px 16px 16px; border-radius: 22px; background: var(--cq-bg); color: var(--ink); box-shadow: 0 22px 60px -14px rgba(0, 0, 0, .4); } html[data-theme="dark"] .cq-pop { --cq-bg: #212227; }
+.cq-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; } .cq-h h3 { margin: 0; font-size: 17px; font-weight: 600; } .cq-x { width: 36px; height: 36px; border: 0; border-radius: 50%; background: color-mix(in oklab, var(--ink) 7%, transparent); color: inherit; font: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+.cq-s svg { display: block; width: 100%; height: auto; max-width: 312px; margin: 0 auto; overflow: visible; font-family: inherit; }
+.cq-s .f { fill: color-mix(in oklab, var(--ink) 6%, var(--cq-bg)); stroke: var(--cq-bg); stroke-width: 2.5; cursor: pointer; outline: none; } .cq-s .f:hover { fill: color-mix(in oklab, var(--ink) 13%, var(--cq-bg)); }
+.cq-s .f.campo { fill: color-mix(in oklab, #3e66b5 24%, var(--cq-bg)); } .cq-s .f:focus-visible { stroke: var(--ink); }
+.cq-s text { fill: color-mix(in oklab, var(--ink) 78%, transparent); font-size: 16px; font-weight: 600; text-anchor: middle; dominant-baseline: central; pointer-events: none; } .cq-s text.in { font-size: 13.5px; font-weight: 500; }
+.cq-s text.campo { fill: var(--ink); } .cq-s text.on { fill: #fff; font-weight: 700; } .cq-s text.toca { text-decoration: underline; text-underline-offset: 3px; }
+.cq-s .num { fill: var(--cq-bg); stroke-width: 2; pointer-events: none; } .cq-s text.nt { font-size: 11.5px; font-weight: 700; fill: var(--ink); }
+.cq-s text.cl { font-size: 12.5px; font-weight: 500; } .cq-s text.ct { font-size: 28px; font-weight: 700; fill: var(--ink); }
+.cq-l { display: flex; justify-content: center; gap: 6px 16px; flex-wrap: wrap; margin: 8px 0 0; font-size: 13px; line-height: 1.45; text-align: center; color: color-mix(in oklab, var(--ink) 70%, transparent); }
+@media (max-width: 720px) { .cq-bt { align-self: flex-start; } .cq-pop { position: fixed; left: 0; right: 0; bottom: 0; width: auto; max-height: 92vh; overflow: auto; border-radius: 24px 24px 0 0; padding: 16px 20px calc(20px + env(safe-area-inset-bottom)); z-index: 1200; } .cq-veu { position: fixed; inset: 0; z-index: 1190; background: rgba(10, 16, 30, .45); } }
+.cq-pop:focus { outline: none; }

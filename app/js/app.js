@@ -15428,3 +15428,93 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
   new MutationObserver(function () { sched(); }).observe(document.body, { childList: true, characterData: true, subtree: true });
   sched();
 })();
+
+/* Progressões: o tom se escolhe no círculo de quintas. O botão "Tom" abre (janela no computador, painel de baixo no celular).
+   O #g-proot continua sendo a fonte do tom (fica oculto); o círculo só lê a tela e clica nele. */
+(function () {
+  'use strict';
+  var seg = document.getElementById('g-proot'), cards = document.getElementById('p-cards'), bar = document.getElementById('p-bar');
+  if (!seg || !cards || !bar) return;
+  var NS = 'http://www.w3.org/2000/svg', Q = [0, 7, 2, 9, 4, 11, 6, 1, 8, 3, 10, 5], NM = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+  var PT = ['Dó', 'Ré bemol', 'Ré', 'Mi bemol', 'Mi', 'Fá', 'Fá sustenido', 'Sol', 'Lá bemol', 'Lá', 'Si bemol', 'Si'];
+  var PC = { C: 0, 'B#': 0, 'C#': 1, Db: 1, D: 2, 'D#': 3, Eb: 3, E: 4, Fb: 4, 'E#': 5, F: 5, 'F#': 6, Gb: 6, G: 7, 'G#': 8, Ab: 8, A: 9, 'A#': 10, Bb: 10, B: 11, Cb: 11 };
+  var COR = { fnT: '#0d7a68', fnS: '#955000', fnD: '#b0304c' };
+  var bt = document.createElement('button'), pop = null, veu = null, svgHost = null, tit = null;
+  bt.type = 'button'; bt.className = 'cq-bt'; bt.id = 'cq-bt'; bt.setAttribute('aria-haspopup', 'dialog'); bt.setAttribute('aria-expanded', 'false'); seg.parentNode.appendChild(bt);
+  function tom() { var b = seg.querySelector('[aria-pressed="true"]'); return b ? +b.dataset.id : 0; }
+  function acordes() {
+    var out = [];
+    [].forEach.call(cards.querySelectorAll('button'), function (b) {
+      var nome = b.querySelector('.cn').textContent.trim(), m = /^([A-G](?:#|b|♯|♭)?)(.*)$/.exec(nome); if (!m) return;
+      var pc = PC[m[1].replace('♯', '#').replace('♭', 'b')]; if (pc === undefined) return;
+      var menor = /^(m(?!aj)|°|º|ø|dim)/.test(m[2]), rn = b.querySelector('.rn').textContent.trim();
+      out.push({ nome: nome, an: menor ? 1 : 0, i: Q.indexOf(menor ? (pc + 3) % 12 : pc), cor: COR[b.className] || '#14325c', toca: b.getAttribute('aria-pressed') === 'true', tonica: /^i(?![iv])/.test(rn) });
+    });
+    return out;
+  }
+  function curto(n) { return n.replace('m7(b5)', 'ø').replace('m7b5', 'ø'); }
+  function el(n, a, p, t) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (t !== undefined) e.textContent = t; p.appendChild(e); return e; }
+  function xy(r, g) { var a = (g - 90) * Math.PI / 180; return [160 + r * Math.cos(a), 160 + r * Math.sin(a)]; }
+  function fatia(r0, r1, i) { var a = i * 30 - 15, b = i * 30 + 15; return 'M' + xy(r1, a) + 'A' + r1 + ' ' + r1 + ' 0 0 1 ' + xy(r1, b) + 'L' + xy(r0, b) + 'A' + r0 + ' ' + r0 + ' 0 0 0 ' + xy(r0, a) + 'Z'; }
+  function botao() {
+    var t = tom(), min = acordes().some(function (c) { return c.tonica; });
+    bt.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ['#0d7a68', '#d08a1c', '#c0405c'].map(function (c, i) { return '<circle cx="12" cy="12" r="9" stroke="' + c + '" stroke-dasharray="16 40.55" stroke-dashoffset="' + (-18.85 * i) + '"/>'; }).join('') + '</svg><b></b><span></span>';
+    bt.children[1].textContent = NM[t] + (min ? 'm' : ''); bt.children[2].textContent = PT[t] + (min ? ' menor' : ' maior'); bt.setAttribute('aria-label', 'Tom: ' + bt.children[2].textContent + '. Abrir o círculo de quintas');
+  }
+  function desenha() {
+    if (!pop) return;
+    var foco = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-f');
+    var t = tom(), L = acordes(), min = L.some(function (c) { return c.tonica; }), ti = Q.indexOf(min ? (t + 3) % 12 : t);
+    svgHost.textContent = ''; tit.textContent = 'Tom de ' + PT[t] + (min ? ' menor' : ' maior');
+    var s = el('svg', { viewBox: '0 0 320 320', role: 'group', 'aria-label': 'Círculo de quintas' }, svgHost), R = [[104, 156], [62, 102]];
+    [0, 1].forEach(function (an) {
+      Q.forEach(function (pc, i) {
+        var campo = [0, 1, 11].indexOf((i - ti + 12) % 12) >= 0, on = null, toca = false;
+        L.forEach(function (c) { if (c.i === i && c.an === an) { if (!on || c.toca) on = c; if (c.toca) toca = true; } });
+        var novo = min ? (pc + 9) % 12 : pc, rot = an ? NM[(pc + 9) % 12] + 'm' : NM[pc], c = xy((R[an][0] + R[an][1]) / 2, i * 30);
+        var f = el('path', { d: fatia(R[an][0], R[an][1], i), 'class': 'f' + (campo ? ' campo' : '') + (on ? ' on' : ''), role: 'button', tabindex: '0', 'data-f': an + '-' + i, 'aria-label': (on ? on.nome + ', na progressão. ' : '') + 'Mudar para ' + PT[novo] + (min ? ' menor' : ' maior') }, s);
+        if (on) f.style.fill = on.cor;
+        el('text', { x: c[0], y: c[1], 'class': (an ? 'in' : '') + (campo ? ' campo' : '') + (on ? ' on' : '') + (toca ? ' toca' : '') }, s, on ? curto(on.nome) : rot);
+        function vai() { var b = seg.querySelector('[data-id="' + novo + '"]'); if (b) b.click(); }
+        f.addEventListener('click', vai);
+        f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); vai(); } });
+      });
+    });
+    var vistos = {}, ordem = 0;
+    L.forEach(function (c) {
+      var ch = c.an + ':' + c.i; if (vistos[ch] || ordem > 7) return; vistos[ch] = 1; ordem++;
+      var q = xy(c.an ? 63 : 157, c.i * 30 + (c.an ? -9 : 9));
+      el('circle', { cx: q[0], cy: q[1], r: 9.5, 'class': 'num', style: 'stroke:' + c.cor }, s); el('text', { x: q[0], y: q[1] + .5, 'class': 'nt' }, s, ordem);
+    });
+    el('text', { x: 160, y: 148, 'class': 'cl' }, s, 'tom'); el('text', { x: 160, y: 173, 'class': 'ct' }, s, NM[t] + (min ? 'm' : ''));
+    if (foco) { var v = s.querySelector('[data-f="' + foco + '"]'); if (v) v.focus({ preventScroll: true }); }
+  }
+  function lugar() {
+    if (!pop) return;
+    if (window.innerWidth <= 720) { pop.style.left = pop.style.top = ''; return; }
+    var r = bt.getBoundingClientRect(); pop.style.left = (r.left + window.scrollX) + 'px'; pop.style.top = (r.bottom + window.scrollY + 8) + 'px';
+  }
+  function fora(e) { if (pop && !pop.contains(e.target) && !bt.contains(e.target)) fecha(false); }
+  function tecla(e) { if (e.key === 'Escape' && pop) { e.preventDefault(); e.stopPropagation(); fecha(true); } }
+  function fecha(volta) {
+    if (!pop) return; pop.remove(); if (veu) veu.remove(); pop = veu = null; bt.setAttribute('aria-expanded', 'false');
+    document.removeEventListener('pointerdown', fora, true); document.removeEventListener('keydown', tecla, true); window.removeEventListener('resize', lugar);
+    if (volta) bt.focus({ preventScroll: true });
+  }
+  function abre() {
+    if (window.innerWidth <= 720) { veu = document.createElement('div'); veu.className = 'cq-veu'; document.body.appendChild(veu); }
+    pop = document.createElement('div'); pop.className = 'cq-pop'; pop.id = 'cq-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Escolher o tom no círculo de quintas');
+    pop.innerHTML = '<div class="cq-h"><h3></h3><button type="button" class="cq-x" aria-label="Fechar">×</button></div><div class="cq-s"></div><p class="cq-l"><span>↻ sobe em quintas</span><span>↺ sobe em quartas</span></p><p class="cq-l">Em volta do tom, mais claro, o campo harmônico. Os números são a ordem de tocar.</p>';
+    tit = pop.querySelector('h3'); svgHost = pop.querySelector('.cq-s'); document.body.appendChild(pop);
+    pop.querySelector('.cq-x').addEventListener('click', function () { fecha(true); });
+    bt.setAttribute('aria-expanded', 'true'); desenha(); lugar();
+    document.addEventListener('pointerdown', fora, true); document.addEventListener('keydown', tecla, true); window.addEventListener('resize', lugar);
+    pop.tabIndex = -1; pop.focus({ preventScroll: true });
+  }
+  bt.addEventListener('click', function () { if (pop) fecha(false); else abre(); });
+  function muda() { botao(); desenha(); }
+  new MutationObserver(muda).observe(cards, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-pressed'] });
+  new MutationObserver(muda).observe(seg, { subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
+  new MutationObserver(function () { if (bar.hidden) fecha(false); }).observe(bar, { attributes: true, attributeFilter: ['hidden'] });
+  botao();
+})();
