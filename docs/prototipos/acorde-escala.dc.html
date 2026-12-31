@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Acorde × escala</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: #E6E7E9; color: #15171B; font-family: 'Manrope', system-ui, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5; padding: 24px clamp(12px, 2.4vw, 32px) 40px">
+<div style="max-width: 1376px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+
+<nav aria-label="Seções" style="display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; background: rgba(255,255,255,.45); border-radius: 999px; padding: 4px">
+<sc-for list="{{ abas }}" as="a" hint-placeholder-count="7">
+<button type="button" aria-current="{{ a.atual }}" style="{{ a.estilo }}">{{ a.nome }}</button>
+</sc-for>
+</nav>
+
+<main style="background: rgba(255,255,255,.62); border-radius: 20px; box-shadow: 0 4px 12px rgba(21,23,27,.08); overflow: hidden">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; padding: 26px clamp(16px, 2.6vw, 36px) 22px">
+<h1 style="margin: 0; flex: 999 1 300px; font-weight: 300; font-size: clamp(24px, 2.7vw, 36px); line-height: 1.5; letter-spacing: -.025em; color: #4F545C">
+Sobre
+<button type="button" onClick="{{ abrirAcorde }}" aria-expanded="{{ acordeAberto }}" style="{{ estiloAcorde }}">{{ cifra }}<svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 10px"><path d="M2.5 4.5 6 8l3.5-3.5"></path></svg></button>
+toque
+<button type="button" onClick="{{ abrirEscala }}" aria-expanded="{{ escalaAberta }}" style="{{ estiloEscala }}">{{ escalaNome }}<svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 10px"><path d="M2.5 4.5 6 8l3.5-3.5"></path></svg></button>
+</h1>
+</div>
+
+<sc-if value="{{ acordeAberto }}" hint-placeholder-val="{{ false }}">
+<div style="background: #F7F8F9; padding: 22px clamp(16px, 2.6vw, 36px) 26px; display: flex; flex-wrap: wrap; gap: 22px 48px">
+<div style="flex: 1 1 300px; max-width: 400px">
+<div id="r-ton" style="font-weight: 600; font-size: 14px; margin-bottom: 10px">Tônica</div>
+<div role="group" aria-labelledby="r-ton" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ tonicas }}" as="t" hint-placeholder-count="12">
+<button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="{{ t.estilo }}">{{ t.nome }}</button>
+</sc-for>
+</div>
+</div>
+<div style="flex: 2 1 320px; min-width: 0">
+<div role="group" aria-label="Família do acorde" style="display: flex; gap: 22px; margin-bottom: 10px">
+<sc-for list="{{ familias }}" as="f" hint-placeholder-count="3">
+<button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="{{ f.estilo }}">{{ f.nome }}</button>
+</sc-for>
+</div>
+<div role="group" aria-label="Tipo do acorde" style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ tipos }}" as="t" hint-placeholder-count="6">
+<button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="{{ t.estilo }}">{{ t.nome }}</button>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ escalaAberta }}" hint-placeholder-val="{{ false }}">
+<div style="background: #F7F8F9; padding: 22px clamp(16px, 2.6vw, 36px) 26px">
+<div id="r-esc" style="font-weight: 600; font-size: 14px; margin-bottom: 10px">Escalas que combinam com {{ cifra }}</div>
+<div role="group" aria-labelledby="r-esc" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px">
+<sc-for list="{{ escalas }}" as="e" hint-placeholder-count="3">
+<button type="button" onClick="{{ e.pick }}" aria-pressed="{{ e.on }}" style="{{ e.estilo }}"><span style="display: block; font-weight: 600">{{ e.nome }}</span><span style="display: block; font-size: 13px; opacity: .85">{{ e.resumo }}</span></button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<section aria-label="Braço da guitarra" style="background: #FFFFFF; padding: 20px 0 14px">
+<div ref="{{ rolo }}" style="overflow-x: auto; scrollbar-width: thin; padding: 0 clamp(8px, 2vw, 28px)">
+<div style="min-width: 980px; position: relative">
+<div role="group" aria-label="Posição no braço" style="position: relative; height: 40px; margin-bottom: 6px">
+<sc-for list="{{ faixas }}" as="f" hint-placeholder-count="6">
+<button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" aria-label="{{ f.aria }}" style="{{ f.estilo }}">{{ f.nome }}</button>
+</sc-for>
+</div>
+<svg viewBox="0 0 1150 252" role="img" aria-label="{{ bracoAria }}" style="display: block; width: 100%; height: auto; font-family: inherit">
+<sc-if value="{{ emBloco }}" hint-placeholder-val="{{ true }}"><rect x="{{ zona.x }}" y="4" width="{{ zona.w }}" height="222" rx="12" fill="#2F56A6" fill-opacity=".07"></rect></sc-if>
+<sc-for list="{{ trastes }}" as="t" hint-placeholder-count="16"><line x1="{{ t.x }}" x2="{{ t.x }}" y1="20" y2="210" stroke="{{ t.cor }}" stroke-width="{{ t.w }}"></line></sc-for>
+<sc-for list="{{ marcas }}" as="m" hint-placeholder-count="7"><circle cx="{{ m.x }}" cy="{{ m.y }}" r="5" fill="#C9CCD2"></circle></sc-for>
+<sc-for list="{{ cordas }}" as="c" hint-placeholder-count="6"><line x1="44" x2="1136" y1="{{ c.y }}" y2="{{ c.y }}" stroke="#8D929A" stroke-width="{{ c.w }}"></line><text x="22" y="{{ c.ty }}" text-anchor="middle" font-size="12.5" fill="#5D626B">{{ c.nome }}</text></sc-for>
+<sc-for list="{{ numeros }}" as="n" hint-placeholder-count="7"><text x="{{ n.x }}" y="246" text-anchor="middle" font-size="13" fill="#5D626B">{{ n.t }}</text></sc-for>
+<sc-for list="{{ notas }}" as="n" hint-placeholder-count="18"><g opacity="{{ n.op }}"><circle cx="{{ n.x }}" cy="{{ n.y }}" r="17.5" fill="none" stroke="#15171B" stroke-width="2" stroke-opacity="{{ n.aro }}"></circle><circle cx="{{ n.x }}" cy="{{ n.y }}" r="13.5" fill="{{ n.fundo }}" stroke="{{ n.linha }}" stroke-width="1.6"></circle><text x="{{ n.x }}" y="{{ n.ty }}" text-anchor="middle" font-size="12.5" font-weight="700" fill="{{ n.cor }}">{{ n.t }}</text></g></sc-for>
+</svg>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; padding: 12px clamp(16px, 2.6vw, 36px) 4px; font-size: 14px">
+<span style="display: inline-flex; align-items: center; gap: 9px; color: #5D626B; flex: 1 1 220px"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#15171B" stroke-width="2"></circle></svg>{{ textoForma }}</span>
+<button type="button" role="switch" aria-checked="{{ todo }}" onClick="{{ trocaTodo }}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer">Braço todo<span aria-hidden="true" style="{{ trilhoTodo }}"><span style="width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 2px rgba(21,23,27,.3)"></span></span></button>
+<label style="display: inline-flex; align-items: center; gap: 10px">Digitação<select value="{{ dig }}" onChange="{{ mudaDig }}" style="font: inherit; min-height: 40px; border: 0; border-radius: 10px; background: #EEF0F2; color: #15171B; padding: 0 10px"><option value="3">3 notas por corda</option><option value="v">Vertical (4 casas)</option></select></label>
+<label style="display: inline-flex; align-items: center; gap: 10px">Mostrar<select value="{{ rot }}" onChange="{{ mudaRot }}" style="font: inherit; min-height: 40px; border: 0; border-radius: 10px; background: #EEF0F2; color: #15171B; padding: 0 10px"><option value="i">Intervalos</option><option value="n">Notas</option></select></label>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; align-items: stretch">
+<section aria-labelledby="t-notas" style="flex: 3 1 460px; max-width: 100%; min-width: 0; box-sizing: border-box; padding: 28px clamp(16px, 2.6vw, 36px)">
+<h2 id="t-notas" style="margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.01em">Onde pousar</h2>
+<p style="margin: 2px 0 14px; color: #555A63">Quanto mais alta a nota, mais ela descansa no acorde.</p>
+<div role="group" aria-labelledby="t-notas" style="display: flex; align-items: flex-end; gap: 6px; height: 132px">
+<sc-for list="{{ regua }}" as="n" hint-placeholder-count="7">
+<button type="button" onClick="{{ n.pick }}" aria-pressed="{{ n.on }}" aria-label="{{ n.aria }}" style="{{ n.estilo }}"><span style="font-size: 22px; font-weight: 500; line-height: 1.1">{{ n.nome }}</span><span style="font-size: 13px; font-weight: 600">{{ n.grau }}</span></button>
+</sc-for>
+</div>
+<p aria-live="polite" style="margin: 16px 0 0; min-height: 48px; font-size: 16px; max-width: 62ch">{{ explica }}</p>
+</section>
+
+<section aria-labelledby="t-ouvir" style="flex: 2 1 330px; max-width: 100%; min-width: 0; box-sizing: border-box; padding: 28px clamp(16px, 2.6vw, 36px); background: rgba(27,47,91,.055); display: flex; flex-direction: column; gap: 14px">
+<h2 id="t-ouvir" style="margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.01em">Ouvir e praticar</h2>
+<div role="group" aria-labelledby="t-ouvir" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: rgba(21,23,27,.07); border-radius: 14px; padding: 4px">
+<sc-for list="{{ sons }}" as="s" hint-placeholder-count="4">
+<button type="button" onClick="{{ s.pick }}" aria-pressed="{{ s.on }}" style="{{ s.estilo }}">{{ s.nome }}</button>
+</sc-for>
+</div>
+<p style="margin: 0; min-height: 45px; color: #4B5059">{{ dicaSom }}</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: auto">
+<label style="display: inline-flex; align-items: center; gap: 10px">Som<select style="font: inherit; min-height: 44px; border: 0; border-radius: 10px; background: #FFFFFF; color: #15171B; padding: 0 10px"><option>Guitarra</option><option>Piano</option><option>Órgão</option></select></label>
+<button type="button" onClick="{{ tocar }}" style="{{ estiloTocar }}"><svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true" fill="currentColor"><path d="{{ icone }}"></path></svg>{{ textoTocar }}</button>
+</div>
+</section>
+</div>
+
+<section aria-label="Para entender melhor" style="background: #FFFFFF; padding: 6px clamp(16px, 2.6vw, 36px)">
+<details style="padding: 14px 0"><summary style="cursor: pointer; font-weight: 600; min-height: 24px">Por que essa escala combina</summary><p style="margin: 8px 0 4px; max-width: 70ch; color: #4B5059">{{ porque }}</p></details>
+<sc-if value="{{ temIdeias }}" hint-placeholder-val="{{ true }}">
+<details style="padding: 14px 0"><summary style="cursor: pointer; font-weight: 600; min-height: 24px">Outras ideias para {{ cifra }}</summary>
+<ul style="margin: 8px 0 4px; padding-left: 20px; max-width: 70ch; color: #4B5059">
+<li>{{ ideia1 }} pentatônica menor destaca 9, 7M, 13 e 5. Soa mais moderna que a maior.</li>
+<li>{{ ideia2 }} pentatônica menor toca 7M, 9, 3, #11 e 13.</li>
+</ul></details>
+</sc-if>
+<details style="padding: 14px 0"><summary style="cursor: pointer; font-weight: 600; min-height: 24px">Dicas de estudo</summary>
+<ul style="margin: 8px 0 4px; padding-left: 20px; max-width: 70ch; color: #4B5059">
+<li>Mire na 3ª e na 7ª: são elas que definem o acorde.</li>
+<li>Pouse nas notas do acorde nos tempos 1 e 3. Deixe as de passagem para as partes fracas.</li>
+<li>Cerque a nota-alvo com meio tom de cima e meio tom de baixo antes de pousar.</li>
+</ul></details>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"aberto":{"editor":"enum","options":["","acorde","escala"],"default":""},"$preview":{"width":1440,"height":1130}}'>
+const TON = ['C','Db','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
+const FALA = ['Dó','Ré bemol','Ré','Mi bemol','Mi','Fá','Fá sustenido','Sol','Lá bemol','Lá','Si bemol','Si'];
+const NAT = [0,2,4,5,7,9,11], LET = 'CDEFGAB', MOD = ['','1º','2º','3º','4º','5º','6º','7º'];
+/* id: [cifra, notas, forma E, forma A] */
+const Q = {
+  maj7:['7M',[0,4,7,11],'0 x 1 1 0 x','x 0 2 1 2 0'], '6':['6',[0,4,7,9],'0 x -1 1 0 x','x 0 2 2 2 2'], '69':['6/9',[0,2,4,7,9],'0 -1 -1 -1 0 x','x 0 -1 -1 0 0'], maj711:['7M(#11)',[0,4,6,7,11],'0 x 1 1 -1 x','x 0 1 1 2 x'], maj13:['7M(13)',[0,4,7,9,11],'0 x 1 1 2 x','x 0 x 1 2 2'], maj75:['7M(#5)',[0,4,8,11],'0 x 1 1 1 x','x 0 3 1 2 x'],
+  m7:['m7',[0,3,7,10],'0 2 0 0 0 0','x 0 2 0 1 0'], m11:['m11',[0,3,5,7,10],'0 0 0 0 0 0','x 0 0 0 1 0'], m13:['m13',[0,3,7,9,10],'0 x 0 0 2 x','x 0 x 0 1 2'], m6:['m6',[0,3,7,9],'0 x -1 0 0 x','x 0 x 2 1 2'], m69:['m6/9',[0,2,3,7,9],'0 -2 -1 -1 0 x','x 0 -2 -1 0 0'], madd9:['m(add9)',[0,2,3,7],'0 2 4 0 0 0','x 0 2 4 1 0'], m7b5:['m7(b5)',[0,3,6,10],'0 x 0 0 -1 x','x 0 1 0 1 x'], m9b5:['m7(b5,9)',[0,2,3,6,10],'0 x 0 0 -1 2','x 0 -2 0 0 -1'], mM7:['m(7M)',[0,3,7,11],'0 2 1 0 0 0','x 0 2 1 1 0'], dim7:['dim7',[0,3,6,9],'0 x -1 0 -1 x','x 0 1 -1 1 x'],
+  '7':['7',[0,4,7,10],'0 2 0 1 0 0','x 0 2 0 2 0'], s4:['7sus4',[0,5,7,10],'0 2 0 2 0 0','x 0 2 0 3 0'], s49:['7sus4(9)',[0,2,5,7,10],'0 0 0 -1 x x','x 0 0 0 0 0'], d11:['7(#11)',[0,4,6,7,10],'0 x 0 1 -1 x','x 0 1 0 2 x'], b13:['7(b13)',[0,4,7,8,10],'0 x 0 1 1 x','x 0 x 0 2 1'], b9:['7(b9)',[0,1,4,7,10],'0 2 0 1 0 1','x 0 -1 0 -1 x'], s9:['7(#9)',[0,3,4,10],'0 2 0 1 0 3','x 0 -1 0 1 x'], d5:['7(#5)',[0,4,8,10],'0 x 0 1 1 x','x 0 x 0 2 1'], b5:['7(b5)',[0,4,6,10],'0 x 0 1 -1 x','x 0 1 0 2 x'], j1:['13(b9)',[0,1,4,9,10],'0 x 0 1 2 1','x 0 -1 0 -1 2'], j2:['7(b9,b13)',[0,1,4,8,10],'0 x 0 1 1 1','x 0 -1 0 -1 1'], j3:['7(#9,b13)',[0,3,4,8,10],'0 x 0 1 1 3','x 0 -1 0 1 1'], j4:['9(#11)',[0,2,4,6,10],'0 -1 0 -1 -1 x','x 0 -1 0 0 -1'], j5:['13(#11)',[0,4,6,9,10],'0 1 0 1 2 2','x 0 1 0 2 2']
+};
+const FAM = [['Maiores',['maj7','6','69','maj711','maj13','maj75']],['Menores',['m7','m11','m13','m6','m69','madd9','m7b5','m9b5','mM7','dim7']],['Dominantes',['7','s4','s49','d11','b13','b9','s9','d5','b5','j1','j2','j3','j4','j5']]];
+/* família, nome, graus, origem: [nome, modo, distância da tônica até a escala de origem] */
+const E = {
+  maj:[0,'Maior (Jônio)','1 2 3 4 5 6 7',['maior',1,0]], lyd:[0,'Lídio','1 2 3 #4 5 6 7',['maior',4,7]], pmaj:[0,'Pentatônica maior','1 2 3 5 6'], lya:[0,'Lídio aumentado','1 2 3 #4 #5 6 7',['menor melódica',3,9]], io5:[0,'Jônio #5','1 2 3 4 #5 6 7',['menor harmônica',3,9]],
+  dor:[1,'Dórico','1 2 b3 4 5 6 b7',['maior',2,10]], nat:[1,'Menor natural (Eólio)','1 2 b3 4 5 b6 b7',['maior',6,3]], phr:[1,'Frígio','1 b2 b3 4 5 b6 b7',['maior',3,8]], pmin:[1,'Pentatônica menor','1 b3 4 5 b7'], mel:[1,'Menor melódica','1 2 b3 4 5 6 7'], har:[1,'Menor harmônica','1 2 b3 4 5 b6 7'], lo2:[1,'Lócrio #2','1 2 b3 4 b5 b6 b7',['menor melódica',6,3]], loc:[1,'Lócrio','1 b2 b3 4 b5 b6 b7',['maior',7,1]], wh:[1,'Diminuta tom-semitom','1 2 b3 4 b5 b6 6 7'],
+  mix:[2,'Mixolídio','1 2 3 4 5 6 b7',['maior',5,5]], lyd7:[2,'Lídio dominante','1 2 3 #4 5 6 b7',['menor melódica',4,7]], mb6:[2,'Mixolídio b6','1 2 3 4 5 b6 b7',['menor melódica',5,5]], phd:[2,'Frígio dominante','1 b2 3 4 5 b6 b7',['menor harmônica',5,5]], alt:[2,'Alterada','1 b2 #2 3 b5 b6 b7',['menor melódica',7,1]], hw:[2,'Diminuta semitom-tom','1 b2 #2 3 #4 5 6 b7'], wt:[2,'Tons inteiros','1 2 3 #4 #5 b7']
+};
+const semi = (d) => NAT[+d.slice(-1) - 1] + (d.length > 1 ? (d[0] === 'b' ? -1 : 1) : 0);
+const nomeNota = (r, d) => {
+  const base = TON[r], li = (LET.indexOf(base[0]) + +d.slice(-1) - 1) % 7, dif = ((r + semi(d) - NAT[li]) % 12 + 18) % 12 - 6;
+  return LET[li] + (dif < 0 ? 'b'.repeat(-dif) : '#'.repeat(dif));
+};
+const lista = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1];
+const FORMAS = [['C',0,3],['A',3,5],['G',5,8],['E',8,10],['D',10,13]];
+const AF = [40,45,50,55,59,64], XF = [44];
+for (let f = 1; f <= 15; f++) XF.push(XF[f - 1] + 84 - 1.4 * f);
+const CX = (f) => f ? (XF[f] + XF[f - 1]) / 2 : 22, CY = (i) => 210 - i * 38;
+const PRI = '#1B2F5B';
+const BT = 'font: inherit; min-height: 44px; border: 0; border-radius: 10px; padding: 0 14px; cursor: pointer; ';
+const LIG = BT + 'background: ' + PRI + '; color: #FFFFFF; font-weight: 600', DES = BT + 'background: #FFFFFF; color: #15171B; box-shadow: 0 1px 2px rgba(21,23,27,.1)';
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { r: 0, q: 'maj7', e: 'maj', fam: 0, forma: 'E', todo: false, dig: '3', rot: 'i', som: 0, nota: null, tocando: false }; this.box = null; this.rolo = (el) => { this.box = el; }; }
+  componentDidMount() { setTimeout(() => this.centra(), 200); }
+  componentDidUpdate() { const k = this.state.forma + this.state.r; if (k !== this.ult) { this.ult = k; this.centra(); } }
+  componentWillUnmount() { this.para(); }
+  centra() { const b = this.box, z = this.zonaX; if (b && z && b.scrollWidth > b.clientWidth) b.scrollLeft = z / 1150 * b.scrollWidth - b.clientWidth / 2; }
+  combina(q) {
+    const f = FAM.findIndex((x) => x[1].includes(q)), iv = Q[q][1];
+    return Object.keys(E).filter((k) => { const s = E[k][2].split(' ').map(semi); return E[k][0] === f && (iv.every((x) => s.includes(x)) || (k === 'pmaj' && ['maj7', 'maj13'].includes(q))); });
+  }
+  papel(q, d, todas) {
+    const s = semi(d), iv = Q[q][1];
+    if (iv.includes(s)) return 'a';
+    const alvo = iv.find((x) => (s - x + 12) % 12 === 1);
+    if (alvo !== undefined && (!FAM[2][1].includes(q) || alvo === 4)) return 'e';
+    return 't';
+  }
+  muda(o) { this.para(); this.setState({ nota: null, tocando: false, ...o }); }
+  escolhe(r, q) { const l = this.combina(q); this.muda({ r, q, e: l.includes(this.state.e) ? this.state.e : l[0] }); }
+  para() { clearTimeout(this.tm); if (this.ac) { try { this.ac.close(); } catch (x) { /* ok */ } this.ac = null; } }
+  toca() {
+    if (this.state.tocando) { this.para(); this.setState({ tocando: false }); return; }
+    const { r, q, e, som } = this.state, A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+    const c = this.ac = new A(), base = 48 + r, t0 = c.currentTime + .05;
+    const nota = (m, t, d, v) => { const o = c.createOscillator(), g = c.createGain(); o.type = 'triangle'; o.frequency.value = 440 * Math.pow(2, (m - 69) / 12); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d); };
+    const ac = (t, d) => Q[q][1].forEach((x, i) => nota(base + x, t + i * .015, d, .1)), es = E[e][2].split(' ').map(semi).concat(12), vai = es.concat(es.slice(0, -1).reverse());
+    let fim = 2.4;
+    if (som === 0) { for (let i = 0; i < 8; i++) ac(t0 + i * 2, 1.9); fim = 16; }
+    if (som === 1) ac(t0, 2.4);
+    if (som > 1) { if (som === 3) for (let i = 0; i * 2 < vai.length * .34; i++) ac(t0 + i * 2, 2); vai.forEach((x, i) => nota(base + 12 + x, t0 + i * .34, .5, .16)); fim = vai.length * .34 + .4; }
+    this.setState({ tocando: true }); this.tm = setTimeout(() => { this.para(); this.setState({ tocando: false }); }, fim * 1000);
+  }
+  renderVals() {
+    const S = this.state, { r, q, e } = S, ab = S.aberto === undefined ? (this.props.aberto || '') : S.aberto, cifra = TON[r] + Q[q][0], iv = Q[q][1], graus = E[e][2].split(' ');
+    const seis = iv.includes(9) && !iv.includes(10) && !iv.includes(11);
+    const rotulo = (d) => { const n = +d.slice(-1), a = d.slice(0, -1); if (d === '1') return 'R'; if (n === 7) return d === '7' ? '7M' : 'b7'; if (d === '6' && seis) return '6'; if (n === 2 || n === 4 || (n === 6)) return a + (n + 7); return d; };
+    const info = graus.map((d) => ({ d, s: semi(d) % 12, p: this.papel(q, d), nome: nomeNota(r, d), g: rotulo(d) })), por = {}; info.forEach((x) => { por[x.s] = x; });
+    const abre = (k) => () => this.setState({ aberto: ab === k ? '' : k });
+    const gat = (on) => 'display: inline-flex; align-items: center; font: inherit; font-weight: 600; letter-spacing: -.025em; line-height: 1.2; min-height: 48px; border: 0; border-radius: 14px; padding: 4px 16px; margin: 2px 4px; cursor: pointer; ' + (on ? 'background: ' + PRI + '; color: #FFFFFF' : 'background: #FFFFFF; color: ' + PRI + '; box-shadow: 0 1px 2px rgba(21,23,27,.1), 0 2px 6px rgba(21,23,27,.06)');
+    const pos = [];
+    FORMAS.forEach(([n, a, b]) => [(a + r) % 12, (a + r) % 12 + 12].forEach((lo) => { if (lo + b - a <= 15) pos.push({ n, lo, hi: lo + b - a, id: n + lo }); }));
+    pos.sort((a, b) => a.lo - b.lo);
+    const at = pos.find((x) => x.id === S.forma) || pos.find((x) => x.n === S.forma[0]) || pos[0];
+    const bloco = {};
+    const poe = (i, f) => { if (f >= 0 && f <= 15) bloco[i + '-' + f] = 1; };
+    if (S.todo) { for (let i = 0; i < 6; i++) for (let f = 0; f <= 15; f++) if (por[(AF[i] + f - r + 120) % 12]) poe(i, f); }
+    else if (S.dig === 'v') { for (let i = 0; i < 6; i++) for (let f = at.hi - 3; f <= at.hi; f++) if (por[(AF[i] + f - r + 120) % 12]) poe(i, f); }
+    else { let m = AF[0] + at.lo; const k = graus.length < 6 ? 2 : 3; for (let i = 0; i < 6; i++) for (let j = 0; j < k; m++) if (por[(m - r + 120) % 12]) { poe(i, m - AF[i]); j++; } }
+    const fs = at.n === 'E' ? Q[q][2] : at.n === 'A' ? Q[q][3] : '', aro = {};
+    if (fs && !S.todo) { const v = fs.split(' '); if (v.every((x) => x === 'x' || at.lo + +x >= 0)) v.forEach((x, i) => { if (x !== 'x' && por[(AF[i] + at.lo + +x - r + 120) % 12]) { aro[i + '-' + (at.lo + +x)] = 1; poe(i, at.lo + +x); } }); }
+    const COR = { r: [PRI, PRI, '#FFFFFF'], a: ['#3E66B5', '#3E66B5', '#FFFFFF'], t: ['#F4DFA8', '#C79A2B', '#553B00'], e: ['#FFFFFF', '#C2402F', '#A62F20'] };
+    const notas = Object.keys(bloco).map((k) => { const [i, f] = k.split('-').map(Number), n = por[(AF[i] + f - r + 120) % 12], c = COR[n.s === 0 ? 'r' : n.p]; return { x: CX(f), y: CY(i), ty: CY(i) + 4.5, f, t: S.rot === 'n' ? n.nome : n.g, fundo: c[0], linha: c[1], cor: c[2], aro: aro[k] ? 1 : 0, op: S.nota === null || S.nota === n.s ? 1 : .18 }; });
+    const fr = notas.map((n) => n.f), a = Math.min(...fr), b = Math.max(...fr), zx = a ? XF[a - 1] + 2 : 2, zona = { x: zx, w: XF[b] - 2 - zx }; this.zonaX = zona.x + zona.w / 2;
+    const faixas = pos.map((p, i) => { const x1 = p.lo ? XF[p.lo - 1] : 0, x2 = pos[i + 1] ? XF[Math.max(pos[i + 1].lo - 1, 0)] : 1136, on = !S.todo && p === at; return { on, nome: 'Forma ' + p.n, aria: 'Forma ' + p.n + ', casas ' + p.lo + ' a ' + p.hi, pick: () => this.setState({ forma: p.id, todo: false }), estilo: 'position: absolute; top: 0; height: 40px; box-sizing: border-box; left: ' + ((x1 + 2) / 11.5) + '%; width: ' + ((x2 - x1 - 4) / 11.5) + '%; font: inherit; font-size: 14px; border: 0; border-radius: 10px; padding: 0; cursor: pointer; ' + (on ? 'background: ' + PRI + '; color: #FFFFFF; font-weight: 600' : 'background: #EEF0F2; color: #40454D') }; });
+    const de = (p) => info.filter((x) => x.p === p).map((x) => x.nome), t = de('t'), ev = de('e');
+    const sel = info.find((x) => x.s === S.nota);
+    let explica = 'Pouse em ' + lista(de('a')) + '.' + (t.length ? ' Use ' + lista(t) + ' para dar cor.' : '') + (ev.length ? ' Passe por ' + lista(ev) + ' sem parar.' : '');
+    if (sel) { const alvo = info.find((x) => (sel.s - x.s + 12) % 12 === 1 && x.p === 'a'); explica = sel.s === 0 ? sel.nome + ' é a tônica: o ponto de maior descanso.' : sel.p === 'a' ? sel.nome + ' (' + sel.g + ') está no acorde. Pode pousar e sustentar.' : sel.p === 't' ? sel.nome + ' (' + sel.g + ') é uma tensão: dá cor e pode ser sustentada sem brigar com o acorde.' : sel.nome + ' (' + sel.g + ') fica meio tom acima de ' + (alvo ? alvo.nome : 'uma nota do acorde') + '. Passe por ela, mas não pare nela.'; }
+    const ALT = { a: 126, t: 96, e: 66 }, FUN = { r: 'background: ' + PRI + '; color: #FFFFFF', a: 'background: #3E66B5; color: #FFFFFF', t: 'background: #F4DFA8; color: #553B00', e: 'background: #FFFFFF; color: #A62F20; box-shadow: inset 0 0 0 1.6px #C2402F' }, PAP = { a: 'nota do acorde', t: 'tensão', e: 'evitar' };
+    const regua = info.map((x) => ({ nome: x.nome, grau: x.g, on: S.nota === x.s, aria: x.nome + ', ' + x.g + ', ' + PAP[x.p], pick: () => this.setState({ nota: S.nota === x.s ? null : x.s }), estilo: 'flex: 1 1 0; min-width: 0; max-width: 92px; height: ' + ALT[x.p] + 'px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; align-items: center; font: inherit; border: 0; border-radius: 12px; padding: 10px 2px 8px; cursor: pointer; ' + FUN[x.s === 0 ? 'r' : x.p] + (S.nota !== null && S.nota !== x.s ? '; opacity: .45' : '') }));
+    const o = E[e][3], alvos = info.filter((x) => x.p === 'a').slice(0, 2).map((x) => x.nome);
+    const SOM = [['Base para solar', cifra + ' em repetição. Sole com ' + E[e][1] + ' e descanse em ' + alvos.join(' ou ') + '.'], ['Só o acorde', 'Um toque de ' + cifra + ', para guardar o som.'], ['Só a escala', E[e][1] + ' de ' + FALA[r] + ', subindo e descendo.'], ['Escala no acorde', 'A escala passa por cima do ' + cifra + ': ouça onde tensiona e onde resolve.']];
+    return {
+      abas: ['Plano', 'Acordes', 'Escalas', 'Progressões', 'Inversões', 'Arpejos', 'Acorde × escala', 'Dicionário', 'Treino'].map((n) => ({ nome: n, atual: n === 'Acorde × escala' ? 'page' : 'false', estilo: 'font: inherit; flex: none; min-height: 40px; border: 0; border-radius: 999px; padding: 0 18px; cursor: pointer; white-space: nowrap; ' + (n === 'Acorde × escala' ? 'background: #FFFFFF; color: #15171B; font-weight: 600; box-shadow: 0 1px 2px rgba(21,23,27,.1)' : 'background: none; color: #50555E') })),
+      cifra, escalaNome: E[e][1], acordeAberto: ab === 'acorde', escalaAberta: ab === 'escala', abrirAcorde: abre('acorde'), abrirEscala: abre('escala'), estiloAcorde: gat(ab === 'acorde'), estiloEscala: gat(ab === 'escala'),
+      tonicas: TON.map((n, i) => ({ nome: n, on: i === r, pick: () => this.escolhe(i, q), estilo: (i === r ? LIG : DES) + '; padding: 0' })),
+      familias: FAM.map((f, i) => ({ nome: f[0], on: S.fam === i, pick: () => this.setState({ fam: i }), estilo: 'font: inherit; font-size: 14px; border: 0; background: none; padding: 0 0 4px; cursor: pointer; ' + (S.fam === i ? 'font-weight: 600; color: #15171B; box-shadow: 0 2px 0 ' + PRI : 'color: #555A63') })),
+      tipos: FAM[S.fam][1].map((k) => ({ nome: Q[k][0], on: k === q, pick: () => this.escolhe(r, k), estilo: k === q ? LIG : DES })),
+      escalas: this.combina(q).map((k) => { const v = E[k][2].split(' ').filter((d) => this.papel(q, d) === 'e').map((d) => nomeNota(r, d)); return { nome: E[k][1], on: k === e, resumo: v.length ? 'Passe por ' + lista(v) + ' sem parar' : 'Nenhuma nota a evitar', pick: () => this.muda({ e: k, aberto: '' }), estilo: (k === e ? LIG : DES) + '; text-align: left; padding: 10px 16px' }; }),
+      rolo: this.rolo, faixas, zona, emBloco: !S.todo, notas, bracoAria: 'Braço com ' + E[e][1] + ' de ' + FALA[r] + ' sobre ' + cifra,
+      trastes: XF.map((x, i) => ({ x, cor: i ? '#C3C7CD' : '#15171B', w: i ? 1.4 : 5 })), cordas: [0, 1, 2, 3, 4, 5].map((i) => ({ y: CY(i), ty: CY(i) + 4.5, nome: 'EADGBE'[i], w: 2.6 - i * .3 })),
+      marcas: [3, 5, 7, 9, 15].map((f) => ({ x: CX(f), y: 115 })).concat([{ x: CX(12), y: 77 }, { x: CX(12), y: 153 }]), numeros: [3, 5, 7, 9, 12, 15].map((f) => ({ x: CX(f), t: f })),
+      textoForma: S.todo ? 'Braço todo: escolha uma forma acima para ver um bloco' : Object.keys(aro).length ? 'Contorno: onde o ' + cifra + ' é montado' : 'Contorno do acorde: nas formas E e A',
+      todo: S.todo, trocaTodo: () => this.setState({ todo: !S.todo }), trilhoTodo: 'width: 44px; height: 26px; box-sizing: border-box; border-radius: 999px; padding: 3px; display: inline-flex; justify-content: ' + (S.todo ? 'flex-end' : 'flex-start') + '; background: ' + (S.todo ? '#2E9E5B' : '#A9AEB6'),
+      dig: S.dig, mudaDig: (x) => this.setState({ dig: x.target.value }), rot: S.rot, mudaRot: (x) => this.setState({ rot: x.target.value }),
+      regua, explica,
+      sons: SOM.map((x, i) => ({ nome: x[0], on: i === S.som, pick: () => this.muda({ som: i, nota: S.nota }), estilo: 'font: inherit; min-height: 44px; border: 0; border-radius: 10px; padding: 4px 8px; cursor: pointer; ' + (i === S.som ? 'background: #FFFFFF; color: #15171B; font-weight: 600; box-shadow: 0 1px 2px rgba(21,23,27,.12)' : 'background: none; color: #40454D') })),
+      dicaSom: SOM[S.som][1], tocar: () => this.toca(), textoTocar: S.tocando ? 'Parar' : 'Tocar', icone: S.tocando ? 'M1 1h11v12H1z' : 'M1 0v14l12-7z',
+      estiloTocar: 'display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-left: auto; min-width: 150px; min-height: 52px; font: inherit; font-size: 16px; font-weight: 600; border: 0; border-radius: 14px; cursor: pointer; color: #FFFFFF; background: #1F7A45',
+      porque: E[e][1] + (o ? ' é o ' + MOD[o[1]] + ' modo da escala ' + o[0] + ' de ' + TON[(r + o[2]) % 12] + '. ' : ' parte da própria tônica. ') + (de('a').length === iv.length ? 'Ela tem todas as notas do ' + cifra + ' (' + lista(de('a')) + '), por isso encaixa.' : 'Ela tem quase todas as notas do ' + cifra + ' e nenhuma que brigue com ele.'),
+      temIdeias: q === 'maj7', ideia1: TON[(r + 4) % 12], ideia2: TON[(r + 11) % 12]
+    };
+  }
+}
+</script>
+</body>
+</html>
