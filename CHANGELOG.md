@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.97.0 (30/12/2026)
+
+- Acorde × escala (redesenho, etapa 1): acima do braço, a frase "Sobre C7M toque Maior (Jônio)". Cada nome abre o seu painel, um por vez.
+- A tônica fica sempre visível, numa linha abaixo da frase (no celular, em duas linhas de seis).
+- Cada escala aparece num cartão que diz por qual nota passar sem parar. Escolher fecha o painel.
+
 ## 0.96.0 (30/12/2026)
 
 - Acordes: botão "Sem tônica" nos acordes de jazz, abaixo de "Tocar acorde". Tira a tônica da forma e do som, e ela fica como bolinha vazia no braço. Some quando há outra nota no baixo.

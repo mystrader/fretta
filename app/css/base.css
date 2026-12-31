@@ -2966,3 +2966,44 @@ html[data-theme="dark"] .pos.sel.nova .dot { stroke: #fff; }
 .dbs .dc { flex: 1 1 auto; background: transparent; box-shadow: none; border-radius: 12px; text-align: center; white-space: nowrap; }
 .dbn { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
 .dbn .dc { padding: 8px 0; text-align: center; border-radius: 10px; }
+
+/* Acorde × escala: frase de controle, linha da tônica e os dois painéis */
+.csbar { padding: 22px 26px; border-radius: 20px; background: var(--ctl); box-shadow: 0 1px 2px rgba(var(--shd),.05); }
+.csbar[hidden], .csp[hidden] { display: none; }
+.csf { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: clamp(22px, 2.6vw, 34px); font-weight: 300; letter-spacing: -.02em; line-height: 1.3; color: var(--muted); }
+.csf-g { display: inline-flex; align-items: center; gap: 14px; max-width: 100%; }
+.cst { display: inline-flex; align-items: center; gap: 12px; min-width: 0; min-height: 48px; padding: 4px 16px 4px 18px; border: 0; border-radius: 14px; font: inherit; font-weight: 600; text-align: left; line-height: 1.2; color: var(--pri); background: var(--surf); box-shadow: 0 1px 2px rgba(var(--shd),.1), 0 3px 10px rgba(var(--shd),.08); cursor: pointer; }
+.cst[aria-expanded="true"] { background: var(--pri); color: var(--onpri); }
+.cst-v { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .18s; }
+.cst[aria-expanded="true"] .cst-v { transform: rotate(180deg); }
+.cst:focus-visible { outline: 2px solid var(--pri); outline-offset: 3px; }
+html[data-theme="dark"] .cst:not([aria-expanded="true"]) { color: var(--ink); }
+.cs-l { margin: 0; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.cston { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+#g-kroot { flex: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; max-width: 760px; margin: 0; padding: 0; overflow: visible; }
+#g-kroot button.b { min-width: 0; min-height: 40px; padding: 0; justify-content: center; }
+.csp { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(var(--ov), .08); }
+.csbar button.b.hue::before { display: none; }
+.csbar button.b.hue[aria-pressed="true"] { background: var(--pri); border-color: var(--pri); box-shadow: none; color: var(--onpri); }
+.csbar .qtab::after { background: var(--pri); }
+#cs-pk .cs-l { margin-bottom: 10px; }
+#g-ks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 8px; margin: 0; padding: 0; overflow: visible; }
+#g-ks button.b.csc { display: grid; grid-template-columns: 18px minmax(0, 1fr); column-gap: 12px; justify-content: stretch; align-content: center; text-align: left; white-space: normal; min-height: 60px; margin: 0; padding: 10px 16px; }
+#g-ks button.b.csc svg { grid-row: 1 / 3; align-self: center; width: 18px; height: 18px; fill: none; stroke: oklch(0.52 0.12 150); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#g-ks button.b.csc.av svg { stroke: oklch(0.54 0.18 27); }
+#g-ks button.b.csc small { grid-column: 2; margin: 0; font-size: 13px; font-weight: 400; opacity: .78; }
+html[data-theme="dark"] #g-ks button.b.csc svg { stroke: oklch(0.8 0.13 150); }
+html[data-theme="dark"] #g-ks button.b.csc.av svg { stroke: oklch(0.76 0.14 27); }
+#g-ks button.b.csc[aria-pressed="true"] svg { stroke: currentColor; }
+@media (min-width: 1180px) { #panel-cs.cols > .field { grid-row: 2 / 14; } }
+@media (max-width: 720px) {
+  .csbar { padding: 16px; }
+  .csf { flex-direction: column; align-items: stretch; }
+  .csf-g { display: grid; grid-template-columns: 3.4em minmax(0, 1fr); gap: 10px; }
+  .cst { justify-content: space-between; }
+  .cston { flex-direction: column; align-items: stretch; gap: 8px; }
+  #g-kroot { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #g-kroot button.b { min-height: 44px; }
+  #g-kq .qpanel.seg { flex-wrap: wrap; overflow: visible; margin: 0; padding: 2px 0; -webkit-mask-image: none; mask-image: none; }
+  #g-kq .qpanel.seg button.b { min-height: 44px; }
+}

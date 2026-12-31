@@ -48,15 +48,15 @@ O tema escuro não foi desenhado: definir as versões e conferir o contraste. Es
 | Contorno do acorde nas formas C, G e D | Usar as formas do app; o protótipo só tem E e A |
 | Passos do Praticar (`k-study`) | Texto de apoio de "Base para solar" |
 
-## Decisão em aberto
+## Decisão tomada
 
-Tônica escondida no painel do acorde (como no protótipo) ou sempre visível numa linha fina abaixo da frase. Sugestão: visível, porque quem estuda passa pelos 12 tons. **Perguntar ao Marcus antes de começar.**
+A tônica fica sempre visível, numa linha fina abaixo da frase (Marcus, 30/12/2026). O cabeçalho da seção (título, ícones e Intervalos/Notas) não muda: é o padrão das outras páginas.
 
 ## Etapas
 
 Um commit por etapa, com versão nova e teste só do que mudou.
 
-1. Frase de controle com os dois painéis.
+1. Frase de controle com os dois painéis. **Feita na 0.97.0.**
 2. Régua de formas em cima do braço e linha sob ele.
 3. "Onde pousar" e as cores novas, nos dois temas.
 4. "Ouvir e praticar" num bloco só e os blocos fechados no fim.

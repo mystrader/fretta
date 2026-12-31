@@ -446,6 +446,7 @@
     $('tab-cs').setAttribute('aria-selected', String(t === 'cs'));
     $('panel-arp').hidden = t !== 'arp';
     $('panel-cs').hidden = t !== 'cs';
+    $('cs-bar').hidden = t !== 'cs'; if (t !== 'cs') csShow('');
     $('tab-prog').setAttribute('aria-selected', String(t === 'prog'));
     $('panel-prog').hidden = t !== 'prog';
     if (t !== 'prog') stopProg();
@@ -3764,6 +3765,15 @@
     { cap: 'Menores', ids: ['m7', 'm11', 'm13', 'm6', 'm69', 'madd9', 'm7b5', 'm9b5', 'mMaj7', 'dim7'] },
     { cap: 'Dominantes', ids: ['7', '7sus4', '7sus49', '7#11', '7b13', '7b9', '7#9', '7#5', '7b5', '13b9', '7b9b13', '7#9b13', '9#11', '13#11'] }
   ];
+  /* frase de controle: um painel aberto por vez ('q' = acorde, 'k' = escala) */
+  function csShow(w) {
+    ['q', 'k'].forEach(function (x) { $('cs-p' + x).hidden = x !== w; $('cs-t' + x).setAttribute('aria-expanded', String(x === w)); });
+  }
+  ['q', 'k'].forEach(function (x) { $('cs-t' + x).addEventListener('click', function () { csShow($('cs-p' + x).hidden ? x : ''); }); });
+  $('cs-bar').addEventListener('keydown', function (e) {
+    var b = $('cs-bar').querySelector('.cst[aria-expanded="true"]');
+    if (e.key === 'Escape' && b) { csShow(''); b.focus(); e.stopPropagation(); }
+  });
   buildSeg('g-kroot', rootItems, function (id) { S.k.root = +id; S.k.pos = 0; render(true); });
   (function () {
     var host = $('g-kq'), bar = document.createElement('div'), panels = {}, lastQ = null, homeTab = null;
@@ -4028,7 +4038,16 @@
     var chordName = root.sym + q.sfx;
 
     var sb = $('g-ks'); sb.textContent = '';
-    cs.list.forEach(function (x, i) { sb.appendChild(mkBtn({ id: i, text: SCALE_BY_ID[x.s].name }, '', function (v) { K.si = +v; render(true); })); });
+    cs.list.forEach(function (x, i) {
+      var ev = analyzeChordScale(K.root, K.q, x.s, x.rule).rows.filter(function (r) { return r.kind === 'avoid'; }).map(function (r) { return spell(root.sym, r.semis, r.label); });
+      var lista = ev.length < 2 ? ev.join('') : ev.slice(0, -1).join(', ') + ' e ' + ev[ev.length - 1];
+      var b = mkBtn({ id: i, text: SCALE_BY_ID[x.s].name, sub: ev.length ? 'Passe por ' + lista + ' sem parar' : 'Nenhuma nota a evitar' }, ev.length ? 'csc av' : 'csc', function (v) { K.si = +v; csShow(''); render(true); $('cs-tk').focus({ preventScroll: true }); });
+      b.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 16 16" aria-hidden="true">' + (ev.length ? '<path d="M8 2.5 14.5 13.5h-13ZM8 6.5v3.200M8 11.600v.100"/>' : '<path d="M3 8.500 6.500 12 13 4.500"/>') + '</svg>');
+      sb.appendChild(b);
+    });
+    $('cs-tq').firstChild.textContent = chordName; $('cs-tq').setAttribute('aria-label', 'Acorde ' + chordName + ': trocar o tipo');
+    $('cs-tk').firstChild.textContent = sc.name; $('cs-tk').setAttribute('aria-label', 'Escala ' + sc.name + ': trocar');
+    $('l-ks').textContent = 'Escalas que combinam com ' + chordName;
     /* a primeira forma é a que tem a tônica na 6ª corda (ex.: Dó na casa 8), depois 5ª, 4ª... */
     var insts = instances(K.root, K.q).slice().sort(function (a, b) {
       function k(x) {
