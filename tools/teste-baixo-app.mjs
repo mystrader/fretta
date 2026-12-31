@@ -48,12 +48,12 @@ for (const [nome, o] of [['computador', {}], ['celular', { viewport: { width: 37
   await soa(); n = await soa();
   conferir(`${nome}: D/C soa com Dó no grave e Ré, Fá#, Lá`, await nomeDic() === 'D/C' && n[0] % 12 === 0 && igual(classes(n), [0, 2, 6, 9]), JSON.stringify([await nomeDic(), n]));
 
-  await clica('#dict-main .dinst .dib:nth-child(2)'); /* piano */
+  await clica(':is(#dict-main, #dic-sheet) .dinst .dib:nth-child(2)'); /* piano */
   n = await soa();
   conferir(`${nome}: o piano mostra e toca D/C`, await cartoes() === 1 && n[0] % 12 === 0 && igual(classes(n), [0, 2, 6, 9]), JSON.stringify(n));
-  await clica('#dict-main .dinst .dib:nth-child(3)'); /* ukulele */
+  await clica(':is(#dict-main, #dic-sheet) .dinst .dib:nth-child(3)'); /* ukulele */
   conferir(`${nome}: no ukulele o seletor some e o nome é D`, await nomeDic() === 'D' && await ev(() => document.querySelector('.dbx').hidden && !document.querySelector('.dbx').offsetParent), await nomeDic());
-  await clica('#dict-main .dinst .dib:nth-child(1)');
+  await clica(':is(#dict-main, #dic-sheet) .dinst .dib:nth-child(1)');
 
   if (cel) {
     await p.click('#dic-bar'); await p.waitForTimeout(500);

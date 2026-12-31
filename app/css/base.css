@@ -3501,3 +3501,23 @@ html[data-theme="dark"] .g-cor { --cs-r: #e8eefc; --cs-rt: #12213f; --cs-tf: #57
 .t-sec .cp-tile { height: auto; } .cp-tile .dg, .cp-lb .dg { flex: none; }
 html[data-theme="dark"] .tun[data-ok="1"] :is(.tun-note, .tun-msg) { color: #57c98a; } html:not([data-theme="dark"]) .tun[data-ok="1"] :is(.tun-note, .tun-msg) { color: #1f7a45; } .tun[data-ok="0"] .tun-note, .tun:not([data-ok]) .tun-note { color: var(--muted); }
 #g-cpf .cp-n, .cp-tile.bad, .t-sec :is(.tun-fl, .tun-sh) { color: color-mix(in oklab, var(--ink) 72%, transparent); } #g-cpf .full .cp-n { color: #fff; } #g-cpf .mid .cp-n { color: #5a3f00; } html[data-theme="dark"] #g-cpf .mid .cp-n { color: #ffe6a8; }
+
+/* Dicionário: escolhas no azul do app e notas na cor do grau */
+.dict.g-cor { --q: var(--cs-r) !important; } .dict.g-cor .dn2, .dict.g-cor .dn3 { color: var(--ar-3); } html[data-theme="dark"] .dict.g-cor :is(.dn2, .dn3) { color: #a9c2f5; }
+html[data-theme] body :is(.dict, #dic-sheet .dict) .dc[aria-pressed="true"], html[data-theme] body .dict .dvf .dc[aria-pressed="true"], body .dict[data-inst] .dc[aria-pressed="true"] { background: var(--pri); color: #fff; }
+body .dict[data-inst] .dcard { background: var(--surf); } .dict .dfind { color: var(--ink); background: none; border: 1px solid color-mix(in oklab, var(--ink) 20%, transparent); }
+.dict.g-cor .dnp[class*="dg-"] { background: var(--f); box-shadow: inset 0 0 0 1.5px var(--l); } .dict.g-cor .dnp[class*="dg-"] :is(em, b) { color: var(--g); }
+.dict.g-cor .dcard .d[class*="dg-"] { fill: var(--f); stroke: var(--l); stroke-width: 1.4; } .dict.g-cor .dcard .dt[class*="dg-"] { fill: var(--g); } .dict.g-cor .dcard .mk[class*="dg-"] { stroke: var(--l); stroke-width: 2.2; } .dict.g-cor .dcard .bar { fill: color-mix(in oklab, var(--ar-3) 30%, var(--surf)); }
+.dict.g-cor .dcard .ib[class*="dg-"] { fill: color-mix(in oklab, var(--l) 22%, transparent); } .dict.g-cor .dcard .ib.r { fill: var(--cs-r); } .dict.g-cor .dcard .iv { fill: var(--ink); } .dict.g-cor .dcard .iv.r { fill: var(--cs-rt); }
+.dvf .dbl { display: block; margin: 0 0 8px; } .dict.compact .dvf .dbl { display: none; }
+section.controls#panel-dic { border: 0; background: none; box-shadow: none; padding: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+#dict-main { gap: 14px; } #dict-main .dfav { border-top: 0; padding-top: 0; }
+@media (min-width: 1180px) { #dict-main.dict { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); column-gap: 16px; row-gap: 0; position: relative; } #dict-main > :not(.dgrid) { padding-left: 26px; padding-right: 26px; margin: 0 0 18px; z-index: 1; } #dict-main > .dhead { margin-top: 24px; } #dict-main > .dinst { margin-left: 26px; margin-right: 26px; padding: 4px; } #dict-main > .dfind { margin-left: 26px; margin-right: 26px; padding: 0 16px; min-height: 44px; } #dict-main::before { content: ''; grid-column: 1; grid-row: 1 / -1; align-self: stretch; border-radius: 20px; background: var(--ctl); } #dict-main > .dgrid { border: 0; padding: 20px; border-radius: 20px; background: var(--ctl); } }
+@media (max-width: 1179px) { #dict-main { padding: 20px; border-radius: 20px; background: var(--ctl); } }
+@media (max-width: 720px) { #dict-main { padding: 16px; } #dict-main .dgrid:not(.pn) { grid-template-columns: 1fr 1fr; gap: 10px; } #dict-main .dcard { padding: 10px 4px; } }
+@media (min-width: 1180px) { #dict-main::before { position: absolute; inset: 0; z-index: 0; } #dict-main > .dfind { width: auto; } }
+html body .dict[data-inst] .dvf .dc[aria-pressed="true"] { background: var(--pri); color: #fff; } html body .dict.g-cor .dfind { background: none; color: var(--ink); border-color: color-mix(in oklab, var(--ink) 22%, transparent); }
+#dic-sheet .qtab::after, #dict-main .qtab::after { background: var(--pri); }
+@media (max-width: 720px) { #dict-main .dfs span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #dict-main .dfs { min-width: 46px; min-height: 46px; justify-content: center; } }
+@media (min-width: 1180px) { #dict-main.dict { grid-template-rows: repeat(8, auto) 1fr; column-gap: 12px; } }
+@media (max-width: 720px) { #dict-main .dhead { gap: 14px; } #dict-main .dn1 { font-size: 54px; } #dict-main .dn2 { font-size: 22px; } #dict-main .dnt { gap: 4px; } #dict-main .dnp { min-width: 32px; padding: 3px 6px 4px; } #dict-main .dpt { font-size: 15px; } }

@@ -976,7 +976,7 @@
     /* com o acorde reconhecido, as notas seguem a grafia dele */
     function nota(m) { var c = cur[0], q = c && c.q ? QUALITY_BY_ID[c.q] : null, d = q ? ((m - c.root) % 12 + 12) % 12 : 0; return q && q.iv.indexOf(d) >= 0 ? spell(chRoot(c.root, c.q).sym, d, labelOf(q, d)) : ROOT_BY_PC[m % 12].sym; }
     /* papel da nota no acorde reconhecido: a mesma cor de Acordes e Arpejos ('n' enquanto não há nome) */
-    function grau(m) { var c = cur[0], q = c && c.q ? QUALITY_BY_ID[c.q] : null; if (!q) return 'n'; var d = ((m - c.root) % 12 + 12) % 12, l = d ? labelOf(q, d) : 'r'; return d === 0 ? 'r' : /3$/.test(l) && !/13$/.test(l) ? '3' : /5$/.test(l) ? '5' : /7|^6$/.test(l) ? '7' : 'x'; }
+    function grau(m) { var c = cur[0], q = c && c.q ? QUALITY_BY_ID[c.q] : null; if (!q) return 'n'; var d = ((m - c.root) % 12 + 12) % 12, l = d ? labelOf(q, d) : 'r'; return grauDe(d, l); }
     var EXEMPLOS = [['C', [-1, 3, 2, 0, 1, 0]], ['Am', [-1, 0, 2, 2, 1, 0]], ['G7', [3, 2, 0, 0, 0, 1]], ['F7M', [-1, -1, 3, 2, 1, 0]]];
     function upd() {
       var ms = pcsOf(); cur = identify(ms); draw();
@@ -2421,17 +2421,17 @@
     for (var s = 6; s >= 1; s--) {
       var x = px(s), n = byS[s];
       if (!n) { var m = E('text', { 'class': 'mx', x: x, y: Y0 - 14 }); m.textContent = '×'; continue; }
-      if (n.f === 0) { E('circle', { 'class': 'mk' + (n.iv === 0 ? ' root' : ''), cx: x, cy: Y0 - 14, r: 4.2 }); }
+      if (n.f === 0) { E('circle', { 'class': 'mk' + (n.iv === 0 ? ' root' : '') + ' dg-' + grauDe(n.iv, labelOf(q, n.iv)), cx: x, cy: Y0 - 14, r: 4.2 }); }
       else {
         var y = Y0 + (n.f - start + 0.5) * DY;
         var br = barAt(n);
         if (!br || n.s === br.a || n.iv === 0) {
-          E('circle', { 'class': 'd' + (n.iv === 0 ? ' root' : '') + ' gr' + q.iv.indexOf(n.iv), cx: x, cy: y, r: 10 });
-          if (!br || n.s === br.a) { var tx = E('text', { 'class': 'dt', x: x, y: y + 0.5 }); tx.textContent = finger[n.s]; }
+          E('circle', { 'class': 'd' + (n.iv === 0 ? ' root' : '') + ' gr' + q.iv.indexOf(n.iv) + ' dg-' + grauDe(n.iv, labelOf(q, n.iv)), cx: x, cy: y, r: 10 });
+          if (!br || n.s === br.a) { var tx = E('text', { 'class': 'dt dg-' + grauDe(n.iv, labelOf(q, n.iv)), x: x, y: y + 0.5 }); tx.textContent = finger[n.s]; }
         }
       }
-      E('circle', { 'class': 'ib' + (n.iv === 0 ? ' r' : ''), cx: x, cy: bot + 17, r: 8.5 });
-      var iv = E('text', { 'class': 'iv' + (n.iv === 0 ? ' r' : ''), x: x, y: bot + 17.5 }); iv.textContent = labs && labs[n.iv] !== undefined ? labs[n.iv] : labelOf(q, n.iv);
+      E('circle', { 'class': 'ib' + (n.iv === 0 ? ' r' : '') + ' dg-' + grauDe(n.iv, labelOf(q, n.iv)), cx: x, cy: bot + 17, r: 8.5 });
+      var iv = E('text', { 'class': 'iv' + (n.iv === 0 ? ' r' : '') + ' dg-' + grauDe(n.iv, labelOf(q, n.iv)), x: x, y: bot + 17.5 }); iv.textContent = labs && labs[n.iv] !== undefined ? labs[n.iv] : labelOf(q, n.iv);
       if (names && names[n.iv] != null) { var nn = E('text', { 'class': 'nn' + (n.iv === 0 ? ' r' : ''), x: x, y: bot + 37 }); nn.textContent = names[n.iv]; }
     }
     return { svg: sv, start: start };
@@ -2592,8 +2592,10 @@
       return { svg: d.svg, t: 'Baixo na ' + k + 'ª corda', s: d.start > 1 ? 'casa ' + d.start : 'posição aberta', play: function () { dictStrum(L[k].notes); } };
     });
   }
+  /* papel da nota pelo nome do grau: tônica, 3ª, 5ª, 7ª (e 6ª) ou tensão */
+  function grauDe(iv, l) { return iv % 12 === 0 ? 'r' : /3$/.test(l) && !/13$/.test(l) ? '3' : /5$/.test(l) ? '5' : /7|^6$/.test(l) ? '7' : 'x'; }
   function buildDict(host, compact) {
-    host.textContent = ''; host.className = 'dict' + (compact ? ' compact' : '');
+    host.textContent = ''; host.className = 'dict g-cor' + (compact ? ' compact' : '');
     var head = hx('div', 'dhead'), nm = hx('div', 'dnm'), pt = hx('div', 'dpt'), nts = hx('div', 'dnt');
     head.appendChild(nm); var side = hx('div', 'dside'); side.appendChild(pt); side.appendChild(nts); head.appendChild(side);
     var art = ukeArt(), art2 = gtArt(), art3 = pnArt(); /* desenhos do cabeçalho removidos a pedido; o usuário vai enviar os dele */
@@ -2685,7 +2687,7 @@
     [['caged', 'Formas CAGED'], ['a', 'Drop 2'], ['b', 'Drop 3']].forEach(function (x) {
       var b = hx('button', 'dc', x[1]); b.type = 'button'; b.addEventListener('click', function () { S.d.vf = x[0]; dictRefresh(); }); vtrack.appendChild(b); vbtn[x[0]] = b;
     });
-    var vnote = hx('p', 'dvn'); vbox.appendChild(vnote);
+    vbox.insertBefore(hx('span', 'dbl', 'Forma'), vtrack); var vnote = hx('p', 'dvn'); vbox.appendChild(vnote);
     host.appendChild(vbox);
     var fbox = hx('div', 'dfav'), fstar = hx('button', 'dfs'); fstar.type = 'button'; fstar.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.600 4.200 13.600l.7-4.300-3.100-3 4.300-.6z"/></svg><span></span>';
     var fchips = hx('div', 'dfc'); head.appendChild(fstar); fbox.appendChild(fchips); host.appendChild(fbox);
@@ -2726,8 +2728,8 @@
         fbox.hidden = false;
       })();
       nts.textContent = '';
-      q.iv.forEach(function (iv) { var lb = labelOf(q, iv), np = hx('span', 'dnp' + (iv === 0 ? ' r' : '')); np.appendChild(hx('em', '', lb)); np.appendChild(hx('b', '', spell(root.sym, iv, lb))); nts.appendChild(np); });
-      if (bi && !bi.tone) { var bx = hx('span', 'dnp'); bx.appendChild(hx('em', '', bi.lab)); bx.appendChild(hx('b', '', bi.name)); nts.appendChild(bx); }
+      q.iv.forEach(function (iv) { var lb = labelOf(q, iv), np = hx('span', 'dnp dg-' + grauDe(iv, lb)); np.appendChild(hx('em', '', lb)); np.appendChild(hx('b', '', spell(root.sym, iv, lb))); nts.appendChild(np); });
+      if (bi && !bi.tone) { var bx = hx('span', 'dnp dg-x'); bx.appendChild(hx('em', '', bi.lab)); bx.appendChild(hx('b', '', bi.name)); nts.appendChild(bx); }
       rb.forEach(function (b, pc) { var rs = chRoot(pc, S.d.q).sym; if (b.textContent !== rs) b.textContent = rs; b.setAttribute('aria-pressed', String(pc === S.d.root)); });
       qb.forEach(function (x) { x[1].setAttribute('aria-pressed', String(x[0] === S.d.q)); });
       if (typeof tabsSync === 'function') tabsSync();

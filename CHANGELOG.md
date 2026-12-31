@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.114.0 (31/12/2026)
+
+- Dicionário: tônica, 3ª, 5ª, 7ª e tensões com as mesmas cores do resto do app, no nome e nos desenhos.
+- Escolhas em azul escuro (antes roxo, azul claro e laranja conforme o instrumento).
+- No celular, os desenhos ficam em duas colunas.
+
 ## 0.113.0 (31/12/2026)
 
 - Capotraste: o braço escolhe a casa e cada casa diz quantos acordes ficam fáceis; as formas mostram o que tocar e o que soa.
