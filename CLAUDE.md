@@ -4,13 +4,17 @@ App de estudo de música (braço, acordes, escalas, bateria, cadências), em Jav
 
 ## Antes de começar
 
+**Qualquer mudança de tela:** ler `docs/DESIGN.md` (gosto e regras do Marcus) e `docs/PADRAO-DAS-SECOES.md`.
+
+**Tablatura e exercícios:** `docs/TABLATURA-PLANO.md`.
+
 Para "etapa N" dos acordes, ler `docs/ACORDES-ETAPAS.md` (etapas 2 a 4; não pedir anexo). Para as ferramentas do Claude, `docs/PLANO-FERRAMENTAS.md`. Para o redesenho da aba Acorde × escala, `docs/ACORDE-ESCALA-REDESENHO.md`. Ler `docs/ROADMAP.md` (decisões e próximas etapas) e a passagem mais recente em `docs/PASSAGEM-*.md` (estado, pendências de teste, plano do RAG). Conferir o `git log`, porque os documentos podem estar atrasados.
 
 ## Onde está cada coisa
 
 - `index.html`: landing page. `assets/`: imagens dela.
 - `app/index.html`: o HTML do app e alguns blocos pequenos de CSS e script.
-- `app/js/`: `app.js` (quase todo o código, ~1,2 MB), `modelo-caged.js` (notas, acordes, escalas), `smplr.js` (biblioteca minificada) e arquivos menores das telas. **Não ler `app.js` inteiro**: buscar e cortar só o trecho.
+- `app/js/`: `app.js` (quase todo o código, ~1,2 MB), `modelo-caged.js` (notas, acordes, escalas), `sequencias.js` (exercícios em tablatura), `smplr.js` (biblioteca minificada) e arquivos menores das telas. **Não ler `app.js` inteiro**: buscar e cortar só o trecho.
 - `app/css/`: `base.css` é o principal; os outros são ajustes por assunto. A ordem dos `<link>` no HTML decide o que vale, não mude.
 - `app/sw.js`: service worker (`VERSION` e lista `SHELL`).
 - `app/sounds/`: samples, com licença em cada `CREDITS.md`.
@@ -37,8 +41,12 @@ Para não gastar contexto:
 2. Subir a versão com `python3 tools/versao.py X.Y.Z` (rodapé, `?v=` dos arquivos e `sw.js`) e escrever no `CHANGELOG.md`.
 3. Arquivo novo do app entra em `SHELL` com o mesmo `?v=` usado no HTML, senão o modo offline quebra.
 4. Atualizar `docs/ROADMAP.md` se uma etapa mudou.
-5. Commit e push só quando pedido.
+5. Commit ao fechar cada funcionalidade, sem esperar pedido. **O push é o Marcus que dá.** Não incluir arquivos soltos que já estavam fora do git.
 6. Se a `FrettaAPI` mudar, regenerar `mcp/tools.json` com `FrettaAPI.describe()`.
+
+## Testes
+
+`tools/teste-*.mjs` abrem o app num navegador simulado (`tools/app-simulado.mjs`, precisa do Playwright: `NODE_PATH=/pasta/node_modules node tools/teste-abas.mjs`). Rodar os do assunto mexido. Falha aparece na linha `FALHOU` ou `REPROVOU`, mesmo com "Tudo certo" no fim.
 
 ## Regras
 
