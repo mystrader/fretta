@@ -72,7 +72,7 @@ for (const [nome, o] of [['computador', {}], ['celular', { viewport: { width: 37
     await ev((t) => { document.documentElement.dataset.theme = t; FrettaAPI.openTab({ tab: 'chords', chord: 'C' }); }, tema);
     const tela = () => ev(() => {
       const b = document.getElementById('mta'), vis = (e) => !!e && !e.hidden && e.offsetParent !== null, t = (s) => [...b.querySelectorAll(s)].map((e) => e.textContent);
-      return { vis: vis(b), passos: t('.mta-p strong'), ativo: t('.mta-p[aria-pressed="true"] strong')[0], titulo: t('h4')[0], ouvir: vis(b.querySelector('.mta-ouvir')), nova: document.querySelectorAll('#neck .pos.sel.nova').length,
+      return { vis: vis(document.getElementById('mta-topo')), passos: t('.mta-p strong'), ativo: t('.mta-p[aria-pressed="true"] strong')[0], titulo: document.getElementById('mta-titulo').textContent, ouvir: vis(b.querySelector('.mta-ouvir')), nova: document.querySelectorAll('#neck .pos.sel.nova').length,
         cifra: document.getElementById('c-sfx').textContent, baixo: document.querySelector('#g-cbass [aria-pressed="true"]')?.textContent, larg: document.documentElement.scrollWidth,
         cx: [...b.querySelectorAll('.mta-p, .mta-frase, .mta-ouvir, .mta-notas')].map((e) => { const r = e.getBoundingClientRect(); return [e.className.split(' ').pop(), Math.round(r.top), Math.round(r.height), Math.round(r.right)]; }) };
     });
@@ -115,18 +115,17 @@ for (const [nome, o] of [['computador', {}], ['celular', { viewport: { width: 37
   const p = await abre(o);
   const r = await p.evaluate(() => {
     FrettaAPI.openTab({ tab: 'chords', chord: 'C7' });
-    const b = document.getElementById('c-play'), e = getComputedStyle(b), linha = document.querySelector('#mta + .row'), ruins = [];
+    const b = document.getElementById('c-play'), e = getComputedStyle(b), ruins = [];
     for (const c of ['C7', 'C7M', 'Cm7', 'C9', 'C13', 'F7b9', 'Bm7b5']) {
       FrettaAPI.openTab({ tab: 'chords', chord: c });
       const mudas = [...document.querySelectorAll('text.mut')].map((x) => x.getAttribute('y'));
       for (const g of document.querySelectorAll('.pos.ghost')) if (mudas.includes(g.querySelector('.ring').getAttribute('cy'))) ruins.push(c);
     }
     return { vis: b.offsetParent !== null, texto: b.textContent, icone: !!b.querySelector('svg'), cor: e.backgroundColor, larg: b.getBoundingClientRect().width,
-      rotulo: getComputedStyle(document.querySelector('#c-inst .ipl')).display, mta: getComputedStyle(document.getElementById('mta')).borderBottomWidth, linha: getComputedStyle(linha).borderTopWidth,
+      rotulo: getComputedStyle(document.querySelector('#c-inst .ipl')).display,
       ruins, ghosts: document.querySelectorAll('.pos.ghost').length, pag: document.documentElement.scrollWidth };
   });
   conferir(`${nome}: "Tocar acorde" é verde, com ícone e nome`, r.vis && r.icone && r.texto === 'Tocar acorde' && r.cor === 'rgb(31, 122, 69)' && r.larg > 100 && r.rotulo === 'none', JSON.stringify(r));
-  conferir(`${nome}: uma linha só acima de "Tônica"`, r.mta === '1px' && r.linha === '0px', JSON.stringify(r));
   conferir(`${nome}: corda com × não tem nota tracejada`, !r.ruins.length, r.ruins.join(' '));
   conferir(`${nome}: sem rolagem lateral`, r.pag <= (o.viewport?.width || 1280), String(r.pag));
   await p.locator('#c-play').click(); await p.waitForTimeout(600);

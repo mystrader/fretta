@@ -5,10 +5,10 @@ for (const [nome, o] of [['computador', {}], ['celular', { viewport: { width: 37
   await p.evaluate(() => document.getElementById('tab-chords').click());
   await p.waitForTimeout(600);
   const tipo = (id) => p.evaluate((q) => { const b = document.querySelector(`#g-q button[data-id="${q}"]`); b.click(); }, id);
-  const forma = (id) => p.evaluate((s) => document.querySelector(`#g-shape button[data-id="${s}"]`).click(), id);
+  const forma = (id) => p.evaluate((s) => { const a = document.getElementById('c-todas'), on = a.getAttribute('aria-checked') === 'true'; if (s === 'all') { if (!on) a.click(); } else document.querySelector(`#g-shape button[data-id="${s}"]`).click(); }, id);
   const le = () => p.evaluate(() => {
     const k = (c) => [...document.querySelectorAll('.pos.' + c)].map((g) => g.dataset.k).sort().join(' '), b = document.getElementById('c-semr'), r = b.getBoundingClientRect(), pl = document.getElementById('c-play').getBoundingClientRect();
-    return { sel: k('sel'), vazia: k('vazia'), vis: r.width > 0, on: b.getAttribute('aria-pressed'), leg: document.getElementById('legend').textContent.includes('Bolinha vazia'), cabe: r.left >= 0 && r.right <= innerWidth && pl.right <= innerWidth && document.documentElement.scrollWidth <= innerWidth, r: [r.left, r.top, r.right, r.bottom].map(Math.round), pl: [pl.left, pl.top, pl.right, pl.bottom].map(Math.round) };
+    return { sel: k('sel'), vazia: k('vazia'), vis: r.width > 0, on: b.getAttribute('aria-pressed'), leg: document.getElementById('c-leg').textContent.includes('Bolinha vazia'), cabe: r.left >= 0 && r.right <= innerWidth && pl.right <= innerWidth && document.documentElement.scrollWidth <= innerWidth, r: [r.left, r.top, r.right, r.bottom].map(Math.round), pl: [pl.left, pl.top, pl.right, pl.bottom].map(Math.round) };
   });
   await tipo('13b9'); await forma('E');
   const a = await le();

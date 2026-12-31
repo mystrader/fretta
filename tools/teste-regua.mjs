@@ -13,6 +13,8 @@ for (const [nome, o] of [['computador', { viewport: { width: 1440, height: 900 }
     for (const m of ['caged', 'root']) for (const t of [...$('g-aq').children].map((b) => b.dataset.id)) { $('g-aq').querySelector(`[data-id="${t}"]`).click(); $('a-mod').value = m; $('a-mod').dispatchEvent(new Event('change')); for (const k of [...$('g-aroot').children]) { k.click(); ver('g-apos', m + ' ' + t + ' ' + k.textContent); } }
     FrettaAPI.openTab({ tab: 'inv', chord: 'C' }); await __espera(300);
     for (const t of ['maj', 'min', 'dim', 'aug', 'maj7', '7', 'm7', 'm7b5', 'dim7']) { $('g-iq').querySelector(`.qpanel [data-id="${t}"], [data-id="${t}"]`).click(); for (const k of [...$('g-iroot').children]) { k.click(); for (let s = 0; s < $('g-iset').children.length; s++) { $('g-iset').children[s].click(); ver('i-rule', 'inv ' + t + ' ' + k.textContent + ' ' + s); } } }
+    FrettaAPI.openTab({ tab: 'chords', chord: 'C' }); await __espera(300);
+    for (const t of [...new Set([...$('g-q').querySelectorAll('.qpanel [data-id]')].map((b) => b.dataset.id))]) { $('g-q').querySelector(`.qpanel [data-id="${t}"]`).click(); for (const k of [...$('g-root').children]) { k.click(); for (const b of ['r', '1', 'r']) { const e = $('g-cbass').querySelector(`[data-id="${b}"]`); if (!e.hidden) e.click(); ver('g-shape', 'ac ' + t + ' ' + k.textContent + ' ' + b); } } }
     return { vistos, menor: Math.round(menor), n: ruim.length, ruim: ruim.slice(0, 8) };
   });
   conferir(`${nome}: régua certa em ${r.vistos} combinações`, r.vistos > 400 && !r.n, JSON.stringify(r));

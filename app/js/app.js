@@ -273,14 +273,12 @@
   buildSeg('g-cbass', [{ id: 'r', text: 'Tônica' }, { id: '1', text: '3ª' }, { id: '2', text: '5ª' }, { id: '3', text: '7ª' }, { id: 'o', text: 'Outra nota' }], function (id) { if (+id) id = String(bassSlots(QUALITY_BY_ID[S.c.q])[id - 1]); S.c.bm = id; S.c.bs = 'auto'; if (id === 'o') { S.c.bp = (S.c.root + 10) % 12; } render(true); });
   buildSeg('g-cbn', rootItems, function (id) { S.c.bp = +id; render(true); });
   buildSeg('g-cbs', [{ id: 'auto', text: 'Auto' }, { id: '6', text: '6ª' }, { id: '5', text: '5ª' }, { id: '4', text: '4ª' }, { id: '3', text: '3ª' }, { id: 'all', text: 'Todas' }], function (id) { S.c.bs = id; render(); });
-  buildSeg('g-shape', [{ id: 'auto', text: 'Auto', aria: 'Forma automática, a mais baixa no braço' }]
-    .concat(SHAPES.map(function (sh) { return { id: sh.id, text: sh.id, aria: 'Forma de ' + sh.id }; }))
-    .concat([{ id: 'all', text: 'Todas' }]), function (id) { S.c.shape = id; render(); });
-  buildSeg('g-view', [
-    { id: 'all', text: 'Outras formas', aria: 'Mostrar as notas das outras formas' },
-    { id: 'ghost', text: 'Forma de origem' },
-    { id: 'bars', text: 'Faixas', aria: 'Mostrar as faixas das formas' }
-  ], function (id) { S.c[id] = !S.c[id]; render(); }, 'tgl');
+  /* posição automática e todas as formas valem para a forma CAGED ou, com outro baixo, para a corda do baixo */
+  function cAlvo() { return chordBass() === null ? 'shape' : 'bs'; }
+  $('c-auto').addEventListener('click', function () { var k = cAlvo(); S.c[k] = S.c[k] === 'auto' ? S.c.atual : 'auto'; S.c.lo = null; render(true); });
+  $('c-todas').addEventListener('click', function () { var k = cAlvo(); if (S.c[k] === 'all') S.c[k] = S.c.antes || 'auto'; else { S.c.antes = S.c[k]; S.c[k] = 'all'; } render(true); });
+  $('c-all').addEventListener('click', function () { S.c.all = !S.c.all; render(); });
+  $('c-ghost').addEventListener('click', function () { S.c.ghost = !S.c.ghost; render(); });
   /* abas de grupo reutilizáveis: um grupo por vez, o escolhido sempre à vista */
   function mkTabs(hostId, groups, st, key, curId, pick) {
     var host = $(hostId), bar = document.createElement('div'), panels = {}, lastId = null, homeTab = null;
@@ -383,7 +381,7 @@
 
 
   /* controles: linhas longas ocupam a largura toda; as curtas dividem a linha em duas colunas */
-  ['panel-chords', 'panel-scales', 'panel-prog'].forEach(function (pid) {
+  ['panel-scales', 'panel-prog'].forEach(function (pid) {
     var p = $(pid); p.classList.add('cols');
     Array.prototype.forEach.call(p.children, function (r) {
       var side = pid === 'panel-scales';
@@ -454,6 +452,8 @@
     $('cs-bar').hidden = t !== 'cs'; $('cs-under').hidden = t !== 'cs'; $('cs-rule').hidden = t !== 'cs'; if (t !== 'cs') csShow('');
     $('a-bar').hidden = t !== 'arp'; $('a-under').hidden = t !== 'arp'; $('g-apos').hidden = t !== 'arp'; if (t !== 'arp') csShow('', 'a');
     $('i-bar').hidden = t !== 'inv'; $('i-under').hidden = t !== 'inv'; $('i-rule').hidden = t !== 'inv'; if (t !== 'inv') csShow('', 'i');
+    $('c-bar').hidden = t !== 'chords'; $('c-under').hidden = t !== 'chords'; $('g-shape').hidden = t !== 'chords'; if (t !== 'chords') csShow('', 'c');
+    (t === 'chords' ? $('c-tocar') : document.querySelector('.chord .cbtns')).appendChild($('c-ipick'));
     $('tab-prog').setAttribute('aria-selected', String(t === 'prog'));
     $('panel-prog').hidden = t !== 'prog';
     if (t !== 'prog') stopProg();
@@ -1966,15 +1966,13 @@
     var insts = instances(root.pc, q.id);
     var have = {};
     insts.forEach(function (i) { have[i.shape] = true; });
-    var shapeBtns = $('g-shape').querySelectorAll('button');
-    for (var i = 0; i < shapeBtns.length; i++) {
-      var id = shapeBtns[i].dataset.id;
-      shapeBtns[i].disabled = !(id === 'auto' || id === 'all' || have[id]);
-    }
     var shapeId = C.shape === 'auto' ? autoShape(root.pc, q.id) : C.shape;
-    $('shape-hint').textContent = C.shape === 'auto' ? 'Auto escolhe a posição mais perto da pestana (casas mais baixas). Aqui: forma ' + shapeId + '.' : C.shape === 'all' ? 'Todas as posições do acorde ao longo do braço.' : 'Forma ' + shapeId + ' fixada: o desenho CAGED de onde o acorde deriva.';
     if (shapeId !== 'all' && !have[shapeId]) shapeId = autoShape(root.pc, q.id);
     var sel = shapeId === 'all' ? insts : insts.filter(function (x) { return x.shape === shapeId; });
+    /* a mesma forma pode caber duas vezes no braço: mostra a escolhida na régua */
+    if (shapeId !== 'all' && sel.length > 1) sel = [sel.filter(function (x) { return x.lo === C.lo; })[0] || sel[0]];
+    var naRegua = insts.map(function (x) { return { id: x.shape, shape: x.shape, lo: x.lo, hi: x.hi }; }), acesas = insts.map(function (x, i) { return sel.indexOf(x) >= 0 ? i : -1; }).filter(function (i) { return i >= 0; });
+    C.atual = shapeId === 'all' ? 'auto' : shapeId;
     var slots = bassSlots(q);
     /* baixo numa tensão (a 9ª do add9) é "Outra nota" */
     if (+C.bm && q.iv[+C.bm] !== undefined && slots.indexOf(+C.bm) < 0) { C.bp = (C.root + q.iv[+C.bm]) % 12; C.bm = 'o'; }
@@ -1990,10 +1988,12 @@
       corda = C.bs === 'all' ? 'all' : porCorda[C.bs] ? C.bs : cordas.slice().sort(function (a, b) { return (porCorda[a].cut || 0) - (porCorda[b].cut || 0) || porCorda[a].hi - porCorda[b].hi || b - a; })[0];
       sel = corda === 'all' ? cordas.map(function (k) { return porCorda[k]; }) : corda ? [porCorda[corda]] : [];
       shapeId = sel.length === 1 ? 'baixo' : 'all';
+      naRegua = cordas.map(function (k) { return { id: k, corda: k, lo: porCorda[k].lo, hi: porCorda[k].hi }; }); acesas = cordas.map(function (k, i) { return corda === 'all' || k === corda ? i : -1; }).filter(function (i) { return i >= 0; });
+      C.atual = corda && corda !== 'all' ? corda : 'auto';
     }
     var bi = bass === null ? null : bassInfo(root, q, bass), bd = bi ? bi.d : 0, chordTone = !bi || bi.tone;
     var bassIv = bi && bi.tone ? q.iv[bi.ix] : 0, bassLab = bi ? bi.lab : '', bassName = bi ? bi.name : '';
-    $('r-shape').hidden = bass !== null; $('r-cbs').hidden = bass === null; $('r-cbn').hidden = C.bm !== 'o';
+    $('r-cbs').hidden = bass === null; $('r-cbn').hidden = C.bm !== 'o';
     [].forEach.call($('g-cbass').querySelectorAll('button'), function (b) {
       if (!+b.dataset.id) return;
       var k = slots[b.dataset.id - 1];
@@ -2008,6 +2008,10 @@
     }
     chordVoice = (shapeId !== 'all' && sel.length && sel[0].notes) ? sel[0].notes : null;
     $('c-ipick').hidden = !chordVoice; if (!chordVoice) closeIp();
+    var escolhe = function (i) { var x = naRegua[i]; if (x.corda) C.bs = x.corda; else { C.shape = x.shape; C.lo = x.lo; } };
+    regua('g-shape', naRegua, acesas, function (x) { return x.corda ? x.corda + 'ª corda' : 'Forma ' + x.shape; }, escolhe);
+    reguaSetas(naRegua, acesas.length === 1 ? acesas[0] : null, escolhe);
+    var grau = function (lab) { return lab === 'R' || lab === '1' ? 'r' : /^[b#]?3$/.test(lab) ? '3' : /^[b#]?5$/.test(lab) ? '5' : /^b{0,2}7M?$/.test(lab) ? '7' : 'x'; }, vistos = {};
 
     var selMap = {}, ghostMap = {}, vazia = {};
     sel.forEach(function (x) {
@@ -2036,6 +2040,7 @@
         text = S.label === 'iv' ? LABELS[gv] : nameOf(gv, LABELS[gv]);
       }
       if (vazia[key] && !isSel) { cls = 'pos vazia'; text = S.label === 'iv' ? labelOf(q, 0) : nameOf(0, labelOf(q, 0)); }
+      if (isSel || tone) { var gl = grau(lab); cls += ' dg-' + gl; if (isSel) vistos[gl] = (vistos[gl] || []).concat(lab === 'R' || (vistos[gl] || []).indexOf(lab) >= 0 ? [] : lab); }
       setPos(key, cls, text);
     });
 
@@ -2043,7 +2048,7 @@
     gBars.textContent = '';
     sel.forEach(function (x) {
       var x1 = x.lo === 0 ? X0 - 46 : fx(x.lo - 1), x2 = fx(x.hi);
-      el('rect', { x: x1, y: TOP - 8, width: x2 - x1, height: BOT - TOP + 16, rx: 10, fill: 'var(--q)', 'fill-opacity': shapeId === 'all' ? 0.05 : 0.08, stroke: 'var(--q)', 'stroke-opacity': shapeId === 'all' ? 0.14 : 0.3 }, gTint);
+      el('rect', { x: x1, y: TOP - 8, width: x2 - x1, height: BOT - TOP + 16, rx: 10, fill: 'var(--pri)', 'fill-opacity': shapeId === 'all' ? 0.05 : 0.08 }, gTint);
     });
     /* sem forma: o aviso fica no braço, à esquerda, onde o celular também mostra */
     if (bass !== null && !sel.length) { svg.closest('.neck-scroll').scrollLeft = 0; el('text', { x: X0 + 24, y: (TOP + BOT) / 2, dy: '.35em', 'font-size': 17, 'font-weight': 500, style: 'fill:var(--ink);paint-order:stroke;stroke:var(--surf);stroke-width:8px;stroke-linejoin:round' }, gTint).textContent = 'Sem forma tocável com esse baixo'; }
@@ -2060,23 +2065,6 @@
       var xm = x.lo === 0 ? X0 - 46 : fx(x.lo - 1);
       [1, 2, 3, 4, 5, 6].forEach(function (s) { if (!toca[s]) { temX = true; el('text', { 'class': 'mut', x: xm + (x.lo === 0 ? 10 : 11), y: YS[s], dy: '.35em', 'text-anchor': 'middle' }, gTint).textContent = '×'; } });
     });
-    if (C.bars && bass === null) {
-      var rowEnd = [-1, -1];
-      insts.forEach(function (x, idx) {
-        var row = rowEnd[0] < x.lo ? 0 : rowEnd[1] < x.lo ? 1 : idx % 2;
-        rowEnd[row] = Math.max(rowEnd[row], x.hi);
-        var x1 = (x.lo === 0 ? X0 - 40 : fx(x.lo - 1)) + 3, x2 = fx(x.hi) - 3;
-        var on = shapeId === 'all' || x.shape === shapeId;
-        var b = el('g', { 'class': 'bar', tabindex: 0, role: 'button', 'aria-label': 'Forma de ' + x.shape + ', casas ' + x.lo + ' a ' + x.hi }, gBars);
-        el('rect', { x: x1, y: 3 + row * 19, width: x2 - x1, height: 15, rx: 4, fill: on ? 'var(--q)' : 'none', stroke: on ? 'var(--q)' : 'var(--line)' }, b);
-        el('text', { x: (x1 + x2) / 2, y: 3 + row * 19 + 11.5, fill: on ? '#fff' : 'var(--muted)' }, b).textContent = x.shape;
-        var tt = el('title', {}, b); tt.textContent = 'Mostrar a forma ' + x.shape + ' (casas ' + x.lo + ' a ' + x.hi + ')';
-        var pick = function () { C.shape = x.shape; render(); };
-        b.addEventListener('click', pick);
-        b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
-      });
-    }
-
     var tons = q.iv.map(function (iv) { var lab = labelOf(q, iv); return { label: lab, name: nameOf(iv, lab) }; });
     if (bass !== null) { tons = tons.filter(function (t) { return t.name !== bassName; }); tons.unshift({ label: bassLab, name: bassName }); }
     var cifra = q.sfx + (bass === null ? '' : '/' + bassName), falado = root.pt + ' ' + q.pt + (bass === null ? '' : ' com baixo em ' + ptName(bassName));
@@ -2089,17 +2077,23 @@
     $('btn-open').hidden = true;
     monteTela({ root: root, q: q, esc: esc, passo: passo, nova: nova, voz: sel.length ? sel[0] : null, forma: shapeId, bass: bass, corda: corda, semR: semR });
 
-    mark('g-root', C.root); rootNames('g-root', function (pc) { return chRoot(pc, C.q); }); mark('g-q', C.q); qTabsSync(); mark('g-shape', C.shape);
-    var vb = $('g-view').querySelectorAll('button');
-    for (var k = 0; k < vb.length; k++) { vb[k].setAttribute('aria-pressed', String(!!C[vb[k].dataset.id])); vb[k].hidden = bass !== null && vb[k].dataset.id !== 'all'; }
+    mark('g-root', C.root); rootNames('g-root', function (pc) { return chRoot(pc, C.q); }); mark('g-q', C.q); qTabsSync();
+    var modo = bass === null ? C.shape : (C.bs === 'all' || (porCorda && porCorda[C.bs])) ? C.bs : 'auto';
+    $('c-auto').setAttribute('aria-checked', String(modo === 'auto')); $('c-todas').setAttribute('aria-checked', String(modo === 'all')); $('c-todas').firstChild.textContent = bass === null ? 'Todas as formas' : 'Todas as cordas';
+    $('c-all').setAttribute('aria-checked', String(!!C.all)); $('c-ghost').setAttribute('aria-checked', String(!!C.ghost)); $('c-ghost').hidden = bass !== null || q.id === 'maj';
+    $('c-tq').querySelector('span').textContent = root.sym + q.sfx; $('c-tk').querySelector('span').textContent = bass === null ? 'na tônica' : 'em ' + bassName;
+    var v0 = sel.length ? sel[0] : null; $('c-shape').hidden = !v0 || !v0.notes.length;
+    if (v0 && v0.notes.length) {
+      var nms = {}, lbs = {}; v0.notes.forEach(function (n) { var fora = !q.iv.some(function (x) { return x % 12 === n.iv % 12; }), l = fora ? bassLab : labelOf(q, n.iv); lbs[n.iv] = l; nms[n.iv] = fora ? bassName : nameOf(n.iv, l); });
+      cartaoAcorde($('c-shape'), v0.notes, q, nms, root.sym + cifra, bass === null ? 'forma ' + v0.shape : 'baixo na ' + v0.notes.reduce(function (m, n) { return Math.max(m, n.s); }, 0) + 'ª corda', semR ? 'sem tônica' : '', null, lbs);
+    }
     svg.setAttribute('aria-label', 'Braço da guitarra com ' + root.sym + cifra + ', ' + (shapeId === 'all' ? 'todas as formas' : bass !== null ? corda ? 'baixo na ' + corda + 'ª corda' : 'sem forma tocável' : 'forma de ' + shapeId) + (semR ? ', sem tônica' : ''));
-    $('legend').innerHTML =
-      '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--q)"/></svg>Forma escolhida</span>' +
-      (semR ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8.5" fill="none" stroke="var(--q)" stroke-width="2"/></svg>Bolinha vazia: tônica, quem toca é o baixo</span>' : '') +
-      (temB ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="6" y="1" width="10" height="20" rx="5" fill="var(--q)" fill-opacity=".32"/></svg>Pestana</span>' : '') +
-      (temX ? '<span><b class="mutk" aria-hidden="true">×</b>Não tocar a corda</span>' : '') +
-      (C.all ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--q)" fill-opacity=".15" stroke="var(--q)" stroke-opacity=".5"/></svg>Notas do acorde nas outras posições</span>' : '') +
-      (C.ghost && q.id !== 'maj' ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="none" stroke="var(--q)" stroke-width="1.4" stroke-dasharray="3 3"/></svg>Tracejado: forma maior de origem, só referência</span>' : '');
+    $('legend').textContent = '';
+    var LG = [['r', 'Tônica'], ['3', '3ª'], ['5', '5ª'], ['7', '7ª'], ['x', 'Cor: ' + (vistos.x || []).join(', ')]].filter(function (x) { return vistos[x[0]]; });
+    $('c-leg').innerHTML = '<span class="kleg">' + LG.map(function (x) { return '<span><i class="dg-' + x[0] + '"></i>' + x[1] + '</span>'; }).join('') +
+      (nova !== null ? '<span><i class="dg-nova"></i>Nota nova</span>' : '') + (semR ? '<span><i class="dg-anel"></i>Bolinha vazia: tônica, quem toca é o baixo</span>' : '') +
+      (temB ? '<span><i class="dg-pst"></i>Pestana</span>' : '') + (temX ? '<span><b class="mutk" aria-hidden="true">×</b>Não tocar a corda</span>' : '') +
+      (C.all ? '<span><i class="dg-resto"></i>Fora da forma</span>' : '') + (C.ghost && bass === null && q.id !== 'maj' ? '<span><i class="dg-origem"></i>Forma maior de origem</span>' : '') + '</span>';
   }
 
   /* ---------- "Monte o acorde": a escada de uma nota por passo, abaixo do braço ---------- */
@@ -2110,10 +2104,10 @@
     var box = $('mta'), chave = [x.root.pc, x.q.id, x.forma, x.bass, x.corda].join();
     if (mtaCtx && mtaCtx.chave !== chave) mtaPara();
     x.chave = chave; mtaCtx = x;
-    box.hidden = !x.esc; if (!x.esc) return;
-    var sym = x.root.sym, i = x.passo, de = i ? x.esc[i - 1] : null;
+    $('mta-topo').hidden = !x.esc;
+    var sym = x.root.sym, i = x.esc ? x.passo : 0, de = i ? x.esc[i - 1] : null;
     var nomeDe = function (q, iv, lab) { return spell(sym, iv, lab || labelOf(q, iv)); };
-    $('mta-passos').innerHTML = x.esc.map(function (id, k) {
+    $('mta-passos').innerHTML = (x.esc || []).map(function (id, k) {
       var q = QUALITY_BY_ID[id], mais = 'base';
       if (k) {
         var n = novaNota(x.esc[k - 1], id), lab = labelOf(q, n);
@@ -2122,8 +2116,8 @@
       return '<button type="button" class="mta-p" data-q="' + id + '" aria-pressed="' + (k === i) + '"><strong>' + sym + q.sfx + '</strong><span>' + mais + '</span></button>';
     }).join('');
     var lab = i ? labelOf(x.q, x.nova) : '';
-    $('mta-titulo').textContent = i ? 'A nota nova é ' + ptName(nomeDe(x.q, x.nova, lab)) + ', a ' + nomeGrau(lab) : 'A tríade';
-    $('mta-frase').textContent = i ? fraseMonte(de, x.q.id, sym) : FRASE_TRIADE;
+    $('mta-titulo').textContent = i ? 'A nota nova é ' + ptName(nomeDe(x.q, x.nova, lab)) + ', a ' + nomeGrau(lab) : x.esc ? 'A tríade' : x.q.id === '5' ? 'Nem maior, nem menor' : 'A 3ª deu lugar';
+    $('mta-frase').textContent = i ? fraseMonte(de, x.q.id, sym) : x.esc ? FRASE_TRIADE : x.q.id === '5' ? 'Só a tônica e a 5ª. Sem a 3ª, serve por cima de um acorde maior e de um menor.' : 'A 2ª entra no lugar da 3ª, e o acorde fica aberto: nem maior, nem menor.';
     /* a forma escolhida pode deixar a 5ª de fora */
     $('mta-quinta').hidden = !(i && x.voz && x.forma !== 'all' && x.q.iv.indexOf(7) >= 0 && !x.voz.notes.some(function (n) { return n.iv % 12 === 7; }));
     $('mta-dif').hidden = !i || !x.voz;
@@ -2133,7 +2127,7 @@
       return l.map(function (c) {
         var nome = nomeDe(x.q, c.iv, c.label === '1' ? 'R' : c.label);
         if (c.casa === 11 && c.estado === 'evitar' && x.q.iv.indexOf(4) >= 0) evit = '11ª (' + nome + '). ' + FRASE_EVITAR;
-        return '<li class="' + c.estado + '"><div><b>' + c.label + '</b><span>' + nome + '</span></div><small>' + MTA_CAP[c.estado] + '</small></li>';
+        return '<li class="' + c.estado + ' dg-' + ({ 1: 'r', 3: '3', 5: '5', 7: '7' }[c.casa] || 'x') + '"><div><b>' + c.label + '</b><span>' + nome + '</span></div><small>' + MTA_CAP[c.estado] + '</small></li>';
       }).join('');
     };
     $('mta-base').innerHTML = cartas(m.base); $('mta-ext').innerHTML = cartas(m.ext);
@@ -3712,11 +3706,11 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     var names = {}; cur.nt.forEach(function (n) { names[n.iv] = spell(root.sym, n.iv % 12, labelOf(q, n.iv)); });
     cartaoAcorde(host, cur.nt, q, names, nome, 'tônica na ' + cur.s + 'ª corda', tem ? '4 notas' : '', { i: k, n: l.length, go: function (v) { A.vz = v; render(); } });
   }
-  function cartaoAcorde(host, nt, q, names, nome, tit, sub, nav) {
-    var d = chordSvg(nt, q, names), card = hx('div', 'dcard kshape'), play = hx('button', 'kshape-d'), side = hx('div', 'kshape-s'), cap = hx('div', 'dcap'); host.textContent = '';
+  function cartaoAcorde(host, nt, q, names, nome, tit, sub, nav, labs) {
+    var d = chordSvg(nt, q, names, labs), card = hx('div', 'dcard kshape'), play = hx('button', 'kshape-d'), side = hx('div', 'kshape-s'), cap = hx('div', 'dcap'); host.textContent = '';
     play.type = 'button'; play.setAttribute('aria-label', 'Ouvir ' + nome + ', ' + tit); play.appendChild(d.svg);
     play.addEventListener('click', function () { dictStrum(nt); });
-    cap.appendChild(hx('b', '', nome + ' · ' + tit)); cap.appendChild(hx('span', '', (d.start > 1 ? 'casa ' + d.start : 'posição aberta') + (sub ? ' · ' + sub : ''))); side.appendChild(cap);
+    cap.appendChild(hx('b', '', nome + ' · ' + tit)); cap.appendChild(hx('span', '', (d.start > 1 || !nt.some(function (n) { return n.f === 0; }) ? 'casa ' + Math.min.apply(null, nt.map(function (n) { return n.f; }).filter(Boolean)) : 'posição aberta') + (sub ? ' · ' + sub : ''))); side.appendChild(cap);
     if (nav && nav.n > 1) {
       var nv = hx('div', 'kshape-n');
       [['‹', -1, 'Desenho anterior'], ['›', 1, 'Próximo desenho']].forEach(function (x, i) {
@@ -3849,7 +3843,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     pre = pre || 'cs';
     ['q', 'k'].forEach(function (x) { $(pre + '-p' + x).hidden = x !== w; $(pre + '-t' + x).setAttribute('aria-expanded', String(x === w)); });
   }
-  ['cs', 'a', 'i'].forEach(function (pre) {
+  ['cs', 'a', 'i', 'c'].forEach(function (pre) {
     ['q', 'k'].forEach(function (x) { $(pre + '-t' + x).addEventListener('click', function () { csShow($(pre + '-p' + x).hidden ? x : '', pre); }); });
     $(pre + '-bar').addEventListener('keydown', function (e) {
       var b = $(pre + '-bar').querySelector('.cst[aria-expanded="true"]');
@@ -3914,7 +3908,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     }
     ord.forEach(function (i, k) {
       var x = l[i], a = b0[k], z = b0[k + 1];
-      var b = document.createElement('button'); b.type = 'button'; b.dataset.i = b.dataset.id = i;
+      var b = document.createElement('button'); b.type = 'button'; b.dataset.i = i; b.dataset.id = x.id !== undefined ? x.id : i;
       /* o que distingue um botão do outro leva mais peso: Forma C, 1ª inversão */
       var pt = /^(Forma )(.+)$|^(\d.)(.*)$/.exec(nome(x)), forte = document.createElement('b');
       if (pt) { forte.textContent = pt[2] || pt[3]; b.append(pt[1] || '', forte, pt[4] || ''); } else { forte.textContent = nome(x); b.appendChild(forte); }
@@ -3937,7 +3931,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     var op = document.querySelector('#cs-under .csu-op'), mq = window.matchMedia('(min-width: 1280px)'), mq2 = window.matchMedia('(min-width: 1000px)');
     function lugar() {
       if (mq.matches) $('cs-bar').insertBefore(op, $('k-shape')); else $('cs-under').appendChild(op);
-      ['a', 'i'].forEach(function (x) {
+      ['a', 'i', 'c'].forEach(function (x) {
         var o = $(x + '-op'), d = $(x + '-shape'), p = $(x + '-pq');
         if (mq.matches) $(x + '-bar').insertBefore(o, p); else $(x + '-opc').appendChild(o);
         if (mq2.matches) $(x + '-bar').insertBefore(d, p); else $(x + '-opc').appendChild(d);

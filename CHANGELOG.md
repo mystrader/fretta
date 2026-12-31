@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.107.0 (31/12/2026)
+
+- Acordes: frase com o acorde e o baixo, régua de formas (ou de cordas do baixo) e "Monte o acorde" em degraus.
+- Notas coloridas por grau no braço, no desenho e nos cartões; a nota nova em amarelo.
+- "Exibir" e "Forma" viraram interruptores junto do braço.
+
 ## 0.106.0 (31/12/2026)
 
 - Inversões: a régua sobre o braço mostra as inversões na ordem em que aparecem; lista "Qual nota fica no baixo" e "Ouvir e praticar".
