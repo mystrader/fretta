@@ -9,7 +9,7 @@ Documento de contexto para retomar o projeto em novas conversas. Atualize quando
 - A tela Início da 0.68.0 foi retirada na 0.68.1: o Marcus não gostou, sobretudo de um clique já sair tocando. Está no commit 03b42ea.
 - Monte o acorde (0.93.0, etapa 2B): escadas em `ESCADAS` e textos em `FRASES` no `modelo-caged.js`; tela em `monteTela` no `app.js`. Teste: `tools/teste-monte.mjs`. 11ª como evitar sobre a 3ª: `ONZE_EVITAR` (0.93.1).
 - Baixo no resto do app (0.94.0, etapa 3): `bassOf`, `bassPut`, `bassInfo` e `bassForms` no `app.js`; favoritos em `fretta.dictfav` são `[tônica, tipo]` ou `[tônica, tipo, baixo]`. Teste: `tools/teste-baixo-app.mjs`.
-- Acordes de jazz (0.95.0, etapa 4): grupo `G_JAZ` no `modelo-caged.js`; formas só nas regiões E e A (a D só no `m6/9`). Etapas dos acordes em `docs/ACORDES-ETAPAS.md`, todas feitas.
+- Acordes de jazz (0.95.0, etapa 4): grupo `G_JAZ` no `modelo-caged.js`; formas só nas regiões E e A (a D só no `m6/9`). Não há D, C e G: na D sobram 4 cordas e a maioria pede 5 notas com a tônica no baixo (`m13` e `7M(13)` cabem, mas abrem 5 casas); C e G repetem a tônica das cordas 5 e 6, já cobertas por A e E. Facilitadas na 0.95.1. Etapas dos acordes em `docs/ACORDES-ETAPAS.md`, todas feitas.
 - Análise de escalas (0.25.0): `cmAna` em `app/index.html` é o motor único, usado pelo mapa (`cadMap`) e pelo `suggestScale`. Papéis em `cmRole`, tom do momento em `cmKeys`.
 - Digitações de acorde (0.25.0): tabela `VOICINGS`; pestanas em `barresOf`.
 - Grafia das notas (0.26.0): `chRoot` (acorde solto), `scRoot` (escala), `degRoot` (acorde no tom). Não usar `ROOT_BY_PC[...].sym` direto em texto de tela.

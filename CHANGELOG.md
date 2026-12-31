@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.95.1 (30/12/2026)
+
+- Digitações mais fáceis, sem a 5ª: `13` e `m13` na forma A, `m13` na forma E.
+- `13(#11)` ganhou digitação na forma E.
+- `7(b9,b13)` na forma E: a pestana agora aparece nas três cordas agudas, e não na casa da tônica.
+
 ## 0.95.0 (30/12/2026)
 
 - Acordes de jazz, numa aba nova "Jazz": `13(b9)`, `m13`, `7M(13)`, `7(b9,b13)`, `7(#9,b13)` (ou `7alt`), `9(#11)`, `13(#11)`, `m6/9` e `m7(b5,9)`. Valem na aba Acordes, nas Cadências, no Dicionário, na cifra e pelo Claude.
