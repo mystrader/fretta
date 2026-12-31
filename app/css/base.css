@@ -3001,9 +3001,6 @@ html[data-theme="dark"] #g-ks button.b.csc.av svg { stroke: oklch(0.76 0.14 27);
 #cs-rule button[aria-pressed="true"] { background: var(--pri); color: var(--onpri); font-weight: 600; z-index: 1; }
 #cs-rule button:focus-visible, .cs-sw:focus-visible { outline: 2px solid var(--pri); outline-offset: 2px; }
 .csunder { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 26px; }
-body[data-tab="cs"] .csunder .kshape-w:not([hidden]) { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin: 0; }
-.csunder .kshape-t { display: inline-block; }
-.csunder .kshape-w:not(.open) .kshape.dcard { display: none; }
 .csu-op { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-left: auto; font-size: 14px; }
 .cs-sw { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer; }
 .cs-sw i { width: 44px; height: 26px; border-radius: 999px; background: var(--sw0); position: relative; transition: background-color .2s; }
@@ -3018,7 +3015,7 @@ body[data-tab="cs"] .csunder .kshape-w:not([hidden]) { display: flex; flex-direc
 body[data-tab="cs"] { --cs-r: #1b2f5b; --cs-rt: #fff; --cs-a: #3e66b5; --cs-at: #fff; --cs-tf: #f4dfa8; --cs-tl: #c79a2b; --cs-tt: #553b00; --cs-ef: #fff; --cs-el: #c2402f; --cs-et: #a62f20; --cs-aro: #15171b; }
 html[data-theme="dark"] body[data-tab="cs"] { --cs-r: #e8eefc; --cs-rt: #12213f; --cs-a: #4a74c9; --cs-at: #fff; --cs-tf: #57450f; --cs-tl: #d9ad45; --cs-tt: #ffe6a8; --cs-ef: #241a1c; --cs-el: #ef7a68; --cs-et: #ffab9d; --cs-aro: #fff; }
 body[data-tab="cs"] :is(#cs-bar, main.stage, #cs-under, #panel-cs) { --q: var(--pri); --qd: var(--pri); }
-body[data-tab="cs"] #neck .pos .dot { opacity: 1; fill-opacity: 1; stroke-opacity: 1; stroke-width: 1.6; }
+body[data-tab="cs"] #neck .pos:is(.sel, .tone) .dot { opacity: 1; fill-opacity: 1; stroke-opacity: 1; stroke-width: 1.6; }
 body[data-tab="cs"] #neck .pos.sel .dot { fill: var(--cs-a); stroke: var(--cs-a); }
 body[data-tab="cs"] #neck .pos.sel .t { fill: var(--cs-at); opacity: 1; font-weight: 700; }
 body[data-tab="cs"] #neck .pos.sel.isroot .dot { fill: var(--cs-r); stroke: var(--cs-r); }
@@ -3094,4 +3091,69 @@ body[data-tab="cs"] main.stage .chord { display: none !important; }
   .cs-regua button { padding-left: 0; padding-right: 0; border-radius: 9px; }
   .cs-regua button b { font-size: 16px; letter-spacing: -.03em; }
   .cs-regua button em { font-size: 11.5px; }
+}
+
+/* o desenho do acorde fica em cima, ao lado da frase */
+.csbar .kshape-w { margin: 14px 0 0; }
+.csbar .kshape.dcard { margin: 0; }
+@media (min-width: 1000px) {
+  .csbar:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 26px; align-content: start; }
+  .csbar > .csf, .csbar > .cston { grid-column: 1; }
+  .csbar > .csf { align-self: end; }
+  .csbar > .cston { align-self: start; }
+  body[data-tab="cs"] .csbar > .kshape-w:not([hidden]) { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; }
+  .csbar > .csp { grid-column: 1 / -1; }
+}
+
+/* Acorde × escala: acabamento. Um nível de cartão só, braço junto da régua, legenda e opções na mesma linha */
+body[data-tab="cs"] #panel-cs { padding: 0; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.cs-box, .cs-mais { background: var(--ctl); }
+.cs-box { padding: 24px 26px; }
+.cs-duo { margin-bottom: 4px; }
+body[data-tab="cs"] .stage:not(.stuck) #neck { margin-top: -2.4%; }
+body[data-tab="cs"] #cs-rule { z-index: 1; }
+body[data-tab="cs"] #hint { display: none; }
+.cs-leg { font-size: 14px; color: var(--muted); }
+.cs-regua { flex: 1 1 auto; align-items: stretch; height: auto; min-height: 150px; }
+.cs-regua .r, .cs-regua .c, .cs-regua .t, .cs-regua .a { height: auto; }
+.cs-regua .t { margin-top: 40px; } .cs-regua .a { margin-top: 84px; }
+.cs-regua button { max-width: none; }
+.cs-exp { min-height: 0; }
+#k-study button.pl-base::before { display: none; }
+#k-study button.pl-base .bns { margin-left: 0; }
+#k-study .kst-b:not(:has(.bn + .bn)) { display: none; }
+#k-study .kst-p { padding-left: 0; }
+.cs-sel select { -webkit-appearance: none; appearance: none; padding: 0 34px 0 14px; background: var(--surf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%237d838d' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.500L6 8l3.500-3.500'/%3E%3C/svg%3E") no-repeat right 12px center / 12px; cursor: pointer; }
+.cs-sel select:focus-visible { outline: 2px solid var(--pri); outline-offset: 2px; }
+.cs-mais summary { justify-content: flex-start; padding: 0 26px; }
+.cs-mais summary::after { margin-left: auto; }
+.cs-mais summary svg { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.cs-mais > div { padding: 2px 26px 24px; }
+/* desenho do acorde: sem caixa própria e com as mesmas cores do braço */
+.csbar .kshape.dcard { padding: 0; border: 0; background: none; box-shadow: none; }
+.csbar .kshape.dcard :is(.d, .bar) { fill: var(--cs-a); }
+.csbar .kshape.dcard .dt { fill: var(--cs-at); }
+.csbar .kshape.dcard :is(.d.root, .ib.r) { fill: var(--cs-r); }
+.csbar .kshape.dcard :is(.d.root + .dt, .iv.r) { fill: var(--cs-rt); }
+.csbar .kshape.dcard .mk.root { stroke: var(--cs-r); }
+.csbar .kshape.dcard .nn.r { fill: var(--ink); }
+.csbar .kshape-t { display: inline-flex; align-items: center; gap: 8px; }
+.csbar .kshape-t svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+@media (min-width: 721px) { .csbar .kshape-t { display: none; } }
+@media (max-width: 999px) { body[data-tab="cs"] .csbar > .kshape-w:not([hidden]) { margin-top: 14px; } }
+@media (max-width: 720px) {
+  .cs-box, .cs-box.cs-notas { padding: 18px 16px; }
+  .csbar .kshape-t { width: 100%; justify-content: center; min-height: 44px; }
+  .csu-op { flex-wrap: nowrap; justify-content: space-between; width: 100%; margin: 0; gap: 12px; }
+  .csu-op .cs-sel > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cs-mais summary, .cs-mais > div { padding-left: 16px; padding-right: 16px; }
+}
+@media (min-width: 1280px) {
+  .csbar:not([hidden]) { grid-template-columns: minmax(0, 1fr) 172px auto; column-gap: 32px; }
+  .csbar > .csu-op { display: contents; }
+  .csbar > .csu-op > .cs-sw { grid-column: 2; grid-row: 1; align-self: end; justify-content: space-between; min-height: 48px; font-size: 14.5px; }
+  .csbar > .csu-op > .cs-sel { grid-column: 2; grid-row: 2; align-self: start; margin-top: 16px; font-size: 14.5px; }
+  .csbar > .csu-op > .cs-sel > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .csbar > .csu-op > .cs-sel > select { width: 100%; }
+  body[data-tab="cs"] .csbar > .kshape-w:not([hidden]) { grid-column: 3; }
 }

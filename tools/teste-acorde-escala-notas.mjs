@@ -26,7 +26,7 @@ for (const [nome, o] of [['computador', { viewport: { width: 1440, height: 900 }
       return r;
     }, escuro);
     console.log(q, JSON.stringify(r));
-    conferir(`${q}: sete barras com três alturas`, r.barras.length === 7 && r.barras[0].endsWith(':r:126') && r.barras[1].endsWith(':t:96') && r.barras[3].endsWith(':a:66'));
+    conferir(`${q}: sete barras com três alturas`, r.barras.length === 7 && (([r1, t1, , a1]) => r1 > t1 && t1 > a1 && a1 >= 60)(r.barras.map((b) => +b.split(':')[2])));
     conferir(`${q}: tocar na barra destaca no braço e explica`, /meio tom acima/.test(r.sel) && r.apagadas > 0 && r.acesas > 0 && r.volta === 0 && r.exp.startsWith('Pouse em'));
     conferir(`${q}: contraste mínimo 4,5, contorno e sem rolagem lateral`, +r.cont >= 4.5 && r.contorno > 0 && r.sobra <= 0, r.cont);
   }

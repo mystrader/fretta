@@ -3836,6 +3836,12 @@
       host.appendChild(b);
     });
   }
+  /* no desktop largo as funções do braço ficam no topo, ao lado do desenho do acorde; no resto, sob o braço */
+  (function () {
+    var op = document.querySelector('.csu-op'), mq = window.matchMedia('(min-width: 1280px)');
+    function lugar() { if (mq.matches) $('cs-bar').insertBefore(op, $('k-shape')); else $('cs-under').appendChild(op); }
+    mq.addEventListener('change', lugar); lugar();
+  })();
   $('k-open').addEventListener('click', function () {
     var it = CHORD_SCALES[S.k.q].list[S.k.si];
     S.s.root = S.k.root; S.s.id = it.s; S.s.deg = 0; S.s.pos = 0; S.s.anchor = null; S.s.div = true; S.s.auto = true;
@@ -4215,7 +4221,7 @@
       card.appendChild(play); card.appendChild(side);
       neckNav(ci, keys.length, function (d) { var bs = document.querySelectorAll('#k-shape .kshape-b'); if (bs.length) bs[d < 0 ? 0 : 1].click(); });
       var tog = hx('button', 'b kshape-t'); tog.type = 'button';
-      function lab() { tog.textContent = K.shp ? 'Esconder o desenho do acorde' : 'Ver o desenho do acorde'; tog.setAttribute('aria-expanded', String(!!K.shp)); }
+      function lab() { tog.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v10H3zM6.300 3v10M9.700 3v10M3 6.300h10M3 9.700h10"/></svg><span>' + (K.shp ? 'Esconder o desenho' : 'Ver o desenho do acorde') + '</span>'; tog.setAttribute('aria-expanded', String(!!K.shp)); }
       tog.addEventListener('click', function () { K.shp = !K.shp; shp.classList.toggle('open', !!K.shp); lab(); fit(); });
       lab(); shp.classList.toggle('open', !!K.shp);
       shp.appendChild(tog); shp.appendChild(card); shp.hidden = false; fit();
@@ -4245,7 +4251,8 @@
      'Marque as notas meio tom acima de uma nota do acorde: são as notas a evitar.',
      'Use as tensões para dar cor e pouse nas notas do acorde nos tempos fortes.'].forEach(function (t) { var li = document.createElement('li'); li.textContent = t; st.appendChild(li); });
 
-    $('hint').innerHTML = '<span class="kleg"><span><i class="r"></i>Tônica</span><span><i class="c"></i>Nota do acorde</span><span><i class="t"></i>Tensão</span><span><i class="a"></i>Evitar</span>' + ($('k-shape').hidden ? '' : '<span><i class="f"></i>Contorno: onde o ' + chordName + ' é montado</span>') + '</span>';
+    $('hint').textContent = '';
+    $('cs-leg').innerHTML = '<span class="kleg"><span><i class="r"></i>Tônica</span><span><i class="c"></i>Nota do acorde</span><span><i class="t"></i>Tensão</span><span><i class="a"></i>Evitar</span>' + ($('k-shape').hidden ? '' : '<span><i class="f"></i>Desenho do ' + chordName + '</span>') + '</span>';
     svg.setAttribute('aria-label', 'Braço da guitarra com ' + sc.name + ' sobre ' + chordName);
   }
 

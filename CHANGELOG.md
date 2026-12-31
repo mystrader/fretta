@@ -2,6 +2,13 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.102.0 (30/12/2026)
+
+- Corrigido: as posições sem nota apareciam como bolas azuis no braço.
+- No desktop, o desenho do acorde, "Braço todo" e a digitação ficam no topo, à direita.
+- Um nível de cartão só, barras na altura do bloco, legenda numa linha e ícones nos blocos fechados.
+- Desenho do acorde com as mesmas cores do braço, legível no tema escuro.
+
 ## 0.101.0 (30/12/2026)
 
 - No celular, as barras cabem mesmo com dois sustenidos, e o braço fixo no topo mantém o nome do acorde.

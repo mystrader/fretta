@@ -23,7 +23,7 @@ for (const [nome, o] of [['computador', { viewport: { width: 1440, height: 900 }
   console.log(nome, JSON.stringify(r));
   conferir(`${nome}: a régua escolhe a forma`, r.formas >= 4 && r.antes !== r.depois && r.depois !== '');
   conferir(`${nome}: braço todo e digitação`, r.todo === 'true,,false,true' && r.fing === 'box');
-  conferir(`${nome}: diagrama abre, setas seguem`, r.fechado && r.aberto && r.setas === 2);
+  conferir(`${nome}: diagrama abre, setas seguem`, r.fechado === (nome === 'celular') && r.aberto && r.setas === 2);
   conferir(`${nome}: régua alinhada ao braço, sem rolagem na página, só nesta aba`, Math.abs(r.larg[0] - r.larg[1]) <= 1 && r.sobra <= 0 && !r.fora, JSON.stringify(r.larg));
 }
 await fecha();
