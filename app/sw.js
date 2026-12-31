@@ -2,9 +2,9 @@
    - página: tenta a rede primeiro (3 s) e cai no cache; assim o app abre offline e se atualiza sozinho quando há internet
    - arquivos do próprio app: cache primeiro
    - sons (outras origens, só GET com resposta válida): guardados na primeira vez, para tocar offline depois */
-const VERSION = 'fretta-v299';
+const VERSION = 'fretta-v300';
 const SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'splash.jpg', 'changelog.html',
-  'css/base.css?v=0.103.0', 'css/usuario.css?v=0.103.0', 'css/claude.css?v=0.103.0', 'css/separadores.css?v=0.103.0', 'css/alto-falante.css?v=0.103.0', 'css/bateria-avancado.css?v=0.103.0', 'css/movimento.css?v=0.103.0', 'js/smplr.js?v=0.103.0', 'js/modelo-caged.js?v=0.103.0', 'js/app.js?v=0.103.0', 'js/voz.js?v=0.103.0', 'js/voz-worklet.js?v=0.103.0', 'js/celular-menu.js?v=0.103.0', 'css/cadencias.css?v=0.103.0', 'js/cadencias-tela.js?v=0.103.0', 'css/movimento-celular.css?v=0.103.0', 'js/toque-acordes.js?v=0.103.0', 'css/celular.css?v=0.103.0', 'js/celular.js?v=0.103.0', 'js/usuario.js?v=0.103.0', 'js/claude.js?v=0.103.0', 'css/estudo.css?v=0.103.0', 'js/dock.js?v=0.103.0', 'css/mapa-cadencia.css?v=0.103.0', 'css/toque.css?v=0.103.0', 'css/estrutura.css?v=0.103.0', 'css/identidade.css?v=0.103.0'];
+  'css/base.css?v=0.104.0', 'css/usuario.css?v=0.104.0', 'css/claude.css?v=0.104.0', 'css/separadores.css?v=0.104.0', 'css/alto-falante.css?v=0.104.0', 'css/bateria-avancado.css?v=0.104.0', 'css/movimento.css?v=0.104.0', 'js/smplr.js?v=0.104.0', 'js/modelo-caged.js?v=0.104.0', 'js/app.js?v=0.104.0', 'js/voz.js?v=0.104.0', 'js/voz-worklet.js?v=0.104.0', 'js/celular-menu.js?v=0.104.0', 'css/cadencias.css?v=0.104.0', 'js/cadencias-tela.js?v=0.104.0', 'css/movimento-celular.css?v=0.104.0', 'js/toque-acordes.js?v=0.104.0', 'css/celular.css?v=0.104.0', 'js/celular.js?v=0.104.0', 'js/usuario.js?v=0.104.0', 'js/claude.js?v=0.104.0', 'css/estudo.css?v=0.104.0', 'js/dock.js?v=0.104.0', 'css/mapa-cadencia.css?v=0.104.0', 'css/toque.css?v=0.104.0', 'css/estrutura.css?v=0.104.0', 'css/identidade.css?v=0.104.0'];
 const AUDIO = 'fretta-audio-v1';
 
 self.addEventListener('install', (e) => {

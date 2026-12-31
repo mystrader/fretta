@@ -2,6 +2,13 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.104.0 (31/12/2026)
+
+- Cor do modo: âmbar forte e estrela grande na barra, com a mesma cor no braço e na legenda.
+- Corrigido: o texto citava só uma nota como cor do modo, mesmo quando eram várias.
+- "Por que essa escala combina" em duas colunas; "Outras ideias" e "Dicas de estudo" em cartões com ícone.
+- A legenda mostra só o que aparece no braço.
+
 ## 0.103.0 (31/12/2026)
 
 - Arpejos: frase no topo, régua de formas, "O que cada nota faz" clicável e "Ouvir e praticar" com um play só.
