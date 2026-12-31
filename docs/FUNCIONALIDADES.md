@@ -14,7 +14,7 @@ Versão de referência: **0.53.0** (25/12/2026). Documento de apoio para apresen
 
 1. **Tudo conversa entre si.** O acorde escolhido em uma aba aparece nas outras: escala sugerida, digitação, base de estudo, cifra e bateria usam o mesmo motor de análise.
 2. **Teoria explicada em linguagem de guitarrista.** O app diz por que uma escala serve, qual nota evitar e onde pousar, em frases curtas e com cores no braço.
-3. **Bateria de produtor, não de brinquedo.** Mais de 60 estilos, partes A/B, viradas, compassos ímpares, acordes, baixo, melodia e pad na mesma grade, exportando MIDI.
+3. **Bateria de produtor, não de brinquedo.** Mais de 70 estilos, partes A/B, viradas, compassos ímpares, acordes, baixo, melodia e pad na mesma grade, exportando MIDI.
 4. **Sons gravados, não sintetizados.** Guitarra, baixo, piano, órgão, cordas, flauta, coral e kit de bateria usam gravações reais. A exceção são dois timbres do Pad, sintetizador e sino, que são eletrônicos por natureza.
 5. **Funciona offline e é instalável.** Abre como app no celular e não depende de conta.
 6. **Controlável por IA (MCP).** Dá para pedir a um assistente para montar a batida, trocar o estilo ou sugerir a próxima escala, e o app executa.
@@ -58,7 +58,7 @@ Versão de referência: **0.53.0** (25/12/2026). Documento de apoio para apresen
 A parte mais completa do produto.
 
 **Estilos**
-- Mais de 60 estilos em grupos: Rock, Punk e metal, Pop e dança, Hip-hop e soul, Jazz e blues, Latino e brasileiro (samba, bossa nova, baião, marchinha e outros), Reggae e ska.
+- Mais de 70 estilos em grupos: Rock, Punk e metal, Pop e dança, Hip-hop e soul, Jazz e blues, Latino e brasileiro (samba, choro, funk carioca, bossa nova, baião, xote, frevo, maracatu, chamamé, guarânia, vanera, milonga e outros), Reggae e ska.
 - Rock com frases de quatro compassos, notas fantasma, prato de ataque e virada no fim.
 - Menu de estilos em colunas, com busca, andamento e **ouvir sem fechar**. No celular abre como gaveta.
 
@@ -175,7 +175,7 @@ A parte mais completa do produto.
 |---|---|
 | Quem está aprendendo | Plano guiado, braço colorido, escalas explicadas, treino de ouvido |
 | Guitarrista que quer improvisar | Qual escala em cada acorde, onde pousar, base para tocar junto |
-| Compositor e produtor | Bateria com 60+ estilos, partes, viradas, melodia, pad, MIDI pronto para o DAW |
+| Compositor e produtor | Bateria com 70+ estilos, partes, viradas, melodia, pad, MIDI pronto para o DAW |
 | Professor | Plano compartilhável, anotações por etapa, linguagem didática |
 
 ## Honestidade sobre o estágio atual

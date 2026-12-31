@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.122.0 (31/12/2026)
+
+- Bateria: 12 ritmos novos na aba Brasil. Rio: Choro, Funk carioca antigo e Tamborzão. Nordeste: Xote, Arrasta-pé, Frevo e Maracatu. Mato Grosso do Sul: Chamamé, Guarânia e Polca paraguaia. Sul: Vanera e Milonga. Todos com acordes, levada e baixo.
+- Os cartões da aba Brasil mostram a região (a busca de estilos também acha por ela), e a Polca em 2/4 passou a se chamar Polca europeia.
+- Os passos 1, 2 e 3 do estudo ganharam cor, nos dois temas.
+
 ## 0.121.0 (31/12/2026)
 
 - Cadências: o andamento ganhou bloco próprio, com o rótulo "Andamento" e o nome do tempo na mesma linha, e mais espaço entre Tom, Compasso e Andamento.

@@ -490,6 +490,13 @@ body[data-tab="scales"]:has(#mode-bar:not([hidden])) #pl-bar .pl-base { display:
 .mbar-passos li::before { content: counter(passo); margin-right: 8px; vertical-align: top; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(31,58,104,.1); color: #1f3a68; font-size: 12px; font-weight: 600; }
 .mbar-passos b { font-weight: 600; }
 html[data-theme="dark"] .mbar-passos li::before { background: rgba(169,194,245,.16); color: #a9c2f5; }
+/* passos de estudo com cor: verde liga a base, azul toca, rosa descansa */
+.mbar-passos li:nth-child(1)::before { background: #1f7a45; color: #fff; }
+.mbar-passos li:nth-child(2)::before { background: #1f3a68; color: #fff; }
+.mbar-passos li:nth-child(3)::before { background: #b8486b; color: #fff; }
+html[data-theme="dark"] .mbar-passos li:nth-child(1)::before { background: #7fd3a0; color: #10231a; }
+html[data-theme="dark"] .mbar-passos li:nth-child(2)::before { background: #a9c2f5; color: #14233f; }
+html[data-theme="dark"] .mbar-passos li:nth-child(3)::before { background: #f08fae; color: #3a1220; }
 @media (max-width: 560px) { .mbar-passos { flex: 1 0 100%; flex-direction: column; } }
 .pl-search { max-width: 640px; margin: 18px auto 22px; display: grid; gap: 10px; }
 .pl-sbox { position: relative; }
