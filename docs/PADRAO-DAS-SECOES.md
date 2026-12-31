@@ -1,0 +1,35 @@
+# Padrão das seções de estudo
+
+Referência: **Acorde × escala** (0.105.0) e **Arpejos** (0.105.0). Planos: `ACORDE-ESCALA-REDESENHO.md` e `ARPEJOS-REDESENHO.md`.
+
+## Hierarquia, nesta ordem
+1. **Escolher:** frase de controle ("Sobre C7M toque…"), com um painel aberto por vez e a tônica sempre visível.
+2. **Ver:** régua de formas e braço na largura toda, com a legenda embaixo mostrando só o que está na tela.
+3. **Fazer:** dois blocos da mesma altura, um que explica e outro que toca, com um play só (verde, à direita).
+4. **Aprofundar:** blocos fechados no fim, com ícone e título que diga o que há dentro.
+
+A tarefa principal muda em cada seção. Copiar a hierarquia, não a frase nem os blocos.
+
+## Regras
+- O sub-header (título, ícones, Intervalos/Notas) não muda: é a identidade comum.
+- Nenhuma função some. Antes de mexer, fazer a tabela "hoje → depois" de cada controle.
+- Opção que só vale às vezes aparece só quando vale (ex.: Mostrar dedos).
+- Tônica marinho, 3ª azul, 5ª azul claro, 7ª violeta, tensão âmbar, evitar contorno vermelho. Seleção em `--pri`.
+- Um nível de cartão só. Ícone em todo botão de ação.
+- Opções do braço e desenho do acorde: topo à direita a partir de 1280 px; abaixo disso, junto do braço.
+- As setas ao lado do braço seguem a ordem da régua e param nas pontas.
+
+## Peças prontas
+- JS: `csShow`, `regua`, `reguaSetas`, `OUVIR`, `arpDesenho`, `vozCompacta`, `ideias`.
+- CSS (`base.css`): `.csbar`, `.cst`, `.csp`, `.csunder`, `.cs-sw`, `.cs-sel`, `.cs-duo`, `.cs-box`, `.cs-modos`, `.cs-tocar`, `.cs-mais`, `.pq`, `.ideias`.
+
+## Conferir antes do commit
+- Olhar a tela de verdade: claro e escuro, 1440, 1100 e 375 px, **com todos os painéis e blocos abertos**.
+- Posição sem nota invisível no braço; contraste de 4,5 ou mais; nada cortado; sem rolagem lateral.
+- Testar vários acordes e tônicas, não só C7M.
+
+## Ordem sugerida
+1. **Inversões:** a mais simples e a mais parecida com Arpejos.
+2. **Acordes:** controles de baixo e o modo Monte.
+3. **Progressões:** a tarefa é tocar uma sequência; precisa de desenho próprio.
+4. **Escalas:** a maior (acordes da escala, dissonâncias, tocar junto).

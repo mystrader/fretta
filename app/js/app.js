@@ -3874,8 +3874,16 @@
   function reguaOrdem(l) { return l.map(function (x, i) { return i; }).sort(function (a, b) { return l[a].lo - l[b].lo || l[a].hi - l[b].hi; }); }
   function regua(id, l, sel, nome, pick) {
     var host = $(id), ord = reguaOrdem(l), esq = function (lo) { return lo ? fx(lo - 1) : X0 - 46; }; host.textContent = '';
+    /* cada botão fica sobre o meio da sua forma; formas quase na mesma casa dividem o espaço, com largura mínima para o nome */
+    var n = ord.length, min = Math.min(nome(l[0] || { shape: '' }).length > 9 ? 150 : 84, 940 / Math.max(1, n)), b0 = [], meio = function (i) { return (esq(l[i].lo) + fx(l[i].hi)) / 2; };
+    if (n) {
+      b0[0] = Math.min(esq(l[ord[0]].lo), 1000 - n * min); b0[n] = Math.min(1000, Math.max.apply(null, l.map(function (x) { return fx(x.hi); })));
+      for (var j = 1; j < n; j++) b0[j] = Math.max((meio(ord[j - 1]) + meio(ord[j])) / 2, b0[j - 1] + min);
+      b0[n] = Math.min(1000, Math.max(b0[n], b0[n - 1] + min));
+      for (j = n - 1; j > 0; j--) b0[j] = Math.min(b0[j], b0[j + 1] - min);
+    }
     ord.forEach(function (i, k) {
-      var x = l[i], a = esq(x.lo), prox = ord[k + 1] !== undefined ? Math.min(esq(l[ord[k + 1]].lo), fx(x.hi)) : fx(x.hi), z = Math.min(1000, Math.max(prox, a + 70));
+      var x = l[i], a = b0[k], z = b0[k + 1];
       var b = document.createElement('button'); b.type = 'button'; b.dataset.i = b.dataset.id = i; b.textContent = nome(x);
       b.style.left = (a / 10) + '%'; b.style.width = 'calc(' + ((z - a) / 10) + '% - 4px)';
       b.setAttribute('aria-pressed', String(sel === i));

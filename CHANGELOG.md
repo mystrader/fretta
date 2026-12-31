@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.105.0 (31/12/2026)
+
+- Régua de formas (Acorde × escala e Arpejos): cada botão fica sobre o meio da sua forma, com espaço para o nome.
+- docs/PADRAO-DAS-SECOES.md: a hierarquia, as regras e as peças para levar às outras seções.
+
 ## 0.104.0 (31/12/2026)
 
 - Cor do modo: âmbar forte e estrela grande na barra, com a mesma cor no braço e na legenda.
