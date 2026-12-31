@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.108.0 (31/12/2026)
+
+- Progressões: frase com a progressão e o tom, e a trilha dos acordes em cores de repouso, afastamento e tensão.
+- Notas do acorde coloridas por grau; ritmo, velocidade, fundo e metrônomo juntos do play.
+- "Para onde cada nota vai" fica visível, com a 3ª e a 7ª nas mesmas cores do braço.
+
 ## 0.107.0 (31/12/2026)
 
 - Acordes: frase com o acorde e o baixo, régua de formas (ou de cordas do baixo) e "Monte o acorde" em degraus.

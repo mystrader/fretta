@@ -32,6 +32,6 @@ A tarefa principal muda em cada seção. Copiar a hierarquia, não a frase nem o
 
 ## Ordem sugerida
 1. **Inversões:** feita na 0.106.0.
-2. **Acordes:** controles de baixo e o modo Monte.
-3. **Progressões:** a tarefa é tocar uma sequência; precisa de desenho próprio.
+2. **Acordes:** feita na 0.107.0.
+3. **Progressões:** feita na 0.108.0. A régua virou a trilha dos acordes, colorida pela função (repouso, afasta, tensão).
 4. **Escalas:** a maior (acordes da escala, dissonâncias, tocar junto).
