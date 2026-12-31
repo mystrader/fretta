@@ -666,7 +666,7 @@
       var ms = cur().m;
       ms.forEach(function (m, i) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'b'; b.dataset.id = String(i);
-        b.setAttribute('aria-label', 'Ouvir ' + nfull(m));
+        b.setAttribute('aria-label', 'Ouvir ' + nfull(m)); b.style.setProperty('--w', (1 + (ms.length - 1 - i) * (ms.length > 4 ? .7 : .5)).toFixed(1) + 'px');
         b.appendChild(document.createTextNode(nname(m)));
         var sm = document.createElement('small'); sm.textContent = nfull(m); b.appendChild(sm);
         b.addEventListener('click', function () { ref(m); });
@@ -729,7 +729,7 @@
       nd.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(function (st) {
         ctxOk(); T.stream = st; T.src = actx.createMediaStreamSource(st);
         T.an = actx.createAnalyser(); T.an.fftSize = 4096; T.buf = new Float32Array(T.an.fftSize); T.src.connect(T.an);
-        T.on = true; T.hist = []; T.quiet = 0; T.nf = 0; T.sm = null; T.chg = 0; T.ok = false; $('tn-go').disabled = false; $('tn-go').textContent = 'Desligar microfone';
+        T.on = true; T.hist = []; T.quiet = 0; T.nf = 0; T.sm = null; T.chg = 0; T.ok = false; $('tn-go').disabled = false; $('tn-go').lastElementChild.textContent = 'Desligar microfone';
         $('tn-msg').textContent = 'Toque uma corda perto do microfone.'; T.raf = requestAnimationFrame(loop);
       }, function (err) {
         audioSess('playback');
@@ -742,11 +742,11 @@
       T.on = false; cancelAnimationFrame(T.raf);
       try { if (T.src) T.src.disconnect(); } catch (e) { /* ok */ }
       if (T.stream) T.stream.getTracks().forEach(function (tr) { tr.stop(); });
-      T.stream = T.src = T.an = null; audioSess('playback'); $('tn-go').textContent = 'Ligar microfone'; $('tn-go').disabled = false; show(null);
+      T.stream = T.src = T.an = null; audioSess('playback'); $('tn-go').lastElementChild.textContent = 'Ligar microfone'; $('tn-go').disabled = false; show(null);
       $('tn-msg').textContent = 'Microfone desligado.';
     }
     buildSeg('g-tun', TUNS.map(function (x) { return { id: x.id, text: x.text }; }), function (id) { T.tun = id; save(); buildStr(); mark('g-tun', id); });
-    buildSeg('g-tmode', [{ id: 'str', text: 'Pelas cordas' }, { id: 'chr', text: 'Cromático' }], function (id) { T.mode = id; save(); mark('g-tmode', id); });
+    buildSeg('g-tmode', [{ id: 'str', text: 'Pelas cordas' }, { id: 'chr', text: 'Qualquer nota' }], function (id) { T.mode = id; save(); mark('g-tmode', id); });
     mark('g-tun', T.tun); mark('g-tmode', T.mode); buildStr(); ticks();
     $('tn-go').addEventListener('click', function () { if (T.on) stop(); else start(); });
     return { stop: stop, yin: yin };
@@ -849,30 +849,21 @@
       $('cp-ts').textContent = (tr > 0 ? '+' : tr < 0 ? '−' : '') + Math.abs(tr);
       $('cp-trn').textContent = tr === 0 ? 'tom original' : (Math.abs(tr) === 1 ? 'meio tom' : Math.abs(tr) / 2 === Math.round(Math.abs(tr) / 2) ? Math.abs(tr) / 2 + ' tom(ns)' : Math.abs(tr) + ' meios tons') + (tr > 0 ? ' acima' : ' abaixo');
       mark('g-cpf', C.capo);
-      if (!good.length) { var e = hx('p', 'cp-lg', 'Digite acordes separados por espaço, como G Em C D.'); res.appendChild(e); $('cp-sug').textContent = ''; return; }
-      var lg = hx('p', 'cp-lg', C.capo === 0 ? 'Sem capotraste: os acordes soam como tocados.' : 'Com capotraste na ' + C.capo + 'ª casa, toque estas formas:'); res.appendChild(lg);
-      L.forEach(function (c) {
-        var d = hx('div', 'cp-c' + (c.bad ? ' bad' : easy(c, tr - C.capo) ? ' ez' : ''));
-        d.appendChild(hx('div', 'sh', c.bad ? c.raw : fmt(c, tr - C.capo, sharp)));
-        var sd = hx('div', 'sd'); sd.appendChild(document.createTextNode(c.bad ? 'não reconhecido' : 'soa ')); if (!c.bad) sd.appendChild(hx('b', '', fmt(c, tr, sharp))); d.appendChild(sd); res.appendChild(d);
-      });
       var sg = $('cp-sug'); sg.textContent = '';
       var opts = []; for (var k = 0; k <= 9; k++) opts.push({ k: k, sc: score(good, tr - k) });
-      var ranked = opts.slice().sort(function (a, b) { return b.sc - a.sc || a.k - b.k; }), top = ranked.slice(0, 4), bestK = top[0].k;
-      var TROPHY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2h6v4a3 3 0 0 1-6 0zM5 3.5H2.8c0 2 .9 3 2.4 3.2M11 3.5h2.2c0 2-.9 3-2.4 3.2M8 9v2.6M5.6 14h4.8M6.4 11.6h3.2"/></svg>';
-      var bar = hx('div', 'cp-opts', ''); bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Escolher posição do capotraste');
-      if (top.every(function (o) { return o.k !== C.capo; })) top.push(opts[C.capo]);
-      top.forEach(function (o) {
-        var b2 = document.createElement('button'); b2.type = 'button'; b2.className = 'cp-opt' + (o.sc === good.length ? ' full' : o.sc >= good.length * 0.6 ? ' mid' : ' low');
-        b2.setAttribute('aria-pressed', String(o.k === C.capo)); b2.dataset.id = String(o.k);
-        var lab = o.k === 0 ? 'Sem capo' : 'Capo ' + o.k + 'ª';
-        b2.innerHTML = (o.k === bestK ? '<span class="tr" title="Melhor opção">' + TROPHY + '</span>' : '') + '<span class="l">' + lab + '</span><span class="sc2">' + o.sc + ' fáceis</span>';
-        if (o.k === bestK) b2.setAttribute('aria-label', lab + ', melhor opção, ' + o.sc + ' de ' + good.length + ' fáceis'); else b2.setAttribute('aria-label', lab + ', ' + o.sc + ' de ' + good.length + ' fáceis');
-        b2.addEventListener('click', function () { C.capo = o.k; save(); render(); });
-        bar.appendChild(b2);
+      var bestK = opts.slice().sort(function (a, b) { return b.sc - a.sc || a.k - b.k; })[0].k, n = good.length;
+      /* cada casa do braço diz quantos acordes ficam fáceis com o capo ali */
+      [].forEach.call($('g-cpf').children, function (b) {
+        var o = opts[+b.dataset.id], sc = b.querySelector('.cp-n') || b.appendChild(hx('span', 'cp-n')), lab = o.k ? 'Capotraste na ' + o.k + 'ª casa' : 'Sem capotraste', top = n && o.k === bestK;
+        sc.textContent = n ? String(o.sc) : ''; b.classList.toggle('full', !!n && o.sc === n); b.classList.toggle('mid', !!n && o.sc < n && o.sc >= n * 0.6); b.classList.toggle('best', !!top);
+        b.title = lab + (n ? ': ' + o.sc + ' de ' + n + (o.sc === 1 ? ' fácil' : ' fáceis') : ''); b.setAttribute('aria-label', b.title + (top ? ', melhor opção' : ''));
       });
-      sg.appendChild(bar);
-      var cur = opts[C.capo], sh3 = tr - C.capo, pn = hx('div', 'cp-panel', ''), row = hx('div', 'cp-row', '');
+      if (!n) { res.textContent = 'Digite os acordes acima, como G Em C D.'; return; }
+      var LO = opts[C.capo].sc;
+      res.innerHTML = C.capo === bestK ? '<b></b><span class="cp-best"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2h6v4a3 3 0 0 1-6 0zM5 3.500H2.800c0 2 .9 3 2.400 3.200M11 3.500h2.200c0 2-.9 3-2.400 3.200M8 9v2.600M5.600 14h4.800M6.400 11.600h3.200"/></svg>melhor opção</span>' : '<b></b><span></span>';
+      res.firstChild.textContent = C.capo ? 'Com o capotraste na ' + C.capo + 'ª casa, toque estas formas' : 'Sem capotraste, toque como está escrito';
+      if (C.capo !== bestK) { res.lastChild.textContent = LO + ' de ' + n + (LO === 1 ? ' fica fácil. ' : ' ficam fáceis. '); var ir = hx('button', 'b', (bestK ? 'Ir para a ' + bestK + 'ª casa: ' : 'Tirar o capotraste: ') + opts[bestK].sc + (opts[bestK].sc === 1 ? ' fácil' : ' fáceis')); ir.type = 'button'; ir.addEventListener('click', function () { C.capo = bestK; save(); render(); }); res.lastChild.appendChild(ir); }
+      var sh3 = tr - C.capo, pn = hx('div', 'cp-panel', ''), row = hx('div', 'cp-row', '');
       var HUE = { '': 250, m: 300, '7': 55, m7: 335, maj7: 185 };
       good.forEach(function (c, i) {
         var shp = shapeOf(((c.pc + sh3) % 12 + 12) % 12, c.sfx), q = qcls(c.sfx), ez = easy(c, sh3);
@@ -880,16 +871,16 @@
         t.setAttribute('aria-label', fmt(c, sh3, sharp) + ', ampliar'); 
         t.appendChild(hx('span', 'n', fmt(c, sh3, sharp)));
         if (shp) t.appendChild(diagram(shp)); else t.appendChild(hx('span', 'nd', 'sem desenho'));
+        var soa = hx('span', 'soa', 'soa '); soa.appendChild(hx('b', '', fmt(c, tr, sharp))); t.appendChild(soa);
         t.appendChild(hx('span', 'tgx', ez ? 'fácil' : shp && shp.bar ? 'pestana' : 'mais difícil'));
         t.addEventListener('click', function () { lightbox(C.capo, good, tr, sharp, i); });
         row.appendChild(t);
       });
+      L.filter(function (c) { return c.bad; }).forEach(function (c) { var t = hx('div', 'cp-tile bad'); t.appendChild(hx('span', 'n', c.raw)); t.appendChild(hx('span', 'nd', 'não reconheci este acorde')); row.appendChild(t); });
       var lgd = hx('div', 'cp-legend', ''), LG = [['Maior', 250], ['Menor', 300], ['7', 55], ['m7', 335], ['7M', 185]];
       LG.forEach(function (x) { var it = hx('span', 'li', ''), dot = hx('i', '', ''); dot.style.setProperty('--h', x[1]); it.appendChild(dot); it.appendChild(document.createTextNode(x[0])); lgd.appendChild(it); });
       var fa = hx('span', 'li fx', ''); fa.appendChild(hx('i', 'ez', '')); fa.appendChild(document.createTextNode('forma aberta fácil')); lgd.appendChild(fa);
-      pn.appendChild(lgd);
-      pn.appendChild(row); sg.appendChild(pn);
-      void cur;
+      pn.appendChild(row); pn.appendChild(lgd); sg.appendChild(pn);
     }
     var items = []; for (var i = 0; i <= 9; i++) items.push({ id: i, text: i === 0 ? 'Sem' : String(i) });
     buildSeg('g-cpf', items, function (id) { C.capo = +id; save(); render(); });

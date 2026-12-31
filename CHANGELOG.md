@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.113.0 (31/12/2026)
+
+- Capotraste: o braço escolhe a casa e cada casa diz quantos acordes ficam fáceis; as formas mostram o que tocar e o que soa.
+- Afinador: as cordas ficam embaixo do ponteiro e acendem quando são ouvidas, em verde quando afinadas.
+- Corrigido: "soa" e "fácil" saíam para fora do cartão do acorde no Capotraste.
+
 ## 0.112.0 (31/12/2026)
 
 - Montador: o braço de um lado, o nome do outro; cada nota aparece com a cor do seu grau, a mesma de Acordes e Arpejos.
