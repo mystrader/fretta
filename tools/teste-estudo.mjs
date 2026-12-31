@@ -114,17 +114,7 @@ for (const [nome, o] of [['computador', {}], ['celular', { viewport: { width: 37
   const segue = await p.evaluate(async () => { __limpa(); __est({ what: 'arpejo', chord: 'Am7', bpm: 100 }); await __espera(700); const x = __est({ what: 'arpejo', chord: 'H7' }), r = [x.ok, __bt()?.getAttribute('aria-pressed'), __marca('g-aroot')]; __est({ what: 'parar' }); return r; });
   conferir(`${nome}: pedido errado não interrompe o que toca`, igual(segue, [false, 'true', '9']), JSON.stringify(segue));
 
-  /* ---------- botões ---------- */
-  for (const [aba, acorde, texto] of /* o play do arpejo é conferido em teste-arpejo */ [['inv', 'C', 'Ouvir as inversões']]) for (const tema of ['light', 'dark']) {
-    const r = await p.evaluate(async ([aba, acorde, tema]) => {
-      document.documentElement.dataset.theme = tema; FrettaAPI.openTab({ tab: aba, chord: acorde }); __limpa(); let b = __bt(); if (!b) return { sem: true };
-      const caixa = () => { const c = b.getBoundingClientRect(), l = b.closest('.row').getBoundingClientRect(), s = getComputedStyle(b); return { txt: b.textContent.trim(), svg: !!b.querySelector('svg'), cor: s.backgroundColor, letra: s.color, alt: Math.round(c.height), larg: Math.round(c.width), dir: Math.round(l.right - c.right), cabe: document.documentElement.scrollWidth <= innerWidth }; };
-      const r = { parado: caixa() }; b.scrollIntoView({ block: 'center' }); await __espera(50); const y = scrollY; b.click(); await __espera(500); b = __bt(); r.tocando = caixa(); r.pulou = Math.abs(scrollY - y); r.luz = __luz.length; return r;
-    }, [aba, acorde, tema]);
-    if (process.env.FOTOS) { await foto(`${aba}-${tema}-botao`); await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(150); await foto(`${aba}-${tema}-braco`); }
-    await p.evaluate(() => __est({ what: 'parar' }));
-    conferir(`${nome}, ${tema}: botão "${texto}" verde, com ícone, à direita, vira "Parar"`, !r.sem && r.parado.txt === texto && r.tocando.txt === 'Parar' && r.luz > 0 && [r.parado, r.tocando].every((c) => c.svg && c.cor === 'rgb(31, 122, 69)' && c.letra === 'rgb(255, 255, 255)' && c.dir <= 1 && c.cabe && c.alt >= (nome === 'celular' ? 44 : 38)) && r.parado.larg === r.tocando.larg && r.pulou <= 1, JSON.stringify(r));
-  }
+  /* os botões de tocar são conferidos em teste-arpejo e teste-inversoes */
   for (const a of [{ what: 'inversoes', chord: 'C', strings: 1 }, { what: 'arpejo', chord: 'Am7', position: 5, direction: 'sobe' }]) {
     const r = await p.evaluate(async (a) => {
       window.scrollTo(0, 0); __limpa(); __est({ ...a, bpm: 60 }); const casas = [...document.querySelectorAll('#neck .pos')], v = []; await __espera(900);

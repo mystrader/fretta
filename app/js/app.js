@@ -359,8 +359,9 @@
   var iTabsSync = mkTabs('g-iq', [
     { cap: 'Tríades', items: ['maj', 'min', 'dim', 'aug'].map(function (id) { var x = QUALITY_BY_ID[id]; return { id: id, text: x.label, h: x.h }; }) },
     { cap: 'Tétrades', items: ['maj7', '7', 'm7', 'm7b5', 'dim7'].map(function (id) { var x = QUALITY_BY_ID[id]; return { id: id, text: x.label, h: x.h }; }) }
-  ], S.i, 'qtab', function () { return S.i.q; }, function (id) { S.i.q = id; S.i.inv = 0; S.i.set = 0; S.i.focus = null; render(true); });
-  buildSeg('g-iview', [{ id: 'all', text: 'Mostrar todas as inversões' }, { id: 'fing', text: 'Mostrar dedos' }], function (id) { S.i[id] = !S.i[id]; render(true); }, 'tgl');
+  ], S.i, 'qtab', function () { return S.i.q; }, function (id) { S.i.q = id; S.i.inv = 0; S.i.set = 0; S.i.focus = null; csShow('', 'i'); render(true); $('i-tq').focus({ preventScroll: true }); });
+  $('i-all').addEventListener('click', function () { S.i.all = !S.i.all; render(); });
+  $('i-dedos').addEventListener('click', function () { S.i.fing = !S.i.fing; render(); });
   buildSeg('g-stack', [{ id: 3, text: 'Tríades' }, { id: 4, text: 'Tétrades' }], function (id) { S.s.stack = +id; render(true); });
 
   var fpanel = $('fpanel'), fbtn = $('btn-font');
@@ -382,7 +383,7 @@
 
 
   /* controles: linhas longas ocupam a largura toda; as curtas dividem a linha em duas colunas */
-  ['panel-chords', 'panel-scales', 'panel-inv', 'panel-prog'].forEach(function (pid) {
+  ['panel-chords', 'panel-scales', 'panel-prog'].forEach(function (pid) {
     var p = $(pid); p.classList.add('cols');
     Array.prototype.forEach.call(p.children, function (r) {
       var side = pid === 'panel-scales';
@@ -452,6 +453,7 @@
     $('panel-cs').hidden = t !== 'cs';
     $('cs-bar').hidden = t !== 'cs'; $('cs-under').hidden = t !== 'cs'; $('cs-rule').hidden = t !== 'cs'; if (t !== 'cs') csShow('');
     $('a-bar').hidden = t !== 'arp'; $('a-under').hidden = t !== 'arp'; $('g-apos').hidden = t !== 'arp'; if (t !== 'arp') csShow('', 'a');
+    $('i-bar').hidden = t !== 'inv'; $('i-under').hidden = t !== 'inv'; $('i-rule').hidden = t !== 'inv'; if (t !== 'inv') csShow('', 'i');
     $('tab-prog').setAttribute('aria-selected', String(t === 'prog'));
     $('panel-prog').hidden = t !== 'prog';
     if (t !== 'prog') stopProg();
@@ -3470,7 +3472,7 @@
           '<div class="chips">' + x[4].map(function (c, i) { return (i ? '<span class="ar">›</span>' : '') + chordChip(c); }).join('') + '<b class="tp"><button type="button" data-act="back" aria-label="Acorde anterior" title="Voltar">' + icn('prev') + '</button><button type="button" data-act="play" aria-label="Tocar" title="Tocar">' + icn('play') + '</button><button type="button" data-act="stop" aria-label="Parar" title="Parar">' + icn('stop') + '</button></b></div>' +
           '<div class="bassl"><span class="lb">' + icn('bass') + 'Linha do baixo</span>' + x[4].map(function (c, i) { return (i ? '<u></u>' : '') + '<i class="f' + c[1] + '">' + bs(c) + '</i>'; }).join('') + '</div>' +
           '<p>' + x[5] + '</p></div>';
-      }).join('') + '<p>Dica: use os botões de Inversão acima para achar a forma que deixa o baixo exatamente na nota indicada depois da barra.</p>';
+      }).join('') + '<p>Dica: use a régua sobre o braço para achar a forma que deixa o baixo exatamente na nota indicada depois da barra.</p>';
     if (!IPL.bound) { IPL.bound = true; $('iprog-body').addEventListener('click', function (e) {
       var b = e.target.closest('.tp button'), i; if (!b) return;
       /* parar a sequência redesenha a lista: acha o mesmo cartão de novo */
@@ -3494,6 +3496,14 @@
     var cur = inversionShapes(root.pc, q.id, I.inv, sets[I.set]);
     if (I.focus !== null && I.focus >= cur.length) I.focus = null;
     invShapes = cur;
+    var grau = function (iv) { return ['r', '3', '5', '7'][q.iv.indexOf(iv)] || 'x'; };
+    /* a régua: todas as inversões, na ordem em que aparecem no braço */
+    var formas = []; for (var kk = 0; kk < n; kk++) (kk === I.inv ? cur : inversionShapes(root.pc, q.id, kk, sets[I.set])).forEach(function (x, idx) { formas.push({ k: kk, idx: idx, lo: x.lo, hi: x.hi, notes: x.notes }); });
+    var mapaFormas = function (y) { return y.k === I.inv && (I.focus === null || I.focus === y.idx); }, acesas = [], atual = null;
+    formas.forEach(function (y, i) { if (mapaFormas(y)) { acesas.push(i); if (atual === null) atual = i; } });
+    var vaiInv = function (i) { var y = formas[i], mesmo = I.inv === y.k && I.focus === y.idx; I.inv = y.k; I.focus = mesmo ? null : y.idx; };
+    regua('i-rule', formas, acesas, function (y) { return INV_NAME[y.k]; }, vaiInv);
+    reguaSetas(formas, atual, function (i) { I.inv = formas[i].k; I.focus = formas[i].idx; });
     var map = {}, curKeys = {};
     if (I.all) for (var k = 0; k < n; k++) {
       if (k === I.inv) continue;
@@ -3526,14 +3536,14 @@
       var d = map[key];
       if (!d) { setPos(key, 'pos', ''); return; }
       var lab = labelOf(q, d.iv);
-      setPos(key, 'pos ' + d.cls + (d.iv === 0 ? ' isroot' : ''), fingMap[key] !== undefined && curKeys[key] !== undefined ? fingMap[key] : (S.label === 'iv' ? lab : nameOf(d.iv)));
+      setPos(key, 'pos ' + d.cls + (d.iv === 0 ? ' isroot' : '') + ' dg-' + grau(d.iv), fingMap[key] !== undefined && curKeys[key] !== undefined ? fingMap[key] : (S.label === 'iv' ? lab : nameOf(d.iv)));
     });
     gTint.textContent = '';
     gBars.textContent = '';
     cur.forEach(function (x, idx) {
       var on = I.focus === null || I.focus === idx;
       var x1 = x.lo === 0 ? X0 - 40 : fx(x.lo - 1) + 2, x2 = fx(x.hi) - 2;
-      el('rect', { x: x1, y: TOP - 8, width: x2 - x1, height: BOT - TOP + 16, rx: 10, fill: 'var(--q)', 'fill-opacity': on ? 0.08 : 0.03, stroke: 'var(--q)', 'stroke-opacity': on ? 0.3 : 0.1 }, gTint);
+      el('rect', { x: x1, y: TOP - 8, width: x2 - x1, height: BOT - TOP + 16, rx: 10, fill: 'var(--pri)', 'fill-opacity': on ? 0.08 : 0.03 }, gTint);
     });
     invCurKeys = curKeys;
 
@@ -3545,20 +3555,37 @@
     });
     $('btn-open').hidden = true;
     $('posline').hidden = true;
-    $('hint').textContent = (n === 4 ? 'Acordes de 4 notas em drop 2. ' : '') + 'O ponto escuro é o baixo. Clique em uma forma para destacá-la e clique de novo para voltar a todas.';
+    $('hint').textContent = '';
 
-    /* botões de inversão e de cordas */
-    var gi = $('g-iinv'); gi.textContent = '';
-    for (var v = 0; v < n; v++) gi.appendChild(mkBtn({ id: v, text: INV_NAME[v] + ' · ' + slash(v), aria: INV_NAME[v] + ', ' + slash(v) }, '', function (id) { I.inv = +id; I.focus = null; render(true); }));
+    /* lista de inversões e grupos de cordas */
+    var gi = $('g-iinv'), foco = gi.contains(document.activeElement) ? document.activeElement.dataset.id : null, CARATER = ['firme, em casa', n === 3 ? 'mais leve, boa de passagem' : 'leve, liga bem dois acordes', 'instável, pede o próximo acorde', 'puxa para baixo: a 7ª quer descer']; gi.textContent = '';
+    for (var v = 0; v < n; v++) (function (v) {
+      var bt = document.createElement('button'), iv = bassIv(v); bt.type = 'button'; bt.dataset.id = v; bt.className = 'dg-' + grau(iv);
+      bt.innerHTML = '<b></b><em></em><span></span>'; bt.children[0].textContent = nameOf(iv); bt.children[1].textContent = root.sym + q.sfx + (v ? '/' + nameOf(iv) : ''); bt.children[2].innerHTML = '<strong></strong>, <small></small>';
+      bt.querySelector('strong').textContent = INV_NAME[v]; bt.querySelector('small').textContent = CARATER[v];
+      bt.addEventListener('click', function () { I.inv = v; I.focus = null; render(true); }); gi.appendChild(bt);
+    })(v);
+    if (foco !== null) { var fi = gi.querySelector('[data-id="' + foco + '"]'); if (fi) fi.focus({ preventScroll: true }); }
     var gs = $('g-iset'); gs.textContent = '';
-    sets.forEach(function (st, k) { gs.appendChild(mkBtn({ id: k, text: st.join(' · '), sub: 'baixo na ' + st[0] + 'ª', aria: 'Cordas ' + st.join(', ') + ', baixo na ' + st[0] + 'ª' }, '', function (id) { I.set = +id; I.focus = null; render(true); })); });
+    sets.forEach(function (st, k) {
+      var bs = mkBtn({ id: k, text: st.join(' · '), sub: 'Baixo na ' + st[0] + 'ª corda' + (k === 0 ? ', som cheio' : k === sets.length - 1 ? ', som claro' : ''), aria: 'Cordas ' + st.join(', ') + ', baixo na ' + st[0] + 'ª' }, 'csc', function (id) { I.set = +id; I.focus = null; csShow('', 'i'); render(true); $('i-tk').focus({ preventScroll: true }); });
+var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { return (st.indexOf(s) >= 0) === sim; }).map(function (s) { return 'M1.500 ' + (s * 2.6 - .1).toFixed(1) + 'h15'; }).join(''); };
+      bs.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 18 18" aria-hidden="true"><path class="fora" d="' + fio(false) + '"/><path d="' + fio(true) + '"/></svg>'); gs.appendChild(bs);
+    });
+    var forma = cur.length ? (I.focus !== null ? cur[I.focus] : cur[0]) : null, nomeInv = root.sym + q.sfx + (I.inv ? '/' + nameOf(bassIv(I.inv)) : '');
+    chordVoice = forma ? forma.notes : null; $('i-shape').hidden = !forma;
+    if (forma) {
+      var vk = forma.notes.map(function (m) { return m.s + '-' + m.f; }).join(); if (window.__vkey !== vk) { if (ipPlay) auKill(); window.__vkey = vk; }
+      var nms = {}; forma.notes.forEach(function (m) { nms[m.iv] = nameOf(m.iv); });
+      cartaoAcorde($('i-shape'), forma.notes, q, nms, nomeInv, INV_NAME[I.inv].toLowerCase(), 'baixo em ' + ptName(nameOf(bassIv(I.inv))));
+    }
+    $('i-tq').querySelector('span').textContent = root.sym + q.sfx; $('i-tk').querySelector('span').textContent = sets[I.set].slice(0, -1).join(', ') + ' e ' + sets[I.set][n - 1];
+    $('i-all').setAttribute('aria-checked', String(!!I.all)); $('i-dedos').setAttribute('aria-checked', String(!!I.fing));
     mark('g-iroot', I.root); rootNames('g-iroot', function (pc) { return chRoot(pc, I.q); }); mark('g-iq', I.q); iTabsSync(); mark('g-iinv', I.inv); mark('g-iset', I.set);
-    var ivb = $('g-iview').querySelectorAll('button'); ivb[0].setAttribute('aria-pressed', String(!!I.all)); ivb[1].setAttribute('aria-pressed', String(!!I.fing));
     svg.setAttribute('aria-label', 'Braço da guitarra com ' + slash(I.inv) + q.sfx + ' nas cordas ' + sets[I.set].join(', '));
-    $('legend').innerHTML =
-      '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--q)"/></svg>Notas da inversão</span>' +
-      '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--ink)"/></svg>Baixo</span>' +
-      (I.all ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--q)" fill-opacity=".15" stroke="var(--q)" stroke-opacity=".5"/></svg>Outras inversões</span>' : '');
+    $('legend').textContent = '';
+    $('i-leg').innerHTML = '<span class="kleg">' + q.iv.map(function (iv, i) { return '<span><i class="dg-' + grau(iv) + '"></i>' + ['Tônica', '3ª', '5ª', '7ª'][i] + '</span>'; }).join('') + '<span><i class="dg-anel"></i>Baixo</span>' + (I.all ? '<span><i class="dg-resto"></i>Outras inversões</span>' : '') + '</span>';
+    csSom();
   }
   var invCurKeys = {};
   Object.keys(pos).forEach(function (key) {
@@ -3683,18 +3710,21 @@
     if (window.__vkey !== vkey) { if (ipPlay) auKill(); window.__vkey = vkey; }
     chordVoice = cur.nt;
     var names = {}; cur.nt.forEach(function (n) { names[n.iv] = spell(root.sym, n.iv % 12, labelOf(q, n.iv)); });
-    var d = chordSvg(cur.nt, q, names), card = hx('div', 'dcard kshape'), play = hx('button', 'kshape-d'), side = hx('div', 'kshape-s'), cap = hx('div', 'dcap');
-    play.type = 'button'; play.setAttribute('aria-label', 'Ouvir ' + nome + ' com a tônica na ' + cur.s + 'ª corda'); play.appendChild(d.svg);
-    play.addEventListener('click', function () { dictStrum(cur.nt); });
-    cap.appendChild(hx('b', '', nome + ' · tônica na ' + cur.s + 'ª corda')); cap.appendChild(hx('span', '', (d.start > 1 ? 'casa ' + d.start : 'posição aberta') + (tem ? ' · 4 notas' : ''))); side.appendChild(cap);
-    if (l.length > 1) {
-      var nav = hx('div', 'kshape-n');
+    cartaoAcorde(host, cur.nt, q, names, nome, 'tônica na ' + cur.s + 'ª corda', tem ? '4 notas' : '', { i: k, n: l.length, go: function (v) { A.vz = v; render(); } });
+  }
+  function cartaoAcorde(host, nt, q, names, nome, tit, sub, nav) {
+    var d = chordSvg(nt, q, names), card = hx('div', 'dcard kshape'), play = hx('button', 'kshape-d'), side = hx('div', 'kshape-s'), cap = hx('div', 'dcap'); host.textContent = '';
+    play.type = 'button'; play.setAttribute('aria-label', 'Ouvir ' + nome + ', ' + tit); play.appendChild(d.svg);
+    play.addEventListener('click', function () { dictStrum(nt); });
+    cap.appendChild(hx('b', '', nome + ' · ' + tit)); cap.appendChild(hx('span', '', (d.start > 1 ? 'casa ' + d.start : 'posição aberta') + (sub ? ' · ' + sub : ''))); side.appendChild(cap);
+    if (nav && nav.n > 1) {
+      var nv = hx('div', 'kshape-n');
       [['‹', -1, 'Desenho anterior'], ['›', 1, 'Próximo desenho']].forEach(function (x, i) {
-        var b = hx('button', 'kshape-b', x[0]); b.type = 'button'; b.setAttribute('aria-label', x[2]); b.disabled = !l[k + x[1]];
-        b.addEventListener('click', function () { A.vz = k + x[1]; render(); var n = $('a-shape').querySelectorAll('.kshape-b')[i]; if (n) n.focus({ preventScroll: true }); });
-        if (i) nav.appendChild(hx('span', 'kshape-c', (k + 1) + ' de ' + l.length)); nav.appendChild(b);
+        var b = hx('button', 'kshape-b', x[0]); b.type = 'button'; b.setAttribute('aria-label', x[2]); b.disabled = nav.i + x[1] < 0 || nav.i + x[1] >= nav.n;
+        b.addEventListener('click', function () { nav.go(nav.i + x[1]); var n = host.querySelectorAll('.kshape-b')[i]; if (n) n.focus({ preventScroll: true }); });
+        if (i) nv.appendChild(hx('span', 'kshape-c', (nav.i + 1) + ' de ' + nav.n)); nv.appendChild(b);
       });
-      side.appendChild(nav);
+      side.appendChild(nv);
     }
     card.appendChild(play); card.appendChild(side); host.appendChild(card);
   }
@@ -3819,7 +3849,7 @@
     pre = pre || 'cs';
     ['q', 'k'].forEach(function (x) { $(pre + '-p' + x).hidden = x !== w; $(pre + '-t' + x).setAttribute('aria-expanded', String(x === w)); });
   }
-  ['cs', 'a'].forEach(function (pre) {
+  ['cs', 'a', 'i'].forEach(function (pre) {
     ['q', 'k'].forEach(function (x) { $(pre + '-t' + x).addEventListener('click', function () { csShow($(pre + '-p' + x).hidden ? x : '', pre); }); });
     $(pre + '-bar').addEventListener('keydown', function (e) {
       var b = $(pre + '-bar').querySelector('.cst[aria-expanded="true"]');
@@ -3875,7 +3905,7 @@
   function regua(id, l, sel, nome, pick) {
     var host = $(id), ord = reguaOrdem(l), esq = function (lo) { return lo ? fx(lo - 1) : X0 - 46; }; host.textContent = '';
     /* cada botão fica sobre o meio da sua forma; formas quase na mesma casa dividem o espaço, com largura mínima para o nome */
-    var n = ord.length, min = Math.min(nome(l[0] || { shape: '' }).length > 9 ? 150 : 84, 940 / Math.max(1, n)), b0 = [], meio = function (i) { return (esq(l[i].lo) + fx(l[i].hi)) / 2; };
+    var n = ord.length, min = Math.min(nome(l[0] || { shape: '' }).length > 9 ? 166 : 88, 940 / Math.max(1, n)), b0 = [], meio = function (i) { return (esq(l[i].lo) + fx(l[i].hi)) / 2; };
     if (n) {
       b0[0] = Math.min(esq(l[ord[0]].lo), 1000 - n * min); b0[n] = Math.min(1000, Math.max.apply(null, l.map(function (x) { return fx(x.hi); })));
       for (var j = 1; j < n; j++) b0[j] = Math.max((meio(ord[j - 1]) + meio(ord[j])) / 2, b0[j - 1] + min);
@@ -3884,9 +3914,12 @@
     }
     ord.forEach(function (i, k) {
       var x = l[i], a = b0[k], z = b0[k + 1];
-      var b = document.createElement('button'); b.type = 'button'; b.dataset.i = b.dataset.id = i; b.textContent = nome(x);
+      var b = document.createElement('button'); b.type = 'button'; b.dataset.i = b.dataset.id = i;
+      /* o que distingue um botão do outro leva mais peso: Forma C, 1ª inversão */
+      var pt = /^(Forma )(.+)$|^(\d.)(.*)$/.exec(nome(x)), forte = document.createElement('b');
+      if (pt) { forte.textContent = pt[2] || pt[3]; b.append(pt[1] || '', forte, pt[4] || ''); } else { forte.textContent = nome(x); b.appendChild(forte); }
       b.style.left = (a / 10) + '%'; b.style.width = 'calc(' + ((z - a) / 10) + '% - 4px)';
-      b.setAttribute('aria-pressed', String(sel === i));
+      b.setAttribute('aria-pressed', String(sel && sel.length !== undefined ? sel.indexOf(i) >= 0 : sel === i));
       b.title = x.lo ? 'Casas ' + x.lo + ' a ' + x.hi : 'Com cordas soltas';
       b.setAttribute('aria-label', nome(x) + ', ' + b.title.toLowerCase());
       b.addEventListener('click', function () { pick(i); render(true); var n = $(id).querySelector('[data-i="' + i + '"]'); if (n) n.focus({ preventScroll: true }); });
@@ -3904,9 +3937,11 @@
     var op = document.querySelector('#cs-under .csu-op'), mq = window.matchMedia('(min-width: 1280px)'), mq2 = window.matchMedia('(min-width: 1000px)');
     function lugar() {
       if (mq.matches) $('cs-bar').insertBefore(op, $('k-shape')); else $('cs-under').appendChild(op);
-      var o = $('a-op'), d = $('a-shape'), p = $('a-pq');
-      if (mq.matches) $('a-bar').insertBefore(o, p); else $('a-opc').appendChild(o);
-      if (mq2.matches) $('a-bar').insertBefore(d, p); else $('a-opc').appendChild(d);
+      ['a', 'i'].forEach(function (x) {
+        var o = $(x + '-op'), d = $(x + '-shape'), p = $(x + '-pq');
+        if (mq.matches) $(x + '-bar').insertBefore(o, p); else $(x + '-opc').appendChild(o);
+        if (mq2.matches) $(x + '-bar').insertBefore(d, p); else $(x + '-opc').appendChild(d);
+      });
     }
     mq.addEventListener('change', lugar); mq2.addEventListener('change', lugar); lugar();
   })();
@@ -4039,7 +4074,7 @@
   function ideias(host, l) {
     var ul = document.createElement('ul'); ul.className = 'ideias';
     l.forEach(function (it) {
-      var li = document.createElement('li'); li.innerHTML = '<span class="ic"><svg viewBox="0 0 20 20" aria-hidden="true">' + IDEIA[it.ic] + '</svg></span><div><h4></h4><p></p></div>' + (it.tag ? '<small></small>' : '');
+      var li = document.createElement('li'); li.className = 'k-' + ({ escala: 'esc', sobe: 'esc', penta: 'pen', arpejo: 'arp', alvo: 'aco', tempo: 'tem', cerca: 'bas' }[it.ic] || 'aco'); li.innerHTML = '<span class="ic"><svg viewBox="0 0 20 20" aria-hidden="true">' + IDEIA[it.ic] + '</svg></span><div><h4></h4><p></p></div>' + (it.tag ? '<small></small>' : '');
       li.querySelector('h4').textContent = it.t; li.querySelector('p').textContent = it.x; if (it.tag) li.querySelector('small').textContent = it.tag; ul.appendChild(li);
     });
     host.appendChild(ul);
@@ -7560,13 +7595,17 @@
     { p: 'cs', st: 'k', study: 'k-study', modos: CS_MODOS },
     { p: 'a', st: 'a', study: 'a-study', modos: [CS_MODOS[0],
       { id: 'arp', text: 'Só o arpejo', icone: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.500 12L5 4l3 7 3-7 3.500 8"/></svg>', dica: 'O arpejo sobe e desce pela posição escolhida, e cada nota acende no braço.' },
-      CS_MODOS[1]] }
+      CS_MODOS[1]] },
+    { p: 'i', st: 'i', study: 'i-study', modos: [
+      { id: 'inv', text: 'Em sequência', icone: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h10M9.500 2.500L12 5 9.500 7.500M14 11H4M6.500 8.500L4 11l2.500 2.500"/></svg>', dica: 'As inversões tocam uma depois da outra, subindo o braço nas cordas escolhidas.' },
+      { id: 'chord', text: 'Só esta', icone: ICON.chord, dica: 'A inversão do desenho soando, para fixar a cor dela no ouvido.' }] }
   ];
-  function ouvModo(o) { return S[o.st].modo || 'base'; }
+  var EST_DE = { arp: 'arpejo', inv: 'inversoes' };
+  function ouvModo(o) { return S[o.st].modo || o.modos[0].id; }
   function ouvTocando(o) {
     var m = ouvModo(o);
     if (m === 'base') return !!window.PlanBase && PlanBase.playing() === 'cs';
-    if (m === 'arp') return !!EST && EST.on === 'arpejo';
+    if (EST_DE[m]) return !!EST && EST.on === EST_DE[m];
     if (m === 'chord') return !!ipPlay || hear.mode === 'chord';
     return hear.mode === m;
   }
@@ -7577,7 +7616,7 @@
       var m = ouvModo(o), on = ouvTocando(o);
       [].forEach.call(box.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.m === m)); });
       $(o.p + '-dica').textContent = o.modos.filter(function (x) { return x.id === m; })[0].dica;
-      $(o.study).hidden = m !== 'base';
+      $(o.study).hidden = m !== o.modos[0].id;
       $(o.p + '-som').value = Au.inst; $(o.p + '-aj').hidden = Au.inst !== 'guitar';
       if (lp) { lp.hidden = m !== 'scale' && m !== 'both'; lp.setAttribute('aria-checked', String(hear.loop)); }
       play.classList.toggle('on', on); play.setAttribute('aria-label', on ? 'Parar' : 'Tocar');
@@ -7590,7 +7629,7 @@
   }
   OUVIR.forEach(function (o) {
     o.modos.forEach(function (it) {
-      var b = document.createElement('button'); b.type = 'button'; b.dataset.m = it.id; b.innerHTML = it.icone + '<span></span>'; b.querySelector('span').textContent = it.text;
+      var b = document.createElement('button'); b.type = 'button'; b.dataset.m = it.id; b.className = 'k-' + ({ base: 'bas', scale: 'esc', both: 'esc', arp: 'arp', inv: 'arp', chord: 'aco' }[it.id] || 'aco'); b.innerHTML = it.icone + '<span></span>'; b.querySelector('span').textContent = it.text;
       b.addEventListener('click', function () { if (ouvModo(o) !== it.id) csParaSom(); S[o.st].modo = it.id; csSom(); });
       $(o.p + '-modos').appendChild(b);
     });
@@ -7605,7 +7644,7 @@
       var m = ouvModo(o);
       if (m === 'base') { var bb = $(o.study).querySelector('button.pl-base'); if (bb) bb.click(); }
       else if (ouvTocando(o)) csParaSom();
-      else if (m === 'arp') estToca({ what: 'arpejo' });
+      else if (EST_DE[m]) estToca({ what: EST_DE[m] });
       else if (m === 'chord' && chordVoice) sampThen(Au.inst || 'guitar', function () { playVoice(chordVoice, Au.inst || 'guitar', true); });
       else { if (m === 'both') sampWarm('pad'); sampThen(Au.inst, function () { hearPlay(m); }); }
       csSom();
@@ -7706,7 +7745,7 @@
       estRoda(ev);
     });
   }
-  $('i-study').appendChild(estBtn('inversoes'));
+  $('i-study').appendChild(estBtn('inversoes')); $('i-study').querySelector('.est-play').tabIndex = -1;
 
   /* =====================================================================
      METRÔNOMO

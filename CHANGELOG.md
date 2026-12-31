@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.106.0 (31/12/2026)
+
+- Inversões: a régua sobre o braço mostra as inversões na ordem em que aparecem; lista "Qual nota fica no baixo" e "Ouvir e praticar".
+- Cor com significado: escala, pentatônica, arpejo, acorde, base e ritmo têm cada um a sua, em Acorde × escala, Arpejos e Inversões.
+- Régua: a letra da forma leva mais peso.
+
 ## 0.105.0 (31/12/2026)
 
 - Régua de formas (Acorde × escala e Arpejos): cada botão fica sobre o meio da sua forma, com espaço para o nome.

@@ -80,7 +80,7 @@ for (const [nome, o] of [['computador', {}], ['celular', { viewport: { width: 37
   /* ---------- Inversões e Arpejos ---------- */
   const inv = () => ev(() => document.querySelector('#panel-inv [aria-pressed="true"][data-id="1"]') ? document.body.innerText.includes('1ª inversão') : false);
   let r = await api('openTab', { tab: 'inv', chord: 'G/B' });
-  conferir(`${nome}: Inversões abre G/B na 1ª inversão`, r.ok && r.chord === 'G/B' && !r.aviso && await ev(() => /1ª inversão, baixo em Si/i.test(document.getElementById('panel-inv').textContent)), JSON.stringify(r));
+  conferir(`${nome}: Inversões abre G/B na 1ª inversão`, r.ok && r.chord === 'G/B' && !r.aviso && await ev(() => /1ª inversão, baixo em Si/i.test(document.getElementById('c-pt').textContent)), JSON.stringify(r));
   r = await api('openTab', { tab: 'inv', chord: 'D/C' });
   conferir(`${nome}: Inversões avisa que D/C não é inversão`, r.ok && r.chord === 'D' && /não é inversão/.test(r.aviso || ''), JSON.stringify(r));
   r = await api('playStudy', { what: 'inversoes', chord: 'D/C' }); await api('playStudy', { what: 'parar' });

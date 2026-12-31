@@ -15,6 +15,8 @@ A tarefa principal muda em cada seção. Copiar a hierarquia, não a frase nem o
 - Nenhuma função some. Antes de mexer, fazer a tabela "hoje → depois" de cada controle.
 - Opção que só vale às vezes aparece só quando vale (ex.: Mostrar dedos).
 - Tônica marinho, 3ª azul, 5ª azul claro, 7ª violeta, tensão âmbar, evitar contorno vermelho. Seleção em `--pri`.
+- **Cor com significado** (pedido do Marcus em 31/12): `--k-esc` escala, `--k-pen` pentatônica, `--k-arp` arpejo e sequência, `--k-aco` acorde, `--k-bas` base e dica, `--k-tem` ritmo. Vai no ícone, na etiqueta e num fundo bem leve. Botões e fundos seguem neutros, para a cor direcionar o olhar.
+- Na régua, o que distingue um botão do outro leva mais peso: Forma **C**, **1ª** inversão.
 - Um nível de cartão só. Ícone em todo botão de ação.
 - Opções do braço e desenho do acorde: topo à direita a partir de 1280 px; abaixo disso, junto do braço.
 - As setas ao lado do braço seguem a ordem da régua e param nas pontas.
@@ -29,7 +31,7 @@ A tarefa principal muda em cada seção. Copiar a hierarquia, não a frase nem o
 - Testar vários acordes e tônicas, não só C7M.
 
 ## Ordem sugerida
-1. **Inversões:** a mais simples e a mais parecida com Arpejos.
+1. **Inversões:** feita na 0.106.0.
 2. **Acordes:** controles de baixo e o modo Monte.
 3. **Progressões:** a tarefa é tocar uma sequência; precisa de desenho próprio.
 4. **Escalas:** a maior (acordes da escala, dissonâncias, tocar junto).
