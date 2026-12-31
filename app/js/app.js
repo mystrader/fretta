@@ -3814,25 +3814,6 @@
       S.k.qtab = n.cap; kTabsSync(); bar.querySelector('[data-tab="' + n.cap + '"]').focus(); e.preventDefault();
     });
   })();
-  buildSeg('g-kav', [{ id: 'land', text: 'Onde pousar', aria: 'Destacar no braço onde a frase pode terminar e a nota que dá a cor do modo' }, { id: 'avoid', text: 'Notas a evitar', aria: 'Destacar em vermelho as notas a evitar' }], function (id) { if (id === 'land') S.k.land = !S.k.land; else S.k.avoid = !S.k.avoid; render(true); }, 'tgl');
-  (function () {
-    var btn = $('c-hl'), pop = $('c-hlpop'), src = $('g-kav').children;
-    ['Onde pousar', 'Notas a evitar'].forEach(function (t, i) {
-      var o = document.createElement('button'); o.type = 'button'; o.className = 'hl-opt';
-      o.innerHTML = '<span class="hl-dot"></span><span>' + t + '</span>';
-      o.addEventListener('click', function () { src[i].click(); });
-      pop.appendChild(o);
-    });
-    function shut() { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
-    btn.addEventListener('click', function (e) { e.stopPropagation(); pop.hidden = !pop.hidden; btn.setAttribute('aria-expanded', String(!pop.hidden)); });
-    document.addEventListener('click', function (e) { if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('#g-kav')) shut(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { shut(); btn.focus(); } });
-    window.syncHl = function () {
-      var o = pop.children, on = false;
-      for (var i = 0; i < o.length; i++) { var p = src[i].getAttribute('aria-pressed') === 'true'; o[i].setAttribute('aria-pressed', String(p)); o[i].hidden = !!src[i].hidden; on = on || p; }
-      btn.setAttribute('aria-pressed', String(on));
-    };
-  })();
   /* Braço todo e digitação, na linha sob o braço */
   $('cs-todo').addEventListener('click', function () { S.k.view = S.k.view === 'todo' ? 'bloco' : 'todo'; render(true); });
   FING.forEach(function (x) { var o = document.createElement('option'); o.value = x.id; o.textContent = x.text; $('cs-fing').appendChild(o); });
@@ -3997,6 +3978,38 @@
     g.appendChild(ul2);
   }
 
+  /* Onde pousar: uma barra por nota da escala. Alta = acorde, média = tensão, baixa = evitar */
+  function csRegua(an, nm, K) {
+    var host = $('cs-regua'), foco = host.contains(document.activeElement) ? document.activeElement.dataset.pc : null;
+    host.textContent = '';
+    var lista = function (a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1]; };
+    var de = function (k) { return an.rows.filter(function (r) { return r.kind === k; }).map(function (r) { return nm[r.pc]; }); };
+    var PAPEL = { chord: 'nota do acorde', tension: 'tensão', avoid: 'evitar' };
+    an.rows.forEach(function (r) {
+      var b = document.createElement('button'), ton = r.semis % 12 === 0; b.type = 'button'; b.dataset.pc = r.pc;
+      b.className = ton ? 'r' : r.kind === 'chord' ? 'c' : r.kind === 'avoid' ? 'a' : 't';
+      b.innerHTML = '<b></b>' + (r.col ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l1.800 3.900 4.200.500-3.100 2.900.800 4.200L8 11.200l-3.700 2.100.800-4.200L2 6.200l4.200-.5z"/></svg>' : '') + '<em></em>';
+      b.querySelector('b').textContent = nm[r.pc]; b.querySelector('em').textContent = r.label;
+      b.setAttribute('aria-label', nm[r.pc] + ', ' + r.label + ', ' + (ton ? 'tônica' : PAPEL[r.kind]) + (r.col ? ', cor do modo' : ''));
+      b.setAttribute('aria-pressed', String(K.nota === r.pc));
+      b.addEventListener('click', function () { K.nota = K.nota === r.pc ? null : r.pc; render(); });
+      host.appendChild(b);
+    });
+    if (foco !== null) { var f = host.querySelector('[data-pc="' + foco + '"]'); if (f) f.focus({ preventScroll: true }); }
+    var sel = an.rows.filter(function (r) { return r.pc === K.nota; })[0], cor = an.rows.filter(function (r) { return r.col; })[0];
+    var tom = an.rows.filter(function (r) { return r.semis % 12 === 0; })[0], txt;
+    if (sel) {
+      var n = nm[sel.pc] + ' (' + sel.label + ')', base = sel.kind === 'avoid' && an.rows.filter(function (x) { return x.kind === 'chord' && x.label === sel.avoidFrom; })[0];
+      txt = sel === tom ? nm[sel.pc] + ' é a tônica: o ponto de maior descanso.' : sel.kind === 'chord' ? n + ' está no acorde. Pode pousar e sustentar.' :
+        sel.kind === 'avoid' ? n + ' fica meio tom acima ' + (base ? 'de ' + nm[base.pc] + ' (' + base.label + ')' : 'de uma nota do acorde') + ': passe por ela sem parar.' :
+        sel.col ? n + ' é a cor do modo. Use com intenção e resolva numa nota do acorde.' : n + ' é uma tensão: dá cor e pode ser sustentada sem brigar com o acorde.';
+    } else {
+      var t = de('tension'), e = de('avoid');
+      txt = 'Pouse em ' + lista(de('chord')) + '.' + (t.length ? ' Use ' + lista(t) + ' para dar cor.' : '') + (e.length ? ' Passe por ' + lista(e) + ' sem parar.' : '') + (cor ? ' A cor do modo (★) vem de ' + nm[cor.pc] + '.' : '');
+    }
+    $('cs-exp').textContent = txt;
+  }
+
   var csLast = null, nbal = null;
   function nbalClose() { if (nbal) { nbal.remove(); nbal = null; } }
   function nbalText(r) {
@@ -4100,8 +4113,6 @@
       else { bLo = blk.lo; bHi = Math.max(blk.hi, blk.lo + 4); }
       }
     }
-    var hasAv = an.rows.some(function (r) { return r.kind === 'avoid'; });
-    var kb = $('g-kav').children; kb[0].setAttribute('aria-pressed', String(!!K.land)); kb[1].setAttribute('aria-pressed', String(!!K.avoid)); kb[1].hidden = !hasAv; if (window.syncHl) window.syncHl();
     var CHAR = { maj: [], dor: [9], phr: [1], lyd: [6], mix: [10], nat: [8], loc: [1, 6], ion5: [8], dor4: [6], dorb2: [1], lyd2: [3], mel: [9, 11], harm: [8, 11], alt: [1, 3, 6, 8], lyddom: [6, 10], phrdom: [1, 4], mixb6: [8], locn2: [2], locn6: [9], lydaug: [6, 8], blues: [6], bluesmaj: [3] };
     an.rows.forEach(function (r) { r.col = r.kind === 'tension' && (CHAR[it.s] || []).indexOf(r.semis) >= 0; });
     $('cs-fing').value = S.fing; $('row-kfing').hidden = !blk; $('cs-todo').setAttribute('aria-checked', String(!blk));
@@ -4112,21 +4123,23 @@
 
     var byPc = {}, nm = {};
     an.rows.forEach(function (r) { byPc[r.pc] = r; nm[r.pc] = spell(root.sym, r.semis, r.label); });
+    var chave = K.root + K.q + it.s; if (K.notaDe !== chave) { K.notaDe = chave; K.nota = null; }
+    csRegua(an, nm, K);
     hearCtx = hearFor({ semis: an.rows.map(function (r) { return r.semis; }) }, K.root, q.iv);
     $('hear-note2').textContent = 'O acorde é ' + chordName + ' e a escala sobe e desce por cima dele, para você ouvir onde tensiona ou resolve.';
     Object.keys(pos).forEach(function (key) {
       var p = pos[key], pc = pcAt(p.s, p.f), r = byPc[pc];
       if (!r || (blk && (sset ? !sset[key] : (p.f < bLo || p.f > bHi)))) { setPos(key, 'pos', ''); return; }
-      var cls = r.kind === 'chord' ? 'pos sel' : r.kind === 'avoid' ? ((K.avoid || K.land) ? 'pos tone avoid' : 'pos tone dim') : 'pos tone';
-      if (K.land) { if (r.kind === 'chord') cls += ' land'; else if (r.kind === 'tension') cls += r.col ? ' col' : ' passage'; }
-      if (r.semis === 0) cls += ' isroot';
+      var cls = r.kind === 'chord' ? 'pos sel' : r.kind === 'avoid' ? 'pos tone avoid' : 'pos tone';
+      if (r.semis % 12 === 0) cls += ' isroot';
+      if (K.nota != null && K.nota !== r.pc) cls += ' apaga';
       setPos(key, cls, S.label === 'iv' ? r.label : nm[pc]);
     });
     csLast = { byPc: byPc, nm: nm, chord: chordName, scale: sc.name, root: root.sym }; nbalClose();
     gTint.textContent = ''; gBars.textContent = '';
     if (blk) {
       var bx1 = bLo === 0 ? X0 - 46 : fx(bLo - 1), bx2 = fx(bHi);
-      el('rect', { x: bx1, y: TOP - 8, width: bx2 - bx1, height: BOT - TOP + 16, rx: 10, fill: 'var(--q)', 'fill-opacity': 0.08, stroke: 'var(--q)', 'stroke-opacity': 0.3 }, gTint);
+      el('rect', { x: bx1, y: TOP - 8, width: bx2 - bx1, height: BOT - TOP + 16, rx: 10, fill: 'var(--pri)', 'fill-opacity': 0.08 }, gTint);
     }
     $('btn-open').hidden = true; $('posline').hidden = true;
 
@@ -4144,13 +4157,6 @@
       })()
     });
 
-    /* tensões e notas a evitar, em palavras (no lugar dos quadradinhos de intervalo) */
-    (function () {
-      var cs2 = $('c-cs'), tn = an.rows.filter(function (r) { return r.kind === 'tension'; }), av = an.rows.filter(function (r) { return r.kind === 'avoid'; });
-      function it(arr) { return arr.map(function (r) { return '<b>' + nm[r.pc] + '</b><em>' + r.label + '</em>'; }).join(''); }
-      cs2.innerHTML = (tn.length ? '<span class="t"><i></i>Tensões ' + it(tn) + '</span>' : '') + (av.length ? '<span class="a"><i></i>Evitar ' + it(av) + '</span>' : '');
-      cs2.hidden = !cs2.innerHTML;
-    })();
 
     /* desenho do acorde (estilo cifra) com a forma escolhida na régua; os tons que ele já mostra saem dos chips */
     (function () {
@@ -4182,7 +4188,7 @@
       cur.notes.forEach(function (n) {
         var key = n.s + '-' + n.f, pp = pos[key], pc = pcAt(n.s, n.f), rr = byPc[pc];
         if (!pp || !rr) return;
-        if (!pp.g.classList.contains('sel')) setPos(key, 'pos sel' + (rr.semis === 0 ? ' isroot' : ''), S.label === 'iv' ? rr.label : nm[pc]);
+        if (!pp.g.classList.contains('sel')) setPos(key, 'pos sel' + (rr.semis % 12 === 0 ? ' isroot' : '') + (K.nota != null && K.nota !== pc ? ' apaga' : ''), S.label === 'iv' ? rr.label : nm[pc]);
         pp.g.classList.add('vc');
       });
       var d = chordSvg(cur.notes, q, names), card = hx('div', 'dcard kshape');
@@ -4231,48 +4237,16 @@
     $('k-sub').innerHTML = '<div class="km"><span class="ic">' + icn('tag') + '</span><div><b>Função típica</b><span>' + cs.fn + '</span></div></div>' +
       (org ? '<div class="km"><span class="ic">' + icn('cycle') + '</span><div><b>Origem</b><span>' + org + '</span></div></div>' : '') +
       '<p class="ku">' + it.use + '</p>';
-    var ul = $('k-notes'); ul.textContent = '';
-    an.rows.forEach(function (r) {
-      var li = document.createElement('li');
-      li.className = r.kind === 'chord' ? 'chord' : r.kind === 'avoid' ? 'avoid' : '';
-      li.innerHTML = '<span class="iv"></span><span class="nt"></span>';
-      li.firstChild.textContent = r.label; li.lastChild.textContent = nm[r.pc];
-      ul.appendChild(li);
-    });
-
-    var kl = $('k-land'); $('row-kland').hidden = !K.land; kl.textContent = '';
-    if (K.land) {
-      var lp = an.rows.filter(function (r) { return r.kind === 'chord'; }), cp = an.rows.filter(function (r) { return r.col; });
-      function grp(cls, lab, arr) { return arr.length ? '<span class="kg ' + cls + '"><i></i><b>' + lab + '</b>' + arr.map(function (r) { return '<span class="np">' + nm[r.pc] + '<em>' + r.label + '</em></span>'; }).join('') + '</span>' : ''; }
-      kl.innerHTML = grp('p', 'Pousar em', lp) + grp('c', 'Cor do modo', cp) + '<span class="kh">No braço, as notas maiores são os pousos' + (cp.length ? ' e o anel dourado é a cor do modo' : '') + '. Prefira terminar a frase na 3ª ou na 7ª.</span>';
-    }
-    var chordNotes = an.rows.filter(function (r) { return r.kind === 'chord'; }).map(function (r) { return nm[r.pc] + ' (' + r.label + ')'; });
-    var tens = an.rows.filter(function (r) { return r.kind === 'tension'; }).map(function (r) { return nm[r.pc] + ' (' + r.label + ')'; });
-    var avoids = an.rows.filter(function (r) { return r.kind === 'avoid'; });
-    var rs = $('k-reason'); rs.textContent = '';
-    function add(cls, ic, html) { var li = document.createElement('li'); li.className = cls; li.innerHTML = '<span class="ic">' + icn(ic) + '</span><div>' + html + '</div>'; rs.appendChild(li); }
-    function pills(kind) { return an.rows.filter(function (r) { return r.kind === kind; }).map(function (r) { return '<span class="np"><b>' + nm[r.pc] + '</b><em>' + r.label + '</em></span>'; }).join(''); }
-    add('ok', 'check', '<b>Notas do acorde na escala</b><span class="pl">' + pills('chord') + '</span><span class="why">É por isso que a escala encaixa: todas as notas essenciais estão nela.</span>');
-    if (tens.length) add('tn', 'spark', '<b>Tensões disponíveis</b><span class="pl">' + pills('tension') + '</span><span class="why">Podem ser sustentadas sem brigar com o acorde.</span>');
-    avoids.forEach(function (r) {
-      var below = an.rows.filter(function (x) { return x.kind === 'chord' && x.label === r.avoidFrom; })[0];
-      add('av', 'warn', '<b>Nota a evitar</b><span class="pl"><span class="np"><b>' + nm[r.pc] + '</b><em>' + r.label + '</em></span></span><span class="why">Fica meio tom acima ' + (below ? 'da ' + r.avoidFrom + ' (' + nm[below.pc] + ')' : 'de uma nota do acorde') + '. Passe por ela, mas não pare nela.</span>');
-    });
-    if (an.missing.length) add('wn', 'info', '<b>Atenção</b><span class="why">A escala não tem a ' + an.missing.map(function (m) { return labelOf(q, m); }).join(' nem a ') + ' do acorde. Quem toca o acorde cobre essa nota.</span>');
+    var falta = an.missing.length ? 'Atenção: a escala não tem a ' + an.missing.map(function (m) { return labelOf(q, m); }).join(' nem a ') + ' do acorde. Quem toca o acorde cobre essa nota.' : '';
+    $('k-falta').textContent = falta; $('k-falta').hidden = !falta;
     var st = $('k-steps'); st.textContent = '';
     ['Veja a função do acorde no tom: ' + cs.fn + '.',
      'Escolha uma escala que contenha todas as notas do acorde.',
      'Marque as notas meio tom acima de uma nota do acorde: são as notas a evitar.',
      'Use as tensões para dar cor e pouse nas notas do acorde nos tempos fortes.'].forEach(function (t) { var li = document.createElement('li'); li.textContent = t; st.appendChild(li); });
 
-    $('hint').innerHTML = '<span class="kleg">' + ($('k-shape').hidden ? '' : '<span><i class="f"></i>Forma do acorde</span>') + '<span><i class="c"></i>Nota do acorde</span><span><i class="t"></i>Tensão</span><span><i class="a"></i>A evitar</span></span>';
+    $('hint').innerHTML = '<span class="kleg"><span><i class="r"></i>Tônica</span><span><i class="c"></i>Nota do acorde</span><span><i class="t"></i>Tensão</span><span><i class="a"></i>Evitar</span>' + ($('k-shape').hidden ? '' : '<span><i class="f"></i>Contorno: onde o ' + chordName + ' é montado</span>') + '</span>';
     svg.setAttribute('aria-label', 'Braço da guitarra com ' + sc.name + ' sobre ' + chordName);
-    $('legend').innerHTML =
-      '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--q)"/></svg>Nota do acorde</span>' +
-      ($('k-shape').hidden ? '' : '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" style="fill:oklch(0.6 0.19 calc(var(--h) + 180));stroke:oklch(0.4 0.16 calc(var(--h) + 180));stroke-width:2"/></svg>Acorde do desenho</span>') +
-      '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--q)" fill-opacity=".15" stroke="var(--q)" stroke-opacity=".5"/></svg>Tensão</span>' +
-      (K.land ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="var(--q)" stroke="oklch(0.52 0.12 250)" stroke-opacity=".75" stroke-width="2"/></svg>Pousar</span>' + (an.rows.some(function (r) { return r.col; }) ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="7.5" fill="oklch(0.7 0.15 75 / .3)" stroke="oklch(0.52 0.14 75)" stroke-width="2.6"/></svg>Cor do modo</span>' : '') : '') +
-      (avoids.length ? (K.avoid ? '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="oklch(0.62 0.16 18 / .14)" stroke="oklch(0.56 0.15 18)" stroke-opacity=".8" stroke-width="1.6"/></svg>Nota a evitar</span>' : '<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--q)" fill-opacity=".05" stroke="var(--q)" stroke-opacity=".2"/></svg>Nota a evitar</span>') : '');
   }
 
   /* ---------- progressões ---------- */

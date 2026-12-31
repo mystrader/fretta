@@ -17,7 +17,7 @@ O arquivo do protótipo só abre dentro do canvas de design. Ler como referênci
    - Painel do acorde: tônicas, famílias (Maiores, Menores, Dominantes) e tipos.
    - Painel da escala: um cartão por escala, com o nome e a nota a evitar. Escolher fecha o painel.
 2. **Braço na largura toda**, com a régua de formas em cima (Forma C, A, G, E, D, C), cada uma na região onde fica. Substitui a linha "Vista".
-3. **Linha discreta sob o braço:** legenda do contorno (forma do acorde), "Braço todo" (interruptor), "Digitação" e "Mostrar" (Intervalos ou Notas).
+3. **Linha discreta sob o braço:** legenda do contorno (forma do acorde), "Braço todo" (interruptor), "Digitação" e "Mostrar" (Intervalos ou Notas). **Feita na 0.99.0.**
 4. **Duas colunas de mesma altura:**
    - **Onde pousar:** uma barra por nota da escala. Alta = nota do acorde, média = tensão, baixa = evitar. Clicar destaca a nota no braço, apaga as outras e troca a explicação. Substitui as teclas, os cartões do Raciocínio e o resumo.
    - **Ouvir e praticar:** Base para solar, Só o acorde, Só a escala, Escala no acorde. Um só play, verde, à direita.
@@ -58,7 +58,7 @@ Um commit por etapa, com versão nova e teste só do que mudou.
 
 1. Frase de controle com os dois painéis. **Feita na 0.97.0.**
 2. Régua de formas em cima do braço e linha sob ele. **Feita na 0.98.0.**
-3. "Onde pousar" e as cores novas, nos dois temas.
+3. "Onde pousar" e as cores novas, nos dois temas. **Feita na 0.99.0.**
 4. "Ouvir e praticar" num bloco só e os blocos fechados no fim.
 5. Celular (375 px): o braço rola de lado e já abre na forma escolhida, sem rolagem lateral na página. Revisão geral.
 

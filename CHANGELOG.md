@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.99.0 (30/12/2026)
+
+- Barras "Onde pousar": a altura mostra o papel da nota; tocar numa destaca no braço e explica.
+- Cores por papel iguais no braço, nas barras e na legenda, nos temas claro e escuro.
+- Saem as teclas de notas, os cartões de raciocínio, o resumo do cartão do acorde e os controles Destacar e Notas a evitar.
+
 ## 0.98.0 (30/12/2026)
 
 - Acorde × escala: a régua de formas fica em cima do braço e substitui a linha "Vista".
