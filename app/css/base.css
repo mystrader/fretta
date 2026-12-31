@@ -3636,3 +3636,21 @@ html[data-theme="dark"] .cq-bt[aria-expanded="true"] { box-shadow: 0 0 0 2px #7e
   #panel-cad .cad-andh .lbl { font-size: 13px; font-weight: 500; color: var(--muted); }
   html #panel-cad .cad-set #g-cadmeter { margin-left: 0; }
 }
+
+/* Progressões: faixa do topo mais baixa e o play ao lado dos acordes, para o braço subir */
+.p-toca { display: none; }
+#p-bar .cston { flex-wrap: wrap; } #p-bar .p-fn { margin-left: 10px; }
+@media (min-width: 721px) {
+  .p-trilha:not([hidden]) { grid-template-columns: minmax(0, 1fr) 64px; gap: 12px; }
+  .p-toca { display: grid; place-items: center; width: 64px; min-height: 64px; padding: 0; border: 0; border-radius: 14px; background: #1f7a45; color: #fff; cursor: pointer; transition: background-color .15s, transform .15s; }
+  .p-toca svg { width: 28px; height: 28px; fill: currentColor; } .p-toca:hover { background: #196538; } .p-toca:active { transform: scale(.96); } .p-toca:focus-visible { outline: 2.5px solid var(--pri); outline-offset: 2px; }
+}
+@media (min-width: 1400px) {
+  #p-bar:not([hidden]) { grid-template-columns: minmax(0, 1fr) 404px auto; padding-block: 14px; }
+  #p-bar > .csu-op { display: grid; grid-template-columns: 1fr 1fr; align-content: center; gap: 10px 20px; }
+}
+@media (max-width: 720px) { #p-bar .p-fn { margin-left: 0; flex-basis: 100%; } }
+#p-bar .cston > .p-fn { order: 2; }
+@media (min-width: 1400px) { #p-bar > .csu-op > :is(.cs-sw, .cs-sel) { grid-area: auto; width: auto; min-width: 0; } }
+@media (min-width: 721px) { body[data-tab="prog"] main.stage { margin-top: -22px; } }
+body[data-tab="prog"].p-toca-vista .fdk { opacity: 0; visibility: hidden; pointer-events: none; }

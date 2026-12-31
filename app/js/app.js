@@ -15456,6 +15456,9 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
   /* por que o acorde está ali: uma frase e, quando ele puxa outro, o alvo (desenhado com uma linha tracejada) */
   var CASA = { maj: { 0: ['maj', 'É a casa: o acorde de repouso do tom.'], 2: ['min', 'É o ii: afasta da casa e prepara o V.'], 4: ['min', 'É o iii: divide notas com a tônica e ainda soa como repouso.'], 5: ['maj', 'É o IV: afasta da casa, sem tensão forte.'], 7: ['maj', 'É o V: cria tensão e pede a volta para {T}.'], 9: ['min', 'É o relativo menor: repouso com cor mais triste.'], 11: ['dim', 'É o vii: quase um V7 sem a tônica. Pede a volta para {T}.'] },
     min: { 0: ['min', 'É a casa: o repouso do tom menor.'], 2: ['dim', 'É o ii meio-diminuto: prepara o V.'], 3: ['maj', 'É o relativo maior: repouso com cor mais clara.'], 5: ['min', 'É o iv: afasta da casa.'], 7: ['min', 'É o v: tensão leve, volta sem pressa.'], 8: ['maj', 'É o VI: afasta da casa com cor aberta.'], 10: ['maj', 'É o VII: empurra para o relativo maior.'] } };
+  function doBlues(t, min, L) { function tem(e) { return L.some(function (a) { return a.pc === (t + e) % 12 && !a.an && /^[A-G][#b]?(7(?!M)|9|13)/.test(a.nome); }); } return !min && tem(0) && tem(5); }
+  /* o próximo acorde diferente deste (acorde repetido não conta) */
+  function seguinte(L, k) { for (var j = 1; j < L.length; j++) { var x = L[(k + j) % L.length]; if (x.nome !== L[k].nome) return { c: x, volta: k + j >= L.length }; } return null; }
   function porque(c, t, min, L) {
     var d = (c.pc - t + 12) % 12, sfx = c.nome.replace(/^[A-G](?:#|b|♯|♭)?/, '').split('/')[0];
     var tipo = /^(°|º|dim)/.test(sfx) ? 'dim' : /ø|m7\(?b5/.test(sfx) ? 'dim' : /^m(?!aj)/.test(sfx) ? 'min' : 'maj';
@@ -15463,9 +15466,20 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     var mapa = CASA[min ? 'min' : 'maj'], grau = mapa[d], T = NM[t] + (min ? 'm' : '');
     function nome(e) { var pc = (t + e) % 12, x = L.filter(function (a) { return a.pc === pc && (a.an ? 'min' : 'maj') === (mapa[e][0] === 'min' ? 'min' : 'maj'); })[0]; return x ? curto(x.nome) : NM[pc] + (mapa[e][0] === 'min' ? 'm' : mapa[e][0] === 'dim' ? 'ø' : ''); }
     function alvo(e) { var pc = (t + e) % 12, an = mapa[e] && mapa[e][0] !== 'maj' ? 1 : 0, x = L.filter(function (a) { return a.pc === pc; })[0]; return x ? { an: x.an, i: x.i } : { an: an, i: Q.indexOf(an ? (pc + 3) % 12 : pc) }; }
-    function r(txt, e) { return { t: txt.replace('{T}', T), alvo: e === undefined ? null : alvo(e), pc: e === undefined ? null : (t + e) % 12 }; }
+    function r(txt, e, semFim) { return { t: txt.replace('{T}', T), alvo: e === undefined ? null : alvo(e), pc: e === undefined || semFim ? null : (t + e) % 12 }; }
+    /* no blues os três acordes são de sétima e nenhum deles pede resolução */
+    if (setima && doBlues(t, min, L)) {
+      if (d === 0) return r('É a casa do blues: aqui o I já vem com sétima e soa como repouso.');
+      if (d === 5) return r('É o IV7 do blues: afasta da casa. A sétima é cor, não tensão.');
+      if (d === 7) return r('É o V7 do blues: a tensão do fim da volta. Pode ir direto para {T} ou passar antes pelo IV7.');
+    }
+    /* de fora do campo, mas faz par com o dominante que vem depois: ii–V */
+    if (c.an && !(grau && grau[0] === tipo)) {
+      var par = null; L.forEach(function (a, k) { var s = a.nome === c.nome && seguinte(L, k); if (s && !s.c.an && s.c.pc === (c.pc + 5) % 12 && /^[A-G][#b]?(7(?!M)|9|13)/.test(s.c.nome)) par = s.c; });
+      if (par) { var m2 = (d + 10) % 12; return r('Forma um ii–V com ' + curto(par.nome) + (mapa[m2] && mapa[m2][0] !== 'dim' ? ': os dois juntos preparam ' + nome(m2) + '.' : '.'), (d + 5) % 12, true); }
+    }
     /* dentro do campo, com a sétima que o grau pede */
-    if (grau && grau[0] === tipo && !(setima && d !== 7 && !(min && d === 10)) && !(setimaM && d === 7)) return r(grau[1], d === 7 && !min ? 0 : undefined);
+    if (grau && grau[0] === tipo && !(setima && d !== 7 && !(min && d === 10)) && !(setimaM && d === 7)) return r(grau[1], !min && (d === 7 || d === 11) ? 0 : undefined);
     if (min && d === 7 && tipo === 'maj') return r('É o V maior (menor harmônica): a terça sobe meio tom e puxa forte para {T}.', 0);
     if (min && d === 11 && tipo === 'dim') return r('Diminuto da sensível: sobe meio tom e resolve em {T}.', 0);
     if (!min && d === 10 && setima) return r('bVII7, a volta pela porta dos fundos: vem do tom menor e resolve em {T}.', 0);
@@ -15481,14 +15495,14 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
   }
   /* o que a sequência faz depois: resolve no acorde esperado ou surpreende */
   function depois(esc, alvoPc, L) {
-    var vem = null, n = L.length;
-    for (var k = 0; k < n; k++) {
-      if (L[k].an !== esc.an || L[k].i !== esc.i) continue;
-      var prox = L[(k + 1) % n]; if (!prox || n < 2) continue;
-      var v = { ok: prox.pc === alvoPc, nome: curto(prox.nome), volta: k === n - 1 };
-      if (!vem || (vem.ok && !v.ok)) vem = v;
-    }
-    if (!vem) return null;
+    var vem = null, sim = null, nao = null;
+    L.forEach(function (a, k) {
+      var s = a.nome === esc.nome && seguinte(L, k); if (!s) return;
+      var v = { ok: s.c.pc === alvoPc, nome: curto(s.c.nome), volta: s.volta };
+      if (v.ok) sim = sim && !sim.volta ? sim : v; else nao = nao || v;
+    });
+    if (sim && nao) return { ok: true, t: 'Ora resolve em ' + sim.nome + ', ora vai para ' + nao.nome + '.' };
+    vem = sim || nao; if (!vem) return null;
     if (vem.ok) return { ok: true, t: vem.volta ? 'Resolve quando a sequência volta ao começo, em ' + vem.nome + '.' : 'Resolveu: em seguida vem ' + vem.nome + '.' };
     return { ok: false, t: 'Surpresa: em seguida vem ' + vem.nome + (vem.volta ? ', no começo da sequência.' : '.') };
   }
@@ -15509,7 +15523,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
   }
   function acordes() { return o.acordes(le, tom()); }
   function menor() { return o.menor(acordes()); }
-  function nomeTom(t, min) { return PT[t] + (min ? ' menor' : ' maior'); }
+  function nomeTom(t, min) { return (min && { 1: 'Dó sustenido', 8: 'Sol sustenido' }[t] || PT[t]) + (min ? ' menor' : ' maior'); }
   function el(n, a, p, t) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (t !== undefined) e.textContent = t; p.appendChild(e); return e; }
   function xy(r, g) { var a = (g - 90) * Math.PI / 180; return [160 + r * Math.cos(a), 160 + r * Math.sin(a)]; }
   function fatia(r0, r1, i) { var a = i * 30 - 15, b = i * 30 + 15; return 'M' + xy(r1, a) + 'A' + r1 + ' ' + r1 + ' 0 0 1 ' + xy(r1, b) + 'L' + xy(r0, b) + 'A' + r0 + ' ' + r0 + ' 0 0 0 ' + xy(r0, a) + 'Z'; }
@@ -15528,7 +15542,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
       Q.forEach(function (pc, i) {
         var campo = [0, 1, 11].indexOf((i - ti + 12) % 12) >= 0, on = null, toca = false;
         L.forEach(function (c) { if (c.i === i && c.an === an) { if (!on || c.toca) on = c; if (c.toca) toca = true; } });
-        var novo = min ? (pc + 9) % 12 : pc, rot = an ? NM[(pc + 9) % 12] + 'm' : NM[pc], c = xy((R[an][0] + R[an][1]) / 2, i * 30);
+        var novo = min ? (pc + 9) % 12 : pc, rot = an ? ({ 1: 'C#', 8: 'G#' }[(pc + 9) % 12] || NM[(pc + 9) % 12]) + 'm' : NM[pc], c = xy((R[an][0] + R[an][1]) / 2, i * 30);
         var f = el('path', { d: fatia(R[an][0], R[an][1], i), 'class': 'f' + (campo ? ' campo' : '') + (on ? ' on' : '') + (toca ? ' tocando' : ''), role: 'button', tabindex: '0', 'data-f': an + '-' + i, 'aria-label': (on ? on.nome + ', na progressão. ' : '') + 'Mudar para ' + nomeTom(novo, min) }, s);
         if (on) { f.style.fill = on.cor; f.setAttribute('aria-label', on.nome + ': ver por que está aqui'); f.setAttribute('aria-pressed', String(sel === an + ':' + i)); if (sel === an + ':' + i) f.classList.add('sel'); }
         el('text', { x: c[0], y: c[1], 'class': (an ? 'in' : '') + (campo ? ' campo' : '') + (on ? ' on' : '') + (toca ? ' toca' : '') }, s, on ? curto(on.nome) : rot);
@@ -15538,7 +15552,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
       });
     });
     /* explicação do acorde escolhido */
-    var esc = L.filter(function (c) { return c.an + ':' + c.i === sel; })[0];
+    var esc = L.filter(function (c) { return c.an + ':' + c.i === sel; }).sort(function (a, b) { return (b.toca ? 1 : 0) - (a.toca ? 1 : 0); })[0];
     expl.textContent = ''; expl.classList.toggle('vazia', !esc);
     if (!esc) { sel = ''; expl.textContent = 'Toque num acorde aceso para saber por que ele está aí.'; }
     else {
@@ -15607,7 +15621,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
   }
   circulo({
     id: 'cq-bt', seg: 'g-proot', fonte: 'p-cards', tela: 'p-bar', numeros: true,
-    legenda: [['var(--cq-campo)', 'campo do tom'], ['', '1, 2, 3 é a ordem de tocar']],
+    legenda: [['var(--cq-campo)', 'campo do tom'], ['', '1, 2, 3: ordem em que entram']],
     acordes: function (le) {
       var out = [];
       [].forEach.call(document.querySelectorAll('#p-cards button'), function (b) {
@@ -15633,4 +15647,15 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     },
     menor: function () { return document.getElementById('g-cadkey').dataset.modo === 'min'; }
   });
+})();
+
+/* Progressões: tocar sem rolar a página. Espelha o botão de "Ouvir e praticar" (#p-play), que segue mandando. */
+(function () {
+  'use strict';
+  var de = document.getElementById('p-play'), b = document.getElementById('p-toca'); if (!de || !b) return;
+  function pinta() { var on = de.classList.contains('on'); b.innerHTML = on ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h3v12H8zM13.500 6h3v12h-3z"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5.500v13l10-6.500z"/></svg>'; b.setAttribute('aria-label', on ? 'Pausar a progressão' : 'Tocar a progressão'); }
+  b.addEventListener('click', function () { de.click(); });
+  new MutationObserver(pinta).observe(de, { attributes: true, attributeFilter: ['class'] }); pinta();
+  /* com este play à vista, o player flutuante só cobriria o braço; ele volta quando a pessoa rola a página */
+  if (window.IntersectionObserver) new IntersectionObserver(function (es) { document.body.classList.toggle('p-toca-vista', es[es.length - 1].isIntersecting); }).observe(b);
 })();

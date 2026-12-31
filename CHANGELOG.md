@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.123.0 (31/12/2026)
+
+- Progressões no computador: play ao lado dos acordes, faixa do topo mais baixa e braço mais perto do topo. O player flutuante só aparece depois de rolar a página.
+- Círculo de quintas: no blues, I7, IV7 e V7 têm explicação própria; pares ii–V de fora do campo são reconhecidos; acorde repetido não conta mais como "surpresa"; acorde que ora resolve, ora não, diz os dois casos; tons menores escritos como C#m e G#m.
+
 ## 0.122.0 (31/12/2026)
 
 - Bateria: 12 ritmos novos na aba Brasil. Rio: Choro, Funk carioca antigo e Tamborzão. Nordeste: Xote, Arrasta-pé, Frevo e Maracatu. Mato Grosso do Sul: Chamamé, Guarânia e Polca paraguaia. Sul: Vanera e Milonga. Todos com acordes, levada e baixo.
