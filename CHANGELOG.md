@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.119.0 (31/12/2026)
+
+- Círculo de quintas (Progressões e Cadências): tocar num acorde aceso explica em uma frase por que ele está ali (campo do tom, dominante secundário, substituição de trítono, empréstimo, diminuto), com uma linha até o acorde que ele prepara.
+- Fatias apagadas continuam mudando o tom.
+
 ## 0.118.0 (31/12/2026)
 
 - Cadências: o tom também se escolhe no círculo de quintas. Os acordes da sequência acendem na cor da função, os de fora do tom em roxo, e o que está tocando fica contornado.

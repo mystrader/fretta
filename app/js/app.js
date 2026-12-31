@@ -15437,10 +15437,37 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
   var PT = ['Dó', 'Ré bemol', 'Ré', 'Mi bemol', 'Mi', 'Fá', 'Fá sustenido', 'Sol', 'Lá bemol', 'Lá', 'Si bemol', 'Si'];
   var PC = { C: 0, 'B#': 0, 'C#': 1, Db: 1, D: 2, 'D#': 3, Eb: 3, E: 4, Fb: 4, 'E#': 5, F: 5, 'F#': 6, Gb: 6, G: 7, 'G#': 8, Ab: 8, A: 9, 'A#': 10, Bb: 10, B: 11, Cb: 11 };
   var COR = { fnT: '#0d7a68', fnS: '#955000', fnD: '#b0304c', fora: '#6a4bb0' };
+  function curto(n) { return n.replace('m7(b5)', 'ø').replace('m7b5', 'ø'); }
+  /* por que o acorde está ali: uma frase e, quando ele puxa outro, o alvo (desenhado com uma linha tracejada) */
+  var CASA = { maj: { 0: ['maj', 'É a casa: o acorde de repouso do tom.'], 2: ['min', 'É o ii: afasta da casa e prepara o V.'], 4: ['min', 'É o iii: divide notas com a tônica e ainda soa como repouso.'], 5: ['maj', 'É o IV: afasta da casa, sem tensão forte.'], 7: ['maj', 'É o V: cria tensão e pede a volta para {T}.'], 9: ['min', 'É o relativo menor: repouso com cor mais triste.'], 11: ['dim', 'É o vii: quase um V7 sem a tônica. Pede a volta para {T}.'] },
+    min: { 0: ['min', 'É a casa: o repouso do tom menor.'], 2: ['dim', 'É o ii meio-diminuto: prepara o V.'], 3: ['maj', 'É o relativo maior: repouso com cor mais clara.'], 5: ['min', 'É o iv: afasta da casa.'], 7: ['min', 'É o v: tensão leve, volta sem pressa.'], 8: ['maj', 'É o VI: afasta da casa com cor aberta.'], 10: ['maj', 'É o VII: empurra para o relativo maior.'] } };
+  function porque(c, t, min, L) {
+    var d = (c.pc - t + 12) % 12, sfx = c.nome.replace(/^[A-G](?:#|b|♯|♭)?/, '').split('/')[0];
+    var tipo = /^(°|º|dim)/.test(sfx) ? 'dim' : /ø|m7\(?b5/.test(sfx) ? 'dim' : /^m(?!aj)/.test(sfx) ? 'min' : 'maj';
+    var setima = tipo === 'maj' && /^(7(?!M)|9|11|13)/.test(sfx), setimaM = tipo === 'maj' && /^(7M|maj|M7)/.test(sfx);
+    var mapa = CASA[min ? 'min' : 'maj'], grau = mapa[d], T = NM[t] + (min ? 'm' : '');
+    function nome(e) { var pc = (t + e) % 12, x = L.filter(function (a) { return a.pc === pc && (a.an ? 'min' : 'maj') === (mapa[e][0] === 'min' ? 'min' : 'maj'); })[0]; return x ? curto(x.nome) : NM[pc] + (mapa[e][0] === 'min' ? 'm' : mapa[e][0] === 'dim' ? 'ø' : ''); }
+    function alvo(e) { var pc = (t + e) % 12, an = mapa[e] && mapa[e][0] !== 'maj' ? 1 : 0, x = L.filter(function (a) { return a.pc === pc; })[0]; return x ? { an: x.an, i: x.i } : { an: an, i: Q.indexOf(an ? (pc + 3) % 12 : pc) }; }
+    function r(txt, e) { return { t: txt.replace('{T}', T), alvo: e === undefined ? null : alvo(e) }; }
+    /* dentro do campo, com a sétima que o grau pede */
+    if (grau && grau[0] === tipo && !(setima && d !== 7 && !(min && d === 10)) && !(setimaM && d === 7)) return r(grau[1], d === 7 && !min ? 0 : undefined);
+    if (min && d === 7 && tipo === 'maj') return r('É o V maior (menor harmônica): a terça sobe meio tom e puxa forte para {T}.', 0);
+    if (min && d === 11 && tipo === 'dim') return r('Diminuto da sensível: sobe meio tom e resolve em {T}.', 0);
+    if (!min && d === 10 && setima) return r('bVII7, a volta pela porta dos fundos: vem do tom menor e resolve em {T}.', 0);
+    var e = (d + 5) % 12;
+    if (tipo === 'maj' && !setimaM && e !== 0 && mapa[e] && mapa[e][0] !== 'dim') return r('Dominante secundário: é o V de ' + nome(e) + '. Prepara a chegada nele.', e);
+    e = (d + 11) % 12;
+    if (setima && (e === 0 || e === 2 || e === 7)) return r('Substituição de trítono: fica do lado oposto do dominante e desce meio tom para ' + nome(e) + '.', e);
+    var emp = min ? { '0maj': 1, '5maj': 1, '9min': 1, '2min': 1 } : { '0min': 1, '2dim': 1, '3maj': 1, '5min': 1, '7min': 1, '8maj': 1, '10maj': 1 };
+    if (emp[d + tipo]) return r('Empréstimo de ' + NM[t] + (min ? ' maior' : 'm') + ', o tom ' + (min ? 'maior' : 'menor') + ' de mesmo nome: muda a cor sem sair de casa.');
+    if (tipo === 'dim') { e = (d + 1) % 12; return mapa[e] ? r('Diminuto de passagem: sobe meio tom até ' + nome(e) + '.', e) : r('Diminuto de passagem: liga dois acordes por meio tom.'); }
+    if (!min && d === 1 && tipo === 'maj') return r('Acorde napolitano (bII): cor de fora, costuma vir antes do V.');
+    return r('De fora do campo de {T}: cor tirada de outro tom. Ouça para onde ele leva.');
+  }
   function circulo(o) {
   var seg = document.getElementById(o.seg), fonte = document.getElementById(o.fonte), bar = document.getElementById(o.tela);
   if (!seg || !fonte || !bar) return;
-  var bt = document.createElement('button'), pop = null, veu = null, svgHost = null, tit = null;
+  var bt = document.createElement('button'), sel = '', expl = null, pop = null, veu = null, svgHost = null, tit = null;
   bt.type = 'button'; bt.className = 'cq-bt'; bt.id = o.id; bt.setAttribute('aria-haspopup', 'dialog'); bt.setAttribute('aria-expanded', 'false'); seg.parentNode.appendChild(bt);
   function aceso() { return seg.querySelector('[aria-pressed="true"]'); }
   function tom() { var b = aceso(); return b ? +b.dataset.id : 0; }
@@ -15455,7 +15482,6 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
   function acordes() { return o.acordes(le, tom()); }
   function menor() { return o.menor(acordes()); }
   function nomeTom(t, min) { return PT[t] + (min ? ' menor' : ' maior'); }
-  function curto(n) { return n.replace('m7(b5)', 'ø').replace('m7b5', 'ø'); }
   function el(n, a, p, t) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (t !== undefined) e.textContent = t; p.appendChild(e); return e; }
   function xy(r, g) { var a = (g - 90) * Math.PI / 180; return [160 + r * Math.cos(a), 160 + r * Math.sin(a)]; }
   function fatia(r0, r1, i) { var a = i * 30 - 15, b = i * 30 + 15; return 'M' + xy(r1, a) + 'A' + r1 + ' ' + r1 + ' 0 0 1 ' + xy(r1, b) + 'L' + xy(r0, b) + 'A' + r0 + ' ' + r0 + ' 0 0 0 ' + xy(r0, a) + 'Z'; }
@@ -15476,13 +15502,34 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
         L.forEach(function (c) { if (c.i === i && c.an === an) { if (!on || c.toca) on = c; if (c.toca) toca = true; } });
         var novo = min ? (pc + 9) % 12 : pc, rot = an ? NM[(pc + 9) % 12] + 'm' : NM[pc], c = xy((R[an][0] + R[an][1]) / 2, i * 30);
         var f = el('path', { d: fatia(R[an][0], R[an][1], i), 'class': 'f' + (campo ? ' campo' : '') + (on ? ' on' : '') + (toca ? ' tocando' : ''), role: 'button', tabindex: '0', 'data-f': an + '-' + i, 'aria-label': (on ? on.nome + ', na progressão. ' : '') + 'Mudar para ' + nomeTom(novo, min) }, s);
-        if (on) f.style.fill = on.cor;
+        if (on) { f.style.fill = on.cor; f.setAttribute('aria-label', on.nome + ': ver por que está aqui'); f.setAttribute('aria-pressed', String(sel === an + ':' + i)); if (sel === an + ':' + i) f.classList.add('sel'); }
         el('text', { x: c[0], y: c[1], 'class': (an ? 'in' : '') + (campo ? ' campo' : '') + (on ? ' on' : '') + (toca ? ' toca' : '') }, s, on ? curto(on.nome) : rot);
-        function vai() { var b = seg.querySelector('[data-id="' + novo + '"]'); if (b) b.click(); }
+        function vai() { if (on) { sel = sel === an + ':' + i ? '' : an + ':' + i; desenha(); lugar(); return; } var b = seg.querySelector('[data-id="' + novo + '"]'); if (b) { sel = ''; b.click(); } }
         f.addEventListener('click', vai);
         f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); vai(); } });
       });
     });
+    /* explicação do acorde escolhido */
+    var esc = L.filter(function (c) { return c.an + ':' + c.i === sel; })[0];
+    expl.textContent = ''; expl.classList.toggle('vazia', !esc);
+    if (!esc) { sel = ''; expl.textContent = 'Toque num acorde aceso para saber por que ele está aí.'; }
+    else {
+      var pq = porque(esc, t, min, L), nm = document.createElement('b'); nm.textContent = curto(esc.nome); expl.appendChild(nm); expl.appendChild(document.createTextNode(pq.t)); expl.style.setProperty('--c', esc.cor);
+      if (pq.alvo && (pq.alvo.i !== esc.i || pq.alvo.an !== esc.an)) {
+        var de, ate, d;
+        if (!esc.an && !pq.alvo.an) {
+          /* os dois no anel de fora: a linha contorna o círculo, pelo caminho mais curto, sem cobrir nome nenhum */
+          var g0 = esc.i * 30, volta = ((pq.alvo.i * 30 - g0 + 540) % 360) - 180, n = Math.max(2, Math.round(Math.abs(volta) / 5)), k;
+          de = xy(153, g0); ate = xy(153, g0 + volta); d = 'M' + de;
+          for (k = 0; k <= n; k++) d += 'L' + xy(167, g0 + volta * k / n);
+          d += 'L' + ate;
+        } else {
+          de = xy(esc.an ? 66 : 108, esc.i * 30); ate = xy(pq.alvo.an ? 66 : 108, pq.alvo.i * 30);
+          d = 'M' + de + 'Q160,160 ' + ate;
+        }
+        el('path', { d: d, 'class': 'rota' }, s); el('circle', { cx: ate[0], cy: ate[1], r: 4.5, 'class': 'ponta' }, s); el('circle', { cx: de[0], cy: de[1], r: 2.5, 'class': 'ponta' }, s);
+      }
+    }
     var vistos = {}, ordem = 0;
     if (o.numeros) L.forEach(function (c) {
       var ch = c.an + ':' + c.i; if (vistos[ch] || ordem > 7) return; vistos[ch] = 1; ordem++;
@@ -15503,14 +15550,14 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
   function fora(e) { if (pop && !pop.contains(e.target) && !bt.contains(e.target)) fecha(false); }
   function tecla(e) { if (e.key === 'Escape' && pop) { e.preventDefault(); e.stopPropagation(); fecha(true); } }
   function fecha(volta) {
-    if (!pop) return; pop.remove(); if (veu) veu.remove(); pop = veu = null; bt.setAttribute('aria-expanded', 'false');
+    if (!pop) return; pop.remove(); if (veu) veu.remove(); pop = veu = null; sel = ''; bt.setAttribute('aria-expanded', 'false');
     document.removeEventListener('pointerdown', fora, true); document.removeEventListener('keydown', tecla, true); window.removeEventListener('resize', lugar);
     if (volta) bt.focus({ preventScroll: true });
   }
   function abre() {
     if (window.innerWidth <= 720) { veu = document.createElement('div'); veu.className = 'cq-veu'; document.body.appendChild(veu); }
     pop = document.createElement('div'); pop.className = 'cq-pop'; pop.id = o.id + '-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Escolher o tom no círculo de quintas');
-    pop.innerHTML = '<div class="cq-h"><h3></h3><button type="button" class="cq-x" aria-label="Fechar">×</button></div><div class="cq-s"></div><p class="cq-l"><span>↻ sobe em quintas</span><span>↺ sobe em quartas</span></p><p class="cq-l"></p>'; pop.lastChild.textContent = o.legenda;
+    pop.innerHTML = '<div class="cq-h"><h3></h3><button type="button" class="cq-x" aria-label="Fechar">×</button></div><div class="cq-s"></div><p class="cq-l"><span>↻ sobe em quintas</span><span>↺ sobe em quartas</span></p><p class="cq-exp" aria-live="polite"></p><p class="cq-l"></p>'; pop.lastChild.textContent = o.legenda; expl = pop.querySelector('.cq-exp');
     tit = pop.querySelector('h3'); svgHost = pop.querySelector('.cq-s'); document.body.appendChild(pop);
     pop.querySelector('.cq-x').addEventListener('click', function () { fecha(true); });
     bt.setAttribute('aria-expanded', 'true'); desenha(); lugar();
@@ -15528,7 +15575,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
   }
   circulo({
     id: 'cq-bt', seg: 'g-proot', fonte: 'p-cards', tela: 'p-bar', numeros: true,
-    legenda: 'Em volta do tom, mais claro, o campo harmônico. Os números são a ordem de tocar.',
+    legenda: 'Os números são a ordem de tocar. O azul claro é o campo do tom.',
     acordes: function (le) {
       var out = [];
       [].forEach.call(document.querySelectorAll('#p-cards button'), function (b) {
@@ -15541,7 +15588,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
   });
   circulo({
     id: 'cq-cad', seg: 'g-cadkey', fonte: 'cad-board', tela: 'panel-cad', numeros: false,
-    legenda: 'Verde: repouso. Âmbar: afasta. Vermelho: tensão. Roxo: de fora do tom. Em volta, mais claro, o campo harmônico.',
+    legenda: 'Verde: repouso. Âmbar: afasta. Vermelho: tensão. Roxo: de fora.',
     acordes: function (le, tom) {
       var out = [], min = document.getElementById('g-cadkey').dataset.modo === 'min';
       [].forEach.call(document.querySelectorAll('#cad-board .cs'), function (b) {
