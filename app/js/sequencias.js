@@ -43,12 +43,16 @@
     { id: 'micro', f: 'arp', v: 3, n: 'Microarpejos', o: [6, 4, 2, 0, 1, 3, 5, 7], p: 1, r: 4, so7: 1, mic: 1, q: 'Liga as tétrades do campo harmônico em quartas, com palheta econômica: som de fusion.' }
   ];
   /* tela Arpejos. t: a ordem das três vozes da forma (0 é a mais grave); alt: uma forma sobe e a seguinte desce; o: só para o desenho do ícone */
-  var FAM_ARP = [['inv', 'Micro arpejos', 'M2 12l2.500-4 2.500 4M6 9l2.500-4L11 9M9.500 6L12 2l2.500 4']];
+  var FAM_ARP = [['inv', 'Micro arpejos', 'M2 12l2.500-4 2.500 4M6 9l2.500-4L11 9M9.500 6L12 2l2.500 4'], ['cad', 'II-V-I', 'M1.500 5.500h3.500v7H1.500zM6.250 2.500h3.500v10h-3.500zM11 8.500h3.500v4H11z']];
   var CEL_ARP = [
     { id: 'i123', f: 'inv', v: 1, n: 'Em ordem', t: [0, 1, 2], o: [0, 1, 2], r: 3, q: 'Mostra onde o mesmo acorde está em cada região do braço.' },
     { id: 'i1232', f: 'inv', v: 2, n: 'Ida e volta', t: [0, 1, 2, 1], o: [0, 1, 2, 1], r: 4, q: 'Firma cada forma na mão antes de mudar de casa.' },
     { id: 'i132', f: 'inv', v: 2, n: 'Pula a do meio', t: [0, 2, 1], o: [0, 2, 1], r: 3, q: 'Salta uma corda em cada forma: treina a precisão da palheta.' },
-    { id: 'izig', f: 'inv', v: 3, n: 'Zigue-zague', t: [0, 1, 2], o: [0, 1, 2, 2.6, 1.6, .6], alt: 1, r: 3, q: 'Liga uma inversão à outra na mesma corda, sem voltar ao começo da forma.' }
+    { id: 'izig', f: 'inv', v: 3, n: 'Zigue-zague', t: [0, 1, 2], o: [0, 1, 2, 2.6, 1.6, .6], alt: 1, r: 3, q: 'Liga uma inversão à outra na mesma corda, sem voltar ao começo da forma.' },
+    { id: 'cl', f: 'cad', v: 1, n: 'Em linha', o: [0], p: 1, r: 2, q: 'Faz ouvir a harmonia mudar numa linha só, sem nada soando embaixo.' },
+    { id: 'cp', f: 'cad', v: 2, n: 'Pula uma', o: [0, 2], p: 1, r: 2, q: 'Tira o arpejo da ordem e já soa como frase.' },
+    { id: 'c3', f: 'cad', v: 2, n: 'Grupos de 3', o: [0, 1, 2], p: 1, r: 3, q: 'Dá balanço de tercina e treina a troca de acorde sem parar a mão.' },
+    { id: 'cs', f: 'cad', v: 3, n: 'Salta e desce', o: [0, 3, 2, 1], p: 2, r: 4, q: 'Salto largo e volta por dentro do acorde, com som de solo de jazz.' }
   ];
   var RIT = [[2, 'Colcheia reta'], ['s', 'Colcheia swing'], [3, 'Tercina'], [4, 'Semicolcheia'], [5, 'Quintina'], [6, 'Sextina']];
 
@@ -134,6 +138,52 @@
     });
     return ns;
   }
+  /* II-V-I: as cinco regiões da mão num tom maior, uma por forma do CAGED. Cinco casas seguidas têm todas as alturas, então nenhum arpejo fica com buraco */
+  function regioes5(raiz) {
+    var R = (raiz + 8) % 12; /* a tônica na 6ª corda */
+    return [['E', 11], ['D', 1], ['C', 4], ['A', 6], ['G', 8]].map(function (x) { return { nome: 'Forma ' + x[0], lo: (R + x[1]) % 12 }; }).sort(function (a, b) { return a.lo - b.lo; }).map(function (x, i) { return { i: i, nome: x.nome, lo: x.lo, hi: x.lo + 4, cheio: true }; });
+  }
+  /* as notas de um arpejo dentro da região, uma por altura; a que existe em duas cordas leva a outra em u. m: altura; pc: de 0 a 11 */
+  function naRegiao(pcs, lo) {
+    var vis = {}, out = [], c, f, m, x;
+    for (c = 6; c >= 1; c--) for (f = lo; f <= lo + 4; f++) { m = SOLTA[c] + f; if (pcs.indexOf(m % 12) < 0) continue; x = { s: c, f: f, m: m, pc: m % 12 }; if (!vis[m]) out.push(vis[m] = x); else vis[m].u = x; }
+    return out.sort(function (a, b) { return a.m - b.m; });
+  }
+  /* um compasso: a célula anda pelo arpejo e, na ponta da região, vira sem repetir a nota */
+  function compasso(c, n, i, d, tam) {
+    var ix = [], b = i, viras = 0, seg = 0;
+    while (ix.length < tam) {
+      var cel = c.o.map(function (x) { return b + d * x; });
+      if (cel.some(function (x) { return x < 0 || x >= n; })) { if (!ix.length || seg++) return null; d = -d; viras++; b = ix[ix.length - 1] + d; continue; }
+      seg = 0; cel.forEach(function (x) { ix.push(x); }); b += d * c.p;
+    }
+    return { ix: ix.slice(0, tam), d: d, viras: viras };
+  }
+  /* a linha inteira. Cada compasso c tem L (notas do arpejo na região), t (tônica do acorde) e 3ª (tr); sobe: sentido pedido, só no começo de uma passada.
+     Na troca de acorde a linha anda meio tom ou um tom, de preferência para a 3ª do acorde novo. Entre todos os caminhos, fica o de menor custo */
+  function linha(c, comps, tam) {
+    var ant = null, tab = comps.map(function (C) {
+      var out = [], n = C.L.length;
+      [1, -1].forEach(function (d) {
+        if (C.sobe !== undefined && (d > 0) !== C.sobe) return;
+        for (var i = 0; i < n; i++) {
+          var x = compasso(c, n, i, d, tam); if (!x) continue;
+          var a = C.L[x.ix[0]], z = C.L[x.ix[tam - 1]], e = { ix: x.ix, d: x.d, fim: z.m, de: -1, c: x.viras * .4 }, m = Infinity;
+          if (C.sobe !== undefined) e.c += (d > 0 ? i : n - 1 - i) - (a.pc === C.t ? 1.5 : 0);
+          if (C.pousa) e.c -= z.pc === C.t || z.pc === C.tr ? 1.5 : 0;
+          if (ant) {
+            ant.forEach(function (A, k) { var g = Math.abs(A.fim - a.m), v = A.c + (C.sobe !== undefined ? g * .3 : g > 2 ? 50 + g : g ? g - 1 : 8) + (C.sobe === undefined && A.d !== d ? .6 : 0); if (v < m) { m = v; e.de = k; } });
+            e.c += m - (C.sobe === undefined && a.pc === C.tr ? .7 : 0);
+          }
+          out.push(e);
+        }
+      });
+      return (ant = out);
+    }), k = 0, i, res = [];
+    if (!ant || !ant.length) return []; ant.forEach(function (a, j) { if (a.c < ant[k].c) k = j; });
+    for (i = tab.length - 1; i >= 0; i--) { res[i] = tab[i][k].ix.map(function (x) { return comps[i].L[x]; }); k = tab[i][k].de; }
+    return res;
+  }
   /* ciclo: os 12 tons em quartas (passo 5) ou quintas (passo 7), a partir do desenho em que a mão está.
      Na mesma região, cada tom usa o desenho mais perto do ponto de partida; andando, o próximo na direção em que a mão vai, e no fim do braço ela volta.
      lista(raiz) devolve os desenhos do tom, com lo, hi e cheio (não cortado pelo fim do braço) */
@@ -170,19 +220,19 @@
     for (t = 0; t < 2; t++) { T = t ? TRI : TET; for (i = 0; i < ord.length; i++) for (q in T) if (u.length - T[q].length <= 1 && T[q].every(function (v) { return u.indexOf((ord[i] + v) % 12) >= 0; })) return { r: ord[i], q: q, x: u.length - T[q].length }; }
     return null;
   }
-  window.SeqMotor = { inversoes: inversoes, CEL_ARP: CEL_ARP, liga: liga, cordas: cordas, micro: micro, escada: escada, acorde: acorde, CEL: CEL, gera: gera, percurso: percurso, ciclo: ciclo, trecho: trecho, graus: graus, sorteia: sorteia, dedos: dedos, embaralha: embaralha };
+  window.SeqMotor = { regioes5: regioes5, naRegiao: naRegiao, linha: linha, inversoes: inversoes, CEL_ARP: CEL_ARP, liga: liga, cordas: cordas, micro: micro, escada: escada, acorde: acorde, CEL: CEL, gera: gera, percurso: percurso, ciclo: ciclo, trecho: trecho, graus: graus, sorteia: sorteia, dedos: dedos, embaralha: embaralha };
 
   /* ponte: o que o app.js empresta (som, relógio, braço) */
   /* P.arp: a mesma tela na aba Arpejos, com os estudos de lá e a fonte de notas em C.grupos (as formas de cada grupo de cordas) */
   window.SeqTela = function (P) {
     var ARP = !!P.arp, FAMS = ARP ? FAM_ARP : FAM, CELS = ARP ? CEL_ARP : CEL, GUARDA = ARP ? 'fretta.seq.arp' : 'fretta.seq';
     var $ = function (i) { return document.getElementById(i); }, cx = $(ARP ? 'a-seq' : 's-seq'), NS = 'http://www.w3.org/2000/svg', calmo = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var E = { fam: 'salto', id: 'ter', dir: 'd', d1: '', r: 2, bpm: 72, casa: 5, sd: null, clk: true, lig: false, perc: false, sw: false, cic: 0, meu: { o: [0, 2, 1, 3], p: 1, r: 4 }, salvos: [] }, C = null, notas = [], grupos = [], lin = [], T = null, chave = '', anel = null, topo, inis = [], serie = null, cifs = {}, indo = false, voltas = {};
-    if (ARP) { E.fam = 'inv'; E.id = 'i123'; E.dir = 'a'; E.r = 3; E.cor = 3; }
-    try { var g = JSON.parse(localStorage.getItem(GUARDA) || 'null'); if (g) { ['fam', 'id', 'dir', 'd1', 'r', 'bpm', 'clk', 'lig', 'casa', 'perc', 'sw', 'cic', 'cor'].forEach(function (k) { if (typeof g[k] === typeof E[k]) E[k] = g[k]; }); E.bpm = Math.max(40, Math.min(220, E.bpm | 0)); if (val(g.meu)) E.meu = g.meu; if (Array.isArray(g.salvos)) E.salvos = g.salvos.filter(val).slice(0, 12); } } catch (e) { /* ok */ }
+    var E = { fam: 'salto', id: 'ter', dir: 'd', d1: '', r: 2, bpm: 72, casa: 5, sd: null, clk: true, lig: false, perc: false, sw: false, cic: 0, meu: { o: [0, 2, 1, 3], p: 1, r: 4 }, salvos: [] }, C = null, notas = [], grupos = [], lin = [], T = null, chave = '', anel = null, topo, inis = [], serie = null, cifs = {}, indo = false, voltas = {}, maoK = '';
+    if (ARP) { E.fam = 'inv'; E.id = 'i123'; E.dir = 'a'; E.r = 3; E.cor = 3; E.reg = 3; E.so = false; }
+    try { var g = JSON.parse(localStorage.getItem(GUARDA) || 'null'); if (g) { ['fam', 'id', 'dir', 'd1', 'r', 'bpm', 'clk', 'lig', 'casa', 'perc', 'sw', 'cic', 'cor', 'reg', 'so'].forEach(function (k) { if (typeof g[k] === typeof E[k]) E[k] = g[k]; }); E.bpm = Math.max(40, Math.min(220, E.bpm | 0)); if (val(g.meu)) E.meu = g.meu; if (Array.isArray(g.salvos)) E.salvos = g.salvos.filter(val).slice(0, 12); } } catch (e) { /* ok */ }
     /* a tela abre sempre na escala: o exercício de dedos troca as notas do braço, então só entra quando a pessoa pede */
     if (E.fam === 'dedo') { E.fam = 'ordem'; E.id = 'reta'; E.r = 2; } E.casa = Math.max(1, Math.min(P.casas - 3, E.casa | 0));
-    if (ARP) { E.perc = false; E.cic = 0; if (!P.cordas[E.cor]) E.cor = 3; if (!FAMS.some(function (f) { return f[0] === E.fam; })) E.fam = 'inv'; }
+    if (ARP) { E.perc = false; if (!(E.reg >= 0 && E.reg <= 4 && E.reg % 1 === 0)) E.reg = 3; if (!P.cordas[E.cor]) E.cor = 3; if (!FAMS.some(function (f) { return f[0] === E.fam; })) E.fam = 'inv'; }
     if (!RIT.some(function (x) { return x[0] === E.r; })) E.r = 4; if ('adu'.indexOf(E.dir) < 0) E.dir = 'd'; if ('adu'.indexOf(E.d1) < 0) E.d1 = ''; if (E.cic !== 5 && E.cic !== 7) E.cic = 0;
     function val(c) { return !!c && Array.isArray(c.o) && c.o.length > 0 && c.o.length <= 8 && c.o.every(function (x) { return x === (x | 0) && x >= 0 && x <= 7; }) && c.p >= 1 && c.p <= 4 && c.r >= 2 && c.r <= 6; }
     function guarda() { try { localStorage.setItem(GUARDA, JSON.stringify(E)); } catch (e) { /* ok */ } }
@@ -210,7 +260,7 @@
     var q = function (s) { return cx.querySelector(s); }, fam = q('.sq-fam'), dir = q('.sq-dir'), rit = q('.sq-rit'), cels = q('.sq-cels'), mont = q('.sq-mont'), rol = q('.sq-rol'), tab = q('.sq-tab'), play = q('.sq-play'), out = q('.sq-bpm output'), bb = cx.querySelectorAll('.sq-bpm button');
     /* um estudo só não é escolha: vira título. Com dois ou mais, voltam a ser botões */
     if (FAMS.length === 1) { var so = h('span', 'sq-so'); so.innerHTML = ic(FAMS[0][2]); so.appendChild(document.createTextNode(FAMS[0][1])); so.dataset.c = 'arp'; fam.appendChild(so); }
-    else FAMS.forEach(function (f) { var b = bt(f[1], f[2], function () { if (E.fam === f[0]) return; sentido(false); if (f[0] === 'dedo') { E.d0 = E.dir; E.dir = 'u'; } else if (E.fam === 'dedo' && E.d0) E.dir = E.d0; E.fam = f[0]; if (f[0] === 'meu') E.r = E.meu.r; else { var c = CELS.filter(function (x) { return x.f === f[0] && vale(x); })[0]; E.id = c.id; E.r = c.r; } muda(); }); b.dataset.f = b.dataset.c = f[0]; fam.appendChild(b); });
+    else FAMS.forEach(function (f) { var b = bt(f[1], f[2], function () { if (E.fam === f[0]) return; if (ARP) serie = null; sentido(false); if (f[0] === 'dedo') { E.d0 = E.dir; E.dir = 'u'; } else if (E.fam === 'dedo' && E.d0) E.dir = E.d0; E.fam = f[0]; if (f[0] === 'meu') E.r = E.meu.r; else { var c = CELS.filter(function (x) { return x.f === f[0] && vale(x); })[0]; E.id = c.id; E.r = c.r; } muda(); }); b.dataset.f = b.dataset.c = f[0]; fam.appendChild(b); });
     /* o grupo de três cordas; o ícone é o braço visto de frente, com a 1ª corda em cima, como na tablatura */
     if (ARP) (function () {
       var w = h('div', 'sq-cor'), g = h('div', 'sq-cg'); w.appendChild(h('span', 'sq-rt', 'Cordas')); g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Grupo de cordas');
@@ -220,6 +270,10 @@
         b.addEventListener('click', function () { if (E.cor === i) return; E.cor = i; muda(); }); g.appendChild(b);
       });
       w.appendChild(g); fam.parentNode.insertBefore(w, dir);
+      /* no II-V-I, a escolha é a região: cinco casas de onde a mão não sai */
+      var w2 = h('div', 'sq-cor sq-regs'), g2 = h('div', 'sq-cg'); w2.appendChild(h('span', 'sq-rt', 'Casas')); g2.setAttribute('role', 'group'); g2.setAttribute('aria-label', 'Região do braço');
+      for (var j = 0; j < 5; j++) (function (j) { var b = h('button', '', ''); b.dataset.s = j; b.addEventListener('click', function () { if (E.reg === j) return; E.reg = C.pos = j; serie = null; muda(); }); g2.appendChild(b); })(j);
+      w2.appendChild(g2); fam.parentNode.insertBefore(w2, dir);
     })();
     [['a', 'Sobe'], ['d', 'Desce'], ['u', 'Vai e volta']].forEach(function (x) { var b = bt(x[1], ICO[x[0]], function () { E.dir = x[0]; muda(); }); b.dataset.d = x[0]; b.title = x[1]; dir.appendChild(b); });
     /* swing de jazz: vale só na colcheia. A primeira dura cerca de dois terços do tempo e, quanto mais rápido, mais reta fica */
@@ -227,8 +281,10 @@
     function longa() { return 2 / 3 - Math.max(0, E.bpm - 120) * .001; }
     /* série: a célula passa por várias posições (Pelo braço) ou por vários tons (Ciclo). A régua, as setas e a tônica levam a qualquer trecho */
     function emSerie() { return (E.perc || noCiclo()) && E.fam !== 'dedo'; }
-    function noCiclo() { return !!E.cic && E.fam !== 'dedo'; }
-    function vai(p) { indo = true; try { P.vai(p.i, p.raiz); } finally { indo = false; } }
+    function noCiclo() { return !!E.cic && (ARP ? ehCad() : E.fam !== 'dedo'); }
+    function ehCad() { return E.fam === 'cad'; }
+    function pintaReg() { if (ARP && C) [].forEach.call(q('.sq-regs .sq-cg').children, function (b, i) { var x = C.todas[i]; b.textContent = x.lo + '–' + x.hi; b.title = x.nome; b.setAttribute('aria-label', 'Casas ' + x.lo + ' a ' + x.hi + ', ' + x.nome); b.setAttribute('aria-pressed', String(i === E.reg)); }); }
+    function vai(p) { if (ARP) E.reg = C.pos = p.i; indo = true; try { P.vai(p.i, p.raiz); } finally { indo = false; } }
     function aqui(p) { return noCiclo() ? p.raiz === C.raiz : p.i === C.pos; }
     function comeco() { if (!emSerie()) return 0; var x = inis.filter(function (y) { return aqui(y.p); })[0]; if (!x && ehMicro() && !noCiclo()) { var m = daMao(inis.map(function (y) { return y.p; })); x = inis.filter(function (y) { return y.p === m; })[0]; } return x ? x.i : 0; }
     function trechos() {
@@ -250,6 +306,7 @@
     function mudaCiclo(v) { var casa = !v && serie && serie[0]; E.cic = v; serie = null; if (casa) vai(casa); muda(); }
     q('.sq-l2').insertBefore(bt('Ciclo', 'M13.500 8a5.500 5.500 0 1 1-1.800-4.050M12 1.500v2.700H9.300', function () { mudaCiclo(E.cic ? 0 : 5); }, 'sq-cic'), q('.sq-ger')); q('.sq-cic').title = 'O mesmo exercício pelos 12 tons';
     q('.sq-l2').insertBefore(bt('Ligados', 'M2.500 7.500c2-5 9-5 11 0M2 12a1.200 1.200 0 1 0 2.400 0a1.200 1.200 0 1 0-2.400 0M11.600 12a1.200 1.200 0 1 0 2.400 0a1.200 1.200 0 1 0-2.400 0', function () { E.lig = !E.lig; muda(); }, 'sq-lig'), q('.sq-cic'));
+    if (ARP) { q('.sq-l2').insertBefore(bt('Sobreposto', 'M2 6l6-3.500L14 6L8 9.500zM2 10l6 3.500L14 10', function () { E.so = !E.so; muda(); }, 'sq-sob'), q('.sq-cic')); q('.sq-sob').title = 'Troca cada arpejo pelo que nasce na 3ª do acorde'; }
     function ligando() { return E.lig && !ehMicro() && !ARP; }
     [[5, 'Quartas'], [7, 'Quintas']].forEach(function (x) { var b = h('button', '', x[1]); b.dataset.p = x[0]; b.addEventListener('click', function () { if (E.cic !== x[0]) { E.cic = x[0]; serie = null; muda(); } }); q('.sq-pq2').appendChild(b); });
     /* o círculo: Dó em cima, quintas no sentido do relógio */
@@ -257,7 +314,7 @@
     function irPara(r) { var p = trechos().filter(function (x) { return x.raiz === r; })[0]; if (!p) return; vai(p); segueDaqui(); }
     function segueDaqui() { pintaRoda(); if (T) { para(); toca(comeco()); } else if (topo) rol.scrollTo({ top: Math.floor(comeco() / topo.cols) * topo.H, behavior: calmo.matches ? 'auto' : 'smooth' }); }
     function pintaRoda() {
-      if (!noCiclo() || !C) return; var prox = (C.raiz + E.cic) % 12;
+      pintaReg(); if (!noCiclo() || !C) return; var prox = (C.raiz + E.cic) % 12;
       tons.forEach(function (b, k) { var r = k * 7 % 12, e = r === C.raiz ? 'agora' : r === prox ? 'prox' : ''; b.textContent = P.tom(r); b.className = e; b.setAttribute('aria-label', P.tom(r) + (e === 'agora' ? ', tom atual' : e ? ', próximo tom' : '')); if (e === 'agora') b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
       q('.sq-meio b').textContent = P.tom(C.raiz); q('.sq-meio small').textContent = 'depois ' + P.tom(prox); marca(q('.sq-pq2'), 'p', String(E.cic));
     }
@@ -277,7 +334,7 @@
     function pinta() {
       var c = cel(); if (E.fam !== 'meu' && c.f !== E.fam) { if (!c.mic) sentido(false); E.fam = c.f; E.id = c.id; }
       cx.dataset.c = ARP ? 'arp' : E.fam; var bl = q('.sq-lig'); bl.setAttribute('aria-pressed', String(ligando())); bl.disabled = ehMicro(); bl.title = bl.disabled ? 'Este exercício treina a palheta' : 'Palheta só ao trocar de corda; o resto sai da mão esquerda';
-      q('.sq-perc').hidden = q('.sq-cic').hidden = E.fam === 'dedo' || ARP; bl.hidden = q('.sq-ger').hidden = ARP; if (ARP) marca(q('.sq-cg'), 's', String(E.cor)); q('.sq-cic').setAttribute('aria-pressed', String(!!E.cic)); q('.sq-cq').hidden = !noCiclo() || !C.todas.length; pintaRoda(); q('.sq-perc').setAttribute('aria-pressed', String(E.perc)); if (FAMS.length > 1) { [].forEach.call(fam.children, function (b) { b.hidden = b.dataset.f === 'arp' && !sete(); }); marca(fam, 'f', E.fam); } marca(dir, 'd', E.dir); rit.value = suingue() ? 's' : E.r; out.textContent = E.bpm; q('.sq-clk').setAttribute('aria-checked', String(E.clk));
+      q('.sq-perc').hidden = E.fam === 'dedo' || ARP; q('.sq-cic').hidden = ARP ? !ehCad() : E.fam === 'dedo'; bl.hidden = q('.sq-ger').hidden = ARP; if (ARP) { marca(q('.sq-cg'), 's', String(E.cor)); q('.sq-cor').hidden = ehCad(); q('.sq-regs').hidden = q('.sq-sob').hidden = !ehCad(); q('.sq-sob').setAttribute('aria-pressed', String(E.so)); } q('.sq-cic').setAttribute('aria-pressed', String(!!E.cic)); q('.sq-cq').hidden = !noCiclo() || !C.todas.length; pintaRoda(); q('.sq-perc').setAttribute('aria-pressed', String(E.perc)); if (FAMS.length > 1) { [].forEach.call(fam.children, function (b) { b.hidden = b.dataset.f === 'arp' && !sete(); }); marca(fam, 'f', E.fam); } marca(dir, 'd', E.dir); rit.value = suingue() ? 's' : E.r; out.textContent = E.bpm; q('.sq-clk').setAttribute('aria-checked', String(E.clk));
       cels.textContent = '';
       if (E.fam === 'meu') {
         E.salvos.forEach(function (s, i) {
@@ -291,7 +348,7 @@
         its.forEach(function (x) { var b = h('button', ''); b.innerHTML = traco(x) + '<span></span>'; b.lastChild.textContent = nome(x); b.setAttribute('aria-pressed', String(x.id === c.id)); b.dataset.i = x.id; b.addEventListener('click', function () { sentido(!!x.mic); E.id = x.id; E.r = x.id === 'reta' && C.corrida ? 3 : x.r; muda(); }); w.appendChild(b); });
         cels.appendChild(w);
       });
-      monta(); calcula(c); if (C.corrida && !c.d) cordas(notas); if (ligando()) liga(notas); cifra(c); if (E.fam === 'dedo') { noDedo = true; document.body.classList.add('sq-dedos'); pintaDedos(); } desenha(); dica(c); botao();
+      monta(); calcula(c); if (C.corrida && !c.d || ehCad()) cordas(notas); if (ligando()) liga(notas); cifra(c); if (E.fam === 'dedo') { noDedo = true; document.body.classList.add('sq-dedos'); pintaDedos(); } desenha(); dica(c); botao();
     }
     function igual(a, b) { return a.o.join() === b.o.join() && a.p === b.p && a.r === b.r; }
     /* montar a própria célula: os graus entram na ordem em que são tocados */
@@ -308,19 +365,42 @@
     }
     /* a cifra de cada volta, em Arpejos e em Minha célula */
     function cifra(c) {
-      cifs = {}; if (ARP) { notas.forEach(function (N) { if (N.ini) cifs[N.g] = P.cifra(N.v); }); return; }
+      cifs = {}; if (ARP) { notas.forEach(function (N) { if (N.ini) cifs[N.g] = N.v.cf || P.cifra(N.v); }); return; }
       if (c.f !== 'arp' && c.id !== 'meu') return; var g = {};
       notas.forEach(function (N) { if (N) { (g[N.g] = g[N.g] || []).push(N.n); g[N.g].raiz = N.p && N.p.raiz; } });
       Object.keys(g).forEach(function (k) { var a = P.acorde(g[k], acorde, g[k].raiz); if (a) { if (c.f !== 'arp') a.fn = ''; cifs[k] = a; } });
     }
-    function calcula(c) { inis = []; if (ARP) { notas = inversoes(c, C.grupos[E.cor], E.dir); return; } if (c.mic && !emSerie()) { var v = C.notas.length ? daMao(regioes(C.raiz)) : null; grupos = v ? gera(c, v.notas.length, E.dir) : []; notas = []; grupos.forEach(function (g, i) { g.forEach(function (x, k) { notas.push({ n: v.notas[x], g: i, ini: k === 0, fim: k === g.length - 1 }); }); }); return; } if (!c.d && emSerie()) { var pc = percurso(c, trechos(), E.dir, E.r); notas = pc.notas; inis = pc.ini; return; } if (c.d) { grupos = dedos(c, E.casa, E.dir); notas = []; grupos.forEach(function (g, i) { g.forEach(function (n, k) { notas.push({ n: n, g: i, ini: k === 0, fim: k === g.length - 1 }); }); }); return; } var L = lista(c, C); grupos = L.length ? gera(c, L.length, E.dir) : []; notas = []; grupos.forEach(function (g, i) { g.forEach(function (x, k) { notas.push({ n: L[x], g: i, ini: k === 0, fim: k === g.length - 1 }); }); }); }
+    /* II-V-I: um compasso por acorde. No vai e volta, a cadência sobe e depois desce; no ciclo, um tom sobe e o próximo desce */
+    function cadencia(c) {
+      var tam = E.r * 4, comps = [], info = [], secs = noCiclo() ? trechos() : [C.todas[E.reg]];
+      secs.forEach(function (p, k) {
+        (E.dir !== 'u' ? [E.dir === 'a'] : noCiclo() ? [k % 2 === 0] : [true, false]).forEach(function (sobe) {
+          if (noCiclo()) inis.push({ i: comps.length * tam, p: p });
+          P.cadencia(noCiclo() ? p.raiz : C.raiz).forEach(function (x, j) {
+            var a = E.so ? x.so : x, L = naRegiao(a.pcs, p.lo), cf = { r: x.r, q: x.q, n: x.n, fn: x.fn, rot: E.so ? 'arpejo ' + a.n : x.gr, info: x.info };
+            comps.push({ L: L, t: x.r, tr: x.pcs[1], sobe: j ? undefined : sobe, pousa: j === 2 });
+            info.push({ v: { notas: L.concat(L.filter(function (n) { return n.u; }).map(function (n) { return n.u; })), info: x.info, cf: cf }, p: noCiclo() ? p : undefined });
+          });
+        });
+      });
+      notas = []; linha(c, comps, tam).forEach(function (l, g) { l.forEach(function (n, k) { notas.push({ n: n, v: info[g].v, p: info[g].p, g: g, ini: k === 0, fim: k === tam - 1 }); }); });
+    }
+    function dicaCad() {
+      var K = P.cadencia(C.raiz), d = notas.filter(function (N, i) { return N.v.cf.fn === 'T' && N.ini && i; })[0], a = notas[notas.indexOf(d) - 1], R = C.todas[E.reg], t;
+      t = (C.maior ? '' : 'O estudo está em ' + P.tom(C.raiz) + ' maior, a partir da tônica do ' + C.tela + '. ') + 'Um compasso por acorde: ' + K[0].n + ', ' + K[1].n + ' e ' + K[2].n + ', sem sair das casas ' + R.lo + ' a ' + R.hi + '.';
+      if (E.so) t += ' Em cada acorde, você toca o arpejo que nasce na 3ª dele: ' + K.map(function (x) { return x.so.n; }).join(', ').replace(/, ([^,]*)$/, ' e $1') + '. A tônica sai e entra a 9ª.';
+      if (d && !noCiclo()) { var x = a.v.info[a.n.pc], y = d.v.info[d.n.pc], k = d.n.m - a.n.m; if (k && Math.abs(k) < 3) t += ' Na troca, a linha anda para a nota vizinha: de ' + a.v.cf.n + ' para ' + d.v.cf.n + ', ' + x.nt + ' (' + x.lab + ') ' + (k < 0 ? 'desce ' : 'sobe ') + (Math.abs(k) === 1 ? 'meio tom' : 'um tom') + ' até ' + y.nt + ' (' + y.lab + ').'; }
+      if (noCiclo()) t += ' A cada tom, a região mais perto, para a mão andar pouco.';
+      return t + ' Clique na cifra para ver o acorde no braço.';
+    }
+    function calcula(c) { inis = []; if (ehCad()) { cadencia(c); return; } if (ARP) { notas = inversoes(c, C.grupos[E.cor], E.dir); return; } if (c.mic && !emSerie()) { var v = C.notas.length ? daMao(regioes(C.raiz)) : null; grupos = v ? gera(c, v.notas.length, E.dir) : []; notas = []; grupos.forEach(function (g, i) { g.forEach(function (x, k) { notas.push({ n: v.notas[x], g: i, ini: k === 0, fim: k === g.length - 1 }); }); }); return; } if (!c.d && emSerie()) { var pc = percurso(c, trechos(), E.dir, E.r); notas = pc.notas; inis = pc.ini; return; } if (c.d) { grupos = dedos(c, E.casa, E.dir); notas = []; grupos.forEach(function (g, i) { g.forEach(function (n, k) { notas.push({ n: n, g: i, ini: k === 0, fim: k === g.length - 1 }); }); }); return; } var L = lista(c, C); grupos = L.length ? gera(c, L.length, E.dir) : []; notas = []; grupos.forEach(function (g, i) { g.forEach(function (x, k) { notas.push({ n: L[x], g: i, ini: k === 0, fim: k === g.length - 1 }); }); }); }
     function dicaInv(c) {
       var t = 'Cada faixa é ' + C.nome + ' numa inversão: as notas são as mesmas, muda a que fica no baixo. ' + (c.alt ? 'Uma forma sobe, a próxima desce.' : 'De uma forma para a outra, cada corda anda para a nota seguinte do acorde.'), L = c.t.length;
       if (L % E.r && E.r % L) t += ' O acento muda de nota a cada forma.';
       return t + (C.fora ? ' Aqui entram só a tônica, a 3ª e a 5ª; a 7ª do ' + C.fora + ' fica de fora.' : '') + ' Clique na cifra para ver a forma no braço.';
     }
     function dica(c) {
-      var D = q('.sq-dica'); if (ARP) { poeDica(D, c, dicaInv(c)); return; }
+      var D = q('.sq-dica'); if (ARP) { poeDica(D, c, ehCad() ? dicaCad() : dicaInv(c)); return; }
       var g = graus(c), L = g.length, r = E.r, t; if (E.dir === 'd' && (c.d || c.p > 0)) g = g.slice().reverse();
       if (c.d) t = 'Um dedo por casa: ' + g.join('-') + (c.id === 'aranha' ? ', alternando duas cordas.' : ' em cada corda.') + ' Os números de baixo são os dedos.';
       else if (c.mic) t = (E.dir === 'a' ? 'Quatro tétrades sobem (1-3-5-7), com as fundamentais em quartas.' : 'Quatro tétrades descem (7-5-3-1), com as fundamentais em quartas.' + (E.dir === 'u' ? ' Sobe um grau e quatro voltam subindo (1-3-5-7).' : '')) + (E.perc && !noCiclo() ? ' Depois, o mesmo numa região mais alta.' : '');
@@ -352,7 +432,7 @@
     /* ---- a cifra abre o acorde no braço: o mouse mostra, o clique prende e traz as setas das outras formas ---- */
     var ac = null, espia = 0;
     function abreAc(g, cf, N, y, x, W, preso) {
-      var l = P.formas(cf.r, cf.q, E.cor), casa = 0, k = 0, i; if (!l.length) return;
+      var l = P.formas(cf.r, cf.q, E.cor, cf), casa = 0, k = 0, i; if (!l.length) return;
       /* começa na forma mais perto das notas da volta */
       for (i = notas.indexOf(N); notas[i] && notas[i].g === N.g; i++) { casa += notas[i].n.f; k++; } casa /= k;
       var perto = l.reduce(function (m, v, j) { return Math.abs(v.meio - casa) < Math.abs(l[m].meio - casa) ? j : m; }, 0);
@@ -388,14 +468,15 @@
     /* ---- tablatura ---- */
     var PAL = { b: 'M-4.500 9.500V1h9v8.500', c: 'M-4.500 .5L0 10L4.500 .5' }, regua = document.createElement('canvas').getContext('2d');
     function largura(t) { regua.font = '600 14.5px ' + getComputedStyle(cx).fontFamily; return regua.measureText(t).width; }
-    function cor(n, p) { return n.ded ? { f: 'var(--dd' + n.ded + ')', s: 'transparent', t: 'var(--ddt)', nome: 'Dedo ' + n.ded } : P.nota(n, emSerie() || ehMicro(), p && p.raiz); }
+    function cor(n, p, v) { return n.ded ? { f: 'var(--dd' + n.ded + ')', s: 'transparent', t: 'var(--ddt)', nome: 'Dedo ' + n.ded } : P.nota(n, emSerie() || ehMicro(), p && p.raiz, v); }
     function desenha() {
       fechaAc(); P.cores(true); pintaTab(); P.cores(false);
     }
     function pintaTab() {
       tab.textContent = ''; lin = []; var tem = notas.length > 0, vz = q('.sq-vazio'); vz.hidden = tem; rol.hidden = !tem; play.disabled = !tem;
       if (!tem) { vz.textContent = ''; vz.appendChild(h('span', '', C.notas.length ? 'Esta célula é mais larga que a posição. Tire um grau ou troque a posição.' : 'Escolha uma posição do braço para ver a sequência em tablatura.')); if (!C.notas.length) vz.appendChild(bt('Ver em posições', 'M2 4h12v8H2zM6 4v8M10 4v8', P.posicoes)); return; }
-      var W = Math.max(600, cx.clientWidth - 48 - (noCiclo() ? 214 : 0)), cab = 30, porC = E.r * 4, comp = Math.max(1, Math.min(4, Math.floor((W - cab) / (porC * 29)), ARP ? Math.ceil(notas.length / porC) : 4)), cols = porC * comp, dx = Math.min(ARP ? 62 : Infinity, (W - cab) / cols), dy = (ARP || emSerie()) && Object.keys(cifs).length ? 23 : 25, comC = Object.keys(cifs).length > 0, lg = temLig() ? 13 : 0, tp = 30 + lg + (ARP || emSerie() ? 24 : 0) + (comC ? 12 : 0), yb = tp + dy * 5 + 29, H = yb + 24, r = Math.min(12, dx / 2 - 1.500), total = Math.ceil(notas.length / cols), l, k;
+      rol.style.overflowY = 'scroll'; var barra = rol.offsetWidth - rol.clientWidth; rol.style.overflowY = ''; /* a barra de rolagem ocupa lugar em alguns computadores: sem descontar, ela corta a última nota */
+      var W = Math.max(600, cx.clientWidth - 48 - barra - (noCiclo() ? 214 : 0)), cab = 30, porC = E.r * 4, comp = Math.max(1, Math.min(4, Math.floor((W - cab) / (porC * 29)), ehCad() ? 3 : ARP ? Math.ceil(notas.length / porC) : 4)), cols = porC * comp, dx = Math.min(ARP ? 62 : Infinity, (W - cab) / cols), dy = (ARP || emSerie()) && Object.keys(cifs).length ? 23 : 25, comC = Object.keys(cifs).length > 0, lg = temLig() ? 13 : 0, tp = 30 + lg + (ARP || emSerie() ? 24 : 0) + (comC ? 12 : 0), yb = tp + dy * 5 + 29, H = yb + 24, r = Math.min(12, dx / 2 - 1.500), total = Math.ceil(notas.length / cols), l, k;
       for (l = 0; l < total; l++) {
         var s = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, role: 'img', 'aria-label': 'Linha ' + (l + 1) + ' de ' + total }, tab), fx = el('g', {}, s), cur = el('rect', { 'class': 'sq-cur', x: 0, y: tp - 14, width: dx, height: dy * 5 + 45, rx: 9 }, s), nl = Math.min(cols, notas.length - l * cols), fimX = cab + Math.ceil(nl / porC) * porC * dx;
         for (k = 1; k <= 6; k++) { el('line', { 'class': 'sq-c', x1: cab, x2: fimX, y1: tp + (k - 1) * dy, y2: tp + (k - 1) * dy, 'stroke-width': .7 + k * .13 }, s); el('text', { 'class': 'sq-co', x: 2, y: tp + (k - 1) * dy }, s, 'EBGDAE'[k - 1]); }
@@ -406,7 +487,7 @@
           var N = notas[i], pt = i % E.r, I = inis.filter(function (z) { return z.i === i; })[0];
           if (I) { var xi = x - dx / 2, dir = xi > W - 92; if (k) el('line', { 'class': 'sq-pl', x1: xi, x2: xi, y1: 6, y2: tp + dy * 5 }, s); var tx = el('text', { 'class': 'sq-pn', x: dir ? xi - 8 : xi + (k ? 8 : 0), y: 13, 'text-anchor': dir ? 'end' : 'start' }, s); el('tspan', { 'class': 'f' }, tx, noCiclo() ? P.tom(I.p.raiz) : I.p.nome); if (xi < W - 185) el('tspan', { dx: 7 }, tx, 'casas ' + I.p.lo + ' a ' + I.p.hi); }
           if (!N) return;
-          var y = tp + (N.n.s - 1) * dy, c = cor(N.n, N.p);
+          var y = tp + (N.n.s - 1) * dy, c = cor(N.n, N.p, N.v);
           if (N.ini && cifs[N.g]) { var u = i; while (!notas[u].fim && u - l * cols < cols - 1) u++; var cf = cifs[N.g], lc = largura(cf.n), lt = lc + (cf.fn ? 23 : 0), x0 = Math.max(0, Math.min(W - lt - 2, x + (u - i) * dx / 2 - lt / 2)); var gb = el('g', { 'class': 'sq-cb', tabindex: 0, role: 'button', 'aria-pressed': 'false', 'aria-label': 'Ver ' + cf.n + ' no braço' }, s); el('rect', { x: x0 - 8, y: tp - 41 - lg, width: lt + 16, height: 26, rx: 9 }, gb); el('text', { 'class': 'sq-cif', x: x0, y: tp - 28 - lg }, gb, cf.n); cifraViva(gb, cf, N, l * H + tp - 28 - lg, x0 + lt / 2, W);
             if (cf.rot) el('text', { 'class': 'sq-pn', x: Math.max(40, Math.min(W - 42, x0 + lt / 2)), y: 12, 'text-anchor': 'middle' }, s, cf.rot);
             if (cf.fn) { var gf = el('g', { 'class': 'sq-fn fn' + cf.fn }, gb); el('circle', { cx: x0 + lc + 14, cy: tp - 28.500 - lg, r: 8.500 }, gf); el('text', { x: x0 + lc + 14, y: tp - 28 - lg }, gf, cf.fn); el('title', {}, gf, { T: 'Tônica', S: 'Subdominante', D: 'Dominante' }[cf.fn]); } }
@@ -470,9 +551,14 @@
     return {
       para: para, tocando: function () { return !!T; },
       /* chamado a cada desenho da tela; só refaz quando a escala, a posição ou as cores mudam */
-      sync: function (ctx) {
+      sync: function (ctx, mao) {
         if (!ctx) { fechaAc(); para(); cx.hidden = true; chave = ''; return; }
-        var ch = JSON.stringify(ctx); cx.hidden = false; if (ARP && ch === chave) return;
+        var ch = JSON.stringify(ctx); cx.hidden = false;
+        if (ARP) {
+          /* escolher uma forma na régua do braço leva o II-V-I para a mesma região */
+          var regua = false; if (mao && mao.k !== maoK && !indo && (!C || C.raiz === ctx.raiz)) { var alvo = perto(ctx.todas, mao.casa); regua = alvo.i !== E.reg; E.reg = alvo.i; } maoK = mao ? mao.k : '';
+          ctx.pos = E.reg; if (ch === chave) { C.pos = E.reg; if (regua && ehCad()) { serie = null; muda(); } return; }
+        }
         /* em série, trocar de posição (ou de tom, no ciclo) não refaz a tablatura: leva até o trecho */
         if (chave && C && emSerie() && (noCiclo() ? serie && ctx.modo === C.modo : ctx.base === C.base)) {
           var pos = ctx.pos !== C.pos, raiz = ctx.raiz !== C.raiz; C = ctx; chave = ch; if (indo || !pos && !raiz) return;

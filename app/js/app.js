@@ -4882,24 +4882,36 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
       });
       return l.sort(function (a, b) { return a.notas[0].f - b.notas[0].f; });
     });
-    arpCtx = { n: 3, notas: [], todas: [], pos: 0, raiz: X.raiz, tri: tri, nome: nome, fora: X.q.iv.length > 3 ? X.nome : '', grupos: grupos, info: X.info, label: S.label };
-    SQA.sync(arpCtx);
+    arpCtx = { n: 3, notas: [], todas: SeqMotor.regioes5(S.a.root), pos: 0, raiz: S.a.root, ra: X.raiz, modo: S.label + S.a.q, maior: S.a.q === 'maj' || S.a.q === 'maj7', tela: chRoot(S.a.root, S.a.q).sym + QUALITY_BY_ID[S.a.q].sfx, tri: tri, nome: nome, fora: X.q.iv.length > 3 ? X.nome : '', grupos: grupos, info: X.info, label: S.label };
+    var w = S.a.div && arpWins(S.a.root, S.a.q, (OVERLAYS[S.a.q] || [])[S.a.ov] || null, S.a.mod)[S.a.pos];
+    SQA.sync(arpCtx, w ? { k: S.a.mod + S.a.pos, casa: (w.lo + w.hi) / 2 } : null);
   }
   /* a tríade de dentro do acorde: tônica, 3ª e 5ª */
   function triadeDe(q) { return { '4,7': 'maj', '3,7': 'min', '3,6': 'dim', '4,8': 'aug' }[q.iv.slice(1, 3).join()]; }
   function arpPonte() {
-    var B = seqPonte(), mudo = B.silencia, cor = {}, daNota = function (n) { return arpX.info[pcAt(n.s, n.f)]; };
+    var B = seqPonte(), mudo = B.silencia, cor = {}, todas = B.formas, daNota = function (n, v) { return (v && v.info || arpX.info)[pcAt(n.s, n.f)]; };
     B.arp = true; B.cordas = STR_SETS[3];
     B.silencia = function () { csParaSom(); mudo(); };
-    B.formas = function (r, q, g) { return arpCtx.grupos[g]; };
-    B.cifra = function (v) { return { r: arpCtx.raiz, q: arpCtx.tri, n: v.n, fn: '', rot: v.inv ? INV_NAME[v.inv] : 'Fundamental' }; };
-    B.pinta = function (n) { var x = daNota(n); return [x.cls + ' ac', S.label === 'iv' ? x.lab : x.nt]; };
+    B.formas = function (r, q, g, cf) { return cf && cf.info ? todas(r, q) : arpCtx.grupos[g]; };
+    /* II-V-I do tom maior: os três acordes e, em so, o arpejo que nasce na 3ª de cada um. info: cor, grau e nome de cada nota em relação ao acorde da harmonia */
+    B.cadencia = function (raiz) {
+      var sc = SCALE_BY_ID.maj, sym = scRoot(raiz, 'maj').sym, nt = function (pc) { return scNm(sc, sym, pc); };
+      return [[2, 'm7', 'II', 'S'], [7, '7', 'V', 'D'], [0, 'maj7', 'I', 'T']].map(function (x) {
+        var r = (raiz + x[0]) % 12, q = QUALITY_BY_ID[x[1]], o = OVERLAYS[x[1]][0], oq = QUALITY_BY_ID[o.q], or = (r + o.off) % 12, info = {}, som = function (t, k) { return k.iv.map(function (v) { return (t + v) % 12; }); }, pcs = som(r, q), opcs = som(or, oq);
+        pcs.concat(opcs).forEach(function (pc) { var k = pcs.indexOf(pc), l = relLabel(q, pc - r + 12); info[pc] = { cls: 'pos ' + (k < 0 ? 'ext' : 'sel') + (k ? '' : ' isroot') + ' dg-' + (['r', '3', '5', '7'][k] || 'x'), lab: l, nt: nt(pc) }; });
+        return { r: r, q: x[1], gr: x[2], fn: x[3], n: rtPlain(nt(r)) + q.sfx, pcs: pcs, info: info, so: { pcs: opcs, n: rtPlain(nt(or)) + oq.sfx } };
+      });
+    };
+    B.desenhos = SeqMotor.regioes5; B.tom = function (pc) { return scRoot(pc, 'maj').sym; };
+    B.vai = function (i, raiz) { if (S.a.root === raiz) return; S.a.root = raiz; S.a.pos = 0; render(); };
+    B.cifra = function (v) { return { r: arpCtx.ra, q: arpCtx.tri, n: v.n, fn: '', rot: v.inv ? INV_NAME[v.inv] : 'Fundamental' }; };
+    B.pinta = function (n, a) { var x = daNota(n, a); return [x.cls + ' ac', S.label === 'iv' ? x.lab : x.nt]; };
     B.cores = function (on) { svg.classList.toggle('sem-tr', on); cor = {}; };
     /* o exercício passa por casas que o desenho da tela não mostra: a cor vem de uma bolinha de prova com a mesma classe */
-    B.nota = function (n) {
-      var pc = pcAt(n.s, n.f), x = daNota(n);
-      if (!cor[pc]) { var g = el('g', { 'class': x.cls }, svg), d = getComputedStyle(el('circle', { 'class': 'dot' }, g)), t = getComputedStyle(el('text', { 'class': 't' }, g)); cor[pc] = { f: d.fill, s: d.stroke, t: t.fill, nome: S.label === 'iv' ? 'Grau ' + x.lab : x.nt }; g.remove(); }
-      return cor[pc];
+    B.nota = function (n, todo, raiz, v) {
+      var x = daNota(n, v), k = x.cls;
+      if (!cor[k]) { var g = el('g', { 'class': x.cls }, svg), d = getComputedStyle(el('circle', { 'class': 'dot' }, g)), t = getComputedStyle(el('text', { 'class': 't' }, g)); cor[k] = { f: d.fill, s: d.stroke, t: t.fill }; g.remove(); }
+      return { f: cor[k].f, s: cor[k].s, t: cor[k].t, nome: S.label === 'iv' ? 'Grau ' + x.lab : x.nt };
     };
     return B;
   }
@@ -4928,7 +4940,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
         v.notas.forEach(function (n) { tem[n.s + '-' + n.f] = n; });
         Object.keys(pos).forEach(function (k) {
           var n = tem[k], x = antes[k], iv = n && (pcAt(n.s, n.f) - a.r + 12) % 12, l = n && relLabel(q, iv);
-          if (n && B.pinta) { var c = B.pinta(n); setPos(k, c[0], c[1]); }
+          if (n && B.pinta) { var c = B.pinta(n, a); setPos(k, c[0], c[1]); }
           else if (n) setPos(k, 'pos sel ac dg-' + corGrau(iv, l), S.label === 'iv' ? l : scNm(SCALE_BY_ID[S.s.id], scRoot(a.raiz, S.s.id).sym, pcAt(n.s, n.f)));
           else setPos(k, x[0] === 'pos' ? 'pos' : x[0] + ' fora', x[1]);
         });

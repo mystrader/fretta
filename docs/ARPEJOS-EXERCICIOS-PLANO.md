@@ -1,6 +1,6 @@
 # Exercícios em Arpejos: micro arpejos e II-V-I (plano)
 
-Leia este arquivo, o `CLAUDE.md`, o `docs/DESIGN.md` e o `docs/TABLATURA-PLANO.md`. Escrito em 31/12/2026, na v0.132.0. Etapa 1 pronta na 0.133.0; faltam as etapas 2 a 4.
+Leia este arquivo, o `CLAUDE.md`, o `docs/DESIGN.md` e o `docs/TABLATURA-PLANO.md`. Escrito em 31/12/2026, na v0.132.0. Etapa 1 pronta na 0.133.0 e etapa 2 na 0.134.0; faltam a 3 e a 4.
 
 ## O que o Marcus decidiu
 - Quer exercícios em tablatura também na aba Arpejos: **micro arpejos** e o estudo **II-V-I**.
@@ -14,17 +14,23 @@ Aba Arpejos, o mesmo bloco de tablatura das Escalas, embaixo do braço. Um bloco
 ## O que já existe e deve ser reaproveitado
 - `SeqTela` / `SeqMotor` (`sequencias.js`): tablatura, som, cursor, ligados, ritmo, cifra que abre no braço.
 - **A mesma tela roda em Arpejos desde a 0.133.0.** `SeqTela(P)` com `P.arp` monta em `#a-seq`, com estado próprio (`fretta.seq.arp`). No motor: `FAM_ARP` (estudos), `CEL_ARP` (exercícios) e `inversoes()`. No `app.js`: `arpSync()` monta as formas (`arpCtx.grupos`), `arpPonte()` troca na ponte a cor, a cifra e as formas, e `arpX`, preenchido no `renderArp`, diz a cor e o nome de cada nota.
-- **Para um estudo novo:** uma linha em `FAM_ARP` (com dois, o título vira botões sozinho), os exercícios em `CEL_ARP` e a fonte de notas em `calcula()`. Hoje `calcula`, `cifra` e `dica` só conhecem as inversões no ramo `ARP`: separar por `E.fam`. O seletor de cordas é só dos micro arpejos.
-- Pelo braço, Ciclo, Ligados e Gerar estão escondidos em Arpejos (`pinta()`). O Ciclo volta na etapa 2; Ligados, na etapa 3, porque com uma nota por corda não há o que ligar.
-- Tocando, `P.forma()` acende a forma inteira e apaga o resto; no II-V-I, ela pode acender o arpejo do compasso.
+- **Para um estudo novo:** uma linha em `FAM_ARP` (com dois, o título vira botões sozinho), os exercícios em `CEL_ARP` e a fonte de notas em `calcula()`. `calcula` e `dica` separam os estudos por `ehCad()` (II-V-I) e o resto (inversões). O seletor de cordas é só dos micro arpejos; o de casas, só do II-V-I.
+- Pelo braço, Ligados e Gerar estão escondidos em Arpejos (`pinta()`); o Ciclo aparece só no II-V-I. Ligados volta na etapa 3, porque com uma nota por corda não há o que ligar.
+- Tocando, `P.forma()` acende a forma inteira e apaga o resto; no II-V-I, acende o arpejo do compasso na região.
 - `inversionShapes(tonica, tipo, inversao, cordas)`: tríades fechadas em 3 cordas vizinhas, em todo o braço. `STR_SETS[3]` tem os quatro grupos.
 - `relLabel(q, semitons)`: o grau de uma nota em relação ao acorde.
 
 ## Etapas (uma por conversa, um commit cada)
 1. (feita, 0.133.0) **Tablatura em Arpejos, com micro arpejos em 3 cordas.** `SeqTela` passa a rodar em Arpejos com outra fonte de notas. Exercício: as três inversões da tríade subindo pelo braço, num grupo de cordas escolhido. Desenvolve achar o acorde em qualquer região. Modelo: Opus (mexe na ponte e no motor).
-2. **II-V-I em arpejos** (regra abaixo). Modelo: Opus.
+2. (feita, 0.134.0) **II-V-I em arpejos** (regra abaixo).
 3. **Micro arpejos em 2 cordas**, duas notas numa corda e uma na outra, e a passagem de um grupo de cordas para o outro. Modelo: Sonnet.
 4. **Double stops, em Escalas.** Terças e sextas da escala, duas notas ao mesmo tempo. O motor hoje toca e desenha uma nota por vez (`notas[i].n`): precisa aceitar um grupo por tempo no som, na tablatura e no anel do braço. Modelo: Opus.
+
+### Como o II-V-I foi feito
+- Motor: `regioes5(raiz)` dá as cinco regiões (cinco casas seguidas, que têm todas as alturas); `naRegiao()`, as notas do arpejo; `compasso()` anda com a célula e vira na ponta; `linha()` testa todos os caminhos e fica com o de menor custo. Os pesos (preferir meio tom, cair na 3ª, não repetir a nota) estão nela.
+- Ponte: `B.cadencia(raiz)` monta os três acordes e o arpejo sobreposto (primeiro item de `OVERLAYS`). A cor de cada nota é sempre em relação ao acorde da harmonia (`info`).
+- O compasso tem sempre 4 tempos: mudar o ritmo muda a quantidade de notas, não a duração do acorde.
+- Falta: o II-V-I menor.
 
 ### Regra do II-V-I
 - Um compasso por acorde: Dm7, G7, C7M. A mão não sai da região escolhida.

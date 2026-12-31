@@ -2,6 +2,14 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.134.0 (31/12/2026)
+
+- Arpejos no computador: estudo II-V-I em tablatura, no tom do acorde da tela. Um compasso por acorde (Dm7, G7, C7M), sem sair da região de cinco casas escolhida. Na troca, a linha anda meio tom ou um tom até uma nota do acorde novo, e é isso que faz a harmonia aparecer.
+- Quatro exercícios: Em linha, Pula uma, Grupos de 3 e Salta e desce. Escolher uma forma na régua do braço leva o estudo para a mesma região.
+- Botão "Sobreposto": troca cada arpejo pelo que nasce na 3ª do acorde (F7M, Bm7(b5), Em7). A cifra continua mostrando a harmonia, com o arpejo tocado em cima.
+- "Ciclo" também em Arpejos, só no II-V-I: os 12 tons em quartas ou quintas, e o acorde da tela acompanha.
+- Exercícios em tablatura: em tela larga, os três níveis voltaram a caber numa linha só, e a barra de rolagem não corta mais a última nota.
+
 ## 0.133.0 (31/12/2026)
 
 - Arpejos no computador: exercícios em tablatura logo abaixo do braço. O primeiro estudo são os micro arpejos em 3 cordas: as inversões da tríade, da pestana até a casa 15, no grupo de cordas escolhido.
