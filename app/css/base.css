@@ -3086,3 +3086,12 @@ body[data-tab="cs"] main.stage .chord { display: none !important; }
 .cs-mais > div { padding: 2px 20px 20px; }
 @media (max-width: 900px) { .cs-duo { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 720px) { .cs-box { padding: 16px; } .cs-tocar .cs-sel { flex: 1 1 100%; } .cs-tocar .cs-sel select { flex: 1; } }
+/* celular: barras mais estreitas cabem com dois sustenidos, e o braço fixo no topo mantém o nome do acorde */
+@media (max-width: 720px) {
+  body[data-tab="cs"] main.stage.stuck .chord { display: flex !important; }
+  .cs-box.cs-notas { padding: 14px 10px; }
+  .cs-regua { gap: 3px; }
+  .cs-regua button { padding-left: 0; padding-right: 0; border-radius: 9px; }
+  .cs-regua button b { font-size: 16px; letter-spacing: -.03em; }
+  .cs-regua button em { font-size: 11.5px; }
+}

@@ -25,9 +25,7 @@ for (const [nome, o] of [['computador', { viewport: { width: 1440, height: 900 }
       r.sobra = document.documentElement.scrollWidth - innerWidth;
       r.fora = [...document.querySelectorAll('#cs-bar button')].filter((b) => ve(b) && !b.closest('.qtabs')).filter((b) => { const c = b.getBoundingClientRect(); return c.left < 0 || c.right > innerWidth + 0.5; }).map((b) => b.textContent);
       r.setas = [...document.querySelectorAll('.nnav')].filter(ve).length;
-      r.funcoes = ['g-kv', 'g-kp', 'g-kfing', 'g-hear2', 'k-study', 'k-open', 'g-kinfo'].filter((i) => !ve($(i)));
-      const f = document.querySelector('#panel-cs > .field').getBoundingClientRect(), l = $('g-kv').closest('.row').getBoundingClientRect();
-      r.colunas = [Math.round(l.top), Math.round(f.top)];
+      r.funcoes = ['cs-fing', 'cs-todo', 'cs-rule', 'cs-regua', 'cs-modos', 'cs-som', 'cs-play', 'k-study', 'cs-porque'].filter((i) => !ve($(i)));
       FrettaAPI.openTab({ tab: 'chords' }); r.outraAba = ve($('cs-bar'));
       FrettaAPI.openTab({ tab: 'cs' }); r.voltaFechado = abertos();
       return r;

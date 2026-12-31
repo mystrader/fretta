@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.101.0 (30/12/2026)
+
+- No celular, as barras cabem mesmo com dois sustenidos, e o braço fixo no topo mantém o nome do acorde.
+- Testes da aba atualizados.
+
 ## 0.100.0 (30/12/2026)
 
 - "Ouvir e praticar": Base para solar, Só o acorde, Só a escala e Escala no acorde, com um play verde.
