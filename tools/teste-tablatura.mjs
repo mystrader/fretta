@@ -21,6 +21,13 @@ ok('pelo braço: posição estreita demais é pulada', M.percurso(c('ter'), [{ i
 const ac = (...x) => { const a = M.acorde(x, x[0]); return a ? a.r + ' ' + a.q + ' ' + a.x : ''; };
 [['tríade', [0, 4, 7], '0 maj 0'], ['tétrade', [2, 5, 9, 0], '2 m7 0'], ['meio-diminuto', [11, 2, 5, 9], '11 m7b5 0'], ['1-2-3-5 é a tríade com passagem', [0, 2, 4, 7], '0 maj 1'], ['1-4-2-5-6-4 esconde Dm7', [0, 5, 2, 7, 9, 5], '2 m7 1'], ['aumentado fica na nota grave', [4, 8, 0], '4 aug 0'], ['escala reta não é acorde', [0, 2, 4, 5], ''], ['duas notas não são acorde', [0, 4], '']].forEach(([n, x, e]) => ok('acorde: ' + n, ac(...x) === e, ac(...x)));
 
+/* ciclo: cada tom tem um desenho a cada 3 casas (lo = raiz * 5 % 12, e assim por diante) */
+const des = (r) => [0, 1, 2, 3].map((k) => { const lo = (r * 5 % 3) + k * 3; return { i: k, lo, hi: lo + 4, cheio: lo + 4 <= 15, notas: [r] }; });
+const cq = M.ciclo(0, 1, 5, false, des), ct = M.ciclo(0, 1, 7, false, des), ca = M.ciclo(0, 1, 5, true, des);
+ok('ciclo: quartas passam pelos 12 tons', cq.map((x) => x.raiz).join() === '0,5,10,3,8,1,6,11,4,9,2,7', cq.map((x) => x.raiz)); ok('ciclo: quintas', ct.map((x) => x.raiz).join() === '0,7,2,9,4,11,6,1,8,3,10,5');
+ok('ciclo: na mesma região a mão não se afasta do início', cq.every((x) => Math.abs(x.lo - cq[0].lo) <= 2), cq.map((x) => x.lo));
+const ps = ca.slice(1).map((x, i) => x.lo - ca[i].lo); ok('ciclo: andando, sempre muda de casa, sem salto grande, e volta no fim do braço', ps.every((x) => x && Math.abs(x) <= 4) && ps.some((x) => x > 0) && ps.some((x) => x < 0), ca.map((x) => x.lo));
+
 const p = await abre({ viewport: { width: 1440, height: 900 } });
 const r = await p.evaluate(async () => {
   const q = (s) => document.querySelector('.sq ' + s), qa = (s) => [...document.querySelectorAll('.sq ' + s)], cl = (s) => q(s).click(), braco = () => [...document.querySelectorAll('#neck .pos .t')].map((e) => e.textContent).join(''), r = {};
@@ -49,6 +56,20 @@ const r = await p.evaluate(async () => {
   cl('[data-f=dedo]'); await __espera(100); r.percursoDedos = q('.sq-perc').hidden && !qa('.sq-pn').length; cl('[data-f=ordem]'); await __espera(100);
   const fg = document.getElementById('s-fing'); fg.value = 'box'; fg.dispatchEvent(new Event('change')); await __espera(200); r.percursoCaged = /Forma [CAGED]/.test(rot()) && qa('.sq-n').length > 40; fg.value = '3nps'; fg.dispatchEvent(new Event('change')); await __espera(100);
   cl('.sq-perc'); await __espera(100); r.percursoDesliga = !qa('.sq-pn').length && qa('.sq-n').length === 12;
+  /* ciclo pelos 12 tons, a partir do Dó maior */
+  FrettaAPI.openTab({ tab: 'scales', root: 'C', scale: 'maj' }); await __espera(300); const agora = () => q('.sq-roda .agora')?.textContent, prox = () => q('.sq-roda .prox')?.textContent, ton = () => document.querySelector('#g-sroot [aria-pressed=true], #g-sroot [aria-checked=true]')?.textContent.trim();
+  cl('[data-f=arp]'); cl('[data-d=a]'); await __espera(50); const casas0 = faixa(); r.cicloFechado = q('.sq-cq').hidden; cl('.sq-cic'); await __espera(150); const nomes = () => qa('.sq-pn .f').map((e) => e.textContent).join(' ');
+  r.cicloQuartas = nomes() === 'C F Bb Eb Ab Db F# B E A D G' && agora() === 'C' && prox() === 'F'; r.cicloCifra = /C Dm Em F G Am.* Bb Cm Dm Eb F Gm Adim/.test(cif()) || cif().includes('Bbm');
+  r.cicloRegiao = qa('.sq-pn').map((e) => +/casas (\d+)/.exec(e.textContent)?.[1]).filter((x) => x >= 0).every((x) => Math.abs(x - 8) <= 2);
+  const s0 = q('.sq-tab svg'); [...document.querySelectorAll('.sq-roda button')].find((b) => b.textContent === 'A').click(); await __espera(200); r.cicloRoda = agora() === 'A' && prox() === 'D' && ton() === 'A' && q('.sq-tab svg') === s0;
+  const grausTab = (nm) => { const m = new Set(); qa('.sq-n title').forEach((e) => m.add(e.textContent.split(',')[0])); return m.size; }; r.cicloGraus = FrettaAPI && grausTab() >= 7;
+  [...document.querySelectorAll('#g-sroot button')].find((b) => b.textContent.trim() === 'C').click(); await __espera(250); r.cicloTonica = agora() === 'C' && q('.sq-tab svg') === s0 && faixa() === casas0;
+  for (let i = 0; i < 40; i++) document.querySelectorAll('.sq .sq-bpm button')[1].click(); cl('.sq-play'); for (let i = 0; i < 90 && agora() === 'C'; i++) await __espera(100); await __espera(150); r.cicloToca = agora() === 'F' && ton() === 'F' && !!q('.sq-cur.on') && q('.sq-tab svg') === s0;
+  document.querySelector('.nnav.prx').click(); await __espera(300); r.cicloOutraRegiao = agora() === 'F' && nomes().startsWith('F Bb Eb') && !!q('.sq-cur.on'); cl('.sq-play');
+  document.querySelector('.sq-pq2 [data-p="7"]').click(); await __espera(100); r.cicloQuintas = nomes().startsWith('F C G D A') && prox() === 'C';
+  cl('.sq-perc'); await __espera(100); const an = qa('.sq-pn').map((e) => +/casas (\d+)/.exec(e.textContent)?.[1]).filter((x) => x >= 0); r.cicloAnda = new Set(an).size > 5; cl('.sq-perc');
+  [...document.querySelectorAll('.sq-roda button')].find((b) => b.textContent === 'D').click(); await __espera(150); cl('.sq-cic'); await __espera(150); r.cicloVolta = ton() === 'F' && q('.sq-cq').hidden && !qa('.sq-pn').length;
+  FrettaAPI.openTab({ tab: 'scales', root: 'A', scale: 'pmin' }); await __espera(300); cl('[data-f=ordem]'); await __espera(50);
   const rt = (v) => { q('.sq-rit').value = v; q('.sq-rit').dispatchEvent(new Event('change')); }, porTempo = () => [qa('.sq-br').length, qa('.sq-hs').length];
   rt('4'); await __espera(50); r.barras = porTempo().join() === '6,12'; rt('2'); await __espera(50); r.barraColcheia = porTempo().join() === '6,12' && !q('.sq-ace');
   const ouve = async () => { __sons.length = 0; cl('.sq-play'); await __espera(1800); cl('.sq-play'); const t = [...new Set(__sons.filter((x) => !x.clique).map((x) => +x.t.toFixed(3)))].sort((x, y) => x - y), g = t.slice(1).map((x, i) => x - t[i]).filter((x) => x > .05); return { g, k: __sons.map((x) => x.clique).filter(Boolean) }; };

@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.129.0 (31/12/2026)
+
+- Exercícios em tablatura: botão "Ciclo" leva o mesmo exercício pelos 12 tons, em quartas ou em quintas.
+- Na mesma região, cada tom usa o desenho mais perto de onde a mão começou. Com "Pelo braço" ligado, a mão anda para o próximo desenho a cada tom e volta quando o braço acaba.
+- O círculo de quintas ao lado da tablatura mostra o tom atual e o próximo; clicar num tom (nele ou na linha da tônica) pula para ele. Ao desligar, a tela volta ao tom de partida.
+
 ## 0.128.0 (31/12/2026)
 
 - Tablatura com a divisão rítmica desenhada: haste em cada nota e barra juntando o tempo (uma na colcheia e na tercina, duas da semicolcheia em diante).

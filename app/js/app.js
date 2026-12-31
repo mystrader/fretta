@@ -4835,16 +4835,19 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     seqSync();
   }
   /* exercícios em tablatura (js/sequencias.js): só em telas largas */
-  var SQT = null, seqLarga = window.matchMedia('(min-width: 960px)');
+  var SQT = null, seqDesenhos = null, seqLarga = window.matchMedia('(min-width: 960px)');
   function seqSync() {
     if (!SQT) { if (S.tab !== 'scales' || !window.SeqTela || !$('s-seq')) return; SQT = window.SeqTela(seqPonte()); seqLarga.addEventListener('change', function () { render(); }); }
     if (S.tab !== 'scales' || !seqLarga.matches) { document.body.classList.remove('sq-dedos'); SQT.sync(null); return; }
-    var sc = SCALE_BY_ID[S.s.id], pcs = (sc.base || sc.semis).map(function (x) { return (S.s.root + x) % 12; }), pl = S.s.div ? scalePos(pcs, pcs.length, S.s.root) : [];
+    var sc = SCALE_BY_ID[S.s.id], semis = sc.base || sc.semis, pcs = semis.map(function (x) { return (S.s.root + x) % 12; }), pl = S.s.div ? scalePos(pcs, pcs.length, S.s.root) : [];
     /* da mais grave à mais aguda, sem repetir a altura */
+    /* os desenhos de um tom, na ordem do braço */
+    function desenhos(raiz) { var pl = scalePos(semis.map(function (x) { return (raiz + x) % 12; }), semis.length, raiz); return reguaOrdem(pl).map(function (i) { var x = pl[i]; return { i: i, nome: x.shape ? 'Forma ' + x.shape : i + 1 + 'ª posição', lo: x.lo, hi: x.hi, cheio: x.full, raiz: raiz, notas: ordena(x.notes) }; }); }
     function ordena(l) { var vis = {}; return l.slice().sort(function (a, b) { return OPENM2[a.s] + a.f - OPENM2[b.s] - b.f || b.s - a.s; }).filter(function (n) { var m = OPENM2[n.s] + n.f; return vis[m] ? false : (vis[m] = 1); }).map(function (n) { return { s: n.s, f: n.f }; }); }
-    var todas = reguaOrdem(pl).map(function (i) { var x = pl[i]; return { i: i, nome: x.shape ? 'Forma ' + x.shape : i + 1 + 'ª posição', lo: x.lo, hi: x.hi, notas: ordena(x.notes) }; });
+    seqDesenhos = desenhos; var todas = S.s.div ? desenhos(S.s.root) : [];
     var ns = pl[S.s.pos] ? ordena(pl[S.s.pos].notes).map(function (n) { var p = pos[n.s + '-' + n.f]; n.c = p.cls; n.x = p.txt; return n; }) : [];
-    SQT.sync({ n: pcs.length, notas: ns, pos: S.s.pos, todas: todas, base: JSON.stringify([S.s.root, S.s.id, S.s.deg, S.s.stack, S.s.overlay, S.s.avoid, S.label, todas]) });
+    var modo = JSON.stringify([S.s.id, S.s.stack, S.s.overlay, S.s.avoid, S.label, S.fing, S.s.div]);
+    SQT.sync({ n: pcs.length, notas: ns, pos: S.s.pos, raiz: S.s.root, todas: todas, modo: modo, base: modo + S.s.deg + JSON.stringify(todas) });
   }
   function seqPonte() {
     var an = null, grauDe = null;
@@ -4855,15 +4858,17 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
       /* a cor do número é a mesma da bolinha no braço; sem transição na hora de ler, senão viria a cor do meio do caminho */
       cores: function (on) { svg.classList.toggle('sem-tr', on); grauDe = null; },
       /* a cifra com o nome da nota na escala (Bb ou A#, conforme o tom) */
-      acorde: function (ns, acha) {
+      acorde: function (ns, acha, raiz) {
         var m = ns.map(function (n) { return OPENM2[n.s] + n.f; }), a = acha(m.map(function (x) { return x % 12; }), Math.min.apply(null, m) % 12); if (!a) return null;
-        return { n: scNm(SCALE_BY_ID[S.s.id], scRoot(S.s.root, S.s.id).sym, a.r) + QUALITY_BY_ID[a.q].sfx, x: a.x };
+        return { n: scNm(SCALE_BY_ID[S.s.id], scRoot(raiz === undefined ? S.s.root : raiz, S.s.id).sym, a.r) + QUALITY_BY_ID[a.q].sfx, x: a.x };
       },
-      vai: function (i) { S.s.pos = i; S.s.anchor = null; render(); },
-      /* todo = pelo braço: só a posição atual está pintada, então a cor vem de uma nota de mesmo grau nela (de preferência fora do acorde) */
-      nota: function (n, todo) {
-        if (todo && !grauDe) { grauDe = {}; Object.keys(pos).forEach(function (k) { var p = pos[k], c = ' ' + p.cls + ' ', g = pcAt(p.s, p.f); if (/ tone /.test(c) || / sel /.test(c) && !grauDe[g]) grauDe[g] = p; }); }
-        var p = todo && grauDe[pcAt(n.s, n.f)] || pos[n.s + '-' + n.f], d = getComputedStyle(p.g.querySelector('.dot')), t = getComputedStyle(p.t); return { f: d.fill, s: d.stroke, t: t.fill, nome: S.label === 'iv' ? 'Grau ' + p.txt : p.txt }; },
+      vai: function (i, raiz) { S.s.pos = i; S.s.root = raiz; S.s.auto = false; S.s.anchor = null; render(); },
+      desenhos: function (raiz) { return seqDesenhos(raiz); }, tom: function (pc) { return scRoot(pc, S.s.id).sym; },
+      /* todo = pelo braço: só a posição atual está pintada, então a cor vem de uma nota de mesmo grau nela (de preferência fora do acorde). raiz: o tom do trecho, no ciclo */
+      nota: function (n, todo, raiz) {
+        var rz = raiz === undefined ? S.s.root : raiz, grau = function (s, f, r) { return (pcAt(s, f) - r + 12) % 12; };
+        if (todo && !grauDe) { grauDe = {}; Object.keys(pos).forEach(function (k) { var p = pos[k], c = ' ' + p.cls + ' ', g = grau(p.s, p.f, S.s.root); if (/ tone /.test(c) || / sel /.test(c) && !grauDe[g]) grauDe[g] = p; }); }
+        var p = todo && grauDe[grau(n.s, n.f, rz)] || pos[n.s + '-' + n.f], d = getComputedStyle(p.g.querySelector('.dot')), t = getComputedStyle(p.t); return { f: d.fill, s: d.stroke, t: t.fill, nome: S.label === 'iv' ? 'Grau ' + p.txt : rz === S.s.root ? p.txt : scNm(SCALE_BY_ID[S.s.id], scRoot(rz, S.s.id).sym, pcAt(n.s, n.f)) }; },
       posicoes: function () { S.s.div = true; S.s.auto = true; S.reg = 0; render(true); },
       dedos: function (casa, vai) {
         Object.keys(pos).forEach(function (k) { var p = pos[k], d = p.f - casa + 1; if (p.f >= casa && d <= 4) setPos(k, 'pos sel dd-' + d, String(d)); else setPos(k, 'pos', ''); });
