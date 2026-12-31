@@ -4854,6 +4854,11 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
       cala: function () { auKill(); }, som: function (n, t, v, d) { pluck(OPENM2[n.s] + n.f, t, v, d, n.s); }, clique: click,
       /* a cor do número é a mesma da bolinha no braço; sem transição na hora de ler, senão viria a cor do meio do caminho */
       cores: function (on) { svg.classList.toggle('sem-tr', on); grauDe = null; },
+      /* a cifra com o nome da nota na escala (Bb ou A#, conforme o tom) */
+      acorde: function (ns, acha) {
+        var m = ns.map(function (n) { return OPENM2[n.s] + n.f; }), a = acha(m.map(function (x) { return x % 12; }), Math.min.apply(null, m) % 12); if (!a) return null;
+        return { n: scNm(SCALE_BY_ID[S.s.id], scRoot(S.s.root, S.s.id).sym, a.r) + QUALITY_BY_ID[a.q].sfx, x: a.x };
+      },
       vai: function (i) { S.s.pos = i; S.s.anchor = null; render(); },
       /* todo = pelo braço: só a posição atual está pintada, então a cor vem de uma nota de mesmo grau nela (de preferência fora do acorde) */
       nota: function (n, todo) {

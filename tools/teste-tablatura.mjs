@@ -18,12 +18,19 @@ ok('pelo braço: vai e volta alterna o sentido', le(pb('u', 2)).startsWith('0 2 
 ok('pelo braço: cada posição entra no começo do tempo', pb('a', 3).ini.map((x) => x.i).join() === '0,9,18' && le(pb('a', 3)).startsWith('0 2 1 3 2 4 3 5 - 10'), le(pb('a', 3)));
 ok('pelo braço: posição estreita demais é pulada', M.percurso(c('ter'), [{ i: 0, notas: [1, 2] }, tres[1]], 'u', 2).ini.map((x) => x.p.i).join() === '1');
 
+const ac = (...x) => { const a = M.acorde(x, x[0]); return a ? a.r + ' ' + a.q + ' ' + a.x : ''; };
+[['tríade', [0, 4, 7], '0 maj 0'], ['tétrade', [2, 5, 9, 0], '2 m7 0'], ['meio-diminuto', [11, 2, 5, 9], '11 m7b5 0'], ['1-2-3-5 é a tríade com passagem', [0, 2, 4, 7], '0 maj 1'], ['1-4-2-5-6-4 esconde Dm7', [0, 5, 2, 7, 9, 5], '2 m7 1'], ['aumentado fica na nota grave', [4, 8, 0], '4 aug 0'], ['escala reta não é acorde', [0, 2, 4, 5], ''], ['duas notas não são acorde', [0, 4], '']].forEach(([n, x, e]) => ok('acorde: ' + n, ac(...x) === e, ac(...x)));
+
 const p = await abre({ viewport: { width: 1440, height: 900 } });
 const r = await p.evaluate(async () => {
   const q = (s) => document.querySelector('.sq ' + s), qa = (s) => [...document.querySelectorAll('.sq ' + s)], cl = (s) => q(s).click(), braco = () => [...document.querySelectorAll('#neck .pos .t')].map((e) => e.textContent).join(''), r = {};
   FrettaAPI.openTab({ tab: 'scales', root: 'C', scale: 'maj' }); await __espera(600); const antes = braco();
   r.abre = !!q('.sq-tab svg') && qa('.sq-fam button').filter((b) => !b.hidden).length === 6;
   const nums = () => qa('.sq-n text').map((e) => e.textContent).join(' '); r.tercas = nums().startsWith('13 10 12 13 10 12');
+  const cif = () => qa('.sq-cif').map((e) => e.textContent).join(' '); r.semCifra = !cif(); const d0 = q('.sq-dir [aria-pressed=true]').dataset.d;
+  cl('[data-f=arp]'); cl('[data-d=a]'); await __espera(50); r.cifraTriades = cif().startsWith('C Dm Em F G Am Bdim C'); cl('[data-i=tet]'); await __espera(50); r.cifraTetrades = cif().startsWith('C7M Dm7 Em7 F7M G7 Am7 Bm7(b5)'); cl('[data-d=d]'); await __espera(50); r.cifraDesce = qa('.sq-cif').length > 6;
+  FrettaAPI.openTab({ tab: 'scales', root: 'F', scale: 'maj' }); await __espera(300); cl('[data-d=a]'); r.cifraBemol = cif().includes('Bb7M') && !cif().includes('A#'); FrettaAPI.openTab({ tab: 'scales', root: 'C', scale: 'maj' }); await __espera(300);
+  cl('[data-f=salto]'); cl('[data-d=' + d0 + ']'); await __espera(50);
   cl('[data-f=dedo]'); await __espera(500); r.dedos = document.body.classList.contains('sq-dedos') && [...document.querySelectorAll('#neck .pos.sel')].length === 24 && new Set([...document.querySelectorAll('#neck .pos.sel .dot')].map((e) => getComputedStyle(e).fill)).size === 4 && nums().startsWith('5 6 5 6');
   document.querySelector('.nnav.prx').click(); await __espera(100); r.casa = nums().startsWith('6 7 6 7'); document.getElementById('btn-theme').click(); await __espera(500); r.tema = document.querySelectorAll('#neck .pos.sel').length === 24; document.getElementById('btn-theme').click();
   cl('.sq-ger'); await __espera(50); r.sorteio = q('.sq-nv [aria-pressed=true]').dataset.i === 'sd';

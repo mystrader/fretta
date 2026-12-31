@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.127.0 (31/12/2026)
+
+- Exercícios em tablatura: em Arpejos, a cifra da tríade ou tétrade aparece em cima de cada arco (C, Dm, Em...), com o nome certo para o tom.
+- Em Minha célula, a cifra aparece quando a volta contém uma tríade ou tétrade, com no máximo uma nota de passagem. Quando não contém, a dica avisa.
+
 ## 0.126.0 (31/12/2026)
 
 - Exercícios em tablatura: botão "Pelo braço" toca a mesma célula em todas as posições da escala, da primeira à última (5 na pentatônica, 7 nas escalas de 7 notas, ou as formas CAGED).

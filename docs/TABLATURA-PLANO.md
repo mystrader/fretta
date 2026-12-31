@@ -1,6 +1,6 @@
 # Tablatura e exercícios em sequência (plano)
 
-Leia este arquivo e o `CLAUDE.md`; não precisa das fotos nem da conversa anterior. Status em 31/12/2026 (v0.126.0): **etapas 1 e 2 prontas**, mais a família Dedos. Motor e tela em `app/js/sequencias.js`; ponte com o braço e o som em `seqPonte`, no `app/js/app.js`; teste em `tools/teste-tablatura.mjs`. Falta: etapas 3, 4 e 5. A próxima é a 3 (Ciclo).
+Leia este arquivo e o `CLAUDE.md`; não precisa das fotos nem da conversa anterior. Status em 31/12/2026 (v0.127.0): **etapas 1 e 2 prontas**, mais a família Dedos. Motor e tela em `app/js/sequencias.js`; ponte com o braço e o som em `seqPonte`, no `app/js/app.js`; teste em `tools/teste-tablatura.mjs`. Falta: etapas 3, 4 e 5. A próxima é a 3 (Ciclo).
 
 ## Decisões do Marcus
 - Só no computador (o celular não ganha tablatura).
@@ -45,7 +45,7 @@ Regras conferidas contra as tablaturas enviadas (Lá menor pentatônica, posiç�
 1. (feita) **Motor e tablatura em Escalas.** Reta, grupos de 3 e 4, terças, sextas, tríades e as células da tabela. Direção: sobe, desce, vai e volta. Som, cursor na tablatura e anel na nota do braço, sincronizados. Famílias na tela: Em ordem, Saltos, Ondas, Arpejos.
 2. (feita) **Célula própria** e as posições em sequência: botão "Pelo braço", `percurso()` no motor. Cada posição entra no começo de um tempo (`null` em `notas` é pausa); no vai e volta, uma sobe e a próxima desce. A etapa 3 pode reaproveitar `percurso()`, trocando a lista de posições por uma de tons.
 3. **Ciclo:** seletor "Tons" (só este, quartas como padrão, quintas), na mesma região ou andando pelo braço. Sempre o desenho mais próximo da região atual. O círculo de quintas mostra o tom atual e o próximo.
-4. **Microarpejos pelo ciclo diatônico** (regra abaixo), com cifra e função (T, S, D) sobre cada grupo e sentido da palheta.
+4. **Microarpejos pelo ciclo diatônico** (regra abaixo), com cifra e função (T, S, D) sobre cada grupo e sentido da palheta. A cifra já existe em Arpejos e Minha célula (`acorde()` no motor, `cifra()` na tela); falta a função e a palheta.
 5. **Ligados** (arcos) e desenhos estendidos de 3 notas por corda na pentatônica.
 
 ### Regra dos microarpejos
