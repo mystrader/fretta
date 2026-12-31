@@ -1,30 +1,60 @@
 # Tablatura e exercícios em sequência (plano)
 
-Só no computador. Protótipo visual: `docs/prototipos/tablatura-escalas.js` (injetar na tela de Escalas). Sem biblioteca externa. Status: nada construído no app ainda.
+Leia este arquivo e o `CLAUDE.md`; não precisa das fotos nem da conversa anterior. Status em 31/12/2026 (v0.124.0): **nada construído no app**, só o protótipo visual aprovado pelo Marcus.
 
-## Versão 1: um tom, na tela Escalas
-- Famílias: **Em ordem** (reta, grupos de 3, grupos de 4), **Intervalos** (terças, sextas), **Arpejos** (tríades). Depois: quartas, tétrades, 1-2-3-5.
-- Direção: sobe, desce, vai e volta. Opção "Alternar" (um par sobe, o outro desce).
-- Grupos de 3 e tríades em tercina. Na pentatônica, "terças" vira "pular uma nota".
-- Som, cursor na tablatura e anel na nota do braço, sincronizados. O som da escala hoje só conhece a altura; precisa passar a levar corda e casa.
-- Segue o desenho escolhido (3 notas por corda ou vertical). Braço e tablatura cabem juntos na tela.
+## Decisões do Marcus
+- Só no computador (o celular não ganha tablatura).
+- Visual aprovado: `docs/prototipos/tablatura-escalas.js`. É injetado na tela Escalas; o cabeçalho do arquivo diz como rodar.
+- Cartão logo abaixo do braço, com braço e tablatura juntos na tela. Play verde à direita.
+- Sem biblioteca externa.
 
-## Versão 2: ciclo
-- Seletor "Tons": só este, ciclo de quartas (padrão), ciclo de quintas. Mesma região ou andando pelo braço.
-- Sempre o desenho mais próximo da região atual. O círculo de quintas mostra o tom atual e o próximo.
+## O motor: célula + passo + figura + escala + posição
+As notas da posição são uma lista ordenada (0 = a mais grave). Uma **célula** é uma lista de deslocamentos nessa lista. O motor toca a célula, anda o **passo** e repete até a nota da ponta.
 
-## Versão 3: microarpejos pelo ciclo diatônico
-Regra tirada de um exercício de estudo do Marcus (arpejos do campo de C sobre Dm7, em semicolcheias, estilo Frank Gambale):
-1. Quatro tétrades descendo, cada fundamental uma quarta abaixo da anterior (C, G, D, A), tocadas 7-5-3-1.
-2. Sobe um grau da escala.
-3. Quatro tétrades subindo, cada fundamental uma quarta acima (B, E, A, D), tocadas 1-3-5-7.
-4. Sobe um grau e repete. A cada volta a região sobe no braço.
+Célula escrita em graus: `1-2-4` = deslocamentos `0,1,3`. Vale para pentatônica (5 notas) e escalas de 7. Na pentatônica o grau é a posição na escala, não o intervalo: "terças" se chama "pular uma nota".
 
-- Digitação: 4 notas em 3 cordas. Descendo 2-1-1 (palheta: baixo, cima, cima, cima); subindo 1-1-2 (baixo, baixo, baixo, cima). Não é 3 notas por corda.
-- A regra acertou as notas dos 24 arpejos da primeira página do exercício. Falta conferir a segunda página nota a nota.
-- Vale para qualquer escala de 7 notas e qualquer tom. A tablatura precisa mostrar cifra sobre cada grupo e sentido da palheta.
-- O original sobe até a casa 20; o braço do Fretta mostra até a 15.
+Regras conferidas contra as tablaturas enviadas (Lá menor pentatônica, posição 1), pelo menos no trecho inicial de cada uma:
 
-## Padrões enviados pelo Marcus
-- Preferir guardar a regra e gerar as notas. Padrão sem regra: lista de corda, casa e palheta.
-- Trecho copiado de livro ou de solo gravado não é versionado nem publicado (ver CLAUDE.md).
+| Nome para a tela | Deslocamentos | Passo | Figura |
+|---|---|---|---|
+| Grupos de 3 | 0 1 2 | +1 | tercina |
+| Grupos de 4 em tercina (acento cruza) | 0 1 2 3 | +1 | tercina |
+| Grupos de 5 | 0 -1 -2 -3 -4 | -1 | quintina |
+| Volta à primeira | 0 1 2 0 | +1 | semicolcheia |
+| Salta e volta | 0 2 1 0 | +1 | semicolcheia |
+| Pula uma (terças) | 0 2 | +1 | semicolcheia |
+| Pula duas | 0 3 | +1 | semicolcheia |
+| 1-3-4 | 0 2 3 | +1 | tercina |
+| 1-3-4-5 | 0 2 3 4 | +1 | semicolcheia |
+| 1-2-4-5 | 0 1 3 4 | +2 | semicolcheia |
+| 1-4-6-5 | 0 3 5 4 | +2 | semicolcheia |
+| Mergulha e sobe | 0 -2 -1 0 | -1 | semicolcheia |
+| Bordado | 0 1 -1 0 | -2 | semicolcheia |
+| Quintina em volta da nota | 0 2 1 -1 0 | -1 | quintina |
+| Sextina rolada | 0 1 0 -1 0 -1 | -2 | sextina |
+| Onda de 3 | 0 -1 -2 -3 -2 -1 | -2 | tercina |
+| Onda de 4 | 0 -1 -2 -3 -4 -3 -2 -1 | -2 | semicolcheia |
+| Onda de 6 | 0 -1 -2 -3 -4 -5 -6 -5 -4 -3 -2 -1 | -2 | tercina |
+
+- Há também 1-2-4 (`0 1 3`, passo +1, tercina). Na página enviada aparece um Fá# que não pertence à escala e não segue a regra; parece erro de impressão. No app, seguir a regra.
+- Subindo ou descendo: para o sentido oposto, trocar o sinal dos deslocamentos e do passo.
+- Consequência de tela: além dos prontos, deixar a pessoa **montar a própria célula** (escolhe os graus, o passo e a figura).
+
+## Etapas
+1. **Motor e tablatura em Escalas.** Reta, grupos de 3 e 4, terças, sextas, tríades e as células da tabela. Direção: sobe, desce, vai e volta. Som, cursor na tablatura e anel na nota do braço, sincronizados. Famílias na tela: Em ordem, Saltos, Ondas, Arpejos.
+2. **Célula própria** e as 5 posições em sequência (a mesma célula subindo pelo braço).
+3. **Ciclo:** seletor "Tons" (só este, quartas como padrão, quintas), na mesma região ou andando pelo braço. Sempre o desenho mais próximo da região atual. O círculo de quintas mostra o tom atual e o próximo.
+4. **Microarpejos pelo ciclo diatônico** (regra abaixo), com cifra e função (T, S, D) sobre cada grupo e sentido da palheta.
+5. **Ligados** (arcos) e desenhos estendidos de 3 notas por corda na pentatônica.
+
+### Regra dos microarpejos
+Quatro tétrades descendo 7-5-3-1, fundamentais caindo em quartas (C, G, D, A); sobe um grau; quatro subindo 1-3-5-7, fundamentais subindo em quartas (B, E, A, D); sobe um grau e repete, numa região mais alta. Digitação: 4 notas em 3 cordas. Descendo 2-1-1 (palheta baixo, cima, cima, cima); subindo 1-1-2 (baixo, baixo, baixo, cima). O exercício de origem vai até a casa 20 e o braço do Fretta mostra até a 15.
+
+## Onde mexer (app/js/app.js)
+- `scalePos` / `scalePositions` / `cagedBox`: devolvem as notas da posição com corda e casa (`s`, `f`). É a fonte do motor.
+- `hearPlay` / `hearPulse` / `hearStop`: som atual da escala. Usa só a altura e `setTimeout`, e acende por nome de nota. Para o cursor sincronizado, o novo motor precisa levar corda e casa e agendar pelo relógio do áudio.
+- `pluck`: toca a nota.
+- Testes: criar `tools/teste-tablatura.mjs` com `abre`/`fecha` de `tools/app-simulado.mjs`. O motor deve ser testado contra a tabela acima.
+
+## Direitos
+As páginas enviadas são de método impresso. Célula é ideia genérica e pode ir para o app com nome próprio. **Não** versionar as fotos nem copiar as frases prontas (as que não saem de uma regra) nem as dos guitarristas citados por nome.
