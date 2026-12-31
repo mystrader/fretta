@@ -954,7 +954,7 @@
       for (i = 0; i < 6; i++) {
         var x = X0 + i * DX, v = I.f[i];
         if (v === -1) { var xl = svgEl('path', { d: 'M' + (x - 7) + ' 15L' + (x + 7) + ' 29M' + (x + 7) + ' 15L' + (x - 7) + ' 29', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-opacity': .65, fill: 'none' }); sv.appendChild(xl); }
-        else if (v === 0) sv.appendChild(svgEl('circle', { cx: x, cy: 22, r: 8, fill: 'none', stroke: 'currentColor', 'stroke-width': 2 }));
+        else if (v === 0) sv.appendChild(svgEl('circle', { cx: x, cy: 22, r: 8, 'class': 'idf-o dg-' + grau(OPEN[i]), 'stroke-width': 2.4 }));
         var hit = svgEl('rect', { x: x - 20, y: 4, width: 40, height: 34, class: 'hit', tabindex: 0, role: 'button', 'aria-label': 'Corda ' + (6 - i) + ': alternar solta ou abafada' });
         (function (i) { function go() { I.f[i] = I.f[i] === 0 ? -1 : 0; upd(); } hit.addEventListener('click', go); hit.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); })(i);
         sv.appendChild(hit);
@@ -975,8 +975,8 @@
         if (f < st || f >= st + ROWS) { hid++; continue; }
         var cx = X0 + i * DX, cy = Y0 + (f - st) * DY + DY / 2;
         var g = svgEl('g', { 'pointer-events': 'none' });
-        g.appendChild(svgEl('circle', { cx: cx, cy: cy, r: 15, fill: 'var(--ink)' }));
-        var nt = svgEl('text', { x: cx, y: cy + 5, 'font-size': 13, 'font-weight': 600, fill: 'var(--bg)', 'text-anchor': 'middle' }); nt.textContent = nota(OPEN[i] + f); g.appendChild(nt); sv.appendChild(g);
+        g.setAttribute('class', 'idf-n dg-' + grau(OPEN[i] + f)); g.appendChild(svgEl('circle', { cx: cx, cy: cy, r: 16 }));
+        var nt = svgEl('text', { x: cx, y: cy + 5, 'font-size': 13, 'font-weight': 600, 'text-anchor': 'middle' }); nt.textContent = nota(OPEN[i] + f); g.appendChild(nt); sv.appendChild(g);
       }
       $('idf-hid').textContent = hid ? hid + (hid === 1 ? ' nota fora da janela' : ' notas fora da janela') : '';
       $('idf-st').textContent = st;
@@ -984,17 +984,24 @@
     var cur = [];
     /* com o acorde reconhecido, as notas seguem a grafia dele */
     function nota(m) { var c = cur[0], q = c && c.q ? QUALITY_BY_ID[c.q] : null, d = q ? ((m - c.root) % 12 + 12) % 12 : 0; return q && q.iv.indexOf(d) >= 0 ? spell(chRoot(c.root, c.q).sym, d, labelOf(q, d)) : ROOT_BY_PC[m % 12].sym; }
+    /* papel da nota no acorde reconhecido: a mesma cor de Acordes e Arpejos ('n' enquanto não há nome) */
+    function grau(m) { var c = cur[0], q = c && c.q ? QUALITY_BY_ID[c.q] : null; if (!q) return 'n'; var d = ((m - c.root) % 12 + 12) % 12, l = d ? labelOf(q, d) : 'r'; return d === 0 ? 'r' : /3$/.test(l) && !/13$/.test(l) ? '3' : /5$/.test(l) ? '5' : /7|^6$/.test(l) ? '7' : 'x'; }
+    var EXEMPLOS = [['C', [-1, 3, 2, 0, 1, 0]], ['Am', [-1, 0, 2, 2, 1, 0]], ['G7', [3, 2, 0, 0, 0, 1]], ['F7M', [-1, -1, 3, 2, 1, 0]]];
     function upd() {
       var ms = pcsOf(); cur = identify(ms); draw();
+      var nts = $('idf-nts'); nts.textContent = '';
       var nm = $('idf-name'), sub = $('idf-sub'), alt = $('idf-alt'); alt.textContent = '';
       var anyOn = I.f.some(function (v) { return v >= 0; });
       $('idf-dic').hidden = !(cur.length && cur[0].q); $('idf-play').disabled = !ms.length;
-      if (!ms.length) { nm.textContent = 'Monte um acorde'; sub.textContent = 'Toque nas casas do braço, como se estivesse tocando. A bolinha vazia no topo é corda solta; o X é corda abafada.'; return; }
+      if (!ms.length) { nm.textContent = 'Monte um acorde'; sub.textContent = 'O nome aparece aqui assim que houver três notas diferentes. Sem ideia? Comece por um destes e mude uma nota:';
+        EXEMPLOS.forEach(function (x) { var b = hx('button', 'b', x[0]); b.type = 'button'; b.addEventListener('click', function () { I.f = x[1].slice(); I.start = 1; upd(); }); alt.appendChild(b); }); return; }
       if (!cur.length) { nm.textContent = ms.length < 3 ? 'Faltam notas' : 'Não reconheci'; sub.textContent = ms.length < 3 ? 'Toque pelo menos três notas diferentes para formar um acorde.' : 'Essas notas não formam um acorde da lista do Dicionário. Tente tirar ou mudar uma nota.'; return; }
-      nm.textContent = cur[0].txt; var notes = ms.map(nota).join(' ');
-      sub.textContent = cur[0].pt + '. Notas: ' + notes + '.';
+      nm.textContent = cur[0].txt;
+      sub.textContent = cur[0].pt.charAt(0).toUpperCase() + cur[0].pt.slice(1);
+      var qc = cur[0].q ? QUALITY_BY_ID[cur[0].q] : null, visto = {};
+      ms.slice().sort(function (a, b) { return a - b; }).forEach(function (m) { var pc = m % 12; if (visto[pc]) return; visto[pc] = 1; var s = hx('span', 'dg-' + grau(m)), d = ((m - cur[0].root) % 12 + 12) % 12; if (qc) s.appendChild(hx('em', '', labelOf(qc, d))); s.appendChild(document.createTextNode(nota(m))); nts.appendChild(s); });
       cur.slice(1).forEach(function (c) { var b = hx('span', 'b', c.txt); b.title = c.pt; alt.appendChild(b); });
-      if (cur.length > 1) alt.insertBefore(hx('span', 'fsub', 'Também pode ser:'), alt.firstChild);
+      if (cur.length > 1) alt.insertBefore(hx('span', 'idf-l', 'Também pode ser'), alt.firstChild);
     }
     $('idf-clr').addEventListener('click', function () { I.f = [-1, -1, -1, -1, -1, -1]; upd(); });
     $('idf-m').addEventListener('click', function () { I.start = Math.max(1, I.start - 1); upd(); });
@@ -12615,7 +12622,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     var pn = $('panel-idf'), dc = $('idf-dic');
     if (pn && idfHome.parentNode) { idfHome.parentNode.insertBefore(pn, idfHome); pn.hidden = true; }
     if (idfHome.parentNode) idfHome.remove();
-    if (dc) dc.textContent = 'Ver no Dicionário';
+    if (dc) dc.lastElementChild.textContent = 'Ver no Dicionário';
     idfHome = null;
   }
   function drBoxClose() {
@@ -13523,7 +13530,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
       bx.classList.add('idfbox');
       idfHome = document.createComment('idf'); pn.parentNode.insertBefore(idfHome, pn);
       pn.hidden = false; bx.appendChild(pn);
-      if (dc) dc.textContent = 'Usar no Dicionário';
+      if (dc) dc.lastElementChild.textContent = 'Usar no Dicionário';
       setTimeout(function () { if (window.Idf && idfHome) window.Idf.set([-1, -1, -1, -1, -1, -1]); }, 0);
     }, function (row) {
       var d = drOkBtn(); d.addEventListener('click', drBoxClose); row.appendChild(d);

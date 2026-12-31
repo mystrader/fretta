@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.112.0 (31/12/2026)
+
+- Montador: o braço de um lado, o nome do outro; cada nota aparece com a cor do seu grau, a mesma de Acordes e Arpejos.
+- Começo sem susto: quatro acordes prontos para carregar e mudar uma nota.
+- A janela "Achar o acorde" do Dicionário acompanha.
+
 ## 0.111.0 (31/12/2026)
 
 - Cadências: ritmo, suingue, bateria, volume e baixo deixam de ser filas de botões e viram um controle por escolha.
