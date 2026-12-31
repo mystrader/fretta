@@ -4839,19 +4839,26 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
   function seqSync() {
     if (!SQT) { if (S.tab !== 'scales' || !window.SeqTela || !$('s-seq')) return; SQT = window.SeqTela(seqPonte()); seqLarga.addEventListener('change', function () { render(); }); }
     if (S.tab !== 'scales' || !seqLarga.matches) { document.body.classList.remove('sq-dedos'); SQT.sync(null); return; }
-    var sc = SCALE_BY_ID[S.s.id], pcs = (sc.base || sc.semis).map(function (x) { return (S.s.root + x) % 12; }), vis = {}, ns = [];
-    if (S.s.div) { var pl = scalePos(pcs, pcs.length, S.s.root); (pl[S.s.pos] ? pl[S.s.pos].notes : []).slice().sort(function (a, b) { return OPENM2[a.s] + a.f - OPENM2[b.s] - b.f || b.s - a.s; }).forEach(function (n) { var m = OPENM2[n.s] + n.f, p = pos[n.s + '-' + n.f]; if (!vis[m]) { vis[m] = 1; ns.push({ s: n.s, f: n.f, c: p.cls, x: p.txt }); } }); }
-    SQT.sync({ n: pcs.length, notas: ns });
+    var sc = SCALE_BY_ID[S.s.id], pcs = (sc.base || sc.semis).map(function (x) { return (S.s.root + x) % 12; }), pl = S.s.div ? scalePos(pcs, pcs.length, S.s.root) : [];
+    /* da mais grave à mais aguda, sem repetir a altura */
+    function ordena(l) { var vis = {}; return l.slice().sort(function (a, b) { return OPENM2[a.s] + a.f - OPENM2[b.s] - b.f || b.s - a.s; }).filter(function (n) { var m = OPENM2[n.s] + n.f; return vis[m] ? false : (vis[m] = 1); }).map(function (n) { return { s: n.s, f: n.f }; }); }
+    var todas = reguaOrdem(pl).map(function (i) { var x = pl[i]; return { i: i, nome: x.shape ? 'Forma ' + x.shape : i + 1 + 'ª posição', lo: x.lo, hi: x.hi, notas: ordena(x.notes) }; });
+    var ns = pl[S.s.pos] ? ordena(pl[S.s.pos].notes).map(function (n) { var p = pos[n.s + '-' + n.f]; n.c = p.cls; n.x = p.txt; return n; }) : [];
+    SQT.sync({ n: pcs.length, notas: ns, pos: S.s.pos, todas: todas, base: JSON.stringify([S.s.root, S.s.id, S.s.deg, S.s.stack, S.s.overlay, S.s.avoid, S.label, todas]) });
   }
   function seqPonte() {
-    var an = null;
+    var an = null, grauDe = null;
     return {
       casas: MAX_FRET, ctx: ctxOk, braco: function () { return svg; }, redesenha: function () { render(); },
       silencia: function () { hearStop(); auKill(); if (Met.isOn()) Met.stop(); if (Rit.isOn()) Rit.stop(); if (typeof Dru !== 'undefined' && Dru && Dru.isOn()) Dru.stop(); },
       cala: function () { auKill(); }, som: function (n, t, v, d) { pluck(OPENM2[n.s] + n.f, t, v, d, n.s); }, clique: click,
       /* a cor do número é a mesma da bolinha no braço; sem transição na hora de ler, senão viria a cor do meio do caminho */
-      cores: function (on) { svg.classList.toggle('sem-tr', on); },
-      nota: function (n) { var p = pos[n.s + '-' + n.f], d = getComputedStyle(p.g.querySelector('.dot')), t = getComputedStyle(p.t); return { f: d.fill, s: d.stroke, t: t.fill, nome: S.label === 'iv' ? 'Grau ' + p.txt : p.txt }; },
+      cores: function (on) { svg.classList.toggle('sem-tr', on); grauDe = null; },
+      vai: function (i) { S.s.pos = i; S.s.anchor = null; render(); },
+      /* todo = pelo braço: só a posição atual está pintada, então a cor vem de uma nota de mesmo grau nela (de preferência fora do acorde) */
+      nota: function (n, todo) {
+        if (todo && !grauDe) { grauDe = {}; Object.keys(pos).forEach(function (k) { var p = pos[k], c = ' ' + p.cls + ' ', g = pcAt(p.s, p.f); if (/ tone /.test(c) || / sel /.test(c) && !grauDe[g]) grauDe[g] = p; }); }
+        var p = todo && grauDe[pcAt(n.s, n.f)] || pos[n.s + '-' + n.f], d = getComputedStyle(p.g.querySelector('.dot')), t = getComputedStyle(p.t); return { f: d.fill, s: d.stroke, t: t.fill, nome: S.label === 'iv' ? 'Grau ' + p.txt : p.txt }; },
       posicoes: function () { S.s.div = true; S.s.auto = true; S.reg = 0; render(true); },
       dedos: function (casa, vai) {
         Object.keys(pos).forEach(function (k) { var p = pos[k], d = p.f - casa + 1; if (p.f >= casa && d <= 4) setPos(k, 'pos sel dd-' + d, String(d)); else setPos(k, 'pos', ''); });

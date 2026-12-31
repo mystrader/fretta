@@ -1,4 +1,4 @@
-/* Escalas, exercícios em tablatura: o motor contra a tabela do docs/TABLATURA-PLANO.md, e a tela (famílias, dedos, gerar, célula própria, som, celular). */
+/* Escalas, exercícios em tablatura: o motor contra a tabela do docs/TABLATURA-PLANO.md, e a tela (famílias, dedos, pelo braço, gerar, célula própria, som, celular). */
 import { abre, fecha } from './app-simulado.mjs';
 import fs from 'fs'; import vm from 'vm';
 let falhas = 0; const ok = (n, v, x) => { console.log((v ? 'ok       ' : 'FALHOU   ') + n + (v ? '' : ' ' + JSON.stringify(x))); if (!v) falhas++; };
@@ -10,6 +10,13 @@ ok('nenhuma célula sai da posição', M.CEL.filter((x) => x.o).every((x) => ['a
 let ruim = 0; for (let k = 0; k < 2000; k++) { const s = M.sorteia(); if (s.o.length < 3 || s.o.length > 6 || s.o.some((x, i) => x < 0 || x > 5 || (i && x === s.o[i - 1])) || s.o[s.o.length - 1] === s.p) ruim++; } ok('2.000 sorteios sem nota repetida', !ruim, ruim);
 const dd = M.dedos(c('d1324'), 5, 'u'); ok('dedos: 6 cordas subindo e 6 descendo', dd.length === 12 && dd[0].map((n) => n.s + ':' + n.f).join() === '6:5,6:7,6:6,6:8' && dd[11].map((n) => n.f).join() === '8,6,7,5', dd[0]);
 const ar = M.dedos(c('aranha'), 5, 'a'); ok('aranha alterna duas cordas', ar.length === 5 && ar[0].map((n) => n.s).join() === '6,5,6,5');
+
+/* pelo braço: três posições de 6 notas (x = posição), célula de 2 em tercina */
+const tres = [0, 1, 2].map((x) => ({ i: x, notas: [0, 1, 2, 3, 4, 5].map((y) => x * 10 + y) })), pb = (d, r) => M.percurso(c('ter'), tres, d, r), le = (x) => x.notas.map((n) => (n ? n.n : '-')).join(' ');
+ok('pelo braço: sobe', le(pb('a', 2)) === '0 2 1 3 2 4 3 5 10 12 11 13 12 14 13 15 20 22 21 23 22 24 23 25', le(pb('a', 2)));
+ok('pelo braço: vai e volta alterna o sentido', le(pb('u', 2)).startsWith('0 2 1 3 2 4 3 5 15 13 14 12') && le(pb('u', 2)).includes('12 10 20 22'), le(pb('u', 2)));
+ok('pelo braço: cada posição entra no começo do tempo', pb('a', 3).ini.map((x) => x.i).join() === '0,9,18' && le(pb('a', 3)).startsWith('0 2 1 3 2 4 3 5 - 10'), le(pb('a', 3)));
+ok('pelo braço: posição estreita demais é pulada', M.percurso(c('ter'), [{ i: 0, notas: [1, 2] }, tres[1]], 'u', 2).ini.map((x) => x.p.i).join() === '1');
 
 const p = await abre({ viewport: { width: 1440, height: 900 } });
 const r = await p.evaluate(async () => {
@@ -25,6 +32,16 @@ const r = await p.evaluate(async () => {
   cl('.sq-play'); await __espera(900); r.toca = !!q('.sq-cur.on') && !!document.querySelector('.sq-anel') && /Parar/.test(q('.sq-play').getAttribute('aria-label')); cl('.sq-play'); await __espera(50); r.para = !q('.sq-cur.on') && !document.querySelector('.sq-anel');
   cl('.sq-play'); await __espera(300); document.querySelector('.nnav.ant').click(); await __espera(500); r.posicao = !!q('.sq-cur.on') && nums().length > 0; FrettaAPI.openTab({ tab: 'chords' }); await __espera(200); r.aba = !document.querySelector('.sq-anel') && document.getElementById('s-seq').hidden;
   FrettaAPI.openTab({ tab: 'scales', root: 'A', scale: 'pmin' }); await __espera(400); r.penta = q('[data-f=arp]').hidden;
+  const faixa = () => document.getElementById('posline').textContent, rot = () => qa('.sq-pn').map((e) => e.textContent).join('|');
+  cl('[data-f=ordem]'); cl('[data-d=a]'); await __espera(50); cl('.sq-perc'); await __espera(100);
+  r.percurso = qa('.sq-pn').length === 5 && /^1ª/.test(rot()) && /^1ª/.test(faixa()) && q('.sq-perc').getAttribute('aria-pressed') === 'true';
+  r.percursoCasas = qa('.sq-n').length === 60 && qa('.sq-n rect').every((e) => getComputedStyle(e).fill !== 'none');
+  const antesSvg = q('.sq-tab svg'); for (let i = 0; i < 40; i++) document.querySelectorAll('.sq .sq-bpm button')[1].click();
+  cl('.sq-play'); await __espera(2900); r.percursoAnda = /^2ª/.test(faixa()) && !!q('.sq-cur.on') && q('.sq-tab svg') === antesSvg;
+  document.querySelector('.nnav.prx').click(); await __espera(350); r.percursoSeta = /^3ª/.test(faixa()) && !!q('.sq-cur.on'); cl('.sq-play');
+  cl('[data-f=dedo]'); await __espera(100); r.percursoDedos = q('.sq-perc').hidden && !qa('.sq-pn').length; cl('[data-f=ordem]'); await __espera(100);
+  const fg = document.getElementById('s-fing'); fg.value = 'box'; fg.dispatchEvent(new Event('change')); await __espera(200); r.percursoCaged = /Forma [CAGED]/.test(rot()) && qa('.sq-n').length > 40; fg.value = '3nps'; fg.dispatchEvent(new Event('change')); await __espera(100);
+  cl('.sq-perc'); await __espera(100); r.percursoDesliga = !qa('.sq-pn').length && qa('.sq-n').length === 12;
   cl('.sq-ger'); await __espera(50); r.gera = q('[data-f=meu]').getAttribute('aria-pressed') === 'true' && qa('.sq-ce button').length >= 3; cl('.sq-fav'); await __espera(50); r.guarda = qa('.sq-sal').length === 1 && q('.sq-fav').disabled; cl('.sq-tira'); r.tira = !qa('.sq-sal').length;
   cl('.sq-ac button'); cl('.sq-gr button:nth-of-type(8)'); await __espera(50); r.monta = q('.sq-ce').textContent === 'Célula18' && nums().length > 0; r.larg = document.documentElement.scrollWidth <= innerWidth; return r;
 });

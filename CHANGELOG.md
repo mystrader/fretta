@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.126.0 (31/12/2026)
+
+- Exercícios em tablatura: botão "Pelo braço" toca a mesma célula em todas as posições da escala, da primeira à última (5 na pentatônica, 7 nas escalas de 7 notas, ou as formas CAGED).
+- A tablatura marca onde começa cada posição e as casas; tocando, o braço e a régua passam sozinhos para a posição seguinte. A régua e as setas levam a qualquer uma, também com a música tocando.
+- Em vai e volta, uma posição sobe e a próxima desce. Cada posição entra no começo de um tempo.
+
 ## 0.125.0 (31/12/2026)
 
 - Escalas no computador: exercícios em tablatura logo abaixo do braço, com som, cursor e a mesma nota acesa no braço.

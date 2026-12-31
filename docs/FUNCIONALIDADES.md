@@ -25,7 +25,7 @@ Versão de referência: **0.53.0** (25/12/2026). Documento de apoio para apresen
 
 - Braço interativo de guitarra com sistema **CAGED**, notas coloridas por grau (tônica, terça, quinta, sétima, passagem) e legenda.
 - **Escalas em quatro famílias:** maior (modos gregos), menor harmônica, menor melódica e pentatônicas.
-- **Exercícios em tablatura (computador):** dedos, sequências, saltos, ondas e arpejos, por nível, tocando junto com o braço. Dá para gerar exercícios e montar a própria célula.
+- **Exercícios em tablatura (computador):** dedos, sequências, saltos, ondas e arpejos, por nível, tocando junto com o braço. Dá para gerar exercícios, montar a própria célula e levar o exercício por todas as posições do braço.
 - **Três notas por corda** como padrão, com desenhos navegáveis por setas nas laterais do braço.
 - **Modos gregos para ouvir:** nota característica destacada com anel, nota a evitar tracejada, base em loop e troca de modo na mesma tônica, do mais claro ao mais escuro.
 - Passo a passo para praticar cada modo: base, solo e repouso na tônica.
