@@ -28,6 +28,18 @@ ok('ciclo: quartas passam pelos 12 tons', cq.map((x) => x.raiz).join() === '0,5,
 ok('ciclo: na mesma região a mão não se afasta do início', cq.every((x) => Math.abs(x.lo - cq[0].lo) <= 2), cq.map((x) => x.lo));
 const ps = ca.slice(1).map((x, i) => x.lo - ca[i].lo); ok('ciclo: andando, sempre muda de casa, sem salto grande, e volta no fim do braço', ps.every((x) => x && Math.abs(x) <= 4) && ps.some((x) => x > 0) && ps.some((x) => x < 0), ca.map((x) => x.lo));
 
+/* microarpejos: a regra do plano, em Dó maior, e os limites do braço nos 12 tons */
+const ESC = { maj: [0, 2, 4, 5, 7, 9, 11], nat: [0, 2, 3, 5, 7, 8, 10], harm: [0, 2, 3, 5, 7, 8, 11], mel: [0, 2, 3, 5, 7, 9, 11] }, SOLTA = { 6: 40, 5: 45, 4: 50, 3: 55, 2: 59, 1: 64 }, alt = (n) => SOLTA[n.s] + n.f;
+const mi = (e, r) => M.micro(ESC[e].map((x) => (x + r) % 12), 15), quatro = (v) => Array.from({ length: 8 }, (_, k) => v.notas.slice(k * 4, k * 4 + 4)), e0 = M.escada(mi('maj', 0));
+const fund = (v) => quatro(v).map((g, k) => 'C D EF G A B'[alt(k < 4 ? g[3] : g[0]) % 12]).join('');
+ok('microarpejos: fundamentais C G D A e B E A D; depois E B F C e D G C F', fund(e0[0]) === 'CGDABEAD' && fund(e0[1]) === 'EBFCDGCF', e0.map(fund));
+ok('microarpejos: cada região é mais alta que a anterior', e0.length === 3 && e0.every((v, i) => !i || v.lo > e0[i - 1].lo && v.hi > e0[i - 1].hi), e0.map((v) => v.lo));
+const todos = Object.keys(ESC).flatMap((e) => Array.from({ length: 12 }, (_, r) => [e, r, mi(e, r)]));
+ok('microarpejos: 3 cordas por tétrade, 2-1-1 descendo e 1-1-2 subindo', todos.every(([, , vs]) => vs.every((v) => quatro(v).every((g, k) => { const c = g.map((n) => n.s - g[0].s).join(); return c === (k < 4 ? '0,0,1,2' : '0,-1,-2,-2'); }))));
+ok('microarpejos: palheta baixo-cima-cima-cima descendo e baixo-baixo-baixo-cima subindo', todos.every(([, , vs]) => vs.every((v) => quatro(v).every((g, k) => g.map((n) => n.pal).join('') === (k < 4 ? 'bccc' : 'bbbc')))));
+ok('microarpejos: nos 12 tons cabe no braço, dentro da escala e, menos em Ab, A e Bb, passa pelo 1º grau', todos.every(([e, r, vs]) => vs.length && (M.escada(vs).some((v) => v.g === 0) || r >= 8 && r <= 10) && vs.every((v) => v.notas.every((n) => n.f >= 0 && n.f <= 15 && ESC[e].includes((alt(n) - r + 24) % 12)))));
+ok('microarpejos: desce, sobe, e os dois', M.gera(c('micro'), 32, 'd').flat().join() === [...Array(16).keys()].join() && M.gera(c('micro'), 32, 'a').flat()[0] === 16 && M.gera(c('micro'), 32, 'u').length === 8);
+
 const p = await abre({ viewport: { width: 1440, height: 900 } });
 const r = await p.evaluate(async () => {
   const q = (s) => document.querySelector('.sq ' + s), qa = (s) => [...document.querySelectorAll('.sq ' + s)], cl = (s) => q(s).click(), braco = () => [...document.querySelectorAll('#neck .pos .t')].map((e) => e.textContent).join(''), r = {};
@@ -37,6 +49,17 @@ const r = await p.evaluate(async () => {
   const cif = () => qa('.sq-cif').map((e) => e.textContent).join(' '); r.semCifra = !cif(); const d0 = q('.sq-dir [aria-pressed=true]').dataset.d;
   cl('[data-f=arp]'); cl('[data-d=a]'); await __espera(50); r.cifraTriades = cif().startsWith('C Dm Em F G Am Bdim C'); cl('[data-i=tet]'); await __espera(50); r.cifraTetrades = cif().startsWith('C7M Dm7 Em7 F7M G7 Am7 Bm7(b5)'); cl('[data-d=d]'); await __espera(50); r.cifraDesce = qa('.sq-cif').length > 6;
   FrettaAPI.openTab({ tab: 'scales', root: 'F', scale: 'maj' }); await __espera(300); cl('[data-d=a]'); r.cifraBemol = cif().includes('Bb7M') && !cif().includes('A#'); FrettaAPI.openTab({ tab: 'scales', root: 'C', scale: 'maj' }); await __espera(300);
+  /* microarpejos: cifra, função e palheta; pelo braço; ciclo; e o sentido volta ao sair */
+  const fun = () => qa('.sq-fn text').map((e) => e.textContent).join(''), pal = () => qa('.sq-tab .sq-pab, .sq-tab .sq-pac').map((e) => (e.classList.contains('sq-pab') ? 'b' : 'c')).join(''), sen = () => q('.sq-dir [aria-pressed=true]').dataset.d, reg = () => qa('.sq-pn').map((e) => e.textContent).join('|');
+  cl('[data-i=micro]'); await __espera(100); r.micro = sen() === 'u' && qa('.sq-n').length === 32 && qa('.sq-cif').length === 8 && fun().length === 8 && pal() === 'bccc'.repeat(4) + 'bbbc'.repeat(4);
+  r.faixas = qa('.sq-fx').length === 8 && !q('.sq-arc') && qa('.sq-cif').every((e) => { const c = e.getBoundingClientRect(); return qa('.sq-fx').some((f) => { const b = f.getBoundingClientRect(); return c.left >= b.left && c.right <= b.right && c.top >= b.top; }); });
+  r.microCores = qa('.sq-n rect').every((e) => getComputedStyle(e).fill !== 'none');
+  cl('.sq-perc'); await __espera(150); r.microBraco = cif().startsWith('C7M G7 Dm7 Am7 Bm7(b5) Em7 Am7 Dm7 Em7 Bm7(b5) F7M C7M') && fun().startsWith('TDSTDTTS') && qa('.sq-pn').length === 3 && /Região 1/.test(reg());
+  const sv0 = q('.sq-tab svg'); for (let i = 0; i < 40; i++) document.querySelectorAll('.sq .sq-bpm button')[1].click(); cl('.sq-play'); await __espera(400); const lp = document.getElementById('posline').textContent; for (let i = 0; i < 60 && document.getElementById('posline').textContent === lp; i++) await __espera(100); r.microAnda = document.getElementById('posline').textContent !== lp && !!q('.sq-cur.on') && q('.sq-tab svg') === sv0; cl('.sq-play'); for (let i = 0; i < 37; i++) document.querySelectorAll('.sq .sq-bpm button')[0].click(); cl('.sq-perc');
+  cl('.sq-cic'); await __espera(200); r.microCiclo = qa('.sq-pn .f').map((e) => e.textContent).join(' ') === 'C F Bb Eb Ab Db F# B E A D G' && qa('.sq-n').length === 384; [...document.querySelectorAll('.sq-roda button')].find((b) => b.textContent === 'A').click(); await __espera(200); r.microRoda = q('.sq-roda .agora').textContent === 'A';
+  cl('[data-i=tet]'); await __espera(200); r.microSai = sen() === 'a' && !pal() && q('.sq-roda .agora').textContent === 'C' && qa('.sq-pn .f')[0].textContent === 'C' && !/Região/.test(reg()); cl('.sq-cic'); await __espera(100); r.tetradesFuncao = fun().length === qa('.sq-cif').length;
+  FrettaAPI.openTab({ tab: 'scales', root: 'D', scale: 'dor' }); await __espera(300); r.modoSemFuncao = !fun() && qa('.sq-cif').length > 6 && /só a cifra/.test(q('.sq-lg').textContent); FrettaAPI.openTab({ tab: 'scales', root: 'A', scale: 'harm' }); await __espera(300); r.menorFuncao = fun().length > 6 && fun().includes('D'); 
+  cl('[data-i=micro]'); FrettaAPI.openTab({ tab: 'scales', root: 'A', scale: 'pmin' }); await __espera(300); r.microPenta = sen() === 'a' && q('[data-f=arp]').hidden && qa('.sq-n').length > 0 && !pal(); FrettaAPI.openTab({ tab: 'scales', root: 'C', scale: 'maj' }); await __espera(300);
   cl('[data-f=salto]'); cl('[data-d=' + d0 + ']'); await __espera(50);
   cl('[data-f=dedo]'); await __espera(500); r.dedos = document.body.classList.contains('sq-dedos') && [...document.querySelectorAll('#neck .pos.sel')].length === 24 && new Set([...document.querySelectorAll('#neck .pos.sel .dot')].map((e) => getComputedStyle(e).fill)).size === 4 && nums().startsWith('5 6 5 6');
   document.querySelector('.nnav.prx').click(); await __espera(100); r.casa = nums().startsWith('6 7 6 7'); document.getElementById('btn-theme').click(); await __espera(500); r.tema = document.querySelectorAll('#neck .pos.sel').length === 24; document.getElementById('btn-theme').click();

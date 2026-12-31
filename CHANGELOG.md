@@ -2,6 +2,14 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.130.0 (31/12/2026)
+
+- Exercícios em tablatura, Arpejos, nível Avançado: Microarpejos. Quatro tétrades descem (7-5-3-1) com as fundamentais em quartas, sobe um grau e quatro voltam subindo (1-3-5-7), sempre quatro notas em três cordas.
+- O sentido da palheta aparece embaixo de cada nota. Sobe toca só a metade que sobe, Desce só a que desce, e Vai e volta as duas.
+- "Pelo braço" repete o ciclo numa região mais alta até a casa 15; "Ciclo" leva o exercício pelos 12 tons.
+- Uma faixa suave atrás das notas marca cada volta e até onde vale o acorde, com a cifra dentro. Ela substitui o arco, que em tablatura quer dizer ligado.
+- Em todos os Arpejos, a função de cada acorde (T, S, D) aparece ao lado da cifra, na escala maior e nas menores natural, harmônica e melódica. Nos outros modos fica só a cifra.
+
 ## 0.129.0 (31/12/2026)
 
 - Exercícios em tablatura: botão "Ciclo" leva o mesmo exercício pelos 12 tons, em quartas ou em quintas.

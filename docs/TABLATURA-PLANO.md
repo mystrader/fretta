@@ -1,6 +1,6 @@
 # Tablatura e exercícios em sequência (plano)
 
-Leia este arquivo e o `CLAUDE.md`; não precisa das fotos nem da conversa anterior. Status em 31/12/2026 (v0.129.0): **etapas 1, 2 e 3 prontas**, mais a família Dedos. Motor e tela em `app/js/sequencias.js`; ponte com o braço e o som em `seqPonte`, no `app/js/app.js`; teste em `tools/teste-tablatura.mjs`. Falta: etapas 4 e 5. A próxima é a 4 (Microarpejos).
+Leia este arquivo e o `CLAUDE.md`; não precisa das fotos nem da conversa anterior. Status em 31/12/2026 (v0.130.0): **etapas 1, 2, 3 e 4 prontas**, mais a família Dedos. Motor e tela em `app/js/sequencias.js`; ponte com o braço e o som em `seqPonte`, no `app/js/app.js`; teste em `tools/teste-tablatura.mjs`. Falta: etapa 5 (Ligados).
 
 ## Decisões do Marcus
 - Só no computador (o celular não ganha tablatura).
@@ -46,8 +46,9 @@ Regras conferidas contra as tablaturas enviadas (Lá menor pentatônica, posiç�
 2. (feita) **Célula própria** e as posições em sequência: botão "Pelo braço", `percurso()` no motor. Cada posição entra no começo de um tempo (`null` em `notas` é pausa); no vai e volta, uma sobe e a próxima desce. A etapa 3 pode reaproveitar `percurso()`, trocando a lista de posições por uma de tons.
    Ritmo na tela: `barras()` desenha hastes e barras; "Colcheia swing" (`E.sw`, só com 2 notas por tempo) muda duração, acento e metrônomo em `agenda()`.
 3. (feita) **Ciclo:** botão "Ciclo" com Quartas e Quintas; `ciclo()` no motor escolhe os desenhos e "Pelo braço" decide entre ficar na região ou andar. No ciclo, tocar muda `S.s.root` e `S.s.pos` (`P.vai`), e cada nota leva o seu trecho em `N.p` (com `raiz`). Especificação original: seletor "Tons" (só este, quartas como padrão, quintas), na mesma região ou andando pelo braço. Sempre o desenho mais próximo da região atual. O círculo de quintas mostra o tom atual e o próximo.
-4. **Microarpejos pelo ciclo diatônico** (regra abaixo), com cifra e função (T, S, D) sobre cada grupo e sentido da palheta. A cifra já existe em Arpejos e Minha célula (`acorde()` no motor, `cifra()` na tela); falta a função e a palheta.
-5. **Ligados** (arcos) e desenhos estendidos de 3 notas por corda na pentatônica.
+4. (feita) **Microarpejos pelo ciclo diatônico** (regra abaixo), em Arpejos, nível Avançado. `micro()` no motor devolve as voltas (4 descendo + 4 subindo) que cabem no braço, e `escada()` as encadeia para "Pelo braço". Sem "Pelo braço", vale a volta mais perto da posição escolhida, que pode começar em outro grau. Em Ab, A e Bb, nenhuma volta que sai do 1º grau cabe inteira até a casa 15. Cada nota leva a palheta em `pal`. A volta usa casas fora do desenho de 3 notas por corda; o braço mostra o desenho mais perto (`des`).
+   Função (T, S, D) em todos os Arpejos: `funcGrau()` no `app.js`, a mesma regra das Cadências, só na escala maior e nas menores (nos modos não se aplica).
+5. **Ligados** (arcos; cada volta já é marcada por uma faixa, `.sq-fx`, para o arco significar só ligado) e desenhos estendidos de 3 notas por corda na pentatônica.
 
 ### Regra dos microarpejos
 Quatro tétrades descendo 7-5-3-1, fundamentais caindo em quartas (C, G, D, A); sobe um grau; quatro subindo 1-3-5-7, fundamentais subindo em quartas (B, E, A, D); sobe um grau e repete, numa região mais alta. Digitação: 4 notas em 3 cordas. Descendo 2-1-1 (palheta baixo, cima, cima, cima); subindo 1-1-2 (baixo, baixo, baixo, cima). O exercício de origem vai até a casa 20 e o braço do Fretta mostra até a 15.

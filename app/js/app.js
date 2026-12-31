@@ -4860,10 +4860,11 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
       /* a cifra com o nome da nota na escala (Bb ou A#, conforme o tom) */
       acorde: function (ns, acha, raiz) {
         var m = ns.map(function (n) { return OPENM2[n.s] + n.f; }), a = acha(m.map(function (x) { return x % 12; }), Math.min.apply(null, m) % 12); if (!a) return null;
-        return { n: scNm(SCALE_BY_ID[S.s.id], scRoot(raiz === undefined ? S.s.root : raiz, S.s.id).sym, a.r) + QUALITY_BY_ID[a.q].sfx, x: a.x };
+        var rz = raiz === undefined ? S.s.root : raiz, tom = { maj: 'maj', nat: 'min', harm: 'min', mel: 'min' }[S.s.id]; /* função só onde há tom: nos modos ela não se aplica */
+        return { n: scNm(SCALE_BY_ID[S.s.id], scRoot(rz, S.s.id).sym, a.r) + QUALITY_BY_ID[a.q].sfx, x: a.x, fn: tom ? funcGrau((a.r - rz + 12) % 12, a.q, tom === 'min') : '' };
       },
       vai: function (i, raiz) { S.s.pos = i; S.s.root = raiz; S.s.auto = false; S.s.anchor = null; render(); },
-      desenhos: function (raiz) { return seqDesenhos(raiz); }, tom: function (pc) { return scRoot(pc, S.s.id).sym; },
+      desenhos: function (raiz) { return seqDesenhos(raiz); }, pcs: function (raiz) { var sc = SCALE_BY_ID[S.s.id]; return (sc.base || sc.semis).map(function (x) { return (raiz + x) % 12; }); }, tom: function (pc) { return scRoot(pc, S.s.id).sym; },
       /* todo = pelo braço: só a posição atual está pintada, então a cor vem de uma nota de mesmo grau nela (de preferência fora do acorde). raiz: o tom do trecho, no ciclo */
       nota: function (n, todo, raiz) {
         var rz = raiz === undefined ? S.s.root : raiz, grau = function (s, f, r) { return (pcAt(s, f) - r + 12) % 12; };
@@ -5936,11 +5937,12 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
   }
   /* função harmônica do acorde no tom: tônica, subdominante, dominante (ou nenhuma) */
   var CAD_FH = { T: 150, S: 250, D: 50, X: 300 };
-  function cadFunc(c) {
-    var d = ((c.pc - cadCtr()) % 12 + 12) % 12, k = cadKind(c.q);
-    if (k === 'dom' && d !== 0 && d !== 5 && d !== 10) return 'D';
+  function cadFunc(c) { return funcGrau(((c.pc - cadCtr()) % 12 + 12) % 12, c.q, cadMode() === 'min'); }
+  /* d: semitons da fundamental até a tônica do tom */
+  function funcGrau(d, q, menor) {
+    if (cadKind(q) === 'dom' && d !== 0 && d !== 5 && d !== 10) return 'D';
     if (d === 7 || d === 11 || d === 1) return 'D';
-    if (d === 0 || d === 9 || d === 4 || (d === 3 && cadMode() === 'min')) return 'T';
+    if (d === 0 || d === 9 || d === 4 || (d === 3 && menor)) return 'T';
     if (d === 5 || d === 2 || d === 8 || d === 10) return 'S';
     return 'X';
   }
