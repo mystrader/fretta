@@ -3618,3 +3618,14 @@ html[data-theme="dark"] .cq-bt[aria-expanded="true"] { box-shadow: 0 0 0 2px #7e
 @media (max-width: 720px) { .cq-pop { width: auto; padding: 18px 20px calc(22px + env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0; animation: cq-sobe .3s cubic-bezier(.2, .8, .3, 1) both; } .cq-h { margin-bottom: 10px; } .cq-s svg { max-width: 300px; } .cq-exp { min-height: 88px; margin-top: 12px; } }
 @media (prefers-reduced-motion: reduce) { .cq-pop, .cq-veu, .cq-exp.novo, .cq-s svg.novo :is(.rota, .ponta) { animation: none; } .cq-s .f { transition: none; } }
 .cq-leg:has(span:nth-child(3)) { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; justify-items: start; gap: 8px 24px; }
+
+/* Cadências: Tom, Compasso e Andamento no mesmo ritmo de respiro */
+#panel-cad .cad-set { gap: 28px; } #panel-cad .cad-meta { gap: 28px 32px; align-items: flex-start; }
+.cad-and { display: flex; flex-direction: column; gap: 10px; flex: 1 1 320px; min-width: 0; } .cad-and .cad-bpm { flex: none; gap: 12px; }
+.cad-andh { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; } #panel-cad .cad-andh .lbl { margin: 0; padding: 0; width: auto; }
+@media (min-width: 721px) { #panel-cad .cad-andh .lbl { font-size: 15px; font-weight: 600; color: var(--ink); } }
+@media (max-width: 720px) { #panel-cad .cad-set, #panel-cad .cad-meta { gap: 22px; } }
+@media (max-width: 720px) {
+  #panel-cad .cad-andh .lbl { font-size: 13px; font-weight: 500; color: var(--muted); }
+  html #panel-cad .cad-set #g-cadmeter { margin-left: 0; }
+}

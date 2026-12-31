@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.121.0 (31/12/2026)
+
+- Cadências: o andamento ganhou bloco próprio, com o rótulo "Andamento" e o nome do tempo na mesma linha, e mais espaço entre Tom, Compasso e Andamento.
+- No celular, o seletor de compasso não corta mais o 2/4 na borda.
+
 ## 0.120.0 (31/12/2026)
 
 - Círculo de quintas: a explicação agora olha o acorde que vem em seguida na sequência e diz se resolveu ou se foi surpresa.
