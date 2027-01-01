@@ -1,6 +1,6 @@
 # Tela inicial (plano)
 
-Nada feito. Pedido do Marcus em 31/12/2026, com uma imagem de referência guardada só no Mac dele, fora do git: `Claude outputs/referencias/tela-inicial-referencia.png`.
+Etapa 1 (rascunho) pronta em 31/12/2026, esperando a aprovação do Marcus. Nada mexido no app. Pedido do Marcus em 31/12/2026, com uma imagem de referência guardada só no Mac dele, fora do git: `Claude outputs/referencias/tela-inicial-referencia.png`.
 
 ## O pedido
 O Plano deixa de ser a primeira tela. No lugar entra um **Início** que mostra, de relance, o que existe no sistema. "Inspirado" na imagem, não cópia.
@@ -35,6 +35,21 @@ Uma coluna, com o continuar primeiro. Explore em duas colunas e Treine em grade 
 2. **Tela no app**, com `setTab('home')` na abertura. O Plano continua inteiro na aba dele. Conferir o link `#explorar`, o atalho do logo e `openTab` no MCP. Modelo: Opus.
 3. **Ajustes** depois do uso: textos, ordem, conquistas. Modelo: Sonnet.
 
+## Rascunho
+Privado, na conta do Marcus: https://claude.ai/artifact/TCqTxDCP3tMbeftBURzM7q
+Seis telas: já estuda (A, com braço que toca), a mesma com foto (B), primeiro acesso, as duas no celular e o Plano depois da mudança. É baixa fidelidade: vale a estrutura, a ordem e os textos, não o acabamento.
+
+O que ele propõe:
+- **Topo:** um "Continuar" só, com o plano, a etapa e os minutos. Ao lado, o braço com a escala da etapa; qualquer casa toca e "Ouvir a escala" percorre o desenho.
+- **Primeiro acesso:** "Por onde você quer começar?", com um plano por nível (`caged`, `mod`, `iivi`) e "Montar meu plano". Sem a faixa de dias, que estaria zerada.
+- **Dias seguidos:** faixa fina no Início, com a próxima conquista. A lista de conquistas fica só no Plano.
+- **Explore o braço:** sete cartões, com o Dicionário. Escalas ocupa dois.
+- **Treine na prática:** três grupos. Monte a sua base (Bateria em destaque e Cadências), Ouvido e leitura, Ferramentas.
+- **Claude:** faixa no fim, com um exemplo de pedido.
+- **Plano:** perde a saudação, a busca e os dias seguidos, que vão para o Início, e o "Explorar sem plano", que o Início substitui.
+- **Celular:** menu de baixo com Início, Acordes, Tocar, Escalas e Mais. Cadências vai para o Mais e ganha cartão no Início. O texto de Escalas não cita tablatura, que é só do computador.
+
 ## Decidir com o Marcus
-- A foto da guitarra, ou um braço vivo que toca ao clicar, que só o Fretta tem.
-- O que sai da tela Plano, para não repetir dias seguidos e conquistas nas duas.
+- Braço que toca (A) ou foto (B). Sugestão: A. A foto não faz nada ao clicar e ainda falta conferir a origem dela.
+- Cadências pode sair do menu de baixo do celular?
+- O Plano pode ficar sem a busca? Ela acha planos e ferramentas; no Início serve aos dois.
