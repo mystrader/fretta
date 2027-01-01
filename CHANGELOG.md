@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.139.0 (01/01/2027)
+
+- Bateria, Melodia: seletor **Rolo | Tablatura**, no computador. A tablatura mostra corda e casa de cada nota da melodia, com o cursor andando junto. Por enquanto é só para ler e ouvir.
+- As cordas são escolhidas pelo caminho em que a mão anda menos. O rastro mostra quanto a nota dura, e o número entre parênteses é a nota que vem do compasso anterior.
+- Nota acima da casa 15 ou mais grave que a 6ª corda aparece apagada, com aviso e, quando uma oitava resolve, um botão para mudar.
+
 ## 0.138.1 (01/01/2027)
 
 - Exercícios em tablatura: o metrônomo agora se ouve. O clique tocava junto com a nota, mais fraco que a guitarra, e sumia embaixo dela. Ficou mais forte e mais seco.

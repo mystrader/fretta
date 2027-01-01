@@ -8,7 +8,7 @@ App de estudo de música (braço, acordes, escalas, bateria, cadências), em Jav
 
 **O que fazer agora:** `docs/PROXIMO.md`.
 
-**Tablatura e exercícios:** `docs/TABLATURA-PLANO.md` (Escalas) e `docs/ARPEJOS-EXERCICIOS-PLANO.md` (Arpejos).
+**Tablatura e exercícios:** `docs/TABLATURA-PLANO.md` (Escalas), `docs/ARPEJOS-EXERCICIOS-PLANO.md` (Arpejos) e `docs/TABLATURA-MELODIA-PLANO.md` (Melodia da Bateria).
 
 Para "etapa N" dos acordes, ler `docs/ACORDES-ETAPAS.md` (etapas 2 a 4; não pedir anexo). Para as ferramentas do Claude, `docs/PLANO-FERRAMENTAS.md`. Para o redesenho da aba Acorde × escala, `docs/ACORDE-ESCALA-REDESENHO.md`. Ler `docs/ROADMAP.md` (decisões e próximas etapas) e a passagem mais recente em `docs/PASSAGEM-*.md` (estado, pendências de teste, plano do RAG). Conferir o `git log`, porque os documentos podem estar atrasados.
 
@@ -16,7 +16,7 @@ Para "etapa N" dos acordes, ler `docs/ACORDES-ETAPAS.md` (etapas 2 a 4; não ped
 
 - `index.html`: landing page. `assets/`: imagens dela.
 - `app/index.html`: o HTML do app e alguns blocos pequenos de CSS e script.
-- `app/js/`: `app.js` (quase todo o código, ~1,2 MB), `modelo-caged.js` (notas, acordes, escalas), `sequencias.js` (exercícios em tablatura), `smplr.js` (biblioteca minificada), `inicio.js` (tela Início; os dados vêm de `Plan.inicio()` e as notas do braço, de `InicioBraco`) e arquivos menores das telas. **Não ler `app.js` inteiro**: buscar e cortar só o trecho.
+- `app/js/`: `app.js` (quase todo o código, ~1,2 MB), `modelo-caged.js` (notas, acordes, escalas), `sequencias.js` (exercícios em tablatura), `tablatura-melodia.js` (em que corda e casa tocar a melodia da Bateria), `smplr.js` (biblioteca minificada), `inicio.js` (tela Início; os dados vêm de `Plan.inicio()` e as notas do braço, de `InicioBraco`) e arquivos menores das telas. **Não ler `app.js` inteiro**: buscar e cortar só o trecho.
 - `app/css/`: `base.css` é o principal; os outros são ajustes por assunto. A ordem dos `<link>` no HTML decide o que vale, não mude.
 - `app/sw.js`: service worker (`VERSION` e lista `SHELL`).
 - `app/sounds/`: samples, com licença em cada `CREDITS.md`.

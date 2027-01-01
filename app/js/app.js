@@ -10842,6 +10842,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     l0: '<svg viewBox="0 0 24 20" aria-hidden="true"><rect x="2" y="7" width="7" height="6" rx="1.500" fill="currentColor"/><path d="M12 10h6M15.500 7.500L18 10l-2.500 2.500M22 5v10"/></svg>',
     prev: '<path d="M12 5l-5 5 5 5"/>', next: '<path d="M8 5l5 5-5 5"/>', dn: '<path d="M10 4v12M5.500 11.500L10 16l4.500-4.500"/>', up: '<path d="M10 16V4M5.500 8.500L10 4l4.500 4.500"/>',
     ok: '<path d="M4 10.500l4 4 8-9"/>', mic: '<rect x="7.500" y="2.500" width="5" height="9" rx="2.500"/><path d="M4.500 9.500a5.500 5.500 0 0 0 11 0M10 15v2.500"/>', tecla: '<rect x="2.500" y="4.500" width="15" height="11" rx="2"/><path d="M7.500 10.500v5M12.500 10.500v5"/><path d="M6.250 4.500h2.500v6h-2.500zM11.250 4.500h2.500v6h-2.500z" fill="currentColor"/>',
+    rolo: '<path d="M3 5.500h5M8.500 10h4M13 14.500h4" stroke-width="3"/>', tab: '<path d="M3 4v12M17 4v12M3 4h14M3 8h14M3 12h14M3 16h14" stroke-width="1.200"/><circle cx="7.500" cy="12" r="2.100" fill="currentColor"/><circle cx="12.500" cy="8" r="2.100" fill="currentColor"/>',
     menos: '<path d="M5 10h10"/>', mais: '<path d="M5 10h10M10 5v10"/>', relogio: '<circle cx="10" cy="10" r="6.500"/><path d="M10 6.500V10l2.500 1.500"/>', nota: '<path d="M8 14.500V5l7-1.500V13"/><circle cx="5.750" cy="14.500" r="2.250"/><circle cx="12.750" cy="13" r="2.250"/>', ampulheta: '<path d="M6 3.500h8M6 16.500h8M7 3.500c0 4 6 5 6 6.500s-6 2.500-6 6.500M13 3.500c0 4-6 5-6 6.500s6 2.500 6 6.500"/>', atraso: '<circle cx="10" cy="11" r="6"/><path d="M10 7.500V11l2.300 1.500M8 2.500h4"/>', nao: '<path d="M5 5l10 10M15 5L5 15"/>',
     undo: '<path d="M7.500 4L4 7.500 7.500 11M4 7.500h7.500a4.500 4.500 0 0 1 0 9H9"/>', solo: '<path d="M3.500 13v-2.500a6.500 6.500 0 0 1 13 0V13"/><rect x="2.800" y="11.500" width="3.400" height="5" rx="1.500"/><rect x="13.800" y="11.500" width="3.400" height="5" rx="1.500"/>',
     chega: '<path d="M3 15l5-3.500M11 9.500l3-2M17 4v8"/><circle cx="9.500" cy="10.500" r="1.300" fill="currentColor"/>', bmb: '<circle cx="10" cy="10" r="6.500"/><circle cx="10" cy="10" r="2.200"/>',
@@ -11955,12 +11956,15 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     }, function (row) { var d = drOkBtn(); d.addEventListener('click', drBoxClose); row.appendChild(d); });
   }
   /* len: tamanho da nota nova; lo: nota mais grave à vista (duas oitavas); on: ouvindo o compasso; solo: só a melodia */
-  var dRoll = { len: 1, lo: 60, on: false, solo: false, vis: null, end: null, gd: true, st: 'cantada', pt: false, ln: 'ml', bst: 'caminha', bc: false, vb: window.matchMedia('(min-width: 1100px)').matches ? 2 : 1 };
-  try { var rlv = JSON.parse(localStorage.getItem('fretta_roll') || 'null'); if (rlv) { dRoll.gd = rlv.gd !== false; if (ML_JEITO[rlv.st]) dRoll.st = rlv.st; if (BS_JEITO[rlv.bst]) dRoll.bst = rlv.bst; if ([1, 2, 4].indexOf(rlv.vb) >= 0) dRoll.vb = rlv.vb; } } catch (e) { /* ok */ }
-  function rlSave() { try { localStorage.setItem('fretta_roll', JSON.stringify({ gd: dRoll.gd, st: dRoll.st, bst: dRoll.bst, vb: dRoll.vb })); } catch (e) { /* ok */ } }
+  var dRoll = { len: 1, lo: 60, on: false, solo: false, vis: null, end: null, gd: true, st: 'cantada', pt: false, ln: 'ml', bst: 'caminha', bc: false, tab: false, muda: null, vb: window.matchMedia('(min-width: 1100px)').matches ? 2 : 1 };
+  try { var rlv = JSON.parse(localStorage.getItem('fretta_roll') || 'null'); if (rlv) { dRoll.gd = rlv.gd !== false; if (ML_JEITO[rlv.st]) dRoll.st = rlv.st; if (BS_JEITO[rlv.bst]) dRoll.bst = rlv.bst; if ([1, 2, 4].indexOf(rlv.vb) >= 0) dRoll.vb = rlv.vb; dRoll.tab = rlv.tab === true; } } catch (e) { /* ok */ }
+  function rlSave() { try { localStorage.setItem('fretta_roll', JSON.stringify({ gd: dRoll.gd, st: dRoll.st, bst: dRoll.bst, vb: dRoll.vb, tab: dRoll.tab })); } catch (e) { /* ok */ } }
+  /* vista Tablatura da melodia: só leitura e só no computador. Janela estreita mostra o Rolo, sem perder a escolha */
+  var mqTab = window.matchMedia('(min-width: 960px)'); mqTab.addEventListener('change', function () { if (dRoll.muda) dRoll.muda(); });
+  function ehTab() { return dRoll.tab && mqTab.matches; }
   function drRollBox(b) {
     var linha = null, forca = null, lpUI = null;
-    var D = S.dr, M = DM[D.m], bn = M.n, n = bn, q = 1, box = null, hd = 0, grid = null, wr = null, ttl = null, rng = null, pBtn = null, uBtn = null, u0 = drH.u.length, dg = null, mouseAt = 0, rp0 = null, bar = null, rows = [], sub = null, pn = null, pvb = null, delB = null;
+    var D = S.dr, M = DM[D.m], bn = M.n, n = bn, q = 1, box = null, hd = 0, grid = null, wr = null, ttl = null, rng = null, pBtn = null, uBtn = null, u0 = drH.u.length, dg = null, mouseAt = 0, rp0 = null, bar = null, rows = [], sub = null, pn = null, pvb = null, delB = null, tbAv = null;
     function k0() { return b * bn; }
     /* a tela mostra q compassos a partir de b; n = casas na tela, bn = casas de um compasso */
     function vista(x) { var V = rlVista(x); b = V.a; q = V.q; n = q * bn; }
@@ -11981,7 +11985,30 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     function vai(j) { var ml = dMl(), m = ml[k0() + j].m, i; for (i = j + 1; i < n; i++) if (ml[k0() + i] && ml[k0() + i].m === m) return i - j; return n - j; }
     function tam(j, L) { var e = dMl()[k0() + j]; e.l = L; if (L > room(j)) e.o = 1; else delete e.o; }
     function room(j) { var ml = dMl(), i; for (i = j + 1; i < n; i++) if (ml[k0() + i]) return i - j; return n - j; }
+    /* as notas em tablatura: o número fica na corda e o rastro mostra quanto ela dura. Na prévia, valem as cantadas */
+    function paintTab() {
+      var V = REC.pv, ml = V ? V.ml : dMl(), ks = Object.keys(ml).map(Number).filter(function (k) { return k < drTot(); }).sort(function (x, y) { return x - y; });
+      var dig = TabMel.digita(ks.map(function (k) { return ml[k].m; })), foco = document.activeElement && document.activeElement.classList.contains('tb-n') ? document.activeElement.dataset.k : '', ini = drPartOf(b).a * bn, ac = 0, gr = 0, ms = [], um = null;
+      grid.querySelectorAll('.tb-n, .tb-vz').forEach(function (x) { x.remove(); });
+      ks.forEach(function (k, i) {
+        var j = k - k0(), L = mlLen(k, ml), d = dig[i], e = ml[k], lig = j < 0; if (k < ini || j >= n || j + L <= 0) return;
+        if (lig) { L += j; j = 0; } var el = hx('button', 'tb-n' + (lig ? ' lig' : '') + (d.fora ? ' fora' : '') + (V && k >= V.lo && k < V.hi ? ' pv' : ''), ''), nu = d.f === null ? mlName(e.m) : String(d.f);
+        el.type = 'button'; el.appendChild(hx('b', '', lig ? '(' + nu + ')' : nu)); el.dataset.k = k; el.dataset.j = j; el.dataset.l = Math.min(L, n - j); el.dataset.m = e.m; el.dataset.s = d.s;
+        el.style.gridRow = String(2 + hd + d.s); el.style.gridColumn = (j + 2) + ' / span ' + Math.min(L, n - j); el.tabIndex = -1;
+        el.title = mlName(e.m) + (d.fora === 'g' ? ': mais grave que o Mi da 6ª corda' : ': ' + d.s + 'ª corda, ' + (d.f ? 'casa ' + d.f : 'solta')) + (d.fora === 'a' ? ', acima da casa 15' : '') + (lig ? ', vem do compasso anterior' : '');
+        el.setAttribute('aria-label', el.title + ', tempo ' + drCount(j % bn, M)); grid.appendChild(el); um = um || el; if (String(k) === foco) foco = el;
+        ms.push(e.m); if (d.fora === 'a') ac++; if (d.fora === 'g') gr++;
+      });
+      if (um) um.tabIndex = 0; if (foco && foco.focus) { um.tabIndex = -1; foco.tabIndex = 0; foco.focus(); }
+      if (!um) { var vz = hx('p', 'tb-vz', D.bars > q ? 'Nada escrito nestes compassos. Use Gerar ou Gravar, ou escreva no Rolo.' : 'Nada escrito ainda. Use Gerar ou Gravar, ou escreva no Rolo.'); grid.appendChild(vz); }
+      /* fora do braço: diz quantas são e, quando uma oitava resolve tudo, oferece o ajuste */
+      tbAv.textContent = ''; tbAv.hidden = !(ac + gr); if (!(ac + gr)) return;
+      var mi = Math.min.apply(null, ms), ma = Math.max.apply(null, ms), op = ac && mi >= 52 && ma <= 91 ? 'down' : gr && mi >= 28 && ma <= 67 ? 'up' : '';
+      tbAv.appendChild(hx('span', '', [ac ? ac + (ac > 1 ? ' notas passam' : ' nota passa') + ' da casa 15' : '', gr ? gr + (gr > 1 ? ' notas são mais graves' : ' nota é mais grave') + ' que a 6ª corda' : ''].filter(Boolean).join(' e ') + '. ' + (ac + gr > 1 ? 'Aparecem apagadas.' : 'Aparece apagada.')));
+      if (op && !V) tbAv.appendChild(rlBtn('', rlIc(op === 'down' ? 'dn' : 'up'), op === 'down' ? 'Oitava abaixo' : 'Oitava acima', 'Muda a melodia dos compassos da tela. Dá para desfazer', function () { apply(op); }));
+    }
     function paint() {
+      if (ehTab()) { paintTab(); if (forca) forca(); if (uBtn) uBtn.disabled = !!REC.pv || drH.u.length <= u0; if (delB) delB.disabled = !!REC.pv; mlPaint(); return; }
       var ml = dMl(), keep = dg && dg.el, seen = false, j, V = REC.pv;
       grid.querySelectorAll('.rl-no').forEach(function (x) { if (x !== keep) x.remove(); });
       for (j = 0; j < n; j++) {
@@ -12036,13 +12063,14 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     }
     function build() {
       if (REC.pv) pvConta(); pvUI();
-      var j, m, c, k, v, st, el;
+      var j, m, c, k, v, st, el, tb = ehTab(); box.classList.toggle('tab', tb); grid.classList.toggle('tab', tb); if (!tb) tbAv.hidden = true;
       hd = q > 1 ? 2 : 1; ttl.textContent = rlTtl(b, q);
       rng.textContent = mlName(dRoll.lo) + ' a ' + mlName(dRoll.lo + 24);
       var sc = mlScale(); setRows();
       sub.textContent = (dRoll.gd ? 'Só as notas de ' + sc.nm + ' e dos acordes. As teclas pretas soam para ouvir; para escrevê-las, use o Livre. ' : 'Todas as notas. ') + 'Toque para criar, arraste para mover, puxe as bordas para esticar. ' + (window.matchMedia('(hover: hover)').matches ? 'Botão direito apaga.' : 'Segurar apaga.');
+      if (tb) sub.textContent = 'Onde tocar a melodia no braço, com o caminho em que a mão anda menos. O número é a casa; o rastro, quanto a nota dura. Clique num número para ouvir. Para escrever, volte ao Rolo.';
       sub.classList.remove('av'); if (REC.on) sub.textContent = recTxt(); if (REC.pv) sub.textContent = 'Prévia: as notas tracejadas são o que você cantou. Toque em Ouvir, ajuste se precisar e aceite. A melodia só muda ao aceitar.';
-      grid.classList.toggle('gd', dRoll.gd);
+      grid.classList.toggle('gd', dRoll.gd && !tb);
       grid.textContent = ''; grid.style.setProperty('--n', n);
       function put(e, r, cc) { e.style.gridRow = r; e.style.gridColumn = cc; grid.appendChild(e); return e; }
       put(hx('span', 'rl-h0', ''), '1 / span ' + (2 + hd), '1'); rlCab(grid, box, b, q, bn, put); lpUI = rlLoop(grid, box, b, q, bn, put);
@@ -12054,7 +12082,11 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
       }
       for (j = 0; j < n; j++) { el = put(hx('span', 'rl-h' + (drG0(j % bn) ? ' hb' : ''), drCount(j % bn, M)), String(2 + hd), String(j + 2)); el.dataset.j = j; }
       var tns = []; for (j = 0; j < n; j++) tns.push(mlTones(k0() + j));
-      for (var ri = 0; ri < rows.length; ri++) {
+      if (tb) {
+        for (k = 1; k <= 6; k++) { el = put(hx('span', 'tb-s', 'EBGDAE'.charAt(k - 1)), String(2 + hd + k), '1'); el.title = k + 'ª corda'; el = put(hx('span', 'tb-c', ''), String(2 + hd + k), '2 / span ' + n); el.style.setProperty('--gr', (.7 + k * .16) + 'px'); }
+        for (j = 0; j < n; j++) if (drG0(j % bn)) put(hx('span', 'tb-ba' + (j % bn ? '' : ' b1'), ''), (3 + hd) + ' / ' + (9 + hd), String(j + 2));
+      }
+      for (var ri = 0; !tb && ri < rows.length; ri++) {
         m = rows[ri]; var bk = [1, 3, 6, 8, 10].indexOf(m % 12) >= 0; el = put(hx('button', 'rl-n' + (bk ? ' bk' : '') + (m % 12 === sc.t ? ' tn' : ''), ''), String(rowOf(m)), '1');
         el.type = 'button'; el.tabIndex = -1; el.dataset.m = m; el.appendChild(hx('i', '', '')); el.appendChild(hx('span', '', mlName(m))); el.title = 'Ouvir ' + mlName(m) + (m % 12 === sc.t ? ' (tônica)' : ''); el.setAttribute('aria-label', el.title);
         /* Guiado: a preta que ficou sem linha vai sobre a divisa das duas brancas; soa e acende, mas não escreve na grade */
@@ -12067,9 +12099,9 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
           c.setAttribute('aria-label', 'Pôr ' + mlName(m) + ', tempo ' + drCount(j % bn, M)); put(c, String(rowOf(m)), String(j + 2));
         }
       }
-      grid.querySelector('.rl-c[data-m="' + rows[rows.length >> 1] + '"]').tabIndex = 0;
+      if (!tb) grid.querySelector('.rl-c[data-m="' + rows[rows.length >> 1] + '"]').tabIndex = 0;
       forca = rlForca(grid, {
-        n: n, r: rows.length + 3 + hd, h: dRoll.gd ? 2 : 3,
+        n: n, r: (tb ? 6 : rows.length) + 3 + hd, h: dRoll.gd || tb ? 2 : 3,
         its: function () { var ml = dMl(), r = [], j; for (j = 0; j < n; j++) if (ml[k0() + j]) r.push({ j: j, l: Math.min(mlLen(k0() + j), n - j), v: dVp(ml[k0() + j].v) }); return r; },
         por: function (j, v) { var e = dMl()[k0() + j]; if (v === 75) delete e.v; else e.v = v; },
         fim: function (j) { var e = dMl()[k0() + j]; drSave(); paint(); if (!Dru.isOn()) try { ctxOk(); sampWarm(S.dr.mi); mlPlay(e.m, actx.currentTime + 0.02, 0.35, true, e.v); } catch (x) { /* ok */ } },
@@ -12079,7 +12111,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     }
     /* a oitava à vista acompanha as notas do compasso */
     function fit() { var o = pega(), ms = Object.keys(o).map(function (j) { return o[j].m; }); if (!ms.length) return; var a = Math.min.apply(null, ms), z = Math.max.apply(null, ms); if (a < dRoll.lo || z > dRoll.lo + 24) dRoll.lo = Math.max(24, Math.min(84, Math.floor(a / 12) * 12)); }
-    function show() { var f = grid.querySelector('.rl-no.pv') || grid.querySelector('.rl-no') || grid.querySelector('.rl-c[data-m="' + rows[rows.length >> 1] + '"]'); if (f && wr.scrollHeight > wr.clientHeight) wr.scrollTop = Math.max(0, f.offsetTop - wr.clientHeight / 2); }
+    function show() { if (ehTab()) return; var f = grid.querySelector('.rl-no.pv') || grid.querySelector('.rl-no') || grid.querySelector('.rl-c[data-m="' + rows[rows.length >> 1] + '"]'); if (f && wr.scrollHeight > wr.clientHeight) wr.scrollTop = Math.max(0, f.offsetTop - wr.clientHeight / 2); }
     function go(x) { recVzPara(); REC.pv = null; vista(x); D.page = b; if (dRoll.on) dRoll.rg = { b: b, q: q }; else drPage(); fit(); build(); show(); }
     function apply(op) { nbs().forEach(function (x) { mlBarSet(x, ML_OPS[op](mlBarGet(x), x, bn, dRoll.lo)); }); drSave(); fit(); build(); show(); }
     function gerar(st) { if (st) { dRoll.st = st; rlSave(); stUI(); } apply(dRoll.st); }
@@ -12112,6 +12144,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
         poe: function (k, m, v) {
           var o = { m: m, l: 1 }, e; if (v !== 75) o.v = v; dMl()[k] = o; if (dg || pn) return;
           if (m < dRoll.lo) dRoll.lo = Math.max(24, Math.floor(m / 12) * 12); else if (m > dRoll.lo + 24) dRoll.lo = Math.min(84, Math.ceil((m - 24) / 12) * 12);
+          if (ehTab()) { paint(); return; }
           if (rows.indexOf(m) < 0 || m < rows[rows.length - 1] || m > rows[0]) build(); else paint();
           e = noteEl(k - k0()); if (e && (e.offsetTop < wr.scrollTop + 60 || e.offsetTop + e.offsetHeight > wr.scrollTop + wr.clientHeight)) wr.scrollTop = Math.max(0, e.offsetTop - wr.clientHeight / 2);
         },
@@ -12130,12 +12163,13 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
       lf.appendChild(uBtn); delB = rlBtn('ic del', ICO_DEL, '', 'Limpar os compassos da tela', rlConfirma(function () { apply('clr'); })); lf.appendChild(delB);
       bar.appendChild(lf); rlTp(bar, [gv, pBtn]); tls.appendChild(bar);
       bar = hx('div', 'rl-bar rl-ed');
+      bar.appendChild(seg('rl-vw', 'Como ver a melodia', [[false, 'Rolo', 'rolo', 'Piano roll: escrever e editar'], [true, 'Tablatura', 'tab', 'Tablatura: corda e casa de cada nota, para tocar na guitarra']], dRoll.tab, function (v) { dRoll.tab = v; rlSave(); fit(); build(); show(); }));
       bar.appendChild(seg('rl-len', 'Tamanho da nota nova', [[1, 'Curta', 'l1', 'Nota nova com 1 casa'], [2, 'Média', 'l2', 'Nota nova com 2 casas'], [4, 'Longa', 'l4', 'Nota nova com 4 casas'], [0, 'Ligada', 'l0', 'Soa até a próxima nota']], dRoll.len, function (v) { dRoll.len = v; }));
       var pt = rlBtn('tg pnt rl-pt', rlIc('paint'), 'Pintar', 'Pintar: arraste pela grade para criar várias notas. Começando em cima de uma nota, apaga', function () { dRoll.pt = !dRoll.pt; pt.setAttribute('aria-pressed', String(dRoll.pt)); grid.classList.toggle('pnt', dRoll.pt); });
       pt.setAttribute('aria-pressed', String(dRoll.pt)); bar.appendChild(pt);
       var oc = hx('div', 'rl-g2 rl-oc'); rng = hx('span', 'rl-t', ''); oc.setAttribute('role', 'group'); oc.setAttribute('aria-label', 'Oitavas à vista');
       oc.appendChild(rlBtn('ic', rlIc('dn'), '', 'Ver notas mais graves', function () { if (dRoll.lo > 24) { dRoll.lo -= 12; build(); } })); oc.appendChild(rng); oc.appendChild(rlBtn('ic', rlIc('up'), '', 'Ver notas mais agudas', function () { if (dRoll.lo < 84) { dRoll.lo += 12; build(); } }));
-      bar.appendChild(oc); bar.appendChild(tvBtn()); bar.appendChild(hx('span', 'rl-sp', ''));
+      bar.appendChild(oc); bar.appendChild(tvBtn()); tbAv = hx('div', 'tb-av', ''); tbAv.hidden = true; tbAv.setAttribute('role', 'status'); bar.appendChild(tbAv); bar.appendChild(hx('span', 'rl-sp', ''));
       function menu(nm, ic, cls, items) { return rlMenu(nm, ic, cls, items, function (id) { if (ML_JEITO[id]) gerar(id); else if (id === 'todos') gerarTudo(); else if (id === 'som') { if (S.dr.mi === 'guitar') drMlInstBox(); else sndBox('ml', function () { drRollBox(b); }); } else apply(id); }); }
       var gn = hx('div', 'rl-gen'); gn.appendChild(rlBtn('go', rlIc('gen'), 'Gerar', 'Gerar uma frase nova nos compassos da tela', function () { gerar(); }));
       gn.appendChild(menu('Escolher o jeito da frase', '', 'm0', ['Jeito da frase', ['calma', 'Calma', 'calma', 'Poucas notas, longas'], ['cantada', 'Cantada', 'cantada', 'Passos curtos, com respiro'], ['agitada', 'Agitada', 'agitada', 'Muitas notas curtas'], ['riff', 'Riff', 'riff', 'Um desenho que se repete']]
@@ -12147,7 +12181,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
 
       wr = hx('div', 'rl-wrap'); wr.dataset.noswipe = ''; grid = hx('div', 'rl-g' + (dRoll.pt ? ' pnt' : '')); wr.appendChild(grid); bx.appendChild(wr); pvb = pvBarra(); bx.appendChild(pvb);
       /* na prévia a grade não se edita: só as teclas de ouvir e a faixa de loop respondem */
-      ['pointerdown', 'click', 'contextmenu', 'keydown'].forEach(function (ev) { grid.addEventListener(ev, function (e) { if (REC.pv && !e.target.closest('.rl-n, .lpf') && (ev !== 'keydown' || /^(Arrow|Delete|Backspace|Enter)/.test(e.key))) { e.stopImmediatePropagation(); if (ev === 'contextmenu') e.preventDefault(); } }, true); });
+      ['pointerdown', 'click', 'contextmenu', 'keydown'].forEach(function (ev) { grid.addEventListener(ev, function (e) { if (REC.pv && !e.target.closest('.rl-n, .tb-n, .lpf') && (ev !== 'keydown' || /^(Arrow|Delete|Backspace|Enter)/.test(e.key))) { e.stopImmediatePropagation(); if (ev === 'contextmenu') e.preventDefault(); } }, true); });
       function geo() { var a = grid.querySelector('.rl-c[data-j="0"]').getBoundingClientRect(), z = grid.querySelector('.rl-c[data-j="' + (n - 1) + '"]').getBoundingClientRect(); return { x: a.left - 1, w: (z.left - a.left) / (n - 1), h: a.height + 2 }; }
       function add(j, m) { dMl()[k0() + j] = { m: m, l: dRoll.len }; hear(m); }
       /* casa debaixo do dedo ou do mouse */
@@ -12174,6 +12208,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
       grid.addEventListener('pointerdown', function (e) {
         if (solta) { solta = false; mouseAt = 0; }
         if (e.button || (e.ctrlKey && e.pointerType === 'mouse') || dg || pn || e.target.closest('.rl-fz, .rl-fl')) return;
+        if (ehTab()) return;
         if (dRoll.pt) {
           var q0 = at(e); if (!q0) return; e.preventDefault(); mouseAt = Date.now();
           pn = { id: e.pointerId, snap: pega(), g: geo(), del: !!e.target.closest('.rl-no'), j: q0.j, m: null, b0: -9 }; stroke(q0.j, q0.m); paint();
@@ -12227,6 +12262,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
       grid.addEventListener('pointerup', function (e) { up(e, false); }); grid.addEventListener('pointercancel', function (e) { up(e, true); });
       /* toque no celular e teclado: o arrasto fica livre para rolar a grade */
       grid.addEventListener('click', function (e) {
+        var tn = e.target.closest('.tb-n'); if (tn) { hear(+tn.dataset.m, true); rlAcende(tn, 380, true); return; }
         if (e.target.closest('.rl-n')) return;
         if (Date.now() - mouseAt < 60) return;
         var c = e.target.closest('.rl-c'), no = e.target.closest('.rl-no');
@@ -12236,6 +12272,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
       rlTeclas(grid, function (k) { hear(+k.dataset.m, true); });
       grid.addEventListener('keydown', function (e) {
         var t = e.target, ar = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key], j, m, x, ml = dMl();
+        if (t.classList.contains('tb-n')) { if (!ar || !ar[0]) return; e.preventDefault(); x = [].slice.call(grid.querySelectorAll('.tb-n')); x = x[x.indexOf(t) + ar[0]]; if (x) { t.tabIndex = -1; x.tabIndex = 0; x.focus(); } return; }
         if (t.classList.contains('rl-c') && ar) { e.preventDefault(); x = grid.querySelector('.rl-c[data-j="' + (+t.dataset.j + ar[0]) + '"][data-m="' + rows[rows.indexOf(+t.dataset.m) - ar[1]] + '"]'); if (x) { t.tabIndex = -1; x.tabIndex = 0; x.focus(); } return; }
         if (!t.classList.contains('rl-no')) return;
         j = +t.dataset.j; x = ml[k0() + j]; if (!x) return;
@@ -12249,16 +12286,17 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     dRoll.vis = function (k) {
       grid.querySelectorAll('.now').forEach(function (x) { x.classList.remove('now'); }); if (!linha) linha = rlLinha(grid, wr); if (k < 0 || k < k0() || k >= k0() + n) { linha(-1); rlSoam(grid, []); return; } linha(k - k0());
       var j = k - k0(); grid.querySelectorAll('.rl-h[data-j="' + j + '"]').forEach(function (x) { x.classList.add('now'); });
-      var soa = []; grid.querySelectorAll('.rl-no:not(.old), .rl-fb').forEach(function (x) { if (+x.dataset.j <= j && j < +x.dataset.j + +x.dataset.l) { x.classList.add('now'); if (x.dataset.m && drAudible('ml')) soa.push(['m', x.dataset.m, +x.dataset.j === j]); } });
+      var soa = []; grid.querySelectorAll('.rl-no:not(.old), .tb-n, .rl-fb').forEach(function (x) { if (+x.dataset.j <= j && j < +x.dataset.j + +x.dataset.l) { x.classList.add('now'); if (x.dataset.m && drAudible('ml')) soa.push(['m', x.dataset.m, +x.dataset.j === j]); } });
       grid.querySelectorAll('.rl-no.gh').forEach(function (x) { if (j < +x.dataset.gl && drAudible('ml')) soa.push(['m', x.dataset.gm, false]); });
       rlSoam(grid, soa);
     };
     dRoll.end = function () { dRoll.on = false; playUI(); dRoll.vis(-1); };
+    dRoll.muda = function () { if (!dg && !pn && grid.isConnected && grid.classList.contains('tab') !== ehTab()) { fit(); build(); show(); } };
       fit(); build(); playUI(); setTimeout(show, 0);
     }, function (row) { var d = drOkBtn(); d.addEventListener('click', drBoxClose); row.appendChild(d); });
   }
   /* fechar o editor para o que ele estava tocando */
-  (function () { var f = drBoxClose; drBoxClose = function () { tvFecha(); recVzPara(); if (dRoll.on) Dru.stop(); REC.pv = null; REC.ed = null; KN.r = KN.box = null; KN.ap = -1; dRoll.vis = dRoll.end = null; return f.apply(this, arguments); }; })();
+  (function () { var f = drBoxClose; drBoxClose = function () { tvFecha(); recVzPara(); if (dRoll.on) Dru.stop(); REC.pv = null; REC.ed = null; KN.r = KN.box = null; KN.ap = -1; dRoll.vis = dRoll.end = dRoll.muda = null; return f.apply(this, arguments); }; })();
   /* ---------- criar acordes ----------
      cada clima tem frases de quatro acordes, em maior e em menor: semitons a partir da tônica : tipo do acorde rico.
      O acorde simples sai do rico por HC_SIM. HC_12: forma de doze compassos do blues */
