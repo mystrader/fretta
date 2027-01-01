@@ -96,7 +96,7 @@
   }
 
   /* ---------- microfone ---------- */
-  var WORKLET = 'js/voz-worklet.js?v=0.142.2';
+  var WORKLET = 'js/voz-worklet.js?v=0.142.3';
   var SEM_SUPORTE = 'Este navegador não permite gravar pelo microfone.';
   var BLOQUEADO = 'Microfone bloqueado. Libere o acesso no cadeado da barra de endereço e tente de novo.';
   var NAO_ABRIU = 'Não foi possível abrir o microfone neste aparelho.';

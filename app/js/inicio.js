@@ -6,6 +6,8 @@
   if (!P || !P.inicio || !B) return;
   var mapa = null, cel = {}, tocando = false, tms = [], mq = matchMedia('(max-width: 720px)'), NOME = 'Ludwig';
   function h(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  /* título com o nome da pessoa destacado (cor em .hm-nome) */
+  function tit(partes) { var e = h('h2', 'hm-tt'); partes.forEach(function (x) { e.appendChild(x === NOME ? h('span', 'hm-nome', x) : document.createTextNode(x)); }); return e; }
   function botao(txt, cls, fn, ic) {
     var b = h('button', cls); b.type = 'button';
     if (ic) b.innerHTML = '<svg class="bi" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">' + ic + '</svg>'; else b.appendChild(P.seta());
@@ -17,7 +19,7 @@
   function topo(o) {
     var t = $('hm-txt'), n = $('hm-niv'), a = o.agora; t.textContent = ''; n.textContent = ''; n.hidden = !!a; $('hm-hero').classList.toggle('novo', !a);
     if (a) {
-      t.appendChild(h('h2', 'hm-tt', NOME + ', continue de onde parou'));
+      t.appendChild(tit([NOME, ', continue de onde parou']));
       var l = h('p', 'hm-pl'); l.appendChild(lvEl(a.lv)); l.appendChild(h('b', '', a.t)); t.appendChild(l);
       var e = h('p', 'hm-et', 'Etapa ' + (a.i + 1) + ' de ' + a.n + ': '); e.appendChild(h('b', '', a.etapa)); t.appendChild(e); t.appendChild(h('p', 'hm-de', a.d));
       var m = h('div', 'hm-me'); m.setAttribute('role', 'img'); m.setAttribute('aria-label', a.feito.filter(Boolean).length + ' de ' + a.n + ' etapas feitas');
@@ -25,7 +27,7 @@
       var ac = h('div', 'hm-ac'); ac.appendChild(botao('Continuar, ' + a.min + ' min', 'b prim', P.continuar)); ac.appendChild(botao('Ver o plano', 'b', P.roteiro, LISTA)); t.appendChild(ac);
       return;
     }
-    t.appendChild(h('h2', 'hm-tt', o.feitas ? 'Qual é o próximo plano, ' + NOME + '?' : 'Por onde você quer começar?'));
+    t.appendChild(o.feitas ? tit(['Qual é o próximo plano, ', NOME, '?']) : h('h2', 'hm-tt', 'Por onde você quer começar?'));
     t.appendChild(h('p', 'hm-de', o.niveis.length ? 'Escolha o que mais parece com você. Cada etapa dura poucos minutos e abre a ferramenta certa.' : 'Você concluiu todos os planos. Dá para refazer qualquer um ou montar o seu.'));
     var ac2 = h('div', 'hm-ac'); ac2.appendChild(botao(o.temMeu ? 'Editar meu plano' : 'Montar meu plano', 'b', P.montar, MAIS)); ac2.appendChild(botao('Ver todos os planos', 'b', P.lista, LISTA)); t.appendChild(ac2);
     n.hidden = !o.niveis.length;

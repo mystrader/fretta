@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.142.3 (01/01/2027)
+
+- Início: o nome na saudação ("Ludwig, continue de onde parou") fica em laranja (#cb6620).
+
 ## 0.142.2 (01/01/2027)
 
 - Celular, aba Acordes: no seletor **com o baixo**, as fileiras de notas e de cordas passavam da largura da tela. Agora quebram linha, e as notas ficam em seis colunas.
