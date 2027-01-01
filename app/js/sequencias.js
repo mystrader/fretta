@@ -412,7 +412,9 @@
     rit.addEventListener('change', function () { E.sw = rit.value === 's'; E.r = E.sw ? 2 : +rit.value; if (E.fam === 'meu') E.meu.r = E.r; muda(); });
     function bpm(d) { E.bpm = Math.max(40, Math.min(220, E.bpm + d)); out.textContent = E.bpm; guarda(); }
     bb[0].addEventListener('click', function () { bpm(-4); }); bb[1].addEventListener('click', function () { bpm(4); });
-    q('.sq-clk').addEventListener('click', function () { E.clk = !E.clk; this.setAttribute('aria-checked', String(E.clk)); guarda(); });
+    /* parado, ligar dá um clique: a pessoa ouve o que o botão faz */
+    function dizClk() { q('.sq-clk').title = E.clk ? 'Metrônomo ligado: um clique por tempo enquanto toca' : 'Metrônomo desligado'; }
+    q('.sq-clk').addEventListener('click', function () { E.clk = !E.clk; this.setAttribute('aria-checked', String(E.clk)); dizClk(); guarda(); if (E.clk && !T) P.clique(P.ctx().currentTime + .03, true); }); dizClk();
     play.addEventListener('click', function () { if (T) para(); else toca(comeco()); });
     q('.sq-l2').appendChild(bt('Gerar', ICO.dado, function () { sentido(false); if (E.fam === 'dedo') { E.sd = embaralha(); E.id = 'sd'; E.r = 4; muda(); return; } var s = sorteia(); E.fam = 'meu'; E.meu = s; E.r = s.r; muda(); }, 'sq-ger')); q('.sq-ger').title = 'Gerar um exercício novo';
 

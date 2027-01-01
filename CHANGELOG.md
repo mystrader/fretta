@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.138.1 (01/01/2027)
+
+- Exercícios em tablatura: o metrônomo agora se ouve. O clique tocava junto com a nota, mais fraco que a guitarra, e sumia embaixo dela. Ficou mais forte e mais seco.
+- Ligar o metrônomo com o exercício parado dá um clique, e a dica do botão diz se ele está ligado.
+
 ## 0.138.0 (31/12/2026)
 
 - Double stops: entram quartas, quintas e oitavas, além das terças e sextas. O intervalo escolhido mostra o nome, e a dica diz para que ele serve.

@@ -4999,7 +4999,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
       casas: MAX_FRET, ctx: ctxOk, braco: function () { return svg; }, redesenha: function () { render(); },
       silencia: function () { hearStop(); auKill(); if (Met.isOn()) Met.stop(); if (Rit.isOn()) Rit.stop(); if (typeof Dru !== 'undefined' && Dru && Dru.isOn()) Dru.stop(); },
       cala: function () { auKill(); }, /* ligada: sem palheta, a nota entra macia e um pouco mais baixa */
-      som: function (n, t, v, d, ligada) { Au.lig = !!ligada; try { pluck(OPENM2[n.s] + n.f, t, ligada ? v * 0.85 : v, d, n.s); } finally { Au.lig = false; } }, clique: click,
+      som: function (n, t, v, d, ligada) { Au.lig = !!ligada; try { pluck(OPENM2[n.s] + n.f, t, ligada ? v * 0.85 : v, d, n.s); } finally { Au.lig = false; } }, clique: function (t, forte) { metClick(t, forte ? 2 : 1, 'tab'); },
       /* a cor do número é a mesma da bolinha no braço; sem transição na hora de ler, senão viria a cor do meio do caminho */
       cores: function (on) { svg.classList.toggle('sem-tr', on); grauDe = null; },
       /* a cifra com o nome da nota na escala (Bb ou A#, conforme o tom) */
@@ -5718,7 +5718,9 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + 0.2); g.gain.setValueAtTime(peak, t + Math.max(0.25, dur - 0.3)); g.gain.linearRampToValueAtTime(0.0001, t + dur);
     o.connect(f); f.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.05);
   }
-  var CLK = { click: { type: 'sine', f: [1300, 1900, 900], d: 0.05, k: 1 }, wood: { type: 'square', f: [1000, 1500, 760], d: 0.035, lp: 3200, k: 0.55 }, beep: { type: 'sine', f: [660, 880, 523], d: 0.09, k: 1 } };
+  var CLK = { click: { type: 'sine', f: [1300, 1900, 900], d: 0.05, k: 1 }, wood: { type: 'square', f: [1000, 1500, 760], d: 0.035, lp: 3200, k: 0.55 }, beep: { type: 'sine', f: [660, 880, 523], d: 0.09, k: 1 },
+    /* tablatura: soa junto com a nota da guitarra, então é mais forte e mais áspero, para não sumir embaixo dela */
+    tab: { type: 'square', f: [1300, 1900, 900], d: 0.045, lp: 4200, k: 1.6 } };
   /* nível: 0 = subdivisão, 1 = tempo, 2 = acento */
   function metClick(t, level, kind, vol) {
     var c = CLK[kind] || CLK.click, out = auOut(), o = actx.createOscillator(), g = actx.createGain();
