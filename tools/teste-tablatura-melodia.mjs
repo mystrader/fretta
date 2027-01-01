@@ -39,8 +39,12 @@ const r = await pc.evaluate(async () => {
   vista(1); q('.rl-b.pnt').click(); r.pintarNaoQuebra = true; q('.tb-c').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: 'mouse' })); q('.rl-b.pnt').click();
   /* fora do braço */
   poe([[1, 1, 76, 2], [1, 5, 84, 2]]); FrettaAPI.openPanel({ panel: 'melodia', bar: 1 }); await esp(400); r.lembraAVista = qa('.tb-n').length === 2; r.aguda = qa('.tb-n.fora').length === 1 && q('.tb-n.fora').textContent === '20' && /1 nota passa da casa 15/.test(q('.tb-av').textContent);
-  q('.tb-av button').click(); await esp(); r.oitavaAbaixo = !qa('.tb-n.fora').length && !ve(q('.tb-av')) && qa('.tb-n').map((e) => e.dataset.m).join() === '64,72';
-  poe([[1, 1, 36, 2], [1, 5, 43, 2]]); FrettaAPI.openPanel({ panel: 'melodia', bar: 1 }); await esp(400); r.grave = q('.tb-n.fora').textContent === 'C2' && /mais grave que a 6ª corda/.test(q('.tb-av').textContent) && /Oitava acima/.test(q('.tb-av').textContent);
+  q('.tb-av button').click(); await esp(); r.trazParaOBraco = !qa('.tb-n.fora').length && !ve(q('.tb-av')) && qa('.tb-n').map((e) => e.dataset.m).join() === '64,72';
+  /* o caso do Marcus: melodia três oitavas acima do braço, e só num dos compassos */
+  poe([[1, 1, 60, 2], [2, 1, 100, 2], [2, 5, 103, 2], [2, 9, 106, 2]]); FrettaAPI.openPanel({ panel: 'melodia', bar: 1 }); await esp(400); r.semCasaQueNaoExiste = qa('.tb-n.fora').length === 3 && qa('.tb-n').every((e) => !(+e.textContent > 24)); q('.tb-av button').click(); await esp(); r.tresOitavas = qa('.tb-n').map((e) => e.dataset.m).join() === '60,64,67,70' || qa('.tb-n').map((e) => e.dataset.m).join();
+  /* gerar muitas vezes não pode subir de oitava, na tablatura nem no Rolo */
+  const sobe = []; for (const v of [1, 0]) { vista(v); for (const id of ['Arpejo subindo', 'Arpejo sobe e desce', 'Tônicas dos acordes', 'Agitada', 'Riff']) { const ms = []; for (let i = 0; i < 8; i++) { qa('.rl-gen .rl-mp button').find((b) => b.textContent.startsWith(id)).click(); await esp(20); ms.push(Math.max(...Object.values(__guardado().ml).map((e) => e.m))); } if (Math.max(...ms.slice(1)) - ms[0] > 14 || v && qa('.tb-n.fora').length) sobe.push(v + id + ms); } } r.gerarNaoSobe = !sobe.length || sobe; vista(1);
+  poe([[1, 1, 36, 2], [1, 5, 43, 2]]); FrettaAPI.openPanel({ panel: 'melodia', bar: 1 }); await esp(400); r.grave = q('.tb-n.fora').textContent === 'C2' && /mais grave que a 6ª corda/.test(q('.tb-av').textContent) && /Trazer para o braço/.test(q('.tb-av').textContent);
   qa('.rl-lf .rl-b.del')[0].click(); await esp(); if (qa('.tb-n').length) { qa('.rl-lf .rl-b.del')[0].click(); await esp(); } r.vazio = ve(q('.tb-vz')) && !ve(q('.tb-av')) || nums();
   return r;
 });

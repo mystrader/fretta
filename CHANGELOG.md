@@ -2,6 +2,13 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.139.2 (01/01/2027)
+
+- Melodia da Bateria: gerar por arpejo subia uma oitava a cada clique. Agora fica na mesma região.
+- Na tablatura, o que se gera cai no meio do braço, e "Trazer para o braço" traz de volta, de uma vez, os compassos que estão fora dele. Nota acima da casa 24 mostra o nome, não uma casa que não existe.
+- Rolo e Tablatura viraram uma chave deslizante ao lado do título, separada das ferramentas.
+- O texto da tela diz logo de início que ali é só para ler e tocar.
+
 ## 0.139.1 (01/01/2027)
 
 - Escalas: "Tocar junto" fica desativado, em cinza e com a etiqueta "Em breve". Clicar avisa que ali vão entrar backing tracks com faixas escolhidas para treino.

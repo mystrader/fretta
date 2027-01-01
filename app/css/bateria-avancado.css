@@ -130,11 +130,16 @@ html[data-theme="dark"] .rl-n.meia:not(.dg) i { background: #26262c; } html[data
 .rl-c.bk { background: rgba(var(--ov), .085); } .rl-c.b0 { box-shadow: -2px 0 0 -0.5px rgba(var(--ov), .2); }
 .rl-c.ct { background: oklch(0.75 0.11 65 / .2); } .rl-c.ct.bk { background: oklch(0.72 0.11 65 / .28); }
 /* faixa de força: presa embaixo da grade; a barra marca o ataque e a encosta mostra até onde a nota soa */
+/* chave Rolo | Tablatura: trilho fundo, duas metades iguais e a parte azul que desliza */
+.rl-vw { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; margin-left: 14px; padding: 4px; border-radius: 999px; background: rgba(var(--ov), .09); box-shadow: inset 0 1px 2px rgba(var(--shd), .16); }
+.rl-vw > i { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: #1f3a68; box-shadow: 0 2px 6px rgba(var(--shd), .3); transition: transform .24s cubic-bezier(.3, .8, .3, 1); } .rl-vw.dir > i { transform: translateX(100%); }
+.rl-vw button { appearance: none; position: relative; border: 0; margin: 0; padding: 0 16px 0 13px; height: 34px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; border-radius: 999px; background: none; font: inherit; font-size: 14px; font-weight: 500; letter-spacing: 0; line-height: 1; color: var(--ink); cursor: pointer; transition: color .18s; }
+.rl-vw svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .rl-vw button[aria-checked="true"] { color: #fff; cursor: default; } .rl-vw button:focus-visible { outline: 2px solid var(--q); outline-offset: 2px; }
+html[data-theme="dark"] .rl-vw > i { background: #a9c2f5; } html[data-theme="dark"] .rl-vw button[aria-checked="true"] { color: #10213f; } @media (prefers-reduced-motion: reduce) { .rl-vw > i { transition: none; } }
 /* melodia em tablatura: seis cordas nas mesmas colunas da grade, só leitura */
 .dr-box.roll.tab :is(.rl-md, .rl-len, .rl-pt, .rl-oc) { display: none; } @media (max-width: 959px) { .rl-vw { display: none; } }
 /* a altura das cordas deixa a janela do mesmo tamanho nas duas vistas: o botão não foge do mouse */
 .rl-g.tab { --cb: 67px; --rh: clamp(38px, (min(60dvh, 670px) - var(--cb)) / 8, 76px); --tb: oklch(0.75 0.135 62); row-gap: 0; padding-bottom: 2px; } .rl-g.tab.mb { --cb: 93px; } .rl-g.tab > * { min-width: 0; }
-@media (min-width: 960px) and (max-width: 1255px) { .dr-box.roll .rl-ed > :is(.rl-pt, .rl-tv) { width: 40px; padding: 0; } .dr-box.roll .rl-ed > :is(.rl-pt, .rl-tv) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 .tb-s { position: sticky; left: 0; z-index: 3; display: grid; place-items: center end; padding-right: 14px; background: var(--surf); font-size: 13.5px; font-weight: 500; color: var(--muted); }
 .tb-c { align-self: center; height: var(--gr, 1px); background: var(--ink); opacity: .34; pointer-events: none; }
 .tb-ba { justify-self: start; width: 1px; margin: calc(var(--rh) / 2) 0 calc(var(--rh) / 2) -1px; background: var(--ink); opacity: .1; pointer-events: none; } .tb-ba.b1 { width: 2px; margin-left: -2px; opacity: .42; }
