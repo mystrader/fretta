@@ -2,20 +2,24 @@
 
 Atualizado em 01/01/2027, na v0.142.1. Este arquivo é reescrito no fim de cada pedido: diz o que acabou, o que vem agora e o prompt pronto.
 
-## Acabou de ficar pronto (portfólio, etapa 1)
-- `npm test`: os 41 testes, um por vez, cerca de 40 min (no Mac, quando a mudança for grande).
-- `npm run test:ci`: os rápidos. É o que o GitHub roda a cada push, antes de publicar.
-- `teste-baixo` tem 1 verificação vermelha, fora da trava; anotada em `docs/TESTES-PENDENTES.md`.
+## Acabou de ficar pronto (portfólio, etapa 2)
+- `README.md` na raiz: selo do workflow, MCP publicado em destaque, diagrama Mermaid, decisões e custos.
+- O app não mudou: segue na v0.142.1. Sem testes nesta rodada.
 
 ## No GitHub (você)
 1. `git push`.
-2. github.com/mystrader/fretta/settings/pages > Source: **GitHub Actions**.
+2. Se ainda não fez: github.com/mystrader/fretta/settings/pages > Source: **GitHub Actions**.
 3. github.com/mystrader/fretta/actions > "Testar e publicar" > Run workflow. Conferir `/fretta/` e `/fretta/app/`.
+4. Abrir github.com/mystrader/fretta e conferir o diagrama e o selo (o selo só fica verde depois do workflow rodar).
 
-## Agora: portfólio, etapa 2 (README com diagrama)
-Modelo: **Sonnet**. Conversa nova, com a pasta do Fretta conectada (botão "Add folder"):
+## Agora: ajustes do Início
+Modelo: **Sonnet**. Antes, anotar o que incomodou no uso. Conversa nova, com a pasta do Fretta conectada:
 
-> Projeto Fretta, na pasta conectada. Leia CLAUDE.md, docs/PROXIMO.md e docs/PORTFOLIO-PLANO.md. Faça só a etapa 2: README curto na raiz, com um diagrama em Mermaid (app, PWA, ponte MCP, Worker, login) e o selo do workflow. Destaque o MCP publicado. Use remoto/README.md e mcp/README.md; não leia o app.js. Não rode testes. Commit no fim, sem push, e atualize o docs/PROXIMO.md.
+> Projeto Fretta, na pasta conectada. Leia CLAUDE.md, docs/PROXIMO.md, docs/DESIGN.md e a etapa 3 de docs/TELA-INICIAL-PLANO.md. Ajuste o Início: [escrever aqui o que incomodou]. Considere o celular. Commit no fim, sem push, e atualize o docs/PROXIMO.md.
+
+Se não houver nada a ajustar, ir para a etapa 3 do portfólio (modelo: **Opus**, só o plano):
+
+> Projeto Fretta, na pasta conectada. Leia CLAUDE.md, docs/PROXIMO.md e docs/PORTFOLIO-PLANO.md. Planeje a etapa 3 (dividir o app.js em módulos ES, sem framework nem build), cobrindo scripts clássicos e o sw.js. Não leia o app.js inteiro e não mude código. Salve o plano em docs/, commit sem push e atualize o docs/PROXIMO.md.
 
 ## Fila
 
