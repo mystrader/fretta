@@ -4931,26 +4931,31 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
       });
       return l.sort(function (a, b) { return a.notas[0].f - b.notas[0].f; });
     }), duos = PARES.map(function (par) { return SeqMotor.duplas(X.raiz, QUALITY_BY_ID[tri].iv, par, MAX_FRET).map(rotula); });
-    arpCtx = { n: 3, notas: [], todas: SeqMotor.regioes5(S.a.root), pos: 0, raiz: S.a.root, ra: X.raiz, modo: S.label + S.a.q, maior: S.a.q === 'maj' || S.a.q === 'maj7', tela: chRoot(S.a.root, S.a.q).sym + QUALITY_BY_ID[S.a.q].sfx, tri: tri, nome: nome, fora: X.q.iv.length > 3 ? X.nome : '', grupos: grupos, duos: duos, info: X.info, label: S.label };
+    arpCtx = { n: 3, notas: [], todas: SeqMotor.regioes5(S.a.root), pos: 0, raiz: S.a.root, ra: X.raiz, modo: S.label + S.a.q, menor: terca3(S.a.q), exato: ['maj', 'maj7', 'min', 'm7'].indexOf(S.a.q) >= 0, tela: chRoot(S.a.root, S.a.q).sym + QUALITY_BY_ID[S.a.q].sfx, tri: tri, nome: nome, fora: X.q.iv.length > 3 ? X.nome : '', grupos: grupos, duos: duos, info: X.info, label: S.label };
     var w = S.a.div && arpWins(S.a.root, S.a.q, (OVERLAYS[S.a.q] || [])[S.a.ov] || null, S.a.mod)[S.a.pos];
     SQA.sync(arpCtx, w ? { k: S.a.mod + S.a.pos, casa: (w.lo + w.hi) / 2 } : null);
   }
+  /* o acorde da tela é o I: com 3ª menor, o II-V-I é o do tom menor */
+  function terca3(q) { return QUALITY_BY_ID[q].iv[1] === 3; }
   /* a tríade de dentro do acorde: tônica, 3ª e 5ª */
   function triadeDe(q) { return { '4,7': 'maj', '3,7': 'min', '3,6': 'dim', '4,8': 'aug' }[q.iv.slice(1, 3).join()]; }
   function arpPonte() {
     var B = seqPonte(), mudo = B.silencia, cor = {}, daNota = function (n, v) { return (v && v.info || arpX.info)[pcAt(n.s, n.f)]; };
     B.arp = true; B.cordas = STR_SETS[3]; B.pares = PARES;
     B.silencia = function () { csParaSom(); mudo(); };
-    /* II-V-I do tom maior: os três acordes e, em so, o arpejo que nasce na 3ª de cada um. info: cor, grau e nome de cada nota em relação ao acorde da harmonia */
+    /* II-V-I do tom maior ou menor, conforme o acorde da tela: os três acordes e, em so, o arpejo que nasce na 3ª de cada um. info: cor, grau e nome de cada nota em relação ao acorde da harmonia.
+       No menor, o V vem da menor harmônica: a 3ª dele é a sensível, e o arpejo que nasce nela é diminuto (com a b9). O m7(b5) do maior traria a 9ª, que não é do tom */
     B.cadencia = function (raiz) {
-      var sc = SCALE_BY_ID.maj, sym = scRoot(raiz, 'maj').sym, nt = function (pc) { return scNm(sc, sym, pc); };
-      return [[2, 'm7', 'II', 'S'], [7, '7', 'V', 'D'], [0, 'maj7', 'I', 'T']].map(function (x) {
-        var r = (raiz + x[0]) % 12, q = QUALITY_BY_ID[x[1]], o = OVERLAYS[x[1]][0], oq = QUALITY_BY_ID[o.q], or = (r + o.off) % 12, info = {}, som = function (t, k) { return k.iv.map(function (v) { return (t + v) % 12; }); }, pcs = som(r, q), opcs = som(or, oq);
+      var me = arpCtx.menor, sym = B.tom(raiz);
+      return (me ? [[2, 'm7b5', 'II', 'S'], [7, '7', 'V', 'D', { off: 4, q: 'dim7' }], [0, 'm7', 'I', 'T']] : [[2, 'm7', 'II', 'S'], [7, '7', 'V', 'D'], [0, 'maj7', 'I', 'T']]).map(function (x) {
+        var sc = SCALE_BY_ID[!me ? 'maj' : x[3] === 'D' ? 'harm' : 'nat'], nt = function (pc) { return scNm(sc, sym, pc); }, r = (raiz + x[0]) % 12, q = QUALITY_BY_ID[x[1]], o = x[4] || OVERLAYS[x[1]][0], oq = QUALITY_BY_ID[o.q], or = (r + o.off) % 12, info = {}, som = function (t, k) { return k.iv.map(function (v) { return (t + v) % 12; }); }, pcs = som(r, q), opcs = som(or, oq);
         pcs.concat(opcs).forEach(function (pc) { var k = pcs.indexOf(pc), l = relLabel(q, pc - r + 12); info[pc] = { cls: 'pos ' + (k < 0 ? 'ext' : 'sel') + (k ? '' : ' isroot') + ' dg-' + (['r', '3', '5', '7'][k] || 'x'), lab: l, nt: nt(pc) }; });
         return { r: r, q: x[1], gr: x[2], fn: x[3], n: rtPlain(nt(r)) + q.sfx, pcs: pcs, info: info, so: { pcs: opcs, n: rtPlain(nt(or)) + oq.sfx } };
       });
     };
-    B.desenhos = SeqMotor.regioes5; B.tom = function (pc) { return scRoot(pc, 'maj').sym; };
+    B.desenhos = SeqMotor.regioes5; B.tom = function (pc) { return scRoot(pc, arpCtx.menor ? 'nat' : 'maj').sym; };
+    /* Maior ou Menor troca o acorde da tela, para o braço e o estudo dizerem a mesma coisa. A região fica */
+    B.modo = function (menor) { if (arpCtx.menor === menor) return; S.a.q = menor ? 'm7' : 'maj7'; S.a.ov = -1; csShow('', 'a'); render(); };
     B.vai = function (i, raiz) { if (S.a.root === raiz) return; S.a.root = raiz; S.a.pos = 0; render(); };
     B.cifra = function (v) { return { r: arpCtx.ra, q: arpCtx.tri, n: v.n, fn: '', rot: v.inv ? INV_NAME[v.inv] : 'Fundamental' }; };
     B.pinta = function (n, a) { var x = daNota(n, a); return [x.cls + ' ac', S.label === 'iv' ? x.lab : x.nt]; };

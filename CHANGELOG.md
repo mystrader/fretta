@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.141.0 (01/01/2027)
+
+- Arpejos, II-V-I: agora também no **tom menor** (Bm7(b5), E7, Am7), nos 12 tons. O estudo segue o acorde da tela: acorde menor monta o II-V-I menor. Os botões Maior e Menor trocam o acorde sem sair da região.
+- No Sobreposto em tom menor, o V usa o arpejo diminuto que nasce na 3ª (G#dim7 sobre E7), que traz a b9. A dica explica de onde vem a sensível.
+- Correção: em telas de 1280, o play do II-V-I caía para a segunda linha em alguns tons.
+
 ## 0.140.0 (01/01/2027)
 
 - Melodia da Bateria: agora dá para **escrever em tablatura**. Clique numa corda e digite a casa (0 a 22). As setas andam, Shift e seta muda a duração, Enter vai para a próxima nota, Delete ou o botão direito apaga, e arrastar muda o tempo ou a corda.

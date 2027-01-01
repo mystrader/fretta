@@ -68,13 +68,13 @@ for (const [larg, alt_] of [[1440, 900], [1280, 800], [1100, 800], [980, 800]]) 
   if (process.env.FOTO) await n.screenshot({ path: `${process.env.FOTO}/arp-${larg}-${escuro ? 'escuro' : 'claro'}.png` });
   await n.context().close();
 }
-/* II-V-I no motor: 12 tons, 5 regiões, 4 exercícios, 3 sentidos, 5 ritmos, puro e sobreposto */
+/* II-V-I no motor, maior e menor: 12 tons, 5 regiões, 4 exercícios, 3 sentidos, 5 ritmos, puro e sobreposto */
 {
-  const ACS = [[2, [0, 3, 7, 10]], [7, [0, 4, 7, 10]], [0, [0, 4, 7, 11]]], SOB = [[5, [0, 4, 7, 11]], [11, [0, 3, 6, 10]], [4, [0, 3, 7, 10]]]; let n = 0; const ruim = [];
+  const ACS = [[2, [0, 3, 7, 10]], [7, [0, 4, 7, 10]], [0, [0, 4, 7, 11]]], SOB = [[5, [0, 4, 7, 11]], [11, [0, 3, 6, 10]], [4, [0, 3, 7, 10]]], ACM = [[2, [0, 3, 6, 10]], [7, [0, 4, 7, 10]], [0, [0, 3, 7, 10]]], SOM = [[5, [0, 3, 7, 10]], [11, [0, 3, 6, 9]], [3, [0, 4, 7, 11]]]; let n = 0; const ruim = [];
   for (let raiz = 0; raiz < 12; raiz++) { const R = M.regioes5(raiz); if (R.length !== 5 || new Set(R.map((x) => x.lo)).size !== 5 || R.some((x) => x.lo < 0 || x.hi > 15)) ruim.push(['região', raiz]);
-    for (const reg of R) for (const so of [0, 1]) for (const ex of M.CEL_ARP.filter((x) => x.f === 'cad')) for (const dir of [[true], [false], [true, false]]) for (const r of [2, 3, 4, 5, 6]) {
-      const comps = dir.flatMap((sobe) => (so ? SOB : ACS).map(([g, iv], j) => { const pcs = iv.map((v) => (raiz + g + v) % 12); return { pcs, L: M.naRegiao(pcs, reg.lo), t: (raiz + ACS[j][0]) % 12, tr: (raiz + ACS[j][0] + ACS[j][1][1]) % 12, sobe: j ? undefined : sobe, pousa: j === 2 }; }));
-      const l = M.linha(ex, comps, r * 4), ch = [raiz, reg.nome, so, ex.id, dir.join(), r].join(' '); n++;
+    for (const reg of R) for (const so of [0, 1]) for (const me of [0, 1]) for (const ex of M.CEL_ARP.filter((x) => x.f === 'cad')) for (const dir of [[true], [false], [true, false]]) for (const r of [2, 3, 4, 5, 6]) {
+      const comps = dir.flatMap((sobe) => (me ? so ? SOM : ACM : so ? SOB : ACS).map(([g, iv], j) => { const pcs = iv.map((v) => (raiz + g + v) % 12); return { pcs, L: M.naRegiao(pcs, reg.lo), t: (raiz + ACS[j][0]) % 12, tr: (raiz + ACS[j][0] + (me ? ACM : ACS)[j][1][1]) % 12, sobe: j ? undefined : sobe, pousa: j === 2 }; }));
+      const l = M.linha(ex, comps, r * 4), ch = [me ? 'menor' : 'maior', raiz, reg.nome, so, ex.id, dir.join(), r].join(' '); n++;
       if (l.length !== comps.length) { ruim.push([ch, 'vazio']); continue; }
       l.forEach((b, k) => { if (b.length !== r * 4 || b.some((x) => !comps[k].pcs.includes(alt(x) % 12) || x.f < reg.lo || x.f > reg.hi)) ruim.push([ch, 'nota', k]);
         if (b.some((x, i) => i && x.m === b[i - 1].m)) ruim.push([ch, 'repete', k]);
@@ -92,7 +92,7 @@ const cd = await abre({ viewport: { width: 1632, height: 900 } }), rc = await cd
   q('.sq-play').click(); await __espera(500); const a = aceso(); r.acende = a.length > 5 && !!document.querySelector('.sq-anel'); q('.sq-play').click(); await __espera(50); r.volta = [...document.querySelectorAll('#neck .pos')].map((e) => e.getAttribute('class') + e.textContent).join('|') === antes;
   q('.sq-sob').click(); clica(qa('.sq-cb')[1]); await __espera(50); r.cifra = q('.sq-acb b').textContent === 'G7' && aceso().length >= 4 && aceso().every((k) => { const [s, f] = k.split('-').map(Number); return [7, 11, 2, 5].includes(({ 6: 40, 5: 45, 4: 50, 3: 55, 2: 59, 1: 64 }[s] + f) % 12); }); q('.sq-acb .sai').click();
   for (const [v, n] of [['2', 24], ['3', 36], ['4', 48]]) { const s = q('.sq-rit'); s.value = v; s.dispatchEvent(new Event('change')); r['compasso' + v] = casas().length === n && qa('.sq-cif').length === 3; } q('.sq-rit').value = '2'; q('.sq-rit').dispatchEvent(new Event('change'));
-  FrettaAPI.openTab({ tab: 'arp', chord: 'Am' }); await __espera(100); r.naoMaior = cif() === 'Bm7 E7 A7M' && /O estudo está em A maior/.test(dica()); FrettaAPI.openTab({ tab: 'arp', chord: 'Eb7M' }); await __espera(100); r.bemol = cif() === 'Fm7 Bb7 Eb7M' || cif();
+  FrettaAPI.openTab({ tab: 'arp', chord: 'A7' }); await __espera(100); r.naoMaior = cif() === 'Bm7 E7 A7M' && /O estudo está em A maior/.test(dica()); FrettaAPI.openTab({ tab: 'arp', chord: 'Eb7M' }); await __espera(100); r.bemol = cif() === 'Fm7 Bb7 Eb7M' || cif();
   /* ciclo: muda o acorde da tela junto com a música e volta ao desligar */
   FrettaAPI.openTab({ tab: 'arp', chord: 'C7M' }); await __espera(100); q('.sq-cic').click(); await __espera(50); r.ciclo = cif().startsWith('Dm7 G7 C7M Gm7 C7 F7M Cm7 F7 Bb7M') && qa('.sq-cif').length === 36 && ve(q('.sq-roda')) || cif(); clica(qa('.sq-n')[24]); await __espera(400); r.cicloTela = document.getElementById('a-tq').textContent.includes('F7M') && q('.sq-meio b').textContent === 'F' && !!q('.sq-cur.on') || document.getElementById('a-tq').textContent; [...qa('.sq-roda button')].find((b) => b.textContent === 'A').click(); await __espera(300); r.roda = document.getElementById('a-tq').textContent.includes('A7M') && !!q('.sq-cur.on'); q('.sq-play').click(); q('.sq-cic').click(); await __espera(100); r.cicloVolta = cif() === 'Dm7 G7 C7M' && document.getElementById('a-tq').textContent.includes('C7M'); q('[data-f=inv]').click(); r.micro = qa('.sq-cif').length === 4 && !ve(q('.sq-cic')) && !ve(q('.sq-regs'));
   /* Escalas em tela larga: os três níveis numa linha, e a barra de rolagem não corta a última nota */
@@ -100,6 +100,28 @@ const cd = await abre({ viewport: { width: 1632, height: 900 } }), rc = await cd
   FrettaAPI.openTab({ tab: 'scales', root: 'G', scale: 'maj' }); await __espera(500); const S = document.getElementById('s-seq'); S.querySelector('[data-f=ordem]').click(); S.querySelector('.sq-cic').click(); await __espera(300); const o = S.querySelector('.sq-rol'); r.umaLinha = uma(S); r.barra = o.offsetWidth - o.clientWidth === 14 || 'sem barra no teste'; r.semCorte = o.scrollWidth <= o.clientWidth || [o.scrollWidth, o.clientWidth]; return r;
 });
 Object.keys(rc).forEach((k) => ok('II-V-I na tela: ' + k, rc[k] === true, rc[k]));
+/* II-V-I menor na tela: cifras e grafia nos 12 tons (tabela feita à mão), sobreposto, modo e ciclo */
+const MENOR = { C: 'Dm7(b5) G7 Cm7 Fm7 Bdim7 Eb7M', 'C#': 'D#m7(b5) G#7 C#m7 F#m7 Cdim7 E7M', D: 'Em7(b5) A7 Dm7 Gm7 C#dim7 F7M', Eb: 'Fm7(b5) Bb7 Ebm7 Abm7 Ddim7 Gb7M', E: 'F#m7(b5) B7 Em7 Am7 D#dim7 G7M', F: 'Gm7(b5) C7 Fm7 Bbm7 Edim7 Ab7M', 'F#': 'G#m7(b5) C#7 F#m7 Bm7 Fdim7 A7M', G: 'Am7(b5) D7 Gm7 Cm7 F#dim7 Bb7M', 'G#': 'A#m7(b5) D#7 G#m7 C#m7 Gdim7 B7M', A: 'Bm7(b5) E7 Am7 Dm7 G#dim7 C7M', Bb: 'Cm7(b5) F7 Bbm7 Ebm7 Adim7 Db7M', B: 'C#m7(b5) F#7 Bm7 Em7 A#dim7 D7M' };
+const mn = await abre({ viewport: { width: 1440, height: 900 } }), rm = await mn.evaluate(async (MENOR) => {
+  const q = (s) => document.querySelector('#a-seq ' + s), qa = (s) => [...document.querySelectorAll('#a-seq ' + s)], r = {}, ve = (e) => !!e && e.getClientRects().length > 0, cif = () => qa('.sq-cif').map((e) => e.textContent).join(' '), rot = () => qa('.sq-pn[text-anchor=middle]').map((e) => e.textContent).join(' '), dica = () => q('.sq-dica').textContent, tela = () => document.getElementById('a-tq').textContent, modo = () => q('.sq-modo [aria-pressed=true]').textContent, casas = () => qa('.sq-n text').map((e) => +e.textContent), nomes = () => qa('.sq-n title').map((e) => e.textContent.split(',')[0]), cl = (s) => q(s).click();
+  FrettaAPI.openTab({ tab: 'arp', chord: 'Am7' }); await __espera(500); r.soNoEstudo = !ve(q('.sq-modo')); cl('[data-f=cad]'); await __espera(50);
+  r.cifras = cif() === 'Bm7(b5) E7 Am7' && rot() === 'II V I' && modo() === 'Menor' || cif() + rot(); r.dica = /O G#, 3ª de E7, vem da menor harmônica/.test(dica()) && !/O estudo está em/.test(dica()) || dica();
+  const ruim = []; for (const t in MENOR) { const e = MENOR[t].split(' '); FrettaAPI.openTab({ tab: 'arp', chord: t + 'm7' }); await __espera(60); const a = cif(); cl('.sq-sob'); const b = rot().replace(/arpejo /g, ''); cl('.sq-sob'); if (a !== e.slice(0, 3).join(' ') || b !== e.slice(3).join(' ')) ruim.push([t, a, b]); } r.tons = !ruim.length || ruim;
+  FrettaAPI.openTab({ tab: 'arp', chord: 'C7M' }); await __espera(100); r.maior = modo() === 'Maior' && cif() === 'Dm7 G7 C7M'; cl('.sq-regs [data-s="2"]'); const reg = q('.sq-regs [aria-pressed=true]').textContent; cl('.sq-modo [data-m=true]'); await __espera(100);
+  r.troca = cif() === 'Dm7(b5) G7 Cm7' && tela().includes('Cm7') && modo() === 'Menor' || cif() + tela(); r.regiaoFica = q('.sq-regs [aria-pressed=true]').textContent === reg && casas().every((f) => f >= +reg.split('–')[0] && f <= +reg.split('–')[1]); cl('.sq-modo [data-m=false]'); await __espera(100); r.volta = cif() === 'Dm7 G7 C7M' && tela().includes('C7M');
+  FrettaAPI.openTab({ tab: 'arp', chord: 'Am7(b5)' }); await __espera(100); r.outroMenor = cif() === 'Bm7(b5) E7 Am7' && /O estudo está em A menor/.test(dica()) || cif() + dica();
+  FrettaAPI.openTab({ tab: 'arp', chord: 'Am7' }); await __espera(100); cl('.sq-sob'); await __espera(50); r.b9 = nomes().slice(8, 16).every((n) => ['G#', 'B', 'D', 'F', 'Grau 3', 'Grau 5', 'Grau b7', 'Grau b9'].includes(n)) && /menor em Bm7\(b5\) e E7/.test(dica()) || [nomes(), dica()]; cl('.sq-sob');
+  cl('.sq-play'); await __espera(400); cl('.sq-modo [data-m=false]'); await __espera(400); r.trocaTocando = !!q('.sq-cur.on') && cif() === 'Bm7 E7 A7M'; cl('.sq-modo [data-m=true]'); await __espera(200); cl('.sq-play');
+  cl('.sq-cic'); await __espera(100); r.ciclo = cif().startsWith('Bm7(b5) E7 Am7 Em7(b5) A7 Dm7 Am7(b5) D7 Gm7') && qa('.sq-cif').length === 36 || cif(); cl('.sq-cic'); r.sobra = document.documentElement.scrollWidth <= innerWidth; return r;
+}, MENOR);
+Object.keys(rm).forEach((k) => ok('II-V-I menor: ' + k, rm[k] === true, rm[k]));
+for (const [larg, alt_] of [[1632, 900], [1440, 900], [1280, 800], [980, 800]]) for (const escuro of [false, true]) {
+  const n = await abre({ viewport: { width: larg, height: alt_ } }), v = await n.evaluate(async (escuro) => {
+    const q = (s) => document.querySelector('#a-seq ' + s); if (escuro) document.getElementById('btn-theme').click(); FrettaAPI.openTab({ tab: 'arp', chord: 'Am7' }); await __espera(700); q('[data-f=cad]').click(); q('.sq-sob').click(); q('.sq-play').click(); await __espera(2600);
+    return { fim: Math.round(q('.sq-rol').getBoundingClientRect().bottom - innerHeight), sobra: document.documentElement.scrollWidth - innerWidth, linha2: Math.round(q('.sq-l2').getBoundingClientRect().height), play: Math.abs(q('.sq-play').getBoundingClientRect().right - q('.sq-l1').getBoundingClientRect().right) < 2 };
+  }, escuro);
+  ok(`II-V-I menor ${larg} ${escuro ? 'escuro' : 'claro'}: braço e tablatura juntos`, v.fim <= 0 && v.sobra <= 0 && (larg < 1280 || v.play && v.linha2 < 60), v); if (process.env.FOTO) await n.screenshot({ path: `${process.env.FOTO}/menor-${larg}-${escuro ? 'escuro' : 'claro'}.png` }); await n.context().close();
+}
 /* micro arpejos em 2 cordas, no motor: 12 tons, 4 tríades, 5 pares */
 {
   const PAR = [[6, 5], [5, 4], [4, 3], [3, 2], [2, 1]], ruim = []; let n = 0, faltam = 0;

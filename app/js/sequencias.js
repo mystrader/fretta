@@ -216,7 +216,7 @@
     l.forEach(function (d, k) { var sobe = dir === 'a' || dir === 'u' && k % 2 === 0; (sobe ? d : d.slice().reverse()).forEach(function (v) { poeForma(ns, c, v, sobe, g++); }); });
     return ns;
   }
-  /* II-V-I: as cinco regiões da mão num tom maior, uma por forma do CAGED. Cinco casas seguidas têm todas as alturas, então nenhum arpejo fica com buraco */
+  /* II-V-I: as cinco regiões da mão num tom, uma por forma do CAGED. Servem também ao menor: as tônicas são as mesmas. Cinco casas seguidas têm todas as alturas, então nenhum arpejo fica com buraco */
   function regioes5(raiz) {
     var R = (raiz + 8) % 12; /* a tônica na 6ª corda */
     return [['E', 11], ['D', 1], ['C', 4], ['A', 6], ['G', 8]].map(function (x) { return { nome: 'Forma ' + x[0], lo: (R + x[1]) % 12 }; }).sort(function (a, b) { return a.lo - b.lo; }).map(function (x, i) { return { i: i, nome: x.nome, lo: x.lo, hi: x.lo + 4, cheio: true }; });
@@ -397,6 +397,12 @@
     q('.sq-l2').insertBefore(bt('Ciclo', 'M13.500 8a5.500 5.500 0 1 1-1.800-4.050M12 1.500v2.700H9.300', function () { mudaCiclo(E.cic ? 0 : 5); }, 'sq-cic'), q('.sq-ger')); q('.sq-cic').title = 'O mesmo exercício pelos 12 tons';
     q('.sq-l2').insertBefore(bt('Ligados', 'M2.500 7.500c2-5 9-5 11 0M2 12a1.200 1.200 0 1 0 2.400 0a1.200 1.200 0 1 0-2.400 0M11.600 12a1.200 1.200 0 1 0 2.400 0a1.200 1.200 0 1 0-2.400 0', function () { E.lig = !E.lig; muda(); }, 'sq-lig'), q('.sq-cic'));
     if (ARP) { q('.sq-l2').insertBefore(bt('Sobreposto', 'M2 6l6-3.500L14 6L8 9.500zM2 10l6 3.500L14 10', function () { E.so = !E.so; muda(); }, 'sq-sob'), q('.sq-cic')); q('.sq-sob').title = 'Troca cada arpejo pelo que nasce na 3ª do acorde'; }
+    /* o modo do II-V-I acompanha o acorde da tela; escolher aqui troca o acorde */
+    if (ARP) (function () {
+      var g = h('div', 'sq-cg sq-modo'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Tom do II-V-I');
+      [['Maior', false], ['Menor', true]].forEach(function (x) { var b = h('button', '', x[0]); b.dataset.m = x[1]; b.addEventListener('click', function () { P.modo(x[1]); }); g.appendChild(b); });
+      q('.sq-l2').insertBefore(g, q('.sq-sob'));
+    })();
     function ligando() { return E.lig && !ehMicro() && !ehPar() && (!ARP || ehDuo()); }
     [[5, 'Quartas'], [7, 'Quintas']].forEach(function (x) { var b = h('button', '', x[1]); b.dataset.p = x[0]; b.addEventListener('click', function () { if (E.cic !== x[0]) { E.cic = x[0]; serie = null; muda(); } }); q('.sq-pq2').appendChild(b); });
     /* o círculo: Dó em cima, quintas no sentido do relógio */
@@ -472,7 +478,7 @@
     function pinta() {
       var c = cel(); if (E.fam !== 'meu' && c.f !== E.fam) { if (!c.mic) sentido(false); E.fam = c.f; E.id = c.id; }
       cx.dataset.c = ARP ? 'arp' : E.fam; var bl = q('.sq-lig'); bl.setAttribute('aria-pressed', String(ligando())); bl.disabled = ehMicro(); bl.title = bl.disabled ? 'Este exercício treina a palheta' : 'Palheta só ao trocar de corda; o resto sai da mão esquerda';
-      q('.sq-perc').hidden = E.fam === 'dedo' || ARP || ehPar(); q('.sq-cic').hidden = ARP ? !ehCad() : E.fam === 'dedo' || ehPar(); bl.hidden = ARP ? !ehDuo() : ehPar(); q('.sq-ger').hidden = ARP || ehPar(); if (!ARP) pintaPar(c); if (ARP) { marca(q('.sq-cg'), 's', String(E.cor)); marca(q('.sq-pares .sq-cg'), 's', String(E.par)); q('.sq-cor').hidden = ehCad() || ehDuo(); q('.sq-pares').hidden = !ehDuo() || !!c.pares; q('.sq-regs').hidden = q('.sq-sob').hidden = !ehCad(); q('.sq-sob').setAttribute('aria-pressed', String(E.so)); } q('.sq-cic').setAttribute('aria-pressed', String(!!E.cic)); q('.sq-cq').hidden = !noCiclo() || !C.todas.length; pintaRoda(); q('.sq-perc').setAttribute('aria-pressed', String(E.perc)); if (FAMS.length > 1) { [].forEach.call(fam.children, function (b) { b.hidden = b.dataset.f === 'arp' && !sete() || b.dataset.f === 'par' && !sete() && !quartas(); }); marca(fam, 'f', E.fam); } marca(dir, 'd', E.dir); rit.value = suingue() ? 's' : E.r; out.textContent = E.bpm; q('.sq-clk').setAttribute('aria-checked', String(E.clk));
+      q('.sq-perc').hidden = E.fam === 'dedo' || ARP || ehPar(); q('.sq-cic').hidden = ARP ? !ehCad() : E.fam === 'dedo' || ehPar(); bl.hidden = ARP ? !ehDuo() : ehPar(); q('.sq-ger').hidden = ARP || ehPar(); if (!ARP) pintaPar(c); if (ARP) { marca(q('.sq-cg'), 's', String(E.cor)); marca(q('.sq-pares .sq-cg'), 's', String(E.par)); q('.sq-cor').hidden = ehCad() || ehDuo(); q('.sq-pares').hidden = !ehDuo() || !!c.pares; q('.sq-regs').hidden = q('.sq-sob').hidden = q('.sq-modo').hidden = !ehCad(); marca(q('.sq-modo'), 'm', String(!!C.menor)); q('.sq-sob').setAttribute('aria-pressed', String(E.so)); } q('.sq-cic').setAttribute('aria-pressed', String(!!E.cic)); q('.sq-cq').hidden = !noCiclo() || !C.todas.length; pintaRoda(); q('.sq-perc').setAttribute('aria-pressed', String(E.perc)); if (FAMS.length > 1) { [].forEach.call(fam.children, function (b) { b.hidden = b.dataset.f === 'arp' && !sete() || b.dataset.f === 'par' && !sete() && !quartas(); }); marca(fam, 'f', E.fam); } marca(dir, 'd', E.dir); rit.value = suingue() ? 's' : E.r; out.textContent = E.bpm; q('.sq-clk').setAttribute('aria-checked', String(E.clk));
       cels.textContent = '';
       if (E.fam === 'meu') {
         E.salvos.forEach(function (s, i) {
@@ -525,8 +531,9 @@
     }
     function dicaCad() {
       var K = P.cadencia(C.raiz), d = notas.filter(function (N, i) { return N.v.cf.fn === 'T' && N.ini && i; })[0], a = notas[notas.indexOf(d) - 1], R = C.todas[E.reg], t;
-      t = (C.maior ? '' : 'O estudo está em ' + P.tom(C.raiz) + ' maior, a partir da tônica do ' + C.tela + '. ') + 'Um compasso por acorde: ' + K[0].n + ', ' + K[1].n + ' e ' + K[2].n + ', sem sair das casas ' + R.lo + ' a ' + R.hi + '.';
-      if (E.so) t += ' Em cada acorde, você toca o arpejo que nasce na 3ª dele: ' + K.map(function (x) { return x.so.n; }).join(', ').replace(/, ([^,]*)$/, ' e $1') + '. A tônica sai e entra a 9ª.';
+      t = (C.exato ? '' : 'O estudo está em ' + P.tom(C.raiz) + (C.menor ? ' menor' : ' maior') + ', a partir da tônica do ' + C.tela + '. ') + 'Um compasso por acorde: ' + K[0].n + ', ' + K[1].n + ' e ' + K[2].n + ', sem sair das casas ' + R.lo + ' a ' + R.hi + '.';
+      if (E.so) t += ' Em cada acorde, você toca o arpejo que nasce na 3ª dele: ' + K.map(function (x) { return x.so.n; }).join(', ').replace(/, ([^,]*)$/, ' e $1') + '. A tônica sai e entra a 9ª' + (C.menor ? ', menor em ' + K[0].n + ' e ' + K[1].n : '') + '.';
+      if (C.menor) t += ' O ' + K[1].info[K[1].pcs[1]].nt + ', 3ª de ' + K[1].n + ', vem da menor harmônica: fica meio tom abaixo de ' + P.tom(C.raiz) + ' e puxa para ' + K[2].n + '.';
       if (d && !noCiclo()) { var x = a.v.info[a.n.pc], y = d.v.info[d.n.pc], k = d.n.m - a.n.m; if (k && Math.abs(k) < 3) t += ' Na troca, a linha anda para a nota vizinha: de ' + a.v.cf.n + ' para ' + d.v.cf.n + ', ' + x.nt + ' (' + x.lab + ') ' + (k < 0 ? 'desce ' : 'sobe ') + (Math.abs(k) === 1 ? 'meio tom' : 'um tom') + ' até ' + y.nt + ' (' + y.lab + ').'; }
       if (noCiclo()) t += ' A cada tom, a região mais perto, para a mão andar pouco.';
       return t + ' Clique na cifra para ver o acorde no braço.';

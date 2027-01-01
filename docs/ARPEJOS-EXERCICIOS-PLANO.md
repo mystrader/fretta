@@ -1,6 +1,6 @@
 # Exercícios em Arpejos: micro arpejos e II-V-I (plano)
 
-Leia este arquivo, o `CLAUDE.md`, o `docs/DESIGN.md` e o `docs/TABLATURA-PLANO.md`. Escrito em 31/12/2026, na v0.132.0. As quatro etapas estão prontas (0.133.0 a 0.136.0); falta só o II-V-I menor.
+Leia este arquivo, o `CLAUDE.md`, o `docs/DESIGN.md` e o `docs/TABLATURA-PLANO.md`. Escrito em 31/12/2026, na v0.132.0. Tudo pronto: as quatro etapas (0.133.0 a 0.136.0) e o II-V-I menor (0.141.0).
 
 ## O que o Marcus decidiu
 - Quer exercícios em tablatura também na aba Arpejos: **micro arpejos** e o estudo **II-V-I**.
@@ -45,14 +45,19 @@ Aba Arpejos, o mesmo bloco de tablatura das Escalas, embaixo do braço. Um bloco
 - Motor: `regioes5(raiz)` dá as cinco regiões (cinco casas seguidas, que têm todas as alturas); `naRegiao()`, as notas do arpejo; `compasso()` anda com a célula e vira na ponta; `linha()` testa todos os caminhos e fica com o de menor custo. Os pesos (preferir meio tom, cair na 3ª, não repetir a nota) estão nela.
 - Ponte: `B.cadencia(raiz)` monta os três acordes e o arpejo sobreposto (primeiro item de `OVERLAYS`). A cor de cada nota é sempre em relação ao acorde da harmonia (`info`).
 - O compasso tem sempre 4 tempos: mudar o ritmo muda a quantidade de notas, não a duração do acorde.
-- Falta: o II-V-I menor.
+
+### Como o II-V-I menor foi feito (0.141.0)
+- O motor não mudou: as regiões e a linha servem aos dois modos. Tudo está na ponte, em `B.cadencia`.
+- O acorde da tela é o I. Com 3ª menor (`arpCtx.menor`), o estudo é o menor. Os botões Maior e Menor (`B.modo`) trocam o acorde da tela por m7 ou 7M e mantêm a região.
+- Grafia: menor natural no II e no I, menor harmônica no V (G# em Lá menor).
+- Sobreposto: Dm7, G#dim7, C7M. O V **não** usa o primeiro item de `OVERLAYS`: o m7(b5) traria a 9ª (F#), que não é do tom menor.
 
 ### Regra do II-V-I
 - Um compasso por acorde: Dm7, G7, C7M. A mão não sai da região escolhida.
 - Na troca, a linha vai para a nota mais próxima do acorde novo. Exemplo: F (7ª de G7) desce meio tom para E (3ª de C7M). É isso que faz a harmonia aparecer sem nada soando embaixo.
-- O acorde escolhido na aba é o I: com C7M na tela, o estudo monta Dm7 e G7 antes dele. Se o acorde não for maior, a tela diz em que tom o estudo está.
+- O acorde escolhido na aba é o I: com C7M na tela, o estudo monta Dm7 e G7 antes dele. Com acorde menor, monta o II-V-I menor. Nos outros tipos (7, m7(b5), dim7), a tela diz em que tom o estudo está.
 - Botão **Sobreposto**: troca cada arpejo pelo que nasce na 3ª do acorde (F7M, Bm7(b5), Em7). A cifra mostra o acorde da harmonia e o arpejo tocado. Esses pares já estão em `OVERLAYS`.
-- Os 12 tons pelo Ciclo que já existe. Depois, o II-V-I menor (Bm7(b5), E7, Am7).
+- Os 12 tons pelo Ciclo que já existe. No tom menor: Bm7(b5), E7, Am7.
 
 ## Conferência
 Testar pela teoria: as três inversões aparecem em cada grupo de cordas, só com notas do acorde, sem passar da casa 15. No II-V-I: cada compasso só tem notas do seu arpejo, a troca de acorde anda no máximo um tom e tudo cabe na região. Olhar a tela no claro e no escuro. O teste da etapa 1 é `tools/teste-arpejo-tablatura.mjs` (12 tons, 8 tipos e 4 grupos de cordas): juntar nele o que vier.
