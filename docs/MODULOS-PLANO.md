@@ -1,0 +1,97 @@
+# Dividir o app.js em módulos ES (portfólio, etapa 3)
+
+Planejado em 01/01/2027, na v0.142.2, sem mudar código. Sem framework e sem build: o navegador carrega os módulos direto.
+Uma conversa por passo (tabela no fim). Os números de linha são da 0.142.2; conferir com `grep -n` antes de cortar.
+
+## Como o código está hoje (medido)
+
+- `app/js/app.js` tem 16.033 linhas. As linhas 1 a 15.714 são **um fechamento só** (`(function () { ... })();`); depois vêm 7 IIFEs pequenas (linhas 15.718 a 16.033).
+- Dentro do fechamento, as partes conversam por variáveis locais, não por `window`. Isso é bom para a divisão: quase tudo vira `import`/`export`, e não global.
+- O estado central é `S` (linha 63, usado ~1.660 vezes) e o atalho `$` (~890 vezes). Os dois estão no bloco de grafia (linhas 1 a 72).
+- O app expõe 21 nomes em `window` para os outros arquivos e para os testes. Os que têm uso fora do `app.js`: `FrettaAPI` (claude.js, testes, ponte MCP), `Plan` e `InicioBraco` e `FrettaAba` (inicio.js), `PlanBase` e `frettaKw` (dock.js), `FrettaTx` (toque-acordes.js), `Tun` (voz.js, testes), `Idf` (testes). Os outros (`Cap`, `SEC_H`, `qTabsSync`, `kTabsSync`, `trainTabUI`, `frettaRangeFill`, `drPselSync`, `drPselFill`, `GravaVoz`, `FrettaStudy`, `__vkey`, `_tp*`) são chamados por atributos no HTML ou por outros pedaços; conferir um a um.
+- O app usa os globais dos scripts clássicos que vêm antes: `modelo-caged.js` (`ROOTS`, `SCALES`, `harmonize`, `findVoicing` e mais ~60 nomes), `sequencias.js` (`SeqMotor`, `SeqTela`), `tablatura-melodia.js` (`TabMel`) e `smplr.js` (`Soundfont`, `SplendidGrandPiano`).
+
+### Os dois blocos grandes que o portfólio pede
+
+Acoplamento medido por busca de nomes (estimativa; nomes de uma letra dão falso positivo e foram ignorados):
+
+| Bloco | Linhas | Usa de fora | É usado fora |
+|---|---|---|---|
+| Áudio (`Au`, guitarra, synth, efeitos, samples) | 5.071–5.756 (686) | `actx`, `ctxOk` (estão em Progressões, linhas 4.535 e 4.569), `S`, `$`, MIDI (`midiNote`, `midiPanic`, `cadMidiOn`, `cadSiteOn`), e, só em `auKill`, quem toca: `EST`, `Dru`, `Cad`, `Rit`, `hear`, `ipPlay`, `seqPara`, `estPara` | `Au` (131), `sampWarm` (48), `auKill` (38), `pluck` (26), `metClick`, `SY_*`, `PX0`… (45 nomes) |
+| Bateria (dados, motor `Dru`, gerar batida, melodia, baixo, gravação, pads) | 8.456–12.401 (3.946) | ~90 nomes: áudio (`Au`, `sampWarm`, `pluckSite`, `auDrums`, `drNoise`), MIDI (`MIDI`, `midiEnsure`, `midiNote`), relógios (`Met`, `Rit`), `hear`, `BT`, janelas (`drBox` e `drBoxClose`, linhas 13.046 e 13.132), `hx` (15.196), `fit` (15.598), `mark` (169) | ~200 nomes; quem mais usa é a `FrettaAPI` (linha 14.030) e a tela de ajustes |
+
+Peças no caminho:
+- `mkClock` (linha 5.797, relógio usado por `Cad`, `Met`, `Rit` e `Dru`) está dentro do bloco "BATERIA sintetizada" (5.757–5.975), misturado com funções das Cadências (`cadKind`, `cadRoman`).
+- MIDI (6.663–6.875) usa peças da bateria (`DRSTU`, `drChoke`, `DRTRIM`) e é usado pelo áudio e pela bateria: hoje é um ciclo.
+- `auKill` (5.163) é o "parar tudo": chama a bateria, o estudo, as progressões e o MIDI. É o principal ciclo entre áudio e quem toca.
+
+## Decisões
+
+1. **Camadas, com setas num sentido só.** Um módulo só importa das camadas de baixo. O `app.js` que sobra fica no topo.
+   ```
+   base      nucleo.js (S, $, svg, grafia das notas, hx, mark)   relogio.js (mkClock)   paradas.js
+   som       audio.js (Au, contexto, guitarra, synth, efeitos, samples, bateria sintetizada)   midi.js
+   recursos  bateria/ (dados, motor, telas)
+   topo      app.js (o resto) → ponte.js (os window.* de compatibilidade)
+   ```
+2. **Ciclos se quebram por registro, não por import.** `paradas.js` tem `aoParar(fn)` e `pararTudo()`. O `auKill` do áudio chama `pararTudo()`; bateria, estudo e progressões se registram. O MIDI de bateria faz o mesmo: a bateria entrega ao MIDI a tabela de notas (`DRSTU` etc.) por uma função de configuração, em vez de o MIDI importar a bateria.
+3. **O que o módulo precisa e ainda está no `app.js` desce junto** (ex.: `actx` e `ctxOk` vão para `audio.js`; `mkClock` para `relogio.js`; `drBox`, `hx`, `fit` para `nucleo.js` ou para `bateria/`). Se não der para descer, vira parâmetro. Nunca `import` do `app.js`.
+4. **Estado que muda:** exportar o objeto (`export const S`, `export const Au`) e mudar as propriedades. Variável que é reatribuída fora do módulo dono (`actx = ...`) vira propriedade de objeto ou função `setX`, porque `import` não deixa reatribuir.
+5. **Versão dos arquivos por import map.** Um `<script type="importmap">` no `app/index.html` liga nomes fixos (`"fretta/audio"`) ao arquivo com versão (`"./js/audio.js?v=0.143.0"`). Os módulos importam só pelo nome (`import { Au } from 'fretta/audio'`). Motivo: com `?v=` escrito em cada `import`, basta um esquecido para o navegador carregar o mesmo módulo duas vezes, com dois `S` diferentes, e isso não dá erro nenhum. O `tools/versao.py` já troca `?v=` no `index.html`, então o import map sobe de versão sozinho.
+6. **Módulos ficam em `app/js/` e em `app/js/bateria/`.** O `versao.py` hoje só olha `js/*.js`: trocar `glob` por `rglob`.
+7. **Os scripts clássicos continuam clássicos** (`smplr`, `modelo-caged`, `sequencias`, `tablatura-melodia` antes; `voz`, `inicio`, `dock`, `claude` etc. depois). Converter esses é próximo passo, não desta etapa.
+8. **Sem mudar comportamento.** Cada passo move linhas por script (cortar faixa de linhas e colar no arquivo novo), sem redigitar código. Só os cabeçalhos `import`/`export` são escritos à mão.
+
+## Ordem de carga (o ponto mais delicado)
+
+Módulo roda depois que o HTML termina de ser lido (como `defer`). Hoje `voz.js`, `inicio.js`, `toque-acordes.js` e afins rodam logo depois do `app.js` e contam com `window.Tun`, `window.Plan` etc. já prontos.
+
+- Todo `<script src>` que vem depois do `app.js` ganha `defer`, na mesma ordem. Scripts `defer` e módulos rodam na ordem em que aparecem, então a sequência de hoje se mantém.
+- Os `<script>` inline depois do `app.js` (linhas 1.055, 1.106, 1.195, 1.246, 1.327, 1.344, 1.349, 1.414 do HTML) **não aceitam `defer`**. Cada um precisa ser conferido: se usa algo do app ou um elemento que o app cria, vira `<script type="module">` (que também espera) ou passa para dentro de um arquivo `defer`. Na busca de hoje eles só usam `moPulse`, `moLane`, `frettaSwipe` (deles mesmos), mas isso não prova que não leem o DOM montado pelo app.
+- `DOMContentLoaded` dentro do app (linhas 1.871 e 2.014) continua valendo: módulos rodam antes desse evento.
+- `smplr.js` e `modelo-caged.js` continuam antes e sem `defer`, porque o módulo lê os globais deles.
+
+## Modo estrito
+
+Módulo é sempre estrito. O fechamento hoje não é. Antes de virar módulo, pôr `'use strict';` na primeira linha do fechamento, ainda como script clássico, e rodar os testes. O que pode quebrar: atribuição a variável não declarada (vira erro), `this` solto, parâmetros repetidos, octal `010`. Esse passo isolado mostra se há problema sem misturar com a mudança de carga.
+
+## Service worker (`app/sw.js`)
+
+- Cada módulo novo entra em `SHELL` com o **mesmo endereço do import map** (`js/audio.js?v=X`). O `versao.py` já troca o `?v=` do `sw.js` e sobe o `VERSION`.
+- O cache é por endereço exato (`caches.match(req)` sem `ignoreSearch`), então o que vale é o import map e o `SHELL` terem a mesma string. Um teste cobra isso (abaixo).
+- Os pedidos de módulo são `GET` da mesma origem: caem no ramo "cache primeiro" que já existe. Não precisa mudar a lógica do `sw.js`, só a lista.
+- O `voz-worklet.js` (AudioWorklet) não muda.
+
+## Testes novos (rápidos, entram no `test:ci`)
+
+`tools/teste-modulos.mjs`, sem navegador:
+1. Todo `import` usa nome do import map (nada de `./x.js`), e todo nome usado existe no mapa.
+2. Todo endereço do import map está no `SHELL` do `sw.js`, com o mesmo `?v=` do `app.js`.
+3. O grafo de imports não tem ciclo e respeita as camadas (base não importa de som, nada importa do `app.js`).
+4. `node --check` em cada módulo. No Node 22 ou mais novo, a sintaxe de módulo é detectada sozinha; se não, usar `--input-type=module` lendo o arquivo pela entrada.
+
+Os testes de navegador (`tools/app-simulado.mjs`) já servem por `http://127.0.0.1`, o que módulo exige. Rodar a suíte inteira (`npm test`, ~40 min) no fim de cada passo, não só o `test:ci`.
+
+## Efeitos para o Marcus
+
+- **Abrir `app/index.html` direto do disco (`file://`) para de funcionar**: o Chrome bloqueia módulo fora de servidor. Para testar local: `npx serve app` ou `python3 -m http.server -d app 8000` e abrir `http://localhost:8000`. Isso vai para o README e para o `docs/PUBLICACAO.md`.
+- Se alguma versão ainda for publicada como artefato de arquivo único no claude.ai, ela deixa de funcionar com módulos. O caminho é o Pages.
+- Nada muda na tela. O rodapé sobe de versão a cada passo, como sempre.
+
+## Passos
+
+| # | O quê | Pronto quando | Modelo |
+|---|---|---|---|
+| 0 | Medir e preparar: ferramenta `tools/deps-app.mjs` (analisa o escopo do fechamento com `acorn` e diz, para uma faixa de linhas, o que ela usa de fora e o que é usado fora; substitui a busca por regex usada neste plano); `'use strict'` no fechamento; `rglob` no `versao.py`; `npm test` inteiro verde | Testes verdes com modo estrito; a ferramenta reproduz as tabelas acima | Sonnet |
+| 1 | Carga: import map, `app.js` como `type="module"` (o fechamento inteiro, ainda sem dividir), `defer` nos clássicos de depois, conferência dos inline, `ponte.js` com os 21 `window.*`, `teste-modulos.mjs`, README e `PUBLICACAO.md` sobre o servidor local | App igual ao de antes; `test:ci` e `npm test` verdes; offline funciona (abrir, desligar a rede, recarregar) | Sonnet |
+| 2 | Base: `nucleo.js` (linhas 1–72, mais `mark`, `hx`, `fit`, `drBox`/`drBoxClose` se só dependem da base), `relogio.js` (`mkClock`) e `paradas.js` | `deps-app` mostra que a base não usa nada de fora dela | Sonnet |
+| 3 | Som: `audio.js` (5.071–5.756, mais `actx`/`ctxOk` e a bateria sintetizada de 5.757–5.975 sem as funções das Cadências) e `midi.js` (6.663–6.875), com `auKill` chamando `pararTudo()` | Áudio e MIDI não importam nada acima deles; som, MIDI e "parar" iguais nos testes | Sonnet |
+| 4 | Bateria: `bateria/dados.js` (tabelas `DRL`, `DM`, `DPRE`, `DIC`…), `bateria/motor.js` (`Dru`, tocar, gravar) e `bateria/telas.js` (o resto do bloco 8.456–12.401). A `FrettaAPI` passa a importar da bateria | Bateria só importa de base e som; `teste-*` da bateria verdes | Opus (bloco maior e mais amarrado) |
+| 5 | Fechar: README com o diagrama das camadas, por que módulos ES sem build, o que custou (servidor local, ordem de carga) e o que falta (Cadências, Progressões, Escalas, converter os clássicos) | Quem lê o README responde "como está modularizado e por quê?" | Sonnet |
+
+Cada passo é uma conversa nova, com commit ao fim e versão nova no rodapé (passo 1 sobe para 0.143.0). Se o passo 4 ficar grande demais numa conversa, dividir em dados + motor e depois telas.
+
+## Fora desta etapa
+- Dividir Cadências, Progressões, Escalas, Plano, Ajustar som e `FrettaAPI`.
+- Converter `modelo-caged.js`, `sequencias.js` e os scripts das telas em módulos.
+- Bundler, TypeScript, framework.

@@ -16,6 +16,8 @@ Decidido em 01/01/2027. Objetivo: o repositório responder sozinho às perguntas
 | 3 | Dividir o `app.js` em módulos ES, sem framework nem build | Dois ou três módulos grandes (Bateria, áudio) separados, com dependências num sentido só; o resto fica como próximo passo no README | Como está modularizado e por quê? | Opus planeja, Sonnet executa | alto |
 | 4 | RAG para explicar teoria, com avaliações | Há um conjunto de perguntas com nota, rodando de forma repetível | Como você mede se a resposta presta? | Opus | alto |
 
+Etapas 1 e 2 prontas. Plano detalhado da 3: `docs/MODULOS-PLANO.md` (passos 0 a 5).
+
 Etapas 1 e 2 primeiro. Uma conversa nova por etapa e, na 3, um módulo por conversa.
 
 ## Cuidados
