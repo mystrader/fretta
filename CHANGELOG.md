@@ -2,6 +2,13 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.140.0 (01/01/2027)
+
+- Melodia da Bateria: agora dá para **escrever em tablatura**. Clique numa corda e digite a casa (0 a 22). As setas andam, Shift e seta muda a duração, Enter vai para a próxima nota, Delete ou o botão direito apaga, e arrastar muda o tempo ou a corda.
+- A tablatura ganhou a cara da das Escalas: números com contorno, cordas juntas e o ritmo embaixo. Tônica, nota do acorde e passagem têm desenho próprio.
+- A corda escolhida fica guardada. Mexer numa nota não troca as outras de lugar.
+- Correção: o menu "Gerar" saía da janela quando a barra quebrava em duas linhas. Arrastar o mouse no editor não seleciona mais os textos.
+
 ## 0.139.2 (01/01/2027)
 
 - Melodia da Bateria: gerar por arpejo subia uma oitava a cada clique. Agora fica na mesma região.
