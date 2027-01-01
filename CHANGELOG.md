@@ -2,6 +2,11 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.139.1 (01/01/2027)
+
+- Escalas: "Tocar junto" fica desativado, em cinza e com a etiqueta "Em breve". Clicar avisa que ali vão entrar backing tracks com faixas escolhidas para treino.
+- Double stops: o seletor 3ª, 4ª, 5ª, 6ª e 8ª ganhou o rótulo "Intervalo", em telas a partir de 1440 px.
+
 ## 0.139.0 (01/01/2027)
 
 - Bateria, Melodia: seletor **Rolo | Tablatura**, no computador. A tablatura mostra corda e casa de cada nota da melodia, com o cursor andando junto. Por enquanto é só para ler e ouvir.

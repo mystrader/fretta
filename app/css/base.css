@@ -3411,6 +3411,9 @@ body[data-tab="scales"] :is(#panel-scales, #mod-sheet) { --q: var(--s-tx); --qd:
 .s-form .ivbar { border: 0; outline: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .s-junto { padding: 12px 26px; } .s-junto #row-bt { position: relative; display: block; } .s-junto #row-bt .bt-tg { min-height: 52px; gap: 14px; padding: 0; text-align: left; } .s-junto .bt-tg small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
 .s-junto .s-ji { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 10px; background: color-mix(in oklab, var(--k) 16%, transparent); } .s-junto .bt-tg .s-ji svg { width: 20px; height: 20px; stroke: var(--k); stroke-width: 1.5; transform: none; } .s-junto #row-bt .bt { margin-top: 12px; } .s-junto #row-bt .pin-page { top: 10px; }
+/* desativado: tudo em cinza, e o clique só mostra o aviso */
+.s-junto #row-bt .bt-tg { width: 100%; color: var(--muted); } .s-junto .s-ji { background: rgba(var(--ov), .07); } .s-junto .bt-tg .s-ji svg { stroke: var(--muted); } .s-junto #row-bt .bt-tg > span:not(.s-ji) { min-width: 0; white-space: normal; } .s-junto #row-bt .bt-tg .bt-br { flex: none; margin-left: 2px; padding: 5px 11px; border-radius: 999px; background: rgba(var(--ov), .07); font-size: 13px; font-weight: 500; font-style: normal; line-height: 1.2; }
+.bt-av { margin: 2px 0 8px 50px; font-size: 14.5px; line-height: 1.5; color: var(--ink); } .bt-av:empty { display: none; }
 @media (max-width: 720px) { .s-junto { padding: 10px 16px; } }
 #f-base { display: inline-flex; align-items: center; } #f-base[hidden] { display: none; } #f-base::before { content: ''; display: inline-block; }
 .s-form { position: relative; } #s-fixa .pin-page { top: 16px; right: 20px; }
@@ -3744,6 +3747,8 @@ body.sq-dedos :is(#s-regua, #s-leg), body.sq-duplas #s-regua { display: none; }
 .ivm { --cf: var(--k-arp); } .ivM { --cf: var(--k-bas); } .ivJ { --cf: var(--k-aco); } .ivT { --cf: var(--k-tem); } .sq-iv:is(.ivm, .ivM, .ivJ, .ivT) { fill: var(--cf); font-weight: 600; }
 .sq-lg i.iv { width: auto; min-width: 34px; height: 24px; padding: 0 9px; border-radius: 999px; font-size: 13px; line-height: 1; }
 .sq-dup { flex: none; display: flex; align-items: center; gap: 6px; } .sq-dup[hidden], .sq-dup [hidden] { display: none; } .sq .sq-dup .sq-rt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .sq .sq-dup .sq-cg button { padding: 0 8px; }
+/* o rótulo diz o que são 3ª, 4ª, 5ª...; em tela menor não cabe na linha e fica só para o leitor de tela */
+@media (min-width: 1440px) { .sq .sq-dup .sq-rti { position: static; width: auto; height: auto; overflow: visible; clip-path: none; font-size: 13.5px; } .sq .sq-dup [data-g="ag"] button { padding: 0 5px; } .sq .sq-dup [data-g="tip"] button:not([aria-pressed="true"]) { min-width: 28px; padding: 0 4px; } #s-seq.sq[data-c="par"] .sq-nv button { padding-inline: 5px; } .sq .sq-dup [data-g="tip"] button[data-t][aria-pressed="true"] { min-width: 62px; } }
 /* o intervalo escolhido mostra o nome inteiro; os outros, só o número */
 .sq .sq-dup [data-g="tip"] button { min-width: 30px; padding: 0 5px; justify-content: center; } .sq .sq-dup [data-g="tip"] button[aria-pressed="true"] { min-width: 68px; } .sq-dup [data-g="tip"] button[aria-pressed="true"] .nu, .sq-dup [data-g="tip"] button:not([aria-pressed="true"]) .no { display: none; }
 /* sete famílias: a linha de cima das Escalas fica mais justa, para o play não descer. O nome "Pelo braço" continua à vista em tela larga */

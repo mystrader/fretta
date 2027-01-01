@@ -15611,22 +15611,14 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
   render();
 })();
 
-/* Tocar junto: acordeão sutil */
+/* Tocar junto: desativado até as faixas ficarem prontas. O clique só avisa o que vem; o tocador (#bt) fica fechado e fora do teclado.
+   Para religar: tirar o inert do #bt e trocar este aviso por abrir e fechar a linha (.shut) */
 (function () {
-  var row = document.getElementById('row-bt'), tg = document.getElementById('bt-tg'), pl = document.getElementById('bt-play');
-  if (!row || !tg) return;
-  function set(open, save) {
-    row.classList.toggle('shut', !open);
-    tg.setAttribute('aria-expanded', String(open));
-    var l = document.getElementById('bt-list'), pk = document.getElementById('bt-pick');
-    if (!open && l) { l.hidden = true; if (pk) pk.setAttribute('aria-expanded', 'false'); }
-    if (save) { try { localStorage.setItem('fretta-bt', open ? '1' : '0'); } catch (e) {} }
-  }
-  var st = null; try { st = localStorage.getItem('fretta-bt'); } catch (e) {}
-  set(st === '1', false);
-  tg.addEventListener('click', function () { set(row.classList.contains('shut'), true); });
-  function sync() { row.classList.toggle('playing', pl.getAttribute('aria-pressed') === 'true'); }
-  new MutationObserver(sync).observe(pl, { attributes: true, attributeFilter: ['aria-pressed'] }); sync();
+  var tg = document.getElementById('bt-tg'), av = document.getElementById('bt-av'); if (!tg || !av) return;
+  tg.addEventListener('click', function () {
+    var abre = tg.getAttribute('aria-expanded') !== 'true'; tg.setAttribute('aria-expanded', String(abre));
+    av.textContent = abre ? 'Aqui vão entrar backing tracks, com faixas escolhidas para treinar cada escala.' : '';
+  });
 })();
 
 /* Tocar junto: preenchimento das barras */

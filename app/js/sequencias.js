@@ -421,13 +421,13 @@
     /* double stops: o intervalo e as cordas, no lugar de Ligados, Ciclo e Gerar */
     var sPar = null; if (!ARP) {
       sPar = h('div', 'sq-dup'); q('.sq-l2').insertBefore(sPar, q('.sq-lig'));
-      [['tip', 'Intervalo'], ['ag', 'Cordas']].forEach(function (x) { if (x[0] === 'ag') sPar.appendChild(h('span', 'sq-rt', x[1])); var g = h('div', 'sq-cg'); g.dataset.g = x[0]; g.setAttribute('role', 'group'); g.setAttribute('aria-label', x[1]); sPar.appendChild(g); });
+      [['tip', 'Intervalo'], ['ag', 'Cordas']].forEach(function (x) { sPar.appendChild(h('span', 'sq-rt' + (x[0] === 'tip' ? ' sq-rti' : ''), x[1])); var g = h('div', 'sq-cg'); g.dataset.g = x[0]; g.setAttribute('role', 'group'); g.setAttribute('aria-label', x[1]); sPar.appendChild(g); });
       /* cinco nomes não cabem na linha: o escolhido mostra o nome, os outros, o número */
       Object.keys(TIPS).forEach(function (k) { var x = TIPS[k], b = h('button', ''); b.appendChild(h('span', 'nu', x[0])); b.appendChild(h('span', 'no', x[1])); b.title = x[1] + ': ' + x[2]; b.setAttribute('aria-label', x[1]); b.addEventListener('click', function () { if (tip() !== +k) { E.tip = +k; muda(); } }); b.dataset.t = k; sPar.querySelector('[data-g=tip]').appendChild(b); });
     }
     function pintaPar(c) {
       sPar.hidden = !ehPar(); if (sPar.hidden) return; var gt = sPar.querySelector('[data-g=tip]'), gc = sPar.querySelector('[data-g=ag]'), at = conj(c);
-      gt.hidden = !!c.ts; gc.hidden = gc.previousSibling.hidden = !!c.pos; marca(gt, 't', String(tip())); [].forEach.call(gt.children, function (b) { b.hidden = !sete() && b.dataset.t !== '3'; }); gc.textContent = '';
+      gt.hidden = gt.previousSibling.hidden = !!c.ts; gc.hidden = gc.previousSibling.hidden = !!c.pos; marca(gt, 't', String(tip())); [].forEach.call(gt.children, function (b) { b.hidden = !sete() && b.dataset.t !== '3'; }); gc.textContent = '';
       CORDAS2[c.ts ? 'ts' : tip()].forEach(function (set) {
         var b = h('button', '', set.join(' ')); b.setAttribute('aria-label', 'Cordas ' + set.join(', ').replace(/, (\d)$/, ' e $1')); b.setAttribute('aria-pressed', String(set === at)); b.addEventListener('click', function () { if (set !== at) { E.ag = set[set.length - 1]; muda(); } }); gc.appendChild(b);
       });
