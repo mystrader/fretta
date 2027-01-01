@@ -10,8 +10,11 @@ for (const [n, w] of [['computador', 1440], ['celular', 390]]) {
     r.todos = qa('.mg-i').length >= 74 && qa('.mg-t button').reduce((a, b) => a + +b.lastChild.textContent, 0) === qa('.mg-i').length;
     r.semOutros = !qa('.mg-t button').some((b) => b.dataset.g === 'Outros') && atual() === 'Rock';
     r.larg = q('.mg-l').scrollWidth <= q('.mg-l').clientWidth && document.documentElement.scrollWidth <= innerWidth;
-    qa('.mg-t button').find((b) => b.dataset.g === 'Jazz').click(); await __espera(1100);
-    const s = qa('.mg-g').find((e) => e.dataset.g === 'Jazz').getBoundingClientRect(), l = q('.mg-l').getBoundingClientRect(); r.pula = atual() === 'Jazz' && Math.abs(s.top - l.top) < 12;
+    qa('.mg-t button').find((b) => b.dataset.g === 'Jazz').click();
+    /* a rolagem é suave e no GitHub demora mais: espera chegar, em vez de um tempo fixo */
+    const pulou = () => atual() === 'Jazz' && Math.abs(qa('.mg-g').find((e) => e.dataset.g === 'Jazz').getBoundingClientRect().top - q('.mg-l').getBoundingClientRect().top) < 12;
+    for (let i = 0; i < 50 && !pulou(); i++) await __espera(100);
+    r.pula = pulou();
     q('.mg-l').dispatchEvent(new Event('wheel')); q('.mg-l').scrollTop = 0; await __espera(200); r.espia = atual() === 'Rock';
     const b = q('.mg-q'); b.value = 'nordeste'; b.dispatchEvent(new Event('input')); await __espera(100); r.busca = qa('.mg-i').length === 5 && atual() === 'Brasil' && qa('.mg-t button:not(:disabled)').length === 1;
     b.value = 'zzz'; b.dispatchEvent(new Event('input')); r.nada = !qa('.mg-i').length && /Nenhum/.test(q('.mg-l').textContent) && !atual();
