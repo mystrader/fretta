@@ -18,18 +18,22 @@ Atualizado em 01/01/2027, na v0.142.1. Este arquivo é reescrito no fim de cada 
 
 Ainda por olhar, da 0.137.0: o Início no computador e no celular, e se Cadências faz falta no menu de baixo. Se usar o Fretta pelo Claude, publicar o MCP de novo, para ele saber abrir o Início e conhecer as levadas novas.
 
-## Agora: ajustes do Início depois do uso
-Modelo: **Sonnet**. Depende de você ter usado o Início: anote antes o que incomodou. Conversa nova, com a pasta do Fretta conectada. Colar e completar:
+## Agora: portfólio, etapa 1 (`npm test` e CI)
+Modelo: **Sonnet**. Plano inteiro em `docs/PORTFOLIO-PLANO.md`. Conversa nova, com a pasta do Fretta conectada:
 
-> Projeto Fretta, na pasta conectada. Leia CLAUDE.md, docs/PROXIMO.md, docs/DESIGN.md e a etapa 3 de docs/TELA-INICIAL-PLANO.md. Faça os ajustes do Início. O que me incomodou usando: (escreva aqui). Commit no fim, sem push, me diga a versão e atualize o docs/PROXIMO.md.
+> Projeto Fretta, na pasta conectada. Leia CLAUDE.md, docs/PROXIMO.md e docs/PORTFOLIO-PLANO.md. Faça só a etapa 1: um npm test na raiz e o GitHub Actions. Não leia o app.js inteiro. Commit no fim, sem push, e atualize o docs/PROXIMO.md.
 
 ## Fila
 
 | Ordem | O quê | Modelo | Plano |
 |---|---|---|---|
-| 1 | Ajustes do Início depois do uso | Sonnet | `TELA-INICIAL-PLANO.md`, etapa 3 |
-| 2 | Backing tracks em "Tocar junto": escolher as faixas e religar | Opus | sem plano ainda; o tocador antigo está pronto e desligado em `app.js` (`BT`) |
-| 3 | Baixo em tablatura, só leitura | Sonnet | `TABLATURA-MELODIA-PLANO.md`, etapa 3 |
+| 1 | Portfólio, etapa 2: README com diagrama | Sonnet | `PORTFOLIO-PLANO.md` |
+| 2 | Ajustes do Início depois do uso (anotar antes o que incomodou) | Sonnet | `TELA-INICIAL-PLANO.md`, etapa 3 |
+| 3 | Portfólio, etapa 3: dividir o `app.js` | Opus e Sonnet | `PORTFOLIO-PLANO.md` |
+| 4 | Backing tracks em "Tocar junto" (tocador antigo desligado em `app.js`, `BT`) | Opus | sem plano |
+| 5 | Portfólio, etapa 4: RAG | Opus | `PORTFOLIO-PLANO.md` |
+
+Baixo em tablatura saiu da fila: só para leitura, o ganho é pequeno.
 
 ## Para saber
 Rodar um teste por vez. Com vários juntos, `teste-inversoes.mjs` pode reprovar o contraste no escuro: ele mede a cor no meio da transição. Sozinho, passa.
