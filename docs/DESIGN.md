@@ -46,7 +46,7 @@ App de estudo com didática forte: limpo, alinhado, com respiro, onde a cor e o 
 - O que se usa junto cabe junto na tela (braço e tablatura; acordes e play), sem rolar.
 
 ## Referências prontas no app
-Menu de Estilos da Bateria (0.124.0), exercícios em tablatura (0.125.0), círculo de quintas (0.117.0 a 0.123.0), Acorde × escala (0.105.0).
+Início (0.137.0): foto com fundo que some, braço clicável e cartões com desenho de dado de verdade. Menu de Estilos da Bateria (0.124.0), exercícios em tablatura (0.125.0), círculo de quintas (0.117.0 a 0.123.0), Acorde × escala (0.105.0).
 
 ## Antes de entregar
 Olhar a tela de verdade, no claro e no escuro, no computador e no celular quando houver. Corrigir o que a foto mostrar e só então fazer o commit.

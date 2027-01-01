@@ -1,6 +1,6 @@
 # Tela inicial (plano)
 
-Etapa 1 (rascunho) pronta em 31/12/2026, esperando a aprovação do Marcus. Nada mexido no app. Pedido do Marcus em 31/12/2026, com uma imagem de referência guardada só no Mac dele, fora do git: `Claude outputs/referencias/tela-inicial-referencia.png`.
+Etapas 1 e 2 feitas em 31/12/2026: a tela está no app desde a 0.137.0. Falta a etapa 3, os ajustes depois do uso. Pedido do Marcus em 31/12/2026, com uma imagem de referência guardada só no Mac dele, fora do git: `Claude outputs/referencias/tela-inicial-referencia.png`.
 
 ## O pedido
 O Plano deixa de ser a primeira tela. No lugar entra um **Início** que mostra, de relance, o que existe no sistema. "Inspirado" na imagem, não cópia.
@@ -37,19 +37,13 @@ Uma coluna, com o continuar primeiro. Explore em duas colunas e Treine em grade 
 
 ## Rascunho
 Privado, na conta do Marcus: https://claude.ai/artifact/TCqTxDCP3tMbeftBURzM7q
-Seis telas: já estuda (A, com braço que toca), a mesma com foto (B), primeiro acesso, as duas no celular e o Plano depois da mudança. É baixa fidelidade: vale a estrutura, a ordem e os textos, não o acabamento.
 
-O que ele propõe:
-- **Topo:** um "Continuar" só, com o plano, a etapa e os minutos. Ao lado, o braço com a escala da etapa; qualquer casa toca e "Ouvir a escala" percorre o desenho.
-- **Primeiro acesso:** "Por onde você quer começar?", com um plano por nível (`caged`, `mod`, `iivi`) e "Montar meu plano". Sem a faixa de dias, que estaria zerada.
-- **Dias seguidos:** faixa fina no Início, com a próxima conquista. A lista de conquistas fica só no Plano.
-- **Explore o braço:** sete cartões, com o Dicionário. Escalas ocupa dois.
-- **Treine na prática:** três grupos. Monte a sua base (Bateria em destaque e Cadências), Ouvido e leitura, Ferramentas.
-- **Claude:** faixa no fim, com um exemplo de pedido.
-- **Plano:** perde a saudação, a busca e os dias seguidos, que vão para o Início, e o "Explorar sem plano", que o Início substitui.
-- **Celular:** menu de baixo com Início, Acordes, Tocar, Escalas e Mais. Cadências vai para o Mais e ganha cartão no Início. O texto de Escalas não cita tablatura, que é só do computador.
+## Decidido em 31/12/2026
+- **Foto e braço, os dois.** O Marcus gostou da foto (rascunho B) e do braço que toca (A). A foto fica no topo e o braço logo abaixo, na largura toda.
+- **Plano:** a critério do Claude. Perdeu a saudação, a busca, os dias seguidos e o "Explorar sem plano"; as conquistas foram para o fim.
+- **Cadências** saiu do menu de baixo do celular. O Marcus ainda não confirmou: se fizer falta, trocar em `MAIN`, no `celular-menu.js`.
 
-## Decidir com o Marcus
-- Braço que toca (A) ou foto (B). Sugestão: A. A foto não faz nada ao clicar e ainda falta conferir a origem dela.
-- Cadências pode sair do menu de baixo do celular?
-- O Plano pode ficar sem a busca? Ela acha planos e ferramentas; no Início serve aos dois.
+## Como funciona
+- `app/js/inicio.js` e `app/css/inicio.css`; a foto é `app/inicio.webp`, recorte de `assets/background/bkg_guitarra.jpeg`.
+- O assunto do braço vem do `set` de cada etapa, rodado numa cópia do estado, para não mexer nas outras abas. Etapa sem escala nem acorde (ritmo, ouvido) mostra a pentatônica de Lá menor, com "Experimente".
+- Teste: `tools/teste-inicio.mjs`.

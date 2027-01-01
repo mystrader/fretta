@@ -16,7 +16,7 @@ Para "etapa N" dos acordes, ler `docs/ACORDES-ETAPAS.md` (etapas 2 a 4; não ped
 
 - `index.html`: landing page. `assets/`: imagens dela.
 - `app/index.html`: o HTML do app e alguns blocos pequenos de CSS e script.
-- `app/js/`: `app.js` (quase todo o código, ~1,2 MB), `modelo-caged.js` (notas, acordes, escalas), `sequencias.js` (exercícios em tablatura), `smplr.js` (biblioteca minificada) e arquivos menores das telas. **Não ler `app.js` inteiro**: buscar e cortar só o trecho.
+- `app/js/`: `app.js` (quase todo o código, ~1,2 MB), `modelo-caged.js` (notas, acordes, escalas), `sequencias.js` (exercícios em tablatura), `smplr.js` (biblioteca minificada), `inicio.js` (tela Início; os dados vêm de `Plan.inicio()` e as notas do braço, de `InicioBraco`) e arquivos menores das telas. **Não ler `app.js` inteiro**: buscar e cortar só o trecho.
 - `app/css/`: `base.css` é o principal; os outros são ajustes por assunto. A ordem dos `<link>` no HTML decide o que vale, não mude.
 - `app/sw.js`: service worker (`VERSION` e lista `SHELL`).
 - `app/sounds/`: samples, com licença em cada `CREDITS.md`.

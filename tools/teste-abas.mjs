@@ -1,6 +1,6 @@
 /* openTab: abre a seção pedida já no acorde ou na escala, sem tocar nem mudar a música. FOTOS=<pasta> guarda as telas. */
 import { abre, conferir, fecha } from './app-simulado.mjs';
-const ABAS = ['plan', 'chords', 'scales', 'prog', 'inv', 'arp', 'cs', 'dic', 'met', 'rit', 'dru', 'cad', 'ear', 'fun', 'nt', 'idf', 'cap', 'tun'];
+const ABAS = ['home', 'plan', 'chords', 'scales', 'prog', 'inv', 'arp', 'cs', 'dic', 'met', 'rit', 'dru', 'cad', 'ear', 'fun', 'nt', 'idf', 'cap', 'tun'];
 /* pedido → botões que têm de ficar marcados na tela */
 const ASSUNTOS = [
   [{ tab: 'chords', chord: 'G7' }, { 'g-root': '7', 'g-q': '7' }],

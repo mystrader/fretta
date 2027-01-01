@@ -17,7 +17,7 @@
     var go = document.querySelector('.chord .cbtns'); if (go) go.parentNode.insertBefore(h, go);
   }
   /* 2) botão central do menu: tocar, pausar e parar, ligado ao botão real de cada tela */
-  var TX = { cad: { b: 'cad-play' }, prog: { b: 'p-play' }, met: { b: 'm-play' }, rit: { b: 'r-play' }, dru: { b: 'd-play' } };
+  var TX = { home: { b: 'hm-play' }, cad: { b: 'cad-play' }, prog: { b: 'p-play' }, met: { b: 'm-play' }, rit: { b: 'r-play' }, dru: { b: 'd-play' } };
   var S = '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>'
     + '<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>'
     + '<svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.4"/></svg>';

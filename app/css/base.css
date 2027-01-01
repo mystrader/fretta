@@ -529,7 +529,6 @@ html[data-theme="dark"] .pl-tags button[aria-pressed="true"] { background: rgba(
 .pl-hit:hover, .pl-hit:focus-visible { border-color: oklch(0.55 0.14 var(--h) / .6); }
 html[data-theme="dark"] .pl-hit { border-color: oklch(0.8 0.1 var(--h) / .25); }
 .pl-none { text-align: center; opacity: .7; }
-#pl-home.searching > #pl-cont, #pl-home.searching > .pl-act, #pl-home.searching > #pl-g, #pl-home.searching > #pl-cards { display: none !important; }
 body[data-tab="scales"] .pos.blue, body[data-tab="scales"] .pos.tone, body[data-tab="scales"] .pos.sel, body[data-tab="scales"] .pos.chordtone, body[data-tab="scales"] .pos.faint { pointer-events: all; cursor: pointer; }
 .pos.chordtone .dot { opacity: 1; fill-opacity: .5; stroke-opacity: .9; }
 .pos.chordtone .t { opacity: 1; fill: var(--qd); font-weight: 700; }
@@ -2523,7 +2522,7 @@ html[data-theme="dark"] button.b.tgl.sw[aria-pressed="true"]::before { backgroun
 .cbo-l li[aria-selected="true"] span { color: var(--q); }
 
 /* ---------- Plano de estudo ---------- */
-body[data-tab="plan"] .stage, body[data-tab="plan"] .legend, body[data-tab="plan"] #g-label, body[data-tab="plan"] #btn-stick { display: none; }
+:is(body[data-tab="plan"], body[data-tab="home"]) :is(.stage, .legend, #g-label, #btn-stick) { display: none; }
 .top .mark { cursor: pointer; }
 .top .mark:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 10px; }
 .plan { gap: 0; }
@@ -2696,7 +2695,7 @@ html[data-theme="dark"] .pl-danger-y { background: oklch(.6 .19 25); }
 .pl-day { list-style: none; display: flex; align-items: center; gap: 10px; margin: 12px 0 -2px; font-size: 13px; font-weight: 500; color: var(--muted); }
 .pl-day::after { content: ''; flex: 1; height: 1px; background: color-mix(in oklab, var(--ink) 9%, transparent); }
 /* progresso e conquistas */
-.pl-g { margin-top: 18px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 20px 32px; padding: 20px 22px; border-radius: 22px; background: var(--surf); box-shadow: 0 1px 2px rgba(var(--ov),.05), 0 12px 28px -22px rgba(var(--ov),.35); }
+.pl-g { margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 32px; padding: 20px 22px; border-radius: 22px; background: var(--surf); box-shadow: 0 1px 2px rgba(var(--ov),.05), 0 12px 28px -22px rgba(var(--ov),.35); }
 .pl-st { display: flex; flex-direction: column; gap: 16px; }
 .pl-st .big { display: flex; align-items: center; gap: 14px; }
 .pl-st .big b { display: block; font-size: 26px; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }

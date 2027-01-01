@@ -1,7 +1,7 @@
 /* celular: menu embaixo + braço centralizado nas notas do acorde */
 (function () {
   var mq = matchMedia('(max-width: 720px)');
-  var MAIN = [['tab-chords', 'Acordes'], ['tab-scales', 'Escalas'], ['tab-cad', 'Cadências']];
+  var MAIN = [['tab-home', 'Início'], ['tab-chords', 'Acordes'], ['tab-scales', 'Escalas']];
   var dock = document.createElement('nav'); dock.className = 'mdock'; dock.setAttribute('aria-label', 'Módulos');
   var scrim = document.createElement('div'); scrim.className = 'mscrim'; scrim.hidden = true;
   var sheet = document.createElement('div'); sheet.className = 'msheet'; sheet.hidden = true; sheet.setAttribute('role', 'menu');

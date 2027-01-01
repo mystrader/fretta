@@ -2,6 +2,16 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.137.0 (31/12/2026)
+
+- Tela **Início** nova, que abre primeiro. No topo, o plano em andamento com a etapa, os minutos e um "Continuar" só. Quem chega agora escolhe por onde começar, com um plano por nível.
+- Braço que toca logo abaixo da foto: mostra a escala ou o acorde da etapa. Clicar em qualquer casa soa a nota, e "Ouvir a escala" percorre o desenho. Pelo teclado, as setas andam e Enter toca.
+- Explore o braço e Treine na prática: cada parte do app com um desenho e uma frase dizendo o que se faz lá.
+- A busca e os dias seguidos foram do Plano para o Início. O Plano fica com os planos por nível e as conquistas.
+- No celular, o menu de baixo tem Início, Acordes, Escalas e Mais. Cadências está no Mais e num cartão do Início. O botão Tocar, no Início, toca o braço.
+- Em telas de 1081 a 1420 px, as abas ficaram mais justas, para caber em uma linha.
+- Claude: a ferramenta openTab abre também o Início (home).
+
 ## 0.136.1 (31/12/2026)
 
 - Double stops: as etiquetas da legenda (3m, 3M, 6m, 6M) ganharam cor e respiro. Menor em violeta e maior em âmbar, e a mesma cor vai em cima de cada dupla na tablatura.
