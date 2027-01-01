@@ -8,7 +8,7 @@ app = pathlib.Path(__file__).resolve().parent.parent / 'app'
 html, sw = app / 'index.html', app / 'sw.js'
 h, w = html.read_text(encoding='utf-8'), sw.read_text(encoding='utf-8')
 atual = re.search(r'js/app\.js\?v=([\d.]+)', h).group(1)
-for arq in [html, *app.glob('js/*.js')]:
+for arq in [html, *(app / 'js').rglob('*.js')]:
     t = arq.read_text(encoding='utf-8')
     n = t.replace('?v=' + atual, '?v=' + nova).replace('v' + atual, 'v' + nova)
     if n != t:

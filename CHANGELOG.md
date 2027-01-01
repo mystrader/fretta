@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.142.4 (01/01/2027)
+
+- Por dentro, sem mudar a tela: o código do app passa a rodar em modo estrito (preparo para dividir o `app.js` em módulos). Nova ferramenta `tools/deps-app.mjs` (o que uma faixa de linhas usa de fora e o que é usado fora). `tools/versao.py` agora também versiona arquivos em subpastas de `app/js/`.
+
 ## 0.142.3 (01/01/2027)
 
 - Início: o nome na saudação ("Ludwig, continue de onde parou") fica em laranja (#cb6620).

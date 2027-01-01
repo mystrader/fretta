@@ -1,4 +1,5 @@
 (function () {
+  'use strict';
   var NS = 'http://www.w3.org/2000/svg';
   var $ = function (id) { return document.getElementById(id); };
   var svg = $('neck');
