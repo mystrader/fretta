@@ -205,23 +205,29 @@ for (const [nome, o] of [['computador', {}], ['celular', { viewport: { width: 37
     const NB = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'], AB = { 6: 40, 5: 45, 4: 50, 3: 55, 2: 59, 1: 64 }, ruim = []; let n = 0;
     const le = () => [...document.querySelectorAll('#neck .pos.sel')].map((g) => { const [s, f] = g.dataset.k.split('-').map(Number); return { s, f, p: AB[s] + f }; }).sort((a, b) => a.p - b.p);
     const dedos = (l) => { let d = l.filter((x) => x.f).length; for (const e of document.querySelectorAll('#neck .pst title')) { const [f, a, b] = e.textContent.match(/\d+/g).map(Number); if (!l.some((x) => x.f === f && x.s <= a && x.s >= b)) continue; const dentro = l.filter((x) => x.s <= a && x.s >= b); if (dentro.some((x) => x.f < f)) return 9; d -= dentro.filter((x) => x.f === f).length - 1; } return d; };
+    const chaves = (l) => [...new Set(l.map((x) => x.s + '-' + x.f))].sort().join();
     for (const suf in NOVOS) for (let t = 0; t < 12; t += passo) {
       await __espera(0);
       const c = NB[t] + suf, r = FrettaAPI.openTab({ tab: 'chords', chord: c });
       if (!r.ok) { ruim.push(c + ' recusado'); continue; }
       const ids = [...document.querySelectorAll('#g-shape button')].filter((b) => !b.disabled).map((b) => [b.dataset.i, b.dataset.id]);
       if (!ids.length) ruim.push(c + ' sem forma');
-      /* desde a 0.107.0 a régua tem um botão por posição: a mesma forma pode aparecer duas vezes */
+      /* desde a 0.107.0 a régua tem um botão por posição: a mesma forma pode aparecer duas vezes.
+         A mão é medida só na posição que está no braço, porque só nela a pestana está desenhada */
+      const vistas = new Set();
       for (const [i, id] of ids) {
         document.querySelector(`#g-shape [data-i="${i}"]`).click(); n++;
         const copias = instances(t, FrettaAPI.parseChord(c).q).filter((x) => x.shape === id).map((x) => x.notes.map((z) => ({ s: z.s, f: z.f, p: AB[z.s] + z.f })).sort((a, b) => a.p - b.p));
-        const chaves = (l) => [...new Set(l.map((x) => x.s + '-' + x.f))].sort().join();
-        if (!copias.length || !copias.some((l) => chaves(le()) === chaves(l))) ruim.push(`${c} ${id}: braço diferente do modelo`);
-        for (const l of copias) {
-          const ivs = l.map((x) => (x.p - t - 36) % 12), pr = l.map((x) => x.f).filter(Boolean), falta = NOVOS[suf][0].filter((i) => !ivs.includes(i)), sobra = ivs.filter((i) => !NOVOS[suf][1].includes(i));
-          if (ivs[0] !== 0 || falta.length || sobra.length) ruim.push(`${c} ${id}: ${ivs}`);
-          if (new Set(l.map((x) => x.s)).size !== l.length || (pr.length && Math.max(...pr) - Math.min(...pr) > 4) || dedos(l) > 4) ruim.push(`${c} ${id} não cabe: ${l.map((x) => x.s + '-' + x.f)}`);
-        }
+        const l = copias.find((x) => chaves(le()) === chaves(x));
+        if (!l) { ruim.push(`${c} ${id}: braço diferente do modelo`); continue; }
+        vistas.add(id + ' ' + chaves(l));
+        const ivs = l.map((x) => (x.p - t - 36) % 12), pr = l.map((x) => x.f).filter(Boolean), falta = NOVOS[suf][0].filter((i) => !ivs.includes(i)), sobra = ivs.filter((i) => !NOVOS[suf][1].includes(i));
+        if (ivs[0] !== 0 || falta.length || sobra.length) ruim.push(`${c} ${id}: ${ivs}`);
+        if (new Set(l.map((x) => x.s)).size !== l.length || (pr.length && Math.max(...pr) - Math.min(...pr) > 4) || dedos(l) > 4) ruim.push(`${c} ${id} não cabe: ${l.map((x) => x.s + '-' + x.f)}`);
+      }
+      for (const x of instances(t, FrettaAPI.parseChord(c).q)) {
+        const k = x.shape + ' ' + chaves(x.notes);
+        if (!vistas.has(k)) ruim.push(`${c} ${x.shape}: posição ${k} sem botão`);
       }
     }
     return { ruim, n };
@@ -238,7 +244,7 @@ for (const [nome, o] of [['computador', {}], ['celular', { viewport: { width: 37
   }
   await ver('Gm9'); await p.click('#g-cbass button:has-text("7ª")'); const g7 = await ver();
   conferir(`${nome}: o botão 7ª do Gm9 põe Fá no baixo`, g7.nome === 'Gm9/F', JSON.stringify(g7.nome));
-  await ver('Am/C'); await p.click('#g-q .qtab[data-tab="Tensões"]'); await p.click('#g-q .qpanel[data-tab="Tensões"] [data-id="m11"]'); const mant = await ver();
+  await ver('Am/C'); await p.click('#c-tq'); await p.click('#g-q .qtab[data-tab="Tensões"]'); await p.click('#g-q .qpanel[data-tab="Tensões"] [data-id="m11"]'); const mant = await ver();
   conferir(`${nome}: trocar o tipo mantém a função do baixo (3ª)`, mant.nome === 'Am11/C' && mant.modo === '3ª', JSON.stringify([mant.nome, mant.modo]));
 
   /* ---------- Cadências com todos os tipos: as notas que soam, escritas à mão ---------- */

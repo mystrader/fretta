@@ -3310,6 +3310,8 @@ body[data-tab="chords"] .kleg i.dg-nova { background: #f2b632; box-shadow: inset
 body[data-tab="chords"] .kleg i.dg-pst { width: 8px; height: 16px; border-radius: 5px; background: color-mix(in oklab, var(--ar-3) 35%, transparent); box-shadow: none; }
 body[data-tab="chords"] .kleg i.dg-origem { background: none; box-shadow: none; border: 1.5px dashed var(--muted); box-sizing: border-box; border-radius: 50%; }
 .c-baixo:not([hidden]) { display: flex; flex-wrap: wrap; gap: 18px 40px; } .c-baixo .cs-l { margin-bottom: 10px; } .c-baixo .cs-sub { margin: 8px 0 0; }
+.c-baixo > div { min-width: 0; max-width: 100%; } .c-baixo .seg { display: flex; flex-wrap: wrap; max-width: 100%; }
+@media (max-width: 600px) { .c-baixo > div { width: 100%; } .c-baixo #g-cbn { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .c-baixo button.b[aria-pressed="true"] { background: var(--pri); border-color: var(--pri); color: var(--onpri); box-shadow: none; }
 #c-op .semr { order: 0; width: 100%; justify-content: center; margin-top: 4px; }
 #c-op:has(> .cs-sw:nth-child(4):not([hidden])) > .cs-sw { min-height: 34px; }

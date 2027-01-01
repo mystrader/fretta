@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.142.2 (01/01/2027)
+
+- Celular, aba Acordes: no seletor **com o baixo**, as fileiras de notas e de cordas passavam da largura da tela. Agora quebram linha, e as notas ficam em seis colunas.
+
 ## 0.142.1 (01/01/2027)
 
 - O teclado na tela só abre pelo botão **Teclado**. Saiu o alfinete "Abrir sempre junto com o editor"; quem tinha ligado não precisa fazer nada.

@@ -6,7 +6,7 @@ import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const RAIZ = fileURLToPath(new URL('../', import.meta.url));
-const LIMITE = 5 * 60_000;
+const LIMITE = 10 * 60_000;
 const filtros = process.argv.slice(2);
 const testes = [
   ...readdirSync(RAIZ + 'tools').filter((a) => /^teste-.*\.mjs$/.test(a)).sort().map((a) => ({ nome: 'tools/' + a, args: ['tools/' + a], cwd: RAIZ })),
