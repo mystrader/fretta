@@ -1,4 +1,4 @@
-# Fretta
+![Fretta: braço, acordes, escalas, bateria e cadências](docs/banner.jpg)
 
 [![Testar e publicar](https://github.com/mystrader/fretta/actions/workflows/publicar.yml/badge.svg?branch=main)](https://github.com/mystrader/fretta/actions/workflows/publicar.yml)
 

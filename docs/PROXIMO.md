@@ -3,7 +3,7 @@
 Atualizado em 01/01/2027, na v0.142.1. Este arquivo é reescrito no fim de cada pedido: diz o que acabou, o que vem agora e o prompt pronto.
 
 ## Acabou de ficar pronto (portfólio, etapa 2)
-- `README.md` na raiz: selo do workflow, MCP publicado em destaque, diagrama Mermaid, decisões e custos.
+- `README.md` na raiz: banner (`docs/banner.jpg`), selo do workflow, MCP publicado em destaque, diagrama Mermaid, decisões e custos.
 - O app não mudou: segue na v0.142.1. Sem testes nesta rodada.
 
 ## No GitHub (você)
