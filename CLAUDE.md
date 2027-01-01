@@ -51,7 +51,7 @@ Para não gastar contexto:
 
 ## Testes
 
-`npm test` roda tudo, um por vez (cerca de 40 min); `npm test -- baixo` roda só os que têm esse trecho no nome. Antes, uma vez: `npm run preparar`. O GitHub Actions (`.github/workflows/publicar.yml`) só publica o site se passar.
+`npm test` roda tudo, um por vez (cerca de 40 min); `npm test -- baixo` roda só os que têm esse trecho no nome. Antes, uma vez: `npm run preparar`. O GitHub Actions (`.github/workflows/publicar.yml`) roda só `npm run test:ci` (os rápidos) e só publica o site se passarem.
 
 `tools/teste-*.mjs` abrem o app num navegador simulado (`tools/app-simulado.mjs`, precisa do Playwright: `NODE_PATH=/pasta/node_modules node tools/teste-abas.mjs`). Rodar os do assunto mexido. Falha aparece na linha `FALHOU` ou `REPROVOU`, mesmo com "Tudo certo" no fim.
 

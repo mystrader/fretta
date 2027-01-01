@@ -21,3 +21,6 @@ Este arquivo **não é reescrito** a cada pedido: itens novos entram aqui, e os 
 ## Depois dos testes
 
 - [ ] Se usar o Fretta pelo Claude: publicar o MCP de novo, para ele abrir o Início e conhecer as levadas novas.
+
+## Formas de acorde com mais de 4 dedos (01/01/2027)
+- [ ] `npm test -- baixo` reprova 52 de 566 formas (ex.: E6/9, A6/9, Cm11). Conferir na guitarra: é pestana que o braço não desenha ou forma que não se toca.

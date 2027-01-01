@@ -4,7 +4,8 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "preparar": "npm ci && npm ci --prefix mcp && npm ci --prefix remoto && playwright install chromium",
-    "test": "node tools/rodar-testes.mjs"
+    "test": "node tools/rodar-testes.mjs",
+    "test:ci": "node tools/rodar-testes.mjs abas estilos progressao-topo mover limpar remoto"
   },
   "devDependencies": {
     "playwright": "1.66.1"
