@@ -2,17 +2,26 @@
 
 Atualizado em 01/01/2027, na v0.142.1. Este arquivo é reescrito no fim de cada pedido: diz o que acabou, o que vem agora e o prompt pronto.
 
-## Acabou de ficar pronto
-- **0.142.1:** o teclado na tela só abre pelo botão Teclado; saiu o alfinete que o abria junto com o editor.
-- **0.142.0:** cinco levadas de acordes na Bateria: Semicolcheias, Salsa, Jazz sincopado, Contratempo (4/4 ternário) e Samba. Rock 16, Salsa, Bebop e os sambas já abrem na deles.
-- **0.141.1:** o teste que reprovava em Escalas. Eram erros dos dois lados: o teste esperava pouco, e o app não avisava que o som estava baixando nem deixava cancelar. O nome cortado na régua era real e acontecia em vários modos.
+## Acabou de ficar pronto (portfólio, etapa 1)
+- `npm test` na raiz (`tools/rodar-testes.mjs`): os testes do app e do `remoto/`, um por vez, cerca de 40 min.
+- GitHub Actions (`.github/workflows/publicar.yml`): testa em todo push e só publica no Pages se tudo passar. Ainda não rodou no GitHub.
+- Dois testes consertados: Progressões (media o braço antes de as notas sumirem) e Baixo (esperava a tela anterior à 0.107.0).
 
 **Testes pendentes** (guitarra e uso): marcar em `docs/TESTES-PENDENTES.md`. Não travam a próxima etapa.
 
-## Agora: portfólio, etapa 1 (`npm test`, CI e publicação só com testes verdes)
-Modelo: **Sonnet**. Plano inteiro em `docs/PORTFOLIO-PLANO.md`. Conversa nova, com a pasta do Fretta conectada:
+## Agora: fechar a etapa 1 (1 verificação vermelha)
+`teste-baixo`, "tipos novos ... cabem na mão": 52 de 566 formas contam mais de 4 dedos (ex.: E6/9, A6/9, Cm11). Pode ser pestana que o braço não desenha (o teste conta dedos pelo desenho) ou forma que não se toca. Essa parte do teste não rodava desde a 0.107.0, porque ele parava antes.
 
-> Projeto Fretta, na pasta conectada. Leia CLAUDE.md, docs/PROXIMO.md e docs/PORTFOLIO-PLANO.md. Faça só a etapa 1: um npm test na raiz e o GitHub Actions, com o deploy do Pages dependendo dos testes. No fim, me diga o que preciso mudar nas configurações do GitHub. Não leia o app.js inteiro. Commit no fim, sem push, e atualize o docs/PROXIMO.md.
+Enquanto estiver vermelho, **não mudar** Settings > Pages > Source: o site segue publicando direto do push.
+
+Modelo: **Sonnet**. Conversa nova, com a pasta do Fretta conectada (botão "Add folder"):
+
+> Projeto Fretta, na pasta conectada. Leia CLAUDE.md e docs/PROXIMO.md. Resolva só a verificação vermelha do teste-baixo (formas com mais de 4 dedos): diga se é o app ou o teste e corrija. Rode só `npm test -- baixo`. Não leia o app.js inteiro. Commit no fim, sem push, e atualize o docs/PROXIMO.md.
+
+## Depois que passar (no GitHub)
+1. `git push`.
+2. Settings > Pages > Build and deployment > Source: **GitHub Actions**.
+3. Aba Actions > "Testar e publicar" > Run workflow. Conferir `/fretta/` e `/fretta/app/`.
 
 ## Fila
 

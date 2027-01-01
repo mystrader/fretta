@@ -18,7 +18,7 @@ for (const [nome, o] of [['computador', { viewport: { width: 1440, height: 900 }
     const cont = (e) => { const c = getComputedStyle(e); let f = e; while (f && /^rgba.*, 0\)|transparent/.test(getComputedStyle(f).backgroundColor)) f = f.parentElement; const x = lum(c.color), y = lum(f ? getComputedStyle(f).backgroundColor : '#0000'); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
     r.v = []; for (const id of t('#g-pid [data-id]').map((b) => b.dataset.id)) { $('p-tq').click(); r.abriu = !$('p-pq').hidden; const b = document.querySelector(`#g-pid [data-id="${id}"]`); b.click(); await __espera(260);
       r.v.push([id, $('p-tq').textContent === b.textContent && $('p-pq').hidden, +Math.min(...t('#p-cards .rn, #p-cards .cn, #p-guia .np').map(cont)).toFixed(2), t('#p-cards button, #p-tq, #panel-prog .gcard').filter((e) => e.scrollWidth > e.clientWidth + 1).length, document.documentElement.scrollWidth - innerWidth, /undefined|NaN/.test($('panel-prog').textContent), $('p-como').children.length > 1 && $('p-guia').textContent.length > 20 && $('p-songs').children.length > 0]); }
-    r.fantasmas = t('#neck .pos:not(.sel):not(.tone):not(.vazia) .dot').filter((e) => +getComputedStyle(e).opacity > .01).length; r.cartao = ve(document.querySelector('.stage .chord')) || ve($('pbar'));
+    await __espera(600); r.fantasmas = t('#neck .pos:not(.sel):not(.tone):not(.vazia) .dot').filter((e) => +getComputedStyle(e).opacity > .01).length; r.cartao = ve(document.querySelector('.stage .chord')) || ve($('pbar'));
     FrettaAPI.openTab({ tab: 'chords' }); r.fora = ve($('p-bar')) || ve($('p-trilha')) || ve($('p-under'));
     return r;
   }, escuro);

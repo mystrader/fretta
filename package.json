@@ -1,0 +1,12 @@
+{
+  "name": "fretta",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "preparar": "npm ci && npm ci --prefix mcp && npm ci --prefix remoto && playwright install chromium",
+    "test": "node tools/rodar-testes.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

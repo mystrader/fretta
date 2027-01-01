@@ -126,27 +126,29 @@ for (const [nome, o] of [['computador', {}], ['celular', { viewport: { width: 37
     const t = (id) => document.getElementById(id).textContent, apertado = document.querySelector('#g-cbass [aria-pressed="true"]');
     return { nome: t('c-root') + t('c-acc') + t('c-sfx'), baixo: n.length ? n[0].p % 12 : null, corda: n.length ? n[0].s : null, resto: n.slice(1).map((x) => x.p % 12),
       vao: (() => { const f = n.map((x) => x.f).filter(Boolean); return f.length ? Math.max(...f) - Math.min(...f) : 0; })(),
-      cordas: n.length === new Set(n.map((x) => x.s)).size, modo: apertado && apertado.textContent, outra: !document.getElementById('r-cbn').hidden, forma: !document.getElementById('r-shape').hidden,
+      cordas: n.length === new Set(n.map((x) => x.s)).size, modo: apertado && apertado.textContent, outra: !document.getElementById('r-cbn').hidden, forma: !document.getElementById('g-shape').hidden,
       tom: t('c-tones'), pt: t('c-pt'), setima: !document.querySelector('#g-cbass [data-id="3"]').hidden };
   }, chord);
   const gb = await ver('G/B');
-  conferir(`${nome}: openTab abre G/B com Si no grave`, gb.nome === 'G/B' && gb.baixo === 11 && gb.modo === '3ª' && !gb.outra && !gb.forma && !gb.setima && /com baixo em Si/.test(gb.pt), JSON.stringify(gb));
+  conferir(`${nome}: openTab abre G/B com Si no grave`, gb.nome === 'G/B' && gb.baixo === 11 && gb.modo === '3ª' && !gb.outra && !gb.setima && /com baixo em Si/.test(gb.pt), JSON.stringify(gb));
   for (const [c, pc, modo] of [['D/F#', 6, '3ª'], ['C/G', 7, '5ª'], ['Am/C', 0, '3ª'], ['Am7/G', 7, '7ª'], ['D/C', 0, 'Outra nota'], ['C/D', 2, 'Outra nota'], ['F/G', 7, 'Outra nota'], ['Am/G', 7, 'Outra nota'], ['G/A', 9, 'Outra nota']]) {
     const r = await ver(c);
     conferir(`${nome}: ${c} mostra o baixo e a forma cabe na mão`, r.nome === c && r.baixo === pc && r.modo === modo && r.cordas && r.vao <= 4 && r.resto.length >= 2, JSON.stringify(r));
   }
   await ver('D/C');
+  /* desde a 0.107.0 a escolha do baixo fica no seletor "com o baixo", que abre e fecha */
+  const abreBaixo = async () => { if (await p.locator('#c-pk').isHidden()) await p.click('#c-tk'); };
   for (const s of [6, 5, 4]) {
-    await p.click(`#g-cbs [data-id="${s}"]`); const r = await ver();
+    await abreBaixo(); await p.click(`#g-cbs [data-id="${s}"]`); const r = await ver();
     conferir(`${nome}: D/C com o baixo na ${s}ª corda`, r.corda === s && r.baixo === 0 && igual([...new Set(r.resto)].sort((a, b) => a - b), [2, 6, 9]) && r.vao <= 4, JSON.stringify(r));
   }
   const g = await ver('G');
   conferir(`${nome}: acorde sem barra volta à tônica`, g.nome === 'G' && g.modo === 'Tônica' && g.forma && g.baixo === 7, JSON.stringify(g));
-  await p.click('#g-cbass [data-id="2"]'); const q5 = await ver();
+  await abreBaixo(); await p.click('#g-cbass [data-id="2"]'); const q5 = await ver();
   conferir(`${nome}: o botão 5ª põe Ré no grave`, q5.nome === 'G/D' && q5.baixo === 2, JSON.stringify(q5));
-  await p.click('#g-cbass [data-id="o"]'); await p.click('#g-cbn [data-id="9"]'); const ga = await ver();
+  await abreBaixo(); await p.click('#g-cbass [data-id="o"]'); await abreBaixo(); await p.click('#g-cbn [data-id="9"]'); const ga = await ver();
   conferir(`${nome}: "Outra nota" escolhe G/A`, ga.nome === 'G/A' && ga.baixo === 9 && ga.outra, JSON.stringify(ga));
-  await p.click('#g-cbass [data-id="r"]');
+  await abreBaixo(); await p.click('#g-cbass [data-id="r"]');
   conferir(`${nome}: Tônica volta a G`, (await ver()).nome === 'G');
   /* a resposta do openTab é o nome que está na tela, com o baixo, em qualquer tom das Cadências */
   const resp = await ev(() => {
@@ -207,20 +209,20 @@ for (const [nome, o] of [['computador', {}], ['celular', { viewport: { width: 37
       await __espera(0);
       const c = NB[t] + suf, r = FrettaAPI.openTab({ tab: 'chords', chord: c });
       if (!r.ok) { ruim.push(c + ' recusado'); continue; }
-      const ids = [...document.querySelectorAll('#g-shape button')].filter((b) => !b.disabled && !['auto', 'all'].includes(b.dataset.id)).map((b) => b.dataset.id);
+      const ids = [...document.querySelectorAll('#g-shape button')].filter((b) => !b.disabled).map((b) => [b.dataset.i, b.dataset.id]);
       if (!ids.length) ruim.push(c + ' sem forma');
-      for (const id of ids) {
-        document.querySelector(`#g-shape [data-id="${id}"]`).click(); n++;
+      /* desde a 0.107.0 a régua tem um botão por posição: a mesma forma pode aparecer duas vezes */
+      for (const [i, id] of ids) {
+        document.querySelector(`#g-shape [data-i="${i}"]`).click(); n++;
         const copias = instances(t, FrettaAPI.parseChord(c).q).filter((x) => x.shape === id).map((x) => x.notes.map((z) => ({ s: z.s, f: z.f, p: AB[z.s] + z.f })).sort((a, b) => a.p - b.p));
         const chaves = (l) => [...new Set(l.map((x) => x.s + '-' + x.f))].sort().join();
-        if (!copias.length || chaves(le()) !== chaves(copias.flat())) ruim.push(`${c} ${id}: braço diferente do modelo`);
+        if (!copias.length || !copias.some((l) => chaves(le()) === chaves(l))) ruim.push(`${c} ${id}: braço diferente do modelo`);
         for (const l of copias) {
           const ivs = l.map((x) => (x.p - t - 36) % 12), pr = l.map((x) => x.f).filter(Boolean), falta = NOVOS[suf][0].filter((i) => !ivs.includes(i)), sobra = ivs.filter((i) => !NOVOS[suf][1].includes(i));
           if (ivs[0] !== 0 || falta.length || sobra.length) ruim.push(`${c} ${id}: ${ivs}`);
           if (new Set(l.map((x) => x.s)).size !== l.length || (pr.length && Math.max(...pr) - Math.min(...pr) > 4) || dedos(l) > 4) ruim.push(`${c} ${id} não cabe: ${l.map((x) => x.s + '-' + x.f)}`);
         }
       }
-      document.querySelector('#g-shape [data-id="auto"]').click();
     }
     return { ruim, n };
   }, [NOVOS, 1]);
