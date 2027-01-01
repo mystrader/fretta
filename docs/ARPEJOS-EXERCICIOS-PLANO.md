@@ -27,7 +27,8 @@ Aba Arpejos, o mesmo bloco de tablatura das Escalas, embaixo do braço. Um bloco
 4. (feita, 0.136.0) **Double stops, em Escalas.** Terças e sextas da escala, duas notas ao mesmo tempo.
 
 ### Como os double stops foram feitos
-- Família `par` em `FAM` e `CEL`, só em escala de 7 notas. Na lista `notas`, `n` é a nota grave e `j` a aguda, que soa junto; `iv` é o intervalo em semitons, escrito em cima da coluna (3m, 3M, 6m, 6M). Som, tablatura e anel leem `j`; quem não usa dupla não muda.
+- Desde a 0.138.0 há também quartas, quintas e oitavas, e as quartas nas pentatônicas: ver `DOUBLE-STOPS-INTERVALOS-PLANO.md`.
+- Família `par` em `FAM` e `CEL`, em escala de 7 notas. Na lista `notas`, `n` é a nota grave e `j` a aguda, que soa junto; `iv` é o intervalo em semitons, escrito em cima da coluna (3m, 3M, 6m, 6M). Som, tablatura e anel leem `j`; quem não usa dupla não muda.
 - Motor: `duplasPar()` num par de cordas, da pestana à casa 15 (terças em cordas vizinhas, sextas com uma corda no meio); `tercaSexta()` com a mesma nota de cima em três cordas; `duplasPos()` atravessa as cordas na posição escolhida.
 - Em 3 notas por corda, a terça da primeira nota de cada corda cai na mesma corda, e duas notas na mesma corda não soam juntas. Por isso `duplasPos()` escolhe, para cada altura, as cordas em que a mão menos sai da posição: até 2 casas (3 só em escalas com terça diminuta, como a húngara). A tela avisa.
 - Ponte: `P.trilha()` deixa no braço só as notas do estudo. No par de cordas a posição não vale, então a régua e as setas somem e voltam ao sair da família.

@@ -2,6 +2,13 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.138.0 (31/12/2026)
+
+- Double stops: entram quartas, quintas e oitavas, além das terças e sextas. O intervalo escolhido mostra o nome, e a dica diz para que ele serve.
+- Cada dupla leva o nome do intervalo (4J, 4A, 5J, 5d, 8J). Justa em azul; aumentada e diminuta em rosa, com um aviso quando é o trítono.
+- Nas pentatônicas maior, menor e blues, a família aparece com as quartas: quatro justas e uma terça maior, no desenho da própria pentatônica.
+- Quando uma dupla pede abertura grande demais e fica de fora do par de cordas, a dica avisa.
+
 ## 0.137.0 (31/12/2026)
 
 - Tela **Início** nova, que abre primeiro. No topo, o plano em andamento com a etapa, os minutos e um "Continuar" só. Quem chega agora escolhe por onde começar, com um plano por nível.

@@ -47,9 +47,20 @@
     { id: 'pp', f: 'par', v: 3, n: 'Pelas cordas', o: [0], p: 1, r: 2, so7: 1, pos: 1, ic: [[0, 2], [2, 4], [4, 6]], q: 'Leva as duplas da 6ª à 1ª corda sem correr o braço: é assim que elas entram num solo.' },
     { id: 'pt', f: 'par', v: 3, n: 'Terça e sexta', o: [0], p: 1, r: 2, so7: 1, ts: 1, ic: [[2, 4], [0, 4], [3, 5], [1, 5]], q: 'Harmoniza a mesma melodia de dois jeitos. As três notas juntas formam uma tríade.' }
   ];
-  /* double stops: as cordas de cada estudo, da grave para a aguda. Terças em cordas vizinhas, sextas com uma corda no meio, e as três da Terça e sexta.
-     O número é a distância na escala: 2 graus acima é a terça, 5 é a sexta */
-  var CORDAS2 = { 2: [[6, 5], [5, 4], [4, 3], [3, 2], [2, 1]], 5: [[6, 4], [5, 3], [4, 2], [3, 1]], ts: [[6, 5, 4], [5, 4, 3], [4, 3, 2], [3, 2, 1]] }, NOMEIV = { 2: '3d', 3: '3m', 4: '3M', 5: '3A', 7: '6d', 8: '6m', 9: '6M', 10: '6A' };
+  /* double stops: as cordas de cada estudo, da grave para a aguda. Terças, quartas e quintas em cordas vizinhas; sextas e oitavas com uma corda no meio; e as três da Terça e sexta.
+     O número é a distância na escala: 2 graus acima é a terça, 3 a quarta, 4 a quinta, 5 a sexta e 7 a oitava */
+  var VIZ = [[6, 5], [5, 4], [4, 3], [3, 2], [2, 1]], PULA = [[6, 4], [5, 3], [4, 2], [3, 1]];
+  var CORDAS2 = { 2: VIZ, 3: VIZ, 4: VIZ, 5: PULA, 7: PULA, ts: [[6, 5, 4], [5, 4, 3], [4, 3, 2], [3, 2, 1]] };
+  /* g: [número, nome, para que serve]. O nome da dupla depende do intervalo escolhido: 5 semitons são terça aumentada nas terças e quarta justa nas quartas */
+  var TIPS = { 2: ['3ª', 'Terças', 'melodia cheia e doce'], 3: ['4ª', 'Quartas', 'som firme e moderno, de rock e fusion'], 4: ['5ª', 'Quintas', 'base pesada, o power chord em duas notas'], 5: ['6ª', 'Sextas', 'som aberto, de country e soul'], 7: ['8ª', 'Oitavas', 'melodia reforçada, de jazz, soul e funk'] };
+  var NOMEIV = { 2: { 2: '3d', 3: '3m', 4: '3M', 5: '3A' }, 3: { 3: '4dd', 4: '4d', 5: '4J', 6: '4A', 7: '4AA' }, 4: { 5: '5dd', 6: '5d', 7: '5J', 8: '5A', 9: '5AA' }, 5: { 7: '6d', 8: '6m', 9: '6M', 10: '6A' }, 7: { 12: '8J' } };
+  var LEGIV = [[3, 'Terça'], [4, 'Quarta'], [5, 'Quinta'], [6, 'Sexta'], [8, 'Oitava']], QUAL = { m: 'menor', M: 'maior', J: 'justa', A: 'aumentada', d: 'diminuta', AA: 'duas vezes aumentada', dd: 'duas vezes diminuta' };
+  /* na pentatônica, de duas em duas notas: quatro quartas justas e uma terça maior */
+  function nomeIv(iv, g, penta) { return penta && iv === 4 ? '3M' : NOMEIV[g][iv]; }
+  /* menor violeta, maior âmbar, justa azul, aumentada e diminuta rosa */
+  function corIv(nm) { return { m: 'ivm', M: 'ivM', J: 'ivJ' }[nm.slice(1)] || 'ivT'; }
+  /* só as pentatônicas sem semitom (maior, menor e blues): nelas, de duas em duas notas dá sempre quarta justa ou terça maior */
+  function dasQuartas(pcs) { return pcs.length === 5 && pcs.every(function (x, i) { var d = (pcs[(i + 2) % 5] - x + 12) % 12; return d === 5 || d === 4; }); }
   /* tela Arpejos. t: a ordem das três vozes da forma (0 é a mais grave); alt: uma forma sobe e a seguinte desce; o: só para o desenho do ícone */
   var FAM_ARP = [['inv', 'Micro arpejos', 'M2 12l2.500-4 2.500 4M6 9l2.500-4L11 9M9.500 6L12 2l2.500 4'], ['duo', 'Em 2 cordas', 'M1 11h1M5.400 11h2.200M11 11h4M1 5h9.300M13.700 5h1.300M2 11a1.700 1.700 0 1 0 3.400 0a1.700 1.700 0 1 0-3.400 0M7.6 11a1.700 1.700 0 1 0 3.400 0a1.700 1.700 0 1 0-3.400 0M10.3 5a1.700 1.700 0 1 0 3.400 0a1.700 1.700 0 1 0-3.400 0'], ['cad', 'II-V-I', 'M1.500 5.500h3.500v7H1.500zM6.250 2.500h3.500v10h-3.500zM11 8.500h3.500v4H11z']];
   var CEL_ARP = [
@@ -74,19 +85,24 @@
     var f = a - SOLTA[c1], g = b - SOLTA[c2]; if (!(f >= 0 && g >= 0 && f <= casas && g <= casas) || Math.abs(f - g) > 4) return null;
     return { n: { s: c1, f: f }, j: { s: c2, f: g }, iv: b - a, lo: Math.min(f, g), hi: Math.max(f, g) };
   }
-  /* num par de cordas, da pestana para o corpo. g: 2 (terça) ou 5 (sexta) graus acima */
-  function duplasPar(pcs, casas, par, g) { var A = alturas(pcs, casas); return A.map(function (m, i) { return A[i + g] && dupla(m, A[i + g], par[0], par[1], casas); }).filter(Boolean); }
+  /* quantas notas da escala separam as duas: na pentatônica, a quarta fica a duas */
+  function passo(pcs, g) { return pcs.length === 5 ? 2 : g; }
+  function nomeia(d, g, pcs) { if (d) d.nm = nomeIv(d.iv, g, pcs.length === 5); return d; }
+  /* num par de cordas, da pestana para o corpo. g: graus acima (veja CORDAS2) */
+  function duplasPar(pcs, casas, par, g) { var A = alturas(pcs, casas), k = passo(pcs, g), fora = false, l = A.map(function (m, i) {
+      var b = A[i + k], d = b && nomeia(dupla(m, b, par[0], par[1], casas), g, pcs), x = m - SOLTA[par[0]], y = b - SOLTA[par[1]]; if (b && !d && x >= 0 && x <= casas && Math.abs(x - y) > 4) fora = true; return d;
+    }).filter(Boolean); l.fora = fora; return l; }
   /* a mesma nota de cima com a terça e depois com a sexta por baixo, em três cordas vizinhas. Devolve pares de duplas */
   function tercaSexta(pcs, casas, tr) {
-    var A = alturas(pcs, casas); return A.map(function (m, i) { var t = i > 4 && dupla(A[i - 2], m, tr[1], tr[2], casas), x = t && dupla(A[i - 5], m, tr[0], tr[2], casas); return x && [t, x]; }).filter(Boolean);
+    var A = alturas(pcs, casas); return A.map(function (m, i) { var t = i > 4 && dupla(A[i - 2], m, tr[1], tr[2], casas), x = t && dupla(A[i - 5], m, tr[0], tr[2], casas); return x && [nomeia(t, 2, pcs), nomeia(x, 5, pcs)]; }).filter(Boolean);
   }
   /* atravessando as cordas numa posição (p: notas, lo, hi): para cada altura, as cordas em que a mão menos sai dela. sai: quantas casas passa */
   function duplasPos(pcs, casas, p, g) {
-    var A = alturas(pcs, casas), ms = p.notas.map(function (n) { return SOLTA[n.s] + n.f; }), a = Math.min.apply(null, ms), z = Math.max.apply(null, ms), meio = (p.lo + p.hi) / 2, out = [];
+    var A = alturas(pcs, casas), ms = p.notas.map(function (n) { return SOLTA[n.s] + n.f; }), a = Math.min.apply(null, ms), z = Math.max.apply(null, ms), meio = (p.lo + p.hi) / 2, k = passo(pcs, g), out = [];
     A.forEach(function (m, i) {
-      var b = A[i + g], bom = null; if (m < a || !b || b > z) return;
+      var b = A[i + k], bom = null; if (m < a || !b || b > z) return;
       CORDAS2[g].forEach(function (c) { var d = dupla(m, b, c[0], c[1], casas); if (!d) return; d.sai = Math.max(0, p.lo - d.lo) + Math.max(0, d.hi - p.hi); d.c = d.sai + Math.abs((d.lo + d.hi) / 2 - meio) * .01; if (!bom || d.c < bom.c) bom = d; });
-      if (bom) out.push(bom);
+      if (bom) out.push(nomeia(bom, g, pcs));
     });
     return out;
   }
@@ -282,7 +298,7 @@
     for (t = 0; t < 2; t++) { T = t ? TRI : TET; for (i = 0; i < ord.length; i++) for (q in T) if (u.length - T[q].length <= 1 && T[q].every(function (v) { return u.indexOf((ord[i] + v) % 12) >= 0; })) return { r: ord[i], q: q, x: u.length - T[q].length }; }
     return null;
   }
-  window.SeqMotor = { CORDAS2: CORDAS2, duplasPar: duplasPar, tercaSexta: tercaSexta, duplasPos: duplasPos, regioes5: regioes5, naRegiao: naRegiao, linha: linha, inversoes: inversoes, duplas: duplas, diagonais: diagonais, pelasCordas: pelasCordas, CEL_ARP: CEL_ARP, liga: liga, cordas: cordas, micro: micro, escada: escada, acorde: acorde, CEL: CEL, gera: gera, percurso: percurso, ciclo: ciclo, trecho: trecho, graus: graus, sorteia: sorteia, dedos: dedos, embaralha: embaralha };
+  window.SeqMotor = { CORDAS2: CORDAS2, dasQuartas: dasQuartas, duplasPar: duplasPar, tercaSexta: tercaSexta, duplasPos: duplasPos, regioes5: regioes5, naRegiao: naRegiao, linha: linha, inversoes: inversoes, duplas: duplas, diagonais: diagonais, pelasCordas: pelasCordas, CEL_ARP: CEL_ARP, liga: liga, cordas: cordas, micro: micro, escada: escada, acorde: acorde, CEL: CEL, gera: gera, percurso: percurso, ciclo: ciclo, trecho: trecho, graus: graus, sorteia: sorteia, dedos: dedos, embaralha: embaralha };
 
   /* ponte: o que o app.js empresta (som, relógio, braço) */
   /* P.arp: a mesma tela na aba Arpejos, com os estudos de lá e a fonte de notas em C.grupos (as formas de cada grupo de cordas) */
@@ -295,7 +311,7 @@
     /* a tela abre sempre na escala: o exercício de dedos troca as notas do braço, então só entra quando a pessoa pede */
     if (E.fam === 'dedo') { E.fam = 'ordem'; E.id = 'reta'; E.r = 2; } E.casa = Math.max(1, Math.min(P.casas - 3, E.casa | 0));
     if (ARP) { E.perc = false; if (!(E.reg >= 0 && E.reg <= 4 && E.reg % 1 === 0)) E.reg = 3; if (!P.cordas[E.cor]) E.cor = 3; if (!P.pares[E.par]) E.par = 4; if (!FAMS.some(function (f) { return f[0] === E.fam; })) E.fam = 'inv'; }
-    if (!RIT.some(function (x) { return x[0] === E.r; })) E.r = 4; if ('adu'.indexOf(E.dir) < 0) E.dir = 'd'; if ('adu'.indexOf(E.d1) < 0) E.d1 = ''; if (E.cic !== 5 && E.cic !== 7) E.cic = 0; if (E.tip !== 5) E.tip = 2; if (!(E.ag >= 1 && E.ag <= 5 && E.ag % 1 === 0)) E.ag = 1;
+    if (!RIT.some(function (x) { return x[0] === E.r; })) E.r = 4; if ('adu'.indexOf(E.dir) < 0) E.dir = 'd'; if ('adu'.indexOf(E.d1) < 0) E.d1 = ''; if (E.cic !== 5 && E.cic !== 7) E.cic = 0; if (!TIPS[E.tip]) E.tip = 2; if (!(E.ag >= 1 && E.ag <= 5 && E.ag % 1 === 0)) E.ag = 1;
     function val(c) { return !!c && Array.isArray(c.o) && c.o.length > 0 && c.o.length <= 8 && c.o.every(function (x) { return x === (x | 0) && x >= 0 && x <= 7; }) && c.p >= 1 && c.p <= 4 && c.r >= 2 && c.r <= 6; }
     function guarda() { try { localStorage.setItem(GUARDA, JSON.stringify(E)); } catch (e) { /* ok */ } }
     function h(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; if (t === 'button') e.type = 'button'; return e; }
@@ -309,12 +325,15 @@
       return '<svg class="sq-tr" viewBox="0 0 22 14" aria-hidden="true"><path d="M' + pt.join('L') + '"/>' + (pt.length < 7 ? pt.map(function (q) { return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="1.700"/>'; }).join('') : '') + '</svg>';
     }
     function sete() { return C.n === 7; }
-    function vale(c) { return !c.so7 || sete(); }
+    /* na pentatônica a família Double stops fica só com as quartas */
+    function quartas() { return !ARP && !!C && C.n === 5 && dasQuartas(P.pcs(C.raiz)); }
+    function tip() { return sete() ? E.tip : 3; }
+    function vale(c) { return !c.so7 || sete() || c.f === 'par' && !c.ts && quartas(); }
     function nome(c) { return !sete() && c.n5 || c.n; }
     function cel() {
       if (E.fam === 'dedo' && E.id === 'sd' && E.sd) return { id: 'sd', f: 'dedo', v: 3, n: E.sd.join('-'), d: E.sd.map(function (x) { return [x, 0]; }), r: 4, q: 'Ordem sorteada: sem hábito para ajudar, cada dedo precisa pensar.' };
       if (E.fam === 'meu') return { id: 'meu', n: 'Minha célula', o: E.meu.o, p: E.meu.p };
-      return CELS.filter(function (c) { return c.id === E.id && vale(c); })[0] || CELS.filter(function (c) { return ARP || c.id === 'reta'; })[0];
+      return CELS.filter(function (c) { return c.id === E.id && vale(c); })[0] || E.fam === 'par' && quartas() && CELS.filter(function (c) { return c.f === 'par'; })[0] || CELS.filter(function (c) { return ARP || c.id === 'reta'; })[0];
     }
     var ICO = { dado: 'M3 3h10v10H3zM6 6v.01M10 10v.01M8 8v.01M10 6v.01M6 10v.01', a: 'M8 13V3M4 7l4-4 4 4', d: 'M8 3v10M4 9l4 4 4-4', u: 'M5 13V3M2 6l3-3 3 3M11 3v10M8 10l3 3 3-3', lixo: 'M3 4.500h10M6.500 4.500V3h3v1.500M4.500 4.500l.6 8.500h5.800l.6-8.500', est: 'M8 2.500l1.700 3.500 3.800.5-2.800 2.700.7 3.800L8 11.200 4.600 13l.7-3.800L2.500 6.500l3.800-.5z', apaga: 'M6 4h7v8H6L2.500 8zM8 6.500l3 3M11 6.500l-3 3' };
 
@@ -347,9 +366,9 @@
     /* série: a célula passa por várias posições (Pelo braço) ou por vários tons (Ciclo). A régua, as setas e a tônica levam a qualquer trecho */
     function emSerie() { return (E.perc || noCiclo()) && E.fam !== 'dedo' && !ehPar(); }
     function noCiclo() { return !!E.cic && (ARP ? ehCad() : E.fam !== 'dedo' && !ehPar()); }
-    function ehPar() { return E.fam === 'par' && sete(); }
-    /* as cordas da vez: a corda de cima (E.ag) fica ao trocar de terça para sexta */
-    function conj(c) { var l = CORDAS2[c.ts ? 'ts' : E.tip]; return l.filter(function (x) { return x[x.length - 1] === E.ag; })[0] || l[0]; }
+    function ehPar() { return E.fam === 'par' && (sete() || quartas()); }
+    /* as cordas da vez: a corda de cima (E.ag) fica ao trocar de intervalo */
+    function conj(c) { var l = CORDAS2[c.ts ? 'ts' : tip()]; return l.filter(function (x) { return x[x.length - 1] === E.ag; })[0] || l[0]; }
     function ehCad() { return E.fam === 'cad'; }
     function ehDuo() { return E.fam === 'duo'; }
     /* micro arpejos: as formas do exercício da vez, na ordem em que as setas da cifra passam por elas */
@@ -401,35 +420,46 @@
     var sPar = null; if (!ARP) {
       sPar = h('div', 'sq-dup'); q('.sq-l2').insertBefore(sPar, q('.sq-lig'));
       [['tip', 'Intervalo'], ['ag', 'Cordas']].forEach(function (x) { if (x[0] === 'ag') sPar.appendChild(h('span', 'sq-rt', x[1])); var g = h('div', 'sq-cg'); g.dataset.g = x[0]; g.setAttribute('role', 'group'); g.setAttribute('aria-label', x[1]); sPar.appendChild(g); });
-      [[2, 'Terças', 'M5 11.500a2 2 0 1 0 4 0a2 2 0 1 0-4 0M5 6.500a2 2 0 1 0 4 0a2 2 0 1 0-4 0'], [5, 'Sextas', 'M5 13a2 2 0 1 0 4 0a2 2 0 1 0-4 0M5 3a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 5.500v5']].forEach(function (x) { var b = bt(x[1], x[2], function () { if (E.tip !== x[0]) { E.tip = x[0]; muda(); } }); b.dataset.t = x[0]; sPar.querySelector('[data-g=tip]').appendChild(b); });
+      /* cinco nomes não cabem na linha: o escolhido mostra o nome, os outros, o número */
+      Object.keys(TIPS).forEach(function (k) { var x = TIPS[k], b = h('button', ''); b.appendChild(h('span', 'nu', x[0])); b.appendChild(h('span', 'no', x[1])); b.title = x[1] + ': ' + x[2]; b.setAttribute('aria-label', x[1]); b.addEventListener('click', function () { if (tip() !== +k) { E.tip = +k; muda(); } }); b.dataset.t = k; sPar.querySelector('[data-g=tip]').appendChild(b); });
     }
     function pintaPar(c) {
       sPar.hidden = !ehPar(); if (sPar.hidden) return; var gt = sPar.querySelector('[data-g=tip]'), gc = sPar.querySelector('[data-g=ag]'), at = conj(c);
-      gt.hidden = !!c.ts; gc.hidden = gc.previousSibling.hidden = !!c.pos; marca(gt, 't', String(E.tip)); gc.textContent = '';
-      CORDAS2[c.ts ? 'ts' : E.tip].forEach(function (set) {
+      gt.hidden = !!c.ts; gc.hidden = gc.previousSibling.hidden = !!c.pos; marca(gt, 't', String(tip())); [].forEach.call(gt.children, function (b) { b.hidden = !sete() && b.dataset.t !== '3'; }); gc.textContent = '';
+      CORDAS2[c.ts ? 'ts' : tip()].forEach(function (set) {
         var b = h('button', '', set.join(' ')); b.setAttribute('aria-label', 'Cordas ' + set.join(', ').replace(/, (\d)$/, ' e $1')); b.setAttribute('aria-pressed', String(set === at)); b.addEventListener('click', function () { if (set !== at) { E.ag = set[set.length - 1]; muda(); } }); gc.appendChild(b);
       });
     }
     /* as notas de um estudo em duplas. n é a nota grave e j a aguda, que soa junto; iv é o intervalo entre elas */
-    var noPar = false, sobra = 0;
+    var noPar = false, sobra = 0, larga = false;
     function duplasVez(c) {
-      var pcs = P.pcs(C.raiz), p = C.todas.filter(function (x) { return x.i === C.pos; })[0], l = c.ts ? tercaSexta(pcs, P.casas, conj(c)) : !c.pos ? duplasPar(pcs, P.casas, conj(c), E.tip) : p ? duplasPos(pcs, P.casas, p, E.tip) : [];
-      sobra = c.pos ? l.reduce(function (m, d) { return Math.max(m, d.sai); }, 0) : 0; notas = [];
+      var pcs = P.pcs(C.raiz), p = C.todas.filter(function (x) { return x.i === C.pos; })[0], l = c.ts ? tercaSexta(pcs, P.casas, conj(c)) : !c.pos ? duplasPar(pcs, P.casas, conj(c), tip()) : p ? duplasPos(pcs, P.casas, p, tip()) : [];
+      sobra = c.pos ? l.reduce(function (m, d) { return Math.max(m, d.sai); }, 0) : 0; larga = !!l.fora; notas = [];
       gera(c, l.length, E.dir).forEach(function (g, i) {
         var ev = []; g.forEach(function (x) { var d = l[x]; if (c.sep) ev.push({ n: d.n }, { n: d.j }, d); else ev = ev.concat(d); });
-        ev.forEach(function (d, k) { notas.push({ n: d.n, j: d.j, iv: d.iv, g: i, ini: k === 0, fim: k === ev.length - 1 }); });
+        ev.forEach(function (d, k) { notas.push({ n: d.n, j: d.j, iv: d.iv, nm: d.nm, g: i, ini: k === 0, fim: k === ev.length - 1 }); });
       });
     }
     /* o braço mostra só as notas do estudo; no par de cordas, a posição escolhida não vale */
     function pintaTrilha(c) {
       noPar = ehPar() && notas.length > 0; document.body.classList.toggle('sq-duplas', noPar && !c.pos); if (!noPar) return;
-      var ns = []; notas.forEach(function (N) { ns.push(N.n); if (N.j) ns.push(N.j); }); P.trilha(ns, c.pos ? '' : (c.ts ? 'Terças e sextas' : E.tip === 5 ? 'Sextas' : 'Terças') + ' nas cordas ' + conj(c).join(', ').replace(/, (\d)$/, ' e $1'));
+      var ns = []; notas.forEach(function (N) { ns.push(N.n); if (N.j) ns.push(N.j); }); P.trilha(ns, c.pos ? '' : (c.ts ? 'Terças e sextas' : TIPS[tip()][1]) + ' nas cordas ' + conj(c).join(', ').replace(/, (\d)$/, ' e $1'));
     }
     function dicaPar(c) {
-      var sx = E.tip === 5, t = c.ts ? 'A melodia fica na corda ' + conj(c)[2] + '. Embaixo de cada nota soa primeiro a terça, depois a sexta.' : c.sep ? 'Toque a nota grave, depois a aguda, e então as duas juntas.' : c.pos ? 'As duplas atravessam as cordas dentro da posição.' : c.o.length > 1 ? 'Toque três duplas seguidas, ande uma nota da escala e repita.' : 'Toque as duas notas juntas e leve a mão pela escala.';
+      var g = tip(), t = c.ts ? 'A melodia fica na corda ' + conj(c)[2] + '. Embaixo de cada nota soa primeiro a terça, depois a sexta.' : c.sep ? 'Toque a nota grave, depois a aguda, e então as duas juntas.' : c.pos ? 'As duplas atravessam as cordas dentro da posição.' : c.o.length > 1 ? 'Toque três duplas seguidas, ande uma nota da escala e repita.' : 'Toque as duas notas juntas e leve a mão pela escala.';
       if (sobra) t += ' Em algumas duplas a mão sai dela ' + (sobra === 1 ? 'uma casa' : 'até ' + sobra + ' casas') + '.';
+      if (larga) t += ' Neste par, uma das duplas pede abertura de mais de quatro casas e fica de fora.';
       if (!c.sep && c.o.length > 1 && c.o.length % E.r && E.r % c.o.length) t += ' O acento muda de dupla a cada volta.';
-      return t + (sx || c.ts ? ' Na sexta sobra uma corda no meio: abafe-a com o dedo que está na corda grave.' : ' A forma muda conforme a terça é maior ou menor.');
+      var tem = {}; notas.forEach(function (N) { if (N.nm) tem[N.nm] = 1; });
+      if (c.ts || g === 5 || g === 7) t += ' Na ' + (g === 7 && !c.ts ? 'oitava' : 'sexta') + ' sobra uma corda no meio: abafe-a com o dedo que está na corda grave.';
+      else if (g === 2) t += ' A forma muda conforme a terça é maior ou menor.';
+      else {
+        /* a distância entre as casas muda no par 3 2, por causa da afinação */
+        var at = conj(c), d = at[0] === 3; t += g === 3 ? c.pos ? ' A quarta justa fica na mesma casa: deite o dedo nas duas cordas. Nas cordas 3 e 2, a aguda anda uma casa.' : d ? ' Neste par, a nota aguda da quarta justa fica uma casa à frente.' : ' A quarta justa fica na mesma casa: deite um dedo só nas duas cordas.' : c.pos ? ' Na quinta justa, a aguda fica duas casas à frente, ou três nas cordas 3 e 2.' : ' Na quinta justa, a nota aguda fica ' + (d ? 'três' : 'duas') + ' casas à frente.';
+        if (!sete()) t += tem['3M'] ? ' Uma das duplas é terça maior: é o desenho da pentatônica.' : '';
+        else if (tem['4A'] || tem['5d']) t += ' A ' + (g === 3 ? 'quarta aumentada' : 'quinta diminuta') + ' é o trítono: soa tensa e pede a dupla seguinte.';
+      }
+      return t;
     }
 
     /* as setas do braço levam a mão para outra casa */
@@ -440,7 +470,7 @@
     function pinta() {
       var c = cel(); if (E.fam !== 'meu' && c.f !== E.fam) { if (!c.mic) sentido(false); E.fam = c.f; E.id = c.id; }
       cx.dataset.c = ARP ? 'arp' : E.fam; var bl = q('.sq-lig'); bl.setAttribute('aria-pressed', String(ligando())); bl.disabled = ehMicro(); bl.title = bl.disabled ? 'Este exercício treina a palheta' : 'Palheta só ao trocar de corda; o resto sai da mão esquerda';
-      q('.sq-perc').hidden = E.fam === 'dedo' || ARP || ehPar(); q('.sq-cic').hidden = ARP ? !ehCad() : E.fam === 'dedo' || ehPar(); bl.hidden = ARP ? !ehDuo() : ehPar(); q('.sq-ger').hidden = ARP || ehPar(); if (!ARP) pintaPar(c); if (ARP) { marca(q('.sq-cg'), 's', String(E.cor)); marca(q('.sq-pares .sq-cg'), 's', String(E.par)); q('.sq-cor').hidden = ehCad() || ehDuo(); q('.sq-pares').hidden = !ehDuo() || !!c.pares; q('.sq-regs').hidden = q('.sq-sob').hidden = !ehCad(); q('.sq-sob').setAttribute('aria-pressed', String(E.so)); } q('.sq-cic').setAttribute('aria-pressed', String(!!E.cic)); q('.sq-cq').hidden = !noCiclo() || !C.todas.length; pintaRoda(); q('.sq-perc').setAttribute('aria-pressed', String(E.perc)); if (FAMS.length > 1) { [].forEach.call(fam.children, function (b) { b.hidden = (b.dataset.f === 'arp' || b.dataset.f === 'par') && !sete(); }); marca(fam, 'f', E.fam); } marca(dir, 'd', E.dir); rit.value = suingue() ? 's' : E.r; out.textContent = E.bpm; q('.sq-clk').setAttribute('aria-checked', String(E.clk));
+      q('.sq-perc').hidden = E.fam === 'dedo' || ARP || ehPar(); q('.sq-cic').hidden = ARP ? !ehCad() : E.fam === 'dedo' || ehPar(); bl.hidden = ARP ? !ehDuo() : ehPar(); q('.sq-ger').hidden = ARP || ehPar(); if (!ARP) pintaPar(c); if (ARP) { marca(q('.sq-cg'), 's', String(E.cor)); marca(q('.sq-pares .sq-cg'), 's', String(E.par)); q('.sq-cor').hidden = ehCad() || ehDuo(); q('.sq-pares').hidden = !ehDuo() || !!c.pares; q('.sq-regs').hidden = q('.sq-sob').hidden = !ehCad(); q('.sq-sob').setAttribute('aria-pressed', String(E.so)); } q('.sq-cic').setAttribute('aria-pressed', String(!!E.cic)); q('.sq-cq').hidden = !noCiclo() || !C.todas.length; pintaRoda(); q('.sq-perc').setAttribute('aria-pressed', String(E.perc)); if (FAMS.length > 1) { [].forEach.call(fam.children, function (b) { b.hidden = b.dataset.f === 'arp' && !sete() || b.dataset.f === 'par' && !sete() && !quartas(); }); marca(fam, 'f', E.fam); } marca(dir, 'd', E.dir); rit.value = suingue() ? 's' : E.r; out.textContent = E.bpm; q('.sq-clk').setAttribute('aria-checked', String(E.clk));
       cels.textContent = '';
       if (E.fam === 'meu') {
         E.salvos.forEach(function (s, i) {
@@ -516,7 +546,7 @@
     }
     function dica(c) {
       var D = q('.sq-dica'); if (ARP) { poeDica(D, c, ehCad() ? dicaCad() : ehDuo() ? dicaDuo(c) : dicaInv(c)); return; }
-      if (ehPar()) { poeDica(D, c, dicaPar(c)); return; }
+      if (ehPar()) { poeDica(D, c.ts ? c : { f: c.f, q: c.q + ' ' + TIPS[tip()][1] + ': ' + TIPS[tip()][2] + '.' }, dicaPar(c)); return; }
       var g = graus(c), L = g.length, r = E.r, t; if (E.dir === 'd' && (c.d || c.p > 0)) g = g.slice().reverse();
       if (c.d) t = 'Um dedo por casa: ' + g.join('-') + (c.id === 'aranha' ? ', alternando duas cordas.' : ' em cada corda.') + ' Os números de baixo são os dedos.';
       else if (c.mic) t = (E.dir === 'a' ? 'Quatro tétrades sobem (1-3-5-7), com as fundamentais em quartas.' : 'Quatro tétrades descem (7-5-3-1), com as fundamentais em quartas.' + (E.dir === 'u' ? ' Sobe um grau e quatro voltam subindo (1-3-5-7).' : '')) + (E.perc && !noCiclo() ? ' Depois, o mesmo numa região mais alta.' : '');
@@ -540,7 +570,8 @@
       var L = q('.sq-lg'), fs = {}; L.textContent = ''; Object.keys(cifs).forEach(function (k) { if (cifs[k].fn) fs[cifs[k].fn] = 1; });
       [['T', 'Tônica: repouso'], ['S', 'Subdominante: afasta'], ['D', 'Dominante: tensão']].forEach(function (x) { if (!fs[x[0]]) return; var e = h('span', ''), i = h('i', 'fn' + x[0], x[0]); e.appendChild(i); e.appendChild(document.createTextNode(x[1])); L.appendChild(e); });
       [['H', 'Hammer-on: o dedo martela a casa'], ['P', 'Pull-off: o dedo puxa a corda ao sair']].forEach(function (x) { if (!notas.some(function (N) { return N && N.l === x[0]; })) return; var e = h('span', ''); e.appendChild(h('i', 'hp', x[0])); e.appendChild(document.createTextNode(x[1])); L.appendChild(e); });
-      [['3m', 'Terça menor'], ['3M', 'Terça maior'], ['6m', 'Sexta menor'], ['6M', 'Sexta maior']].forEach(function (x) { if (!notas.some(function (N) { return N && N.iv && NOMEIV[N.iv] === x[0]; })) return; var e = h('span', ''); e.appendChild(h('i', 'iv ' + (/M/.test(x[0]) ? 'ivM' : 'ivm'), x[0])); e.appendChild(document.createTextNode(x[1])); L.appendChild(e); });
+      var ivs = {}; notas.forEach(function (N) { if (N && N.nm) ivs[N.nm] = 1; });
+      LEGIV.forEach(function (x) { ['m', 'M', 'J', 'd', 'A', 'dd', 'AA'].forEach(function (k) { var nm = x[0] + k; if (!ivs[nm]) return; var e = h('span', ''); e.appendChild(h('i', 'iv ' + corIv(nm), nm)); e.appendChild(document.createTextNode(x[1] + ' ' + QUAL[k])); L.appendChild(e); }); });
       if (c.mic) [['b', 'Palheta para baixo'], ['c', 'Palheta para cima']].forEach(function (x) { var e = h('span', ''); e.innerHTML = '<svg viewBox="-7 -2 14 14" aria-hidden="true"><path class="sq-pa' + x[0] + '" d="' + PAL[x[0]] + '"/></svg>'; e.appendChild(document.createTextNode(x[1])); L.appendChild(e); });
       if (c.f === 'arp' && Object.keys(cifs).length && !Object.keys(fs).length) L.appendChild(h('span', '', 'Tônica, subdominante e dominante aparecem na escala maior e nas menores. Nos outros modos, a tablatura mostra só a cifra.'));
       L.hidden = !L.childNodes.length || !notas.length;
@@ -613,7 +644,7 @@
           if (N.l) { var xa = k ? x - dx + 3 : x - dx * .5, xb = x - 3, ym = y - 13; el('path', { 'class': 'sq-arc', d: 'M' + xa + ' ' + (k ? ym : ym - 5) + 'Q' + (xa + xb) / 2 + ' ' + (ym - (k ? 11 : 6)) + ' ' + xb + ' ' + ym }, s); el('text', { 'class': 'sq-hp', x: (xa + xb) / 2, y: y - 25.500 }, s, N.l); }
           if (k === cols - 1 && notas[i + 1] && notas[i + 1].l) el('path', { 'class': 'sq-arc', d: 'M' + (x + 3) + ' ' + (y - 13) + 'Q' + (x + dx * .25) + ' ' + (y - 19) + ' ' + (x + dx * .5 - 1) + ' ' + (y - 18) }, s);
           /* double stop: as duas notas na mesma coluna, ligadas por um traço, e o intervalo em cima */
-          if (N.j) { el('line', { 'class': 'sq-dj', x1: x, x2: x, y1: y, y2: tp + (N.j.s - 1) * dy }, s); el('text', { 'class': 'sq-iv' + ({ 3: ' ivm', 8: ' ivm', 4: ' ivM', 9: ' ivM' }[N.iv] || ''), x: x, y: tp - 26 }, s, NOMEIV[N.iv]); poeNota(N.j, tp + (N.j.s - 1) * dy, cor(N.j)); }
+          if (N.j) { el('line', { 'class': 'sq-dj', x1: x, x2: x, y1: y, y2: tp + (N.j.s - 1) * dy }, s); el('text', { 'class': 'sq-iv ' + corIv(N.nm), x: x, y: tp - 26 }, s, N.nm); poeNota(N.j, tp + (N.j.s - 1) * dy, cor(N.j)); }
           poeNota(N.n, y, c);
           function poeNota(n, y, c) { var g = el('g', { 'class': 'sq-n' }, s); el('rect', { x: x - r - 1, y: y - 11.500, width: 2 * r + 2, height: 23, rx: 8.500, style: 'fill:' + c.f + ';stroke:' + c.s }, g); el('text', { x: x, y: y + .5, style: 'fill:' + c.t }, g, n.f);
           el('title', {}, g, c.nome + ', corda ' + n.s + ', casa ' + n.f + (N.n.pal ? ', palheta para ' + (N.n.pal === 'b' ? 'baixo' : 'cima') : '') + (N.l ? N.l === 'H' ? ', hammer-on' : ', pull-off' : '') + '. Clique para tocar daqui');
