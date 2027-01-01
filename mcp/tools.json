@@ -1227,7 +1227,7 @@
   },
   {
     "name": "setLevada",
-    "description": "Levada (ritmo) dos acordes da Bateria e montagem. A levada repete os acordes marcados na grade; marque só as trocas. As opções dependem do compasso (4/4: A cada tempo, Pop e balada, Colcheias, Bossa nova, Reggae, Contratempo, Funk, Charleston); options no retorno lista as do compasso atual. voicing proxima usa posições vizinhas e inversões; fundamental parte da tônica.",
+    "description": "Levada (ritmo) dos acordes da Bateria e montagem. A levada repete os acordes marcados na grade; marque só as trocas. As opções dependem do compasso (4/4: A cada tempo, Pop e balada, Colcheias, Bossa nova, Reggae, Contratempo, Funk, Charleston, Semicolcheias, Salsa); options no retorno lista as do compasso atual. voicing proxima usa posições vizinhas e inversões; fundamental parte da tônica.",
     "inputSchema": {
       "type": "object",
       "properties": {

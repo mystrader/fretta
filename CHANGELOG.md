@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.142.0 (01/01/2027)
+
+- Bateria, cinco levadas de acordes novas: **Semicolcheias** e **Salsa** (4/4), **Jazz sincopado** e **Contratempo** (4/4 ternário) e **Samba** (2/4).
+- Estilos que pegavam levada emprestada abrem na deles: Rock 16, Salsa, Bebop e os três sambas. Baião e Choro seguem no 3 + 3 + 2. Música já salva não muda.
+- Salsa, Jazz sincopado e Samba têm dois compassos.
+
 ## 0.141.1 (01/01/2027)
 
 - Play de Escalas, Acorde × escala, Arpejos e Inversões: enquanto o som baixa, o botão mostra um anel girando. Tocar de novo cancela, e sair da aba também. Antes o botão ficava parado e o som começava depois, mesmo cancelado ou em outra aba.

@@ -115,7 +115,7 @@ A parte mais completa do produto.
 
 **Harmonia pronta**
 - Cada estilo entra com acordes, levada e **linha de baixo próprios**. Quem já escreveu a própria harmonia não perde nada ao trocar de estilo. Dá para desligar em Opções.
-- **Levadas de acordes** por compasso (pop e balada, bossa nova, reggae, funk, charleston, shuffle, valsa e outras) que aparecem desenhadas na grade e podem ser convertidas em casas editáveis.
+- **Levadas de acordes** por compasso (pop e balada, bossa nova, reggae, funk, charleston, jazz sincopado, shuffle, salsa, samba, valsa e outras) que aparecem desenhadas na grade e podem ser convertidas em casas editáveis.
 
 **Mixer e exportação**
 - Mixer com faders no estilo de mesa digital: volume, mudo e solo por canal, com volume próprio para acordes, baixo e geral.

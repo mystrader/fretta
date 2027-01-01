@@ -1,36 +1,34 @@
 # Próximo passo
 
-Atualizado em 01/01/2027, na v0.141.0. Este arquivo é reescrito no fim de cada pedido: diz o que acabou, o que vem agora e o prompt pronto.
+Atualizado em 01/01/2027, na v0.142.0. Este arquivo é reescrito no fim de cada pedido: diz o que acabou, o que vem agora e o prompt pronto.
 
 ## Acabou de ficar pronto
-- **0.141.0:** II-V-I menor em Arpejos (Bm7(b5), E7, Am7), nos 12 tons, com Sobreposto e Ciclo. Botões Maior e Menor no estudo.
-- **0.140.0:** escrever a melodia da Bateria em tablatura (já no ar).
+- **0.142.0:** cinco levadas de acordes na Bateria: Semicolcheias, Salsa, Jazz sincopado, Contratempo (4/4 ternário) e Samba. Rock 16, Salsa, Bebop e os sambas já abrem na deles.
+- **0.141.1:** o teste que reprovava em Escalas. Eram erros dos dois lados: o teste esperava pouco, e o app não avisava que o som estava baixando nem deixava cancelar. O nome cortado na régua era real e acontecia em vários modos.
 
-**Antes de seguir:** dar o push e, com a guitarra:
-1. Arpejos, II-V-I, Menor: dá para ouvir a harmonia mudar só com a linha?
-2. A mesma tela, com Sobreposto: o G#dim7 sobre o E7 soa como você espera?
-3. Bateria, Melodia, Tablatura: escrever um riff seu de dois compassos. O que atrapalhou?
-4. Depois de digitar, o cursor fica na nota e a seta anda. Você prefere que ele ande sozinho?
-5. Escalas, qualquer exercício: o clique do metrônomo está na altura certa?
-6. Double stops: quintas nas cordas 6 5 e 5 4 embolam?
+**Antes de seguir:** aplicar o patch (se ainda não estiver no Mac), dar o push e, com a guitarra:
+1. Bateria, estilos Salsa, Bebop, Samba e Rock 16: a levada soa como o estilo? As batidas foram escritas e testadas sem ninguém ouvir.
+2. Salsa e Samba: quando o acorde troca num compasso em que a levada não bate no tempo 1, ele entra um pouco depois, de propósito. Incomoda?
+3. Arpejos, II-V-I, Menor: dá para ouvir a harmonia mudar só com a linha?
+4. A mesma tela, com Sobreposto: o G#dim7 sobre o E7 soa como você espera?
+5. Bateria, Melodia, Tablatura: escrever um riff seu de dois compassos. O que atrapalhou? O cursor fica na nota depois de digitar; você prefere que ele ande sozinho?
+6. Escalas, qualquer exercício: o clique do metrônomo está na altura certa?
+7. Double stops: quintas nas cordas 6 5 e 5 4 embolam?
 
-Ainda por olhar, da 0.137.0: o Início no computador e no celular, e se Cadências faz falta no menu de baixo. Se usar o Fretta pelo Claude, publicar o MCP de novo, para ele saber abrir o Início.
+Ainda por olhar, da 0.137.0: o Início no computador e no celular, e se Cadências faz falta no menu de baixo. Se usar o Fretta pelo Claude, publicar o MCP de novo, para ele saber abrir o Início e conhecer as levadas novas.
 
-## Agora: o teste que reprova em Escalas
-Modelo: **Opus**. Conversa nova, com a pasta do Fretta conectada. Colar:
+## Agora: ajustes do Início depois do uso
+Modelo: **Sonnet**. Depende de você ter usado o Início: anote antes o que incomodou. Conversa nova, com a pasta do Fretta conectada. Colar e completar:
 
-> Projeto Fretta, na pasta conectada. Leia CLAUDE.md, docs/PROXIMO.md e docs/DESIGN.md. Resolva a pendência antiga do docs/PROXIMO.md: descubra se "quatro jeitos de ouvir", no tools/teste-escalas.mjs, é erro do app ou do teste, e veja na tela se o nome da 5ª posição no Lócrio está mesmo cortado. Corrija o que for erro. Commit no fim, sem push, me diga a versão e atualize o docs/PROXIMO.md.
+> Projeto Fretta, na pasta conectada. Leia CLAUDE.md, docs/PROXIMO.md, docs/DESIGN.md e a etapa 3 de docs/TELA-INICIAL-PLANO.md. Faça os ajustes do Início. O que me incomodou usando: (escreva aqui). Commit no fim, sem push, me diga a versão e atualize o docs/PROXIMO.md.
 
 ## Fila
 
 | Ordem | O quê | Modelo | Plano |
 |---|---|---|---|
-| 1 | `teste-escalas.mjs`: "quatro jeitos de ouvir" e nome cortado no Lócrio | Opus | pendência abaixo |
-| 2 | Ajustes do Início depois do uso | Sonnet | `TELA-INICIAL-PLANO.md`, etapa 3 |
-| 3 | Backing tracks em "Tocar junto": escolher as faixas e religar | Opus | sem plano ainda; o tocador antigo está pronto e desligado em `app.js` (`BT`) |
-| 4 | Baixo em tablatura, só leitura | Sonnet | `TABLATURA-MELODIA-PLANO.md`, etapa 3 |
+| 1 | Ajustes do Início depois do uso | Sonnet | `TELA-INICIAL-PLANO.md`, etapa 3 |
+| 2 | Backing tracks em "Tocar junto": escolher as faixas e religar | Opus | sem plano ainda; o tocador antigo está pronto e desligado em `app.js` (`BT`) |
+| 3 | Baixo em tablatura, só leitura | Sonnet | `TABLATURA-MELODIA-PLANO.md`, etapa 3 |
 
-## Pendência antiga
-`tools/teste-escalas.mjs` reprova desde antes da 0.136.0:
-- **Nome da 5ª posição cortado no Lócrio** ("Menor natural (Eólio)"), no computador: aparece em toda rodada. Falta ver na tela se está mesmo cortado.
-- **"Quatro jeitos de ouvir":** antes oscilava; em 01/01/2027 reprovou nas quatro telas, igual na 0.138.0 e na 0.139.1. Pode ser erro de verdade no app.
+## Para saber
+Rodar um teste por vez. Com vários juntos, `teste-inversoes.mjs` pode reprovar o contraste no escuro: ele mede a cor no meio da transição. Sozinho, passa.
