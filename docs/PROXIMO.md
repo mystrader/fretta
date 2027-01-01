@@ -9,10 +9,10 @@ Atualizado em 01/01/2027, na v0.142.1. Este arquivo é reescrito no fim de cada 
 
 **Testes pendentes** (guitarra e uso): marcar em `docs/TESTES-PENDENTES.md`. Não travam a próxima etapa.
 
-## Agora: portfólio, etapa 1 (`npm test` e CI)
+## Agora: portfólio, etapa 1 (`npm test`, CI e publicação só com testes verdes)
 Modelo: **Sonnet**. Plano inteiro em `docs/PORTFOLIO-PLANO.md`. Conversa nova, com a pasta do Fretta conectada:
 
-> Projeto Fretta, na pasta conectada. Leia CLAUDE.md, docs/PROXIMO.md e docs/PORTFOLIO-PLANO.md. Faça só a etapa 1: um npm test na raiz e o GitHub Actions. Não leia o app.js inteiro. Commit no fim, sem push, e atualize o docs/PROXIMO.md.
+> Projeto Fretta, na pasta conectada. Leia CLAUDE.md, docs/PROXIMO.md e docs/PORTFOLIO-PLANO.md. Faça só a etapa 1: um npm test na raiz e o GitHub Actions, com o deploy do Pages dependendo dos testes. No fim, me diga o que preciso mudar nas configurações do GitHub. Não leia o app.js inteiro. Commit no fim, sem push, e atualize o docs/PROXIMO.md.
 
 ## Fila
 
