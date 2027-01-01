@@ -45,7 +45,7 @@ Para não gastar contexto:
 2. Subir a versão com `python3 tools/versao.py X.Y.Z` (rodapé, `?v=` dos arquivos e `sw.js`) e escrever no `CHANGELOG.md`.
 3. Arquivo novo do app entra em `SHELL` com o mesmo `?v=` usado no HTML, senão o modo offline quebra.
 4. Atualizar `docs/ROADMAP.md` se uma etapa mudou.
-5. Commit ao fechar cada funcionalidade, sem esperar pedido. **O push é o Marcus que dá.** Não incluir arquivos soltos que já estavam fora do git.
+5. Commit ao fechar cada funcionalidade, sem esperar pedido. **O push é o Marcus que dá.** Commitar com o autor do `git config` do repositório (o Marcus), nunca como Claude. Não incluir arquivos soltos que já estavam fora do git.
 6. No fim de cada pedido, reescrever `docs/PROXIMO.md` (o que acabou, o próximo passo, o modelo e o prompt pronto) e mandar o arquivo ao Marcus, para ele não se perder.
 7. Se a `FrettaAPI` mudar, regenerar `mcp/tools.json` com `FrettaAPI.describe()`.
 

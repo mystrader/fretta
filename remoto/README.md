@@ -71,4 +71,4 @@ Publicado, só entram a origem do app e a do próprio Worker, e o código de par
 
 ## Diferença para o servidor local
 
-Com várias abas abertas, vale a que conectou por último, e as outras continuam ligadas.
+Com o Fretta aberto em vários lugares, o som sai no aparelho escolhido (ferramentas `aparelhos` e `usarAparelho`, ou o botão "Tocar neste aparelho" no app). Sem escolha, vale o que conectou por último. As outras conexões continuam ligadas.
