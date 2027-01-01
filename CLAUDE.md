@@ -8,6 +8,8 @@ App de estudo de música (braço, acordes, escalas, bateria, cadências), em Jav
 
 **O que fazer agora:** `docs/PROXIMO.md`.
 
+**Testes que dependem do Marcus:** `docs/TESTES-PENDENTES.md`. Acrescentar itens ali, não no `PROXIMO.md`.
+
 **Tablatura e exercícios:** `docs/TABLATURA-PLANO.md` (Escalas), `docs/ARPEJOS-EXERCICIOS-PLANO.md` (Arpejos) e `docs/TABLATURA-MELODIA-PLANO.md` (Melodia da Bateria).
 
 Para "etapa N" dos acordes, ler `docs/ACORDES-ETAPAS.md` (etapas 2 a 4; não pedir anexo). Para as ferramentas do Claude, `docs/PLANO-FERRAMENTAS.md`. Para o redesenho da aba Acorde × escala, `docs/ACORDE-ESCALA-REDESENHO.md`. Ler `docs/ROADMAP.md` (decisões e próximas etapas) e a passagem mais recente em `docs/PASSAGEM-*.md` (estado, pendências de teste, plano do RAG). Conferir o `git log`, porque os documentos podem estar atrasados.
