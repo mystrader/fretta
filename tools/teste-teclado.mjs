@@ -67,11 +67,11 @@ conferir('No mouse, aperta, desliza e solta', m1 === '60' && m2 === '62' && m3 =
 
 const e = await pc.evaluate(async () => {
   const r = {}; __q('.tv .tv-min').click(); await __espera(50); r.min = __q('.tv-ks').getClientRects().length === 0; __tc('keydown', 'KeyA'); r.toca = __on(); __tc('keyup', 'KeyA'); __q('.tv .tv-min').click(); r.volta = __q('.tv-ks').getClientRects().length > 0;
-  __q('.dr-box .dx-x').click(); r.sai = !__q('.tv'); FrettaAPI.openPanel({ panel: 'melodia', bar: 1 }); await __espera(200); r.solto = !__q('.tv'); await __abre(); __q('.tv .tv-pin').click(); FrettaAPI.openPanel({ panel: 'fechar' }); FrettaAPI.openPanel({ panel: 'melodia', bar: 1 }); await __espera(200); { const q = __q('.tv')?.getBoundingClientRect(); r.inteiro = !!q && q.bottom <= innerHeight; } r.fixo = !!__q('.tv') && r.inteiro && __q('.rl-tv').getAttribute('aria-pressed') === 'true';
-  __q('.tv .tv-pin').click(); __q('.tv .tv-x').click(); r.x = !__q('.tv') && __q('.rl-tv').getAttribute('aria-pressed') === 'false'; __q('.dr-box').focus(); __bate('KeyD'); r.atalho = !__q('#dpanel').hidden; __bate('KeyD'); await __espera(300); return r;
+  __q('.dr-box .dx-x').click(); r.sai = !__q('.tv'); FrettaAPI.openPanel({ panel: 'melodia', bar: 1 }); await __espera(200); r.solto = !__q('.tv'); await __abre(); { const q = __q('.tv').getBoundingClientRect(); r.inteiro = q.bottom <= innerHeight; } /* quem fixou o teclado numa versão antiga tem p: true guardado; ele só abre pelo botão */ FrettaAPI.openPanel({ panel: 'fechar' }); const g = JSON.parse(localStorage.getItem('fretta_teclado')) || {}; localStorage.setItem('fretta_teclado', JSON.stringify({ ...g, p: true })); FrettaAPI.openPanel({ panel: 'melodia', bar: 1 }); await __espera(200); r.soPeloBotao = !__q('.tv') && __q('.rl-tv').getAttribute('aria-pressed') === 'false'; await __abre(); r.semAlfinete = !__q('.tv .tv-pin');
+  __q('.tv .tv-x').click(); r.x = !__q('.tv') && __q('.rl-tv').getAttribute('aria-pressed') === 'false'; __q('.dr-box').focus(); __bate('KeyD'); r.atalho = !__q('#dpanel').hidden; __bate('KeyD'); await __espera(300); return r;
 });
 conferir('Minimizado ainda toca pelas letras', e.min && e.toca === '60' && e.volta, JSON.stringify(e));
-conferir('Sai com o editor; fixado, volta com ele', e.sai && e.solto && e.fixo && e.x);
+conferir('Sai com o editor e só volta pelo botão', e.sai && e.solto && e.inteiro && e.soPeloBotao && e.semAlfinete && e.x, JSON.stringify(e));
 conferir('Fechado, os atalhos do app voltam', e.atalho);
 const bx = await pc.evaluate(async () => { const r = {}; await __abre('baixo'); r.f = __faixa(); __sons.length = 0; __tc('keydown', 'KeyA'); r.s = __sons.length; r.ac = !!__q('.dr-box .rl-n.tc'); __tc('keyup', 'KeyA'); return r; });
 conferir('No Baixo também, na região grave', bx.f === 'C2–E3' && bx.s > 0 && bx.ac, JSON.stringify(bx));

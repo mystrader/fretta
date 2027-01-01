@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.142.1 (01/01/2027)
+
+- O teclado na tela só abre pelo botão **Teclado**. Saiu o alfinete "Abrir sempre junto com o editor"; quem tinha ligado não precisa fazer nada.
+
 ## 0.142.0 (01/01/2027)
 
 - Bateria, cinco levadas de acordes novas: **Semicolcheias** e **Salsa** (4/4), **Jazz sincopado** e **Contratempo** (4/4 ternário) e **Samba** (2/4).

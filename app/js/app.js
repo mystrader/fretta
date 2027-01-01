@@ -11405,7 +11405,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
      Letras pela posição da tecla (e.code), para valer em qualquer idioma. No celular fica preso embaixo da tela.
      st: x, y = lugar; ml, bs = tecla mais grave em cada editor; f = força; p = abrir junto com o editor. ap: o que está apertado -> nota */
   var TV_K = { KeyA: 0, KeyW: 1, KeyS: 2, KeyE: 3, KeyD: 4, KeyF: 5, KeyT: 6, KeyG: 7, KeyY: 8, KeyH: 9, KeyU: 10, KeyJ: 11, KeyK: 12, KeyO: 13, KeyL: 14, KeyP: 15, Semicolon: 16 };
-  var TV = { w: null, vz: false, ap: {}, st: { x: null, y: null, ml: 60, bs: 36, f: 75, p: false } };
+  var TV = { w: null, vz: false, ap: {}, st: { x: null, y: null, ml: 60, bs: 36, f: 75 } };
   try { Object.assign(TV.st, JSON.parse(localStorage.getItem('fretta_teclado')) || {}); } catch (e) { /* ok */ }
   function tvSave() { try { localStorage.setItem('fretta_teclado', JSON.stringify(TV.st)); } catch (e) { /* vale só agora */ } }
   function tvLn() { return REC.ed && REC.ed.voz ? 'ml' : 'bs'; }
@@ -11429,7 +11429,6 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     var w = TV.w, lo = TV.st[tvLn()], brancas = 0, m, i, k, pt, letra; if (!w) return;
     w.oit.v.textContent = mlName(lo) + '\u2013' + mlName(lo + 16); w.oit.a.disabled = lo <= 24; w.oit.z.disabled = lo >= 84;
     w.fo.v.textContent = TV.st.f; w.fo.a.disabled = TV.st.f <= 10; w.fo.z.disabled = TV.st.f >= 100;
-    w.pin.setAttribute('aria-pressed', String(!!TV.st.p));
     w.ks.textContent = '';
     for (i = 0; i <= 16; i++) {
       m = lo + i; pt = [1, 3, 6, 8, 10].indexOf(i % 12) >= 0; k = hx('button', 'tv-k' + (pt ? ' preta' : ''), ''); k.type = 'button'; k.tabIndex = i ? -1 : 0; k.dataset.m = m;
@@ -11477,7 +11476,6 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     hd.appendChild(hx('h3', '', 'Teclado'));
     w.oit = passo('tv-oit', 'Oitava', '', ['prev', 'next'], ['Oitava abaixo (Z)', 'Oitava acima (X)'], tvOit); hd.appendChild(w.oit.el);
     w.fo = passo('tv-for', 'Força', 'Força', ['menos', 'mais'], ['Mais fraco (C)', 'Mais forte (V)'], tvForca); hd.appendChild(w.fo.el);
-    w.pin = ib('tv-b tv-pin', PIN_IC, 'Abrir sempre junto com o editor', function () { TV.st.p = !TV.st.p; tvSave(); tvDesenha(); }); hd.appendChild(w.pin);
     var mn = ib('tv-b tv-min', rlIc('menos'), 'Minimizar', function () { var f = el.classList.toggle('mini'); tvSoltaTudo(); mn.innerHTML = rlIc(f ? 'up' : 'menos'); mn.title = f ? 'Mostrar as teclas' : 'Minimizar'; mn.setAttribute('aria-label', mn.title); }); hd.appendChild(mn);
     hd.appendChild(ib('tv-b tv-x', rlIc('nao'), 'Fechar o teclado', tvFecha));
     pe.innerHTML = '<span><kbd>Z</kbd><kbd>X</kbd>Oitava</span><span><kbd>C</kbd><kbd>V</kbd>Força</span><span>Arraste pela barra para mover</span>';
@@ -11500,7 +11498,6 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
   }
   function tvBtn() {
     var b = rlBtn('tg rl-tv', rlIc('tecla'), 'Teclado', 'Teclado na tela: toque com o mouse, o dedo ou as letras do computador', function () { if (TV.w) tvFecha(); else tvAbre(b); }); b.setAttribute('aria-pressed', 'false');
-    if (TV.st.p) setTimeout(function () { if (b.isConnected) tvAbre(b); }, 0);
     return b;
   }
   /* ---------- knobs do teclado MIDI ----------

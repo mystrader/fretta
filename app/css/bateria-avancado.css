@@ -469,7 +469,7 @@ html[data-theme="dark"] .rl-b.ic.del.arm { background: oklch(0.66 0.19 25); colo
 .tv-g button:hover:not(:disabled), .tv-b:hover { background: rgba(var(--ov), .07); }
 .tv-g output { min-width: 26px; text-align: center; font-variant-numeric: tabular-nums; } .tv-oit output { min-width: 44px; } .tv-g span { margin-right: 2px; color: var(--muted); }
 .tv .tv-b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; color: var(--muted); } .tv-for { margin-right: 4px; }
-.tv .tv-pin[aria-pressed="true"] { background: #1f3a68; color: #fff; } .tv .tv-x { color: oklch(0.56 0.2 25); }
+.tv .tv-x { color: oklch(0.56 0.2 25); }
 .tv-ks { position: relative; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; height: 128px; margin: 14px 14px 12px; touch-action: none; }
 .tv .tv-k { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; padding-bottom: 8px; border-radius: 4px 4px 9px 9px; background: #fff; color: #232838; box-shadow: inset 0 0 0 1px rgba(20, 24, 40, .16), inset 0 -3px 0 rgba(20, 24, 40, .05); font-size: 12.5px; line-height: 1; transition: background-color .18s ease-out; }
 .tv .tv-k:hover { background: #f4f7fd; }
@@ -483,7 +483,7 @@ html[data-theme="dark"] .rl-b.ic.del.arm { background: oklch(0.66 0.19 25); colo
 html[data-theme="dark"] .tv { --az: #a9c2f5; --azl: #6f97e4; box-shadow: 0 10px 28px -8px rgba(0, 0, 0, .55), 0 0 0 1px rgba(var(--ov), .1); } html[data-theme="dark"] .tv-h { background: rgba(169, 194, 245, .07); }
 html[data-theme="dark"] .tv-g button { color: #a9c2f5; } html[data-theme="dark"] .tv-g { background: rgba(var(--ov), .07); } html[data-theme="dark"] .tv button:focus-visible { outline-color: #a9c2f5; }
 html[data-theme="dark"] .tv .tv-k { background: #e4e7ee; } html[data-theme="dark"] .tv .tv-k:hover { background: #f2f4f9; } html[data-theme="dark"] .tv .tv-k.preta { background: #0d1019; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); } html[data-theme="dark"] .tv .tv-k.preta:hover { background: #232a3b; }
-html[data-theme="dark"] .tv .tv-k.on { background: var(--az); } html[data-theme="dark"] .tv .tv-k.preta.on { background: #4f7bd0; } html[data-theme="dark"] .tv .tv-pin[aria-pressed="true"] { background: #a9c2f5; color: #10213f; } html[data-theme="dark"] .tv .tv-x { color: oklch(0.74 0.16 25); }
+html[data-theme="dark"] .tv .tv-k.on { background: var(--az); } html[data-theme="dark"] .tv .tv-k.preta.on { background: #4f7bd0; } html[data-theme="dark"] .tv .tv-x { color: oklch(0.74 0.16 25); }
 @media (pointer: coarse) { .tv-k kbd, .tv-p { display: none; } }
 @media (max-width: 720px) {
   .tv { left: 0; right: 0; bottom: 0; width: 100%; border-radius: 18px 18px 0 0; padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -8px 24px -12px rgba(var(--shd), .28), 0 0 0 1px rgba(var(--ov), .06); }
