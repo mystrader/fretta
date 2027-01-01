@@ -1,6 +1,6 @@
 # Exercícios em Arpejos: micro arpejos e II-V-I (plano)
 
-Leia este arquivo, o `CLAUDE.md`, o `docs/DESIGN.md` e o `docs/TABLATURA-PLANO.md`. Escrito em 31/12/2026, na v0.132.0. Etapa 1 pronta na 0.133.0, etapa 2 na 0.134.0 e etapa 3 na 0.135.0; falta a 4.
+Leia este arquivo, o `CLAUDE.md`, o `docs/DESIGN.md` e o `docs/TABLATURA-PLANO.md`. Escrito em 31/12/2026, na v0.132.0. As quatro etapas estão prontas (0.133.0 a 0.136.0); falta só o II-V-I menor.
 
 ## O que o Marcus decidiu
 - Quer exercícios em tablatura também na aba Arpejos: **micro arpejos** e o estudo **II-V-I**.
@@ -24,7 +24,15 @@ Aba Arpejos, o mesmo bloco de tablatura das Escalas, embaixo do braço. Um bloco
 1. (feita, 0.133.0) **Tablatura em Arpejos, com micro arpejos em 3 cordas.** `SeqTela` passa a rodar em Arpejos com outra fonte de notas. Exercício: as três inversões da tríade subindo pelo braço, num grupo de cordas escolhido. Desenvolve achar o acorde em qualquer região. Modelo: Opus (mexe na ponte e no motor).
 2. (feita, 0.134.0) **II-V-I em arpejos** (regra abaixo).
 3. (feita, 0.135.0) **Micro arpejos em 2 cordas**, duas notas numa corda e uma na outra, e a passagem de um par de cordas para o outro.
-4. **Double stops, em Escalas.** Terças e sextas da escala, duas notas ao mesmo tempo. O motor hoje toca e desenha uma nota por vez (`notas[i].n`): precisa aceitar um grupo por tempo no som, na tablatura e no anel do braço. Modelo: Opus.
+4. (feita, 0.136.0) **Double stops, em Escalas.** Terças e sextas da escala, duas notas ao mesmo tempo.
+
+### Como os double stops foram feitos
+- Família `par` em `FAM` e `CEL`, só em escala de 7 notas. Na lista `notas`, `n` é a nota grave e `j` a aguda, que soa junto; `iv` é o intervalo em semitons, escrito em cima da coluna (3m, 3M, 6m, 6M). Som, tablatura e anel leem `j`; quem não usa dupla não muda.
+- Motor: `duplasPar()` num par de cordas, da pestana à casa 15 (terças em cordas vizinhas, sextas com uma corda no meio); `tercaSexta()` com a mesma nota de cima em três cordas; `duplasPos()` atravessa as cordas na posição escolhida.
+- Em 3 notas por corda, a terça da primeira nota de cada corda cai na mesma corda, e duas notas na mesma corda não soam juntas. Por isso `duplasPos()` escolhe, para cada altura, as cordas em que a mão menos sai da posição: até 2 casas (3 só em escalas com terça diminuta, como a húngara). A tela avisa.
+- Ponte: `P.trilha()` deixa no braço só as notas do estudo. No par de cordas a posição não vale, então a régua e as setas somem e voltam ao sair da família.
+- Pelo braço, Ligados, Ciclo e Gerar não aparecem aqui: no lugar entram o intervalo e as cordas. O Ciclo em double stops ficou de fora.
+- Teste: `tools/teste-double-stops.mjs`.
 
 ### Como o estudo em 2 cordas foi feito
 - Família `duo`. Motor: `duplas(raiz, iv, par, casas)` dá as inversões num par, com uma digitação fixa por inversão (até cinco casas; seis só nas cordas 3 2, por causa da afinação). `diagonais()` junta a mesma forma nos pares 6 5, 4 3 e 2 1 (anda 2 casas, depois 3) e `pelasCordas()` toca essa passagem.

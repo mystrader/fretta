@@ -2,6 +2,14 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.136.0 (31/12/2026)
+
+- Escalas no computador: família "Double stops" na tablatura. Terças e sextas da escala, duas notas ao mesmo tempo no som, na tablatura e no braço. Vale nas escalas de 7 notas.
+- Cinco exercícios: Em ordem, Grupos de 3, Separa e junta, Pelas cordas e Terça e sexta. Dá para escolher o intervalo e o par de cordas; as sextas pulam a corda do meio.
+- Em cima de cada dupla vai o intervalo (3m, 3M, 6m, 6M), e o braço mostra só as notas do estudo.
+- Correção: ao sair de Arpejos para uma pentatônica, a tablatura abria em Dedos e trocava as notas do braço. Agora abre na Reta.
+- A linha de controles das Escalas ficou mais justa, para as sete famílias e o play caberem juntos.
+
 ## 0.135.0 (31/12/2026)
 
 - Arpejos no computador: estudo "Em 2 cordas". As inversões da tríade num par de cordas vizinhas, com duas notas numa corda e uma na outra, da pestana até a casa 15.

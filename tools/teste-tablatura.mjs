@@ -59,7 +59,7 @@ const p = await abre({ viewport: { width: 1440, height: 900 } });
 const r = await p.evaluate(async () => {
   const q = (s) => document.querySelector('.sq ' + s), qa = (s) => [...document.querySelectorAll('.sq ' + s)], cl = (s) => q(s).click(), braco = () => [...document.querySelectorAll('#neck .pos .t')].map((e) => e.textContent).join(''), r = {};
   FrettaAPI.openTab({ tab: 'scales', root: 'C', scale: 'maj' }); await __espera(600); const antes = braco();
-  r.abre = !!q('.sq-tab svg') && qa('.sq-fam button').filter((b) => !b.hidden).length === 6;
+  r.abre = !!q('.sq-tab svg') && qa('.sq-fam button').filter((b) => !b.hidden).length === 7;
   const nums = () => qa('.sq-n text').map((e) => e.textContent).join(' '); r.tercas = nums().startsWith('13 10 12 13 10 12');
   const cif = () => qa('.sq-cif').map((e) => e.textContent).join(' '); r.semCifra = !cif(); const d0 = q('.sq-dir [aria-pressed=true]').dataset.d;
   cl('[data-f=arp]'); cl('[data-d=a]'); await __espera(50); r.cifraTriades = cif().startsWith('C Dm Em F G Am Bdim C'); cl('[data-i=tet]'); await __espera(50); r.cifraTetrades = cif().startsWith('C7M Dm7 Em7 F7M G7 Am7 Bm7(b5)'); cl('[data-d=d]'); await __espera(50); r.cifraDesce = qa('.sq-cif').length > 6;

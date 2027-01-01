@@ -50,7 +50,7 @@ const r = await p.evaluate(async () => {
   document.getElementById('a-tk').click(); document.getElementById('g-aov').children[1].click(); await __espera(300); r.sobre = /^Em/.test(cif()) && /do Em7/.test(q('.sq-dica').textContent) || cif(); cl('.sq-play'); await __espera(500); r.sobreAcende = aceso().split(' ').length === 3; cl('.sq-play');
   FrettaAPI.openTab({ tab: 'arp', chord: 'Bb7' }); await __espera(300); r.bemol = cif().includes('Bb/D') && cif().includes('Bb/F') && !cif().includes('#') || cif(); FrettaAPI.openTab({ tab: 'arp', chord: 'Am' }); await __espera(300); r.triade = !/7ª/.test(q('.sq-dica').textContent) && cif().includes('Am/C');
   /* trocar de aba para o som; Escalas segue com a dela */
-  cl('.sq-play'); await __espera(300); FrettaAPI.openTab({ tab: 'scales', root: 'C', scale: 'maj' }); await __espera(500); r.troca = !document.querySelector('.sq-anel') && !ve(document.getElementById('a-seq')) && ve(document.getElementById('s-seq')) && !aceso() && document.querySelectorAll('#s-seq .sq-fam button').length === 6 && !document.querySelector('#s-seq .sq-cor');
+  cl('.sq-play'); await __espera(300); FrettaAPI.openTab({ tab: 'scales', root: 'C', scale: 'maj' }); await __espera(500); r.troca = !document.querySelector('.sq-anel') && !ve(document.getElementById('a-seq')) && ve(document.getElementById('s-seq')) && !aceso() && document.querySelectorAll('#s-seq .sq-fam button').length === 7 && !document.querySelector('#s-seq .sq-cor');
   FrettaAPI.openTab({ tab: 'inv' }); await __espera(300); r.outraAba = !ve(document.getElementById('a-seq')) && !ve(document.getElementById('s-seq')); r.larg = document.documentElement.scrollWidth <= innerWidth; return r;
 });
 Object.keys(r).forEach((k) => ok('tela: ' + k, r[k] === true, r[k]));

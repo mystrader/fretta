@@ -3737,7 +3737,14 @@ body[data-tab="arp"] #neck .g-tint { transition: opacity .28s; } body[data-tab="
 .sq-anel { fill: none; stroke: #1f9d57; stroke-width: 3.6; pointer-events: none; transition: transform .06s linear; } html[data-theme="dark"] .sq-anel { stroke: #4fd08a; }
 .sq-dica { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 10px; font-size: 14.5px; line-height: 1.5; } .sq-dica p { margin: 0; color: var(--muted); } .sq-dica .sq-pq { color: var(--ink); } .sq-pq b { margin-right: 8px; font-weight: 600; color: var(--fc); }
 html body[data-tab="scales"] #neck .pos.sel.dd-1 .dot { fill: var(--dd1); stroke: none; } html body[data-tab="scales"] #neck .pos.sel.dd-2 .dot { fill: var(--dd2); stroke: none; } html body[data-tab="scales"] #neck .pos.sel.dd-3 .dot { fill: var(--dd3); stroke: none; } html body[data-tab="scales"] #neck .pos.sel.dd-4 .dot { fill: var(--dd4); stroke: none; } html body[data-tab="scales"] #neck .pos.sel[class*="dd-"] .t { fill: var(--ddt); }
-body.sq-dedos :is(#s-regua, #s-leg) { display: none; }
+body.sq-dedos :is(#s-regua, #s-leg), body.sq-duplas #s-regua { display: none; }
+/* double stops: duas notas na mesma coluna */
+.sq[data-c="par"], .sq [data-c="par"] { --fc: #4c7418; } html[data-theme="dark"] :is(.sq[data-c="par"], .sq [data-c="par"]) { --fc: #b4d67c; }
+.sq-dj { stroke: var(--ink); stroke-width: 2; stroke-opacity: .4; } .sq-iv { fill: var(--muted); font-size: 12px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+.sq-dup { flex: none; display: flex; align-items: center; gap: 6px; } .sq-dup[hidden], .sq-dup [hidden] { display: none; } .sq .sq-dup .sq-rt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .sq .sq-dup .sq-cg button { padding: 0 8px; }
+/* sete famílias: a linha de cima das Escalas fica mais justa, para o play não descer. O nome "Pelo braço" continua à vista em tela larga */
+#s-seq .sq-l1 { gap: 10px 8px; } #s-seq .sq-fam { gap: 0; } #s-seq .sq-fam button { gap: 6px; padding: 0 7px; font-size: 14.5px; } #s-seq .sq-bpm { gap: 4px; } #s-seq .sq-bpm small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 1439px) { #s-seq .sq-l1 { gap: 10px 6px; } #s-seq .sq-fam button { gap: 5px; padding: 0 5px; font-size: 14px; } #s-seq .sq-dir button { width: 34px; } #s-seq .sq-rit { width: 134px; padding: 0 8px; } #s-seq .sq-bpm { gap: 2px; } }
 @media (prefers-reduced-motion: reduce) { .sq-cur, .sq-anel, .sq .sq-play { transition: none; } }
 html[data-theme="dark"] .sq .sq-rit { background: rgba(255, 255, 255, .08); color: var(--ink); color-scheme: dark; }
 body.sq-toca #fab { opacity: 0; visibility: hidden; transition: opacity .2s; }

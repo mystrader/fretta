@@ -4853,7 +4853,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
   function seqPara() { [SQT, SQA].forEach(function (x) { if (x && x.tocando()) x.para(); }); }
   function seqSync() {
     if (!SQT) { if (S.tab !== 'scales' || !window.SeqTela || !$('s-seq')) return; SQT = window.SeqTela(seqPonte()); }
-    if (S.tab !== 'scales' || !seqLarga.matches) { document.body.classList.remove('sq-dedos'); SQT.sync(null); return; }
+    if (S.tab !== 'scales' || !seqLarga.matches) { document.body.classList.remove('sq-dedos', 'sq-duplas'); SQT.sync(null); return; }
     var sc = SCALE_BY_ID[S.s.id], semis = sc.base || sc.semis, pcs = semis.map(function (x) { return (S.s.root + x) % 12; }), pl = S.s.div ? posEscala(pcs, S.s.root) : [], ext = estendida(pcs.length);
     /* da mais grave à mais aguda, sem repetir a altura */
     /* os desenhos de um tom, na ordem do braço */
@@ -4928,7 +4928,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     return out.sort(function (a, b) { return a.meio - b.meio; });
   }
   function seqPonte() {
-    var an = null, grauDe = null, B = {
+    var an = [], grauDe = null, B = {
       formas: formasDe, toca: dictStrum,
       forma: function (a, v, fim) {
         if (!a) { formaSai(); return; }
@@ -4970,10 +4970,18 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
         gTint.textContent = ''; var x1 = fx(casa - 1) + 2; el('rect', { x: x1, y: TOP - 8, width: fx(casa + 3) - 2 - x1, height: BOT - TOP + 16, rx: 10, fill: 'var(--q)', 'fill-opacity': 0.07, stroke: 'var(--q)', 'stroke-opacity': 0.3 }, gTint);
         $('posline').hidden = false; $('posline').innerHTML = '<span>Exercício de dedos</span><small>, casas ' + casa + ' a ' + (casa + 3) + '. Use as setas do braço para mudar de casa e outra família para voltar à escala</small>'; neckNav(casa - 1, MAX_FRET - 3, function (d) { vai(Math.max(1, Math.min(MAX_FRET - 3, casa + d))); }, (casa === 1 ? 'e' : '') + (casa === MAX_FRET - 3 ? 'd' : ''));
       },
-      anel: function (n) {
-        if (!n) { if (an) { an.remove(); an = null; } return; }
-        if (!an || !an.isConnected) an = el('circle', { 'class': 'sq-anel', r: 18, cx: 0, cy: 0 }, svg);
-        an.style.transform = 'translate(' + cxOf(n.f) + 'px,' + YS[n.s] + 'px)';
+      /* double stops: só as notas do estudo ficam no braço, cada uma com a cor e o nome que o grau dela já tem. titulo vazio: a posição continua valendo */
+      trilha: function (ns, titulo) {
+        var tem = {}, de = {}, k; ns.forEach(function (n) { tem[n.s + '-' + n.f] = 1; });
+        for (k in pos) { var p = pos[k], c = ' ' + p.cls + ' ', pc = pcAt(p.s, p.f); if (/ tone /.test(c) || / sel /.test(c) && !de[pc]) de[pc] = [p.cls.replace(/ (anchor|bass)\b/g, ''), p.txt]; }
+        for (k in pos) { var x = tem[k] && de[pcAt(pos[k].s, pos[k].f)]; setPos(k, x ? x[0] : 'pos', x ? x[1] : ''); }
+        gBars.textContent = ''; if (!titulo) return;
+        gTint.textContent = ''; neckNav(0, 0, null); $('posline').hidden = false; $('posline').innerHTML = '<span>' + titulo + '</span><small>, da pestana até a casa ' + MAX_FRET + '. Em outra família, a posição volta</small>';
+      },
+      /* um anel por nota que soa */
+      anel: function () {
+        var ns = [].filter.call(arguments, Boolean); while (an.length > ns.length) an.pop().remove();
+        ns.forEach(function (n, i) { if (!an[i] || !an[i].isConnected) an[i] = el('circle', { 'class': 'sq-anel', r: 18, cx: 0, cy: 0 }, svg); an[i].style.transform = 'translate(' + cxOf(n.f) + 'px,' + YS[n.s] + 'px)'; });
       }
     };
     return B;

@@ -1,6 +1,6 @@
 # Tablatura e exercícios em sequência (plano)
 
-Leia este arquivo e o `CLAUDE.md`; não precisa das fotos nem da conversa anterior. A tablatura em Arpejos (0.133.0) está em `ARPEJOS-EXERCICIOS-PLANO.md`. Status em 31/12/2026 (v0.132.0): **as cinco etapas estão prontas**, mais a família Dedos. Motor e tela em `app/js/sequencias.js`; ponte com o braço e o som em `seqPonte`, no `app/js/app.js`; teste em `tools/teste-tablatura.mjs`.
+Leia este arquivo e o `CLAUDE.md`; não precisa das fotos nem da conversa anterior. A tablatura em Arpejos (0.133.0) está em `ARPEJOS-EXERCICIOS-PLANO.md`. Status em 31/12/2026 (v0.132.0): **as cinco etapas estão prontas**, mais a família Dedos e, desde a 0.136.0, Double stops (regra em `ARPEJOS-EXERCICIOS-PLANO.md`). Motor e tela em `app/js/sequencias.js`; ponte com o braço e o som em `seqPonte`, no `app/js/app.js`; teste em `tools/teste-tablatura.mjs`.
 
 ## Decisões do Marcus
 - Só no computador (o celular não ganha tablatura).
