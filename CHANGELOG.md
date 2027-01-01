@@ -2,6 +2,10 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.136.1 (31/12/2026)
+
+- Double stops: as etiquetas da legenda (3m, 3M, 6m, 6M) ganharam cor e respiro. Menor em violeta e maior em âmbar, e a mesma cor vai em cima de cada dupla na tablatura.
+
 ## 0.136.0 (31/12/2026)
 
 - Escalas no computador: família "Double stops" na tablatura. Terças e sextas da escala, duas notas ao mesmo tempo no som, na tablatura e no braço. Vale nas escalas de 7 notas.
