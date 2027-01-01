@@ -1,36 +1,31 @@
 # Próximo passo
 
-Atualizado em 01/01/2027, na v0.142.2. Este arquivo é reescrito no fim de cada pedido: diz o que acabou, o que vem agora e o prompt pronto.
+Atualizado em 01/01/2027, na v0.142.3. Este arquivo é reescrito no fim de cada pedido: diz o que acabou, o que vem agora e o prompt pronto.
 
-## Acabou de ficar pronto (0.142.2)
-- `teste-baixo` verde (`npm test -- baixo`, 2 de 2). Fecha a pendência da etapa 1.
-- As 52 formas "não cabem na mão" eram erro do **teste**: media uma posição com a pestana desenhada em outra. Agora mede só a posição que está no braço e cobra que toda posição tenha botão.
-- Mais à frente o teste parava num seletor fechado (consertado) e revelou um erro do **app**: no celular, o seletor "com o baixo" da aba Acordes passava da largura da tela (consertado).
-- `teste-baixo.mjs` leva cerca de 8 min (na nuvem, 2 núcleos): o limite por teste subiu de 5 para 10 min. Ele não está no `test:ci`, então não roda no GitHub.
-- Rodei só os testes do baixo.
-- Etapa 2 do portfólio (README com diagrama) já estava pronta.
+## Acabou de ficar pronto
+- **Plano da etapa 3 do portfólio** em `docs/MODULOS-PLANO.md`: dividir o `app.js` em módulos ES em 6 passos (0 a 5), com camadas, import map para as versões, ordem de carga dos scripts clássicos, modo estrito e `sw.js`. Nenhum código mudou por causa dele.
+- **0.142.3:** no Início, o nome da saudação ("Ludwig, continue de onde parou" e "Qual é o próximo plano, Ludwig?") fica em laranja `#cb6620`. O `teste-inicio` não rodou aqui (sem Playwright nesta máquina).
 
 ## No GitHub (você)
-1. `git push`.
-2. Se ainda não fez: github.com/mystrader/fretta/settings/pages > Source: **GitHub Actions**.
-3. github.com/mystrader/fretta/actions: conferir "Testar e publicar" e depois `/fretta/` e `/fretta/app/`.
-4. No celular, aba Acordes > "com o baixo" > "Outra nota": as notas devem caber em seis colunas.
+1. `git push` (2 commits).
+2. Abrir o Início no claro e no escuro e conferir o nome em laranja, também no celular.
 
-## Agora: ajustes do Início
-Modelo: **Sonnet**. Antes, anotar o que incomodou no uso. Conversa nova, com a pasta do Fretta conectada:
+## Atenção antes do passo 1
+Depois do passo 1, abrir `app/index.html` direto do disco (`file://`) deixa de funcionar: módulo ES exige servidor. Para testar local: `python3 -m http.server -d app 8000` e abrir `http://localhost:8000`.
 
-> Projeto Fretta, na pasta conectada. Leia CLAUDE.md, docs/PROXIMO.md, docs/DESIGN.md e a etapa 3 de docs/TELA-INICIAL-PLANO.md. Ajuste o Início: [escrever aqui o que incomodou]. Considere o celular. Commit no fim, sem push, e atualize o docs/PROXIMO.md.
+## Agora: etapa 3, passo 0 (medir e preparar)
+Modelo: **Sonnet**. Conversa nova, com a pasta do Fretta conectada:
 
-Se não houver nada a ajustar, ir para a etapa 3 do portfólio (modelo: **Opus**, só o plano):
+> Projeto Fretta, na pasta conectada. Leia CLAUDE.md, docs/PROXIMO.md e docs/MODULOS-PLANO.md. Faça o passo 0: a ferramenta tools/deps-app.mjs (com acorn), 'use strict' no fechamento do app.js ainda como script clássico, rglob no tools/versao.py e npm test inteiro. Não leia o app.js inteiro. Commit no fim, sem push, e atualize o docs/PROXIMO.md.
 
-> Projeto Fretta, na pasta conectada. Leia CLAUDE.md, docs/PROXIMO.md e docs/PORTFOLIO-PLANO.md. Planeje a etapa 3 (dividir o app.js em módulos ES, sem framework nem build), cobrindo scripts clássicos e o sw.js. Não leia o app.js inteiro e não mude código. Salve o plano em docs/, commit sem push e atualize o docs/PROXIMO.md.
+Passos seguintes (um por conversa): 1 carga e import map (Sonnet), 2 base (Sonnet), 3 áudio e MIDI (Sonnet), 4 bateria (Opus), 5 README (Sonnet). O prompt de cada um sai no PROXIMO.md do passo anterior.
 
 ## Fila
 
 | Ordem | O quê | Modelo | Plano |
 |---|---|---|---|
-| 1 | Ajustes do Início depois do uso (anotar antes o que incomodou) | Sonnet | `TELA-INICIAL-PLANO.md`, etapa 3 |
-| 2 | Portfólio, etapa 3: dividir o `app.js` | Opus e Sonnet | `PORTFOLIO-PLANO.md` |
+| 1 | Portfólio, etapa 3: dividir o `app.js` (passos 0 a 5) | Sonnet; Opus no passo 4 | `MODULOS-PLANO.md` |
+| 2 | Ajustes do Início depois do uso (anotar antes o que incomodou) | Sonnet | `TELA-INICIAL-PLANO.md`, etapa 3 |
 | 3 | Backing tracks em "Tocar junto" (tocador antigo desligado em `app.js`, `BT`) | Opus | sem plano |
 | 4 | Portfólio, etapa 4: RAG | Opus | `PORTFOLIO-PLANO.md` |
 
