@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.141.1 (01/01/2027)
+
+- Play de Escalas, Acorde × escala, Arpejos e Inversões: enquanto o som baixa, o botão mostra um anel girando. Tocar de novo cancela, e sair da aba também. Antes o botão ficava parado e o som começava depois, mesmo cancelado ou em outra aba.
+- Régua de posições: nome que não cabe fica só com o do modo ("4ª Eólio" no lugar de "4ª Menor natural (Eóli"). O nome inteiro continua na dica. Acontecia em vários modos, não só no Lócrio.
+- `teste-escalas.mjs` espera o som começar em vez de contar 250 ms, e confere internet lenta e a régua em 1280.
+
 ## 0.141.0 (01/01/2027)
 
 - Arpejos, II-V-I: agora também no **tom menor** (Bm7(b5), E7, Am7), nos 12 tons. O estudo segue o acorde da tela: acorde menor monta o II-V-I menor. Os botões Maior e Menor trocam o acorde sem sair da região.

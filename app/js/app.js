@@ -4000,9 +4000,20 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
       b.title = x.lo ? 'Casas ' + x.lo + ' a ' + x.hi : 'Com cordas soltas';
       b.setAttribute('aria-label', nome(x) + ', ' + b.title.toLowerCase());
       b.addEventListener('click', function () { pick(i); render(true); var n = $(id).querySelector('[data-i="' + i + '"]'); if (n) n.focus({ preventScroll: true }); });
+      if (pt && / \(.+\)$/.test(pt[4] || '')) { b._nome = pt[4]; b.title = nome(x) + '. ' + b.title; }
       host.appendChild(b);
     });
+    reguaCabe(host);
   }
+  /* nome que não cabe no botão fica só com o do modo: "Menor natural (Eólio)" vira "Eólio". O inteiro continua na dica */
+  function reguaCabe(host) {
+    [].forEach.call(host.children, function (b) {
+      if (!b._nome) return; b.lastChild.nodeValue = b._nome;
+      if (b.scrollWidth > b.clientWidth) b.lastChild.nodeValue = ' ' + /\((.+)\)$/.exec(b._nome)[1];
+    });
+  }
+  window.addEventListener('resize', function () { reguaCabe($('s-regua')); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { reguaCabe($('s-regua')); });
   /* setas ao lado do braço: andam na ordem da régua e param nas pontas */
   function reguaSetas(l, sel, pick) {
     var ord = reguaOrdem(l), k = sel === null ? -1 : ord.indexOf(sel), n = ord.length;
@@ -7719,7 +7730,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
   }
   function hearClear() { hear.timers.forEach(clearTimeout); hear.timers = []; }
   function hearStop() {
-    seqPara();
+    seqPara(); ouvEsp = null;
     var was = hear.mode; hearClear(); hear.mode = null;
     if (was) auKill();
     hearUI();
@@ -7790,7 +7801,14 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
   var EST_DE = { arp: 'arpejo', inv: 'inversoes' };
   /* nem toda escala tem base gravada para solar: sem ela, começa pela escala sozinha */
   function ouvModo(o) { var m = S[o.st].modo || o.modos[0].id; return o.p === 's' && m === 'base' && $('mode-bar').hidden ? 'scale' : m; }
+  /* play à espera do timbre: o segundo toque cancela, e parar o som ou sair da aba também */
+  var ouvEsp = null;
+  function ouvSom(o, id, fn) {
+    var e = ouvEsp = { p: o.p };
+    sampThen(id, function () { if (ouvEsp !== e) return; ouvEsp = null; fn(); csSom(); });
+  }
   function ouvTocando(o) {
+    if (ouvEsp) return ouvEsp.p === o.p;
     var m = ouvModo(o);
     if (m === 'base') return !!window.PlanBase && (o.p === 's' ? !!PlanBase.playing() : PlanBase.playing() === 'cs');
     if (EST_DE[m]) return !!EST && EST.on === EST_DE[m];
@@ -7808,7 +7826,8 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
       if (o.p === 's') { box.children[0].hidden = $('mode-bar').hidden; $('hear-note').hidden = m !== 'chord' && m !== 'both'; }
       $(o.p + '-som').value = Au.inst; $(o.p + '-aj').hidden = Au.inst !== 'guitar';
       if (lp) { lp.hidden = m !== 'scale' && m !== 'both'; lp.setAttribute('aria-checked', String(hear.loop)); }
-      play.classList.toggle('on', on); play.setAttribute('aria-label', on ? 'Parar' : 'Tocar');
+      var ld = !!ouvEsp && on;
+      play.classList.toggle('on', on); play.classList.toggle('ld', ld); play.setAttribute('aria-busy', String(ld)); play.setAttribute('aria-label', ld ? 'Carregando o som. Toque para cancelar' : on ? 'Parar' : 'Tocar');
       play.innerHTML = on ? '<svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1.8" y="1.8" width="6.4" height="6.4" rx="1.2"/></svg>' : '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.4 1.2v7.6l6.4-3.8z"/></svg>';
     });
   }
@@ -7834,8 +7853,8 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
       if (m === 'base') { var bb = $(o.study).querySelector('button.pl-base'); if (bb) bb.click(); }
       else if (ouvTocando(o)) csParaSom();
       else if (EST_DE[m]) estToca({ what: EST_DE[m] });
-      else if (m === 'chord' && chordVoice && o.p !== 's') sampThen(Au.inst || 'guitar', function () { playVoice(chordVoice, Au.inst || 'guitar', true); });
-      else { if (m === 'both') sampWarm('pad'); sampThen(Au.inst, function () { hearPlay(m); }); }
+      else if (m === 'chord' && chordVoice && o.p !== 's') ouvSom(o, Au.inst || 'guitar', function () { playVoice(chordVoice, Au.inst || 'guitar', true); });
+      else { if (m === 'both') sampWarm('pad'); ouvSom(o, Au.inst, function () { hearPlay(m); }); }
       csSom();
     });
   });

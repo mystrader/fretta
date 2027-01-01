@@ -3066,6 +3066,11 @@ body:is([data-tab="cs"], [data-tab="arp"], [data-tab="inv"], [data-tab="chords"]
 :is(#cs-aj, #a-aj, #i-aj) svg { width: 16px; height: 16px; }
 :is(#cs-play, #a-play, #i-play, #p-play, #s-play) { display: grid; place-items: center; flex: none; width: 54px; height: 54px; margin-left: auto; border: 0; border-radius: 50%; background: #1f7a45; color: #fff; cursor: pointer; }
 :is(#cs-play, #a-play, #i-play, #p-play, #s-play) svg { width: 20px; height: 20px; fill: currentColor; }
+/* esperando o timbre baixar: anel girando em volta do quadrado; só aparece se demorar */
+:is(#cs-play, #a-play, #i-play, #s-play).ld { position: relative; }
+:is(#cs-play, #a-play, #i-play, #s-play).ld::after { content: ""; position: absolute; inset: 5px; border: 2.5px solid rgba(255, 255, 255, .3); border-top-color: #fff; border-radius: 50%; animation: plGira .9s linear infinite, drIn .2s .15s both; }
+@keyframes plGira { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { :is(#cs-play, #a-play, #i-play, #s-play).ld::after { animation: drIn .2s .15s both; } }
 :is(#cs-play, #a-play, #i-play, #p-play, #s-play):focus-visible, .cs-modos button:focus-visible, .cs-mais summary:focus-visible { outline: 2.5px solid var(--pri); outline-offset: 2px; }
 .cs-mais { border-radius: 16px; background: color-mix(in oklab, var(--ink) 4%, transparent); }
 .cs-mais summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 0 20px; font-weight: 600; cursor: pointer; list-style: none; }
