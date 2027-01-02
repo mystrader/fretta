@@ -7,6 +7,8 @@
   "scripts": {
     "preparar": "npm ci && npm ci --prefix mcp && npm ci --prefix remoto && playwright install chromium",
     "test": "node tools/rodar-testes.mjs",
+    "servir": "python3 -m http.server -d app 8000",
+    "test:pendentes": "node tools/rodar-testes.mjs arpejo-tablatura baixo estudo passada teclado remoto",
     "test:ci": "node tools/rodar-testes.mjs modulos carga abas estilos progressao-topo mover limpar remoto"
   },
   "devDependencies": {

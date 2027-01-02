@@ -17,8 +17,8 @@ Atualizado em 01/01/2027, na v0.143.0. Este arquivo é reescrito no fim de cada 
 - **Não rodam aqui:** os testes do `remoto/` (o `workerd` em `remoto/node_modules` foi instalado para outra plataforma).
 
 ## No Mac (você)
-1. Abrir o app por servidor, não por duplo clique: `python3 -m http.server -d app 8000` e `http://localhost:8000`. Ver se a tela Início, o som e a bateria se comportam como antes.
-2. Rodar: `npm test -- arpejo-tablatura baixo estudo passada teclado remoto`. Se `teclado` reprovar aí também, diga (é o ponto de dúvida desde o passo 0).
+1. Abrir o app por servidor, não por duplo clique: `npm run servir` e `http://localhost:8000`. Ver se a tela Início, o som e a bateria se comportam como antes.
+2. Rodar: `npm run test:pendentes` (o mesmo que `npm test -- arpejo-tablatura baixo estudo passada teclado remoto`). Se `teclado` reprovar aí também, diga (é o ponto de dúvida desde o passo 0).
 3. Testar o offline de verdade no Chrome: abrir, esperar uns segundos, desligar a rede, recarregar. O `teste-carga` já faz isso, mas vale uma vez com os olhos.
 4. `git push` (os commits dos passos 0 e 1 estão locais). Depois do push, o Pages serve o `?v=0.143.0`; conferir o rodapé.
 
