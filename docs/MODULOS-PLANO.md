@@ -86,13 +86,23 @@ Os testes de navegador (`tools/app-simulado.mjs`) já servem por `http://127.0.0
 - **Blocos `<script>` inline do meio do HTML** (dicas, modos, bateria, boot, `fx-thl`, `fx-sep`) viraram `type="module"`: `defer` não existe para inline, e assim rodam depois do app, na ordem de antes. O registro do service worker continua clássico (espera o evento `load`). O `teste-modulos` cobra isso e procura atribuição a variável não declarada nos blocos (erro em módulo).
 - **Testes novos:** `teste-modulos.mjs` (sem navegador) e `teste-carga.mjs` (cada `.js` pedido uma vez, sem erro, abre offline de verdade pelo service worker). Os dois entram no `test:ci`.
 
+## Passo 2 feito (0.144.0): o que mudou no plano
+
+- **Módulos novos** (no import map, em `SHELL` e em `CAMADAS`): `fretta/nucleo` e `fretta/paradas` na camada 0, `fretta/relogio` na camada 1 (importa `paradas`).
+- **`nucleo.js`** tem a faixa inicial do fechamento (`NS`, `$`, `svg`, `ROOT_BY_PC`, a grafia `mkRoot`/`chRoot`/`scRoot`/`degRoot`/`scNm`/`rtPlain`/`rootNames`, `DEG_LB`, `FONTS`, `S`), mais `mark`, `hx` e `fit`. Não importa nada; só lê o DOM e os globais do `modelo-caged.js`. O `deps-app` mostrou 0 usos de fora nas quatro faixas.
+- **`drBox` e `drBoxClose` NÃO desceram**: usam `Dru`, `dBx`, `dBxFrom`, `dLv`, `DM`, `actx`, `ctxOk`, `sampWarm` e mais uns 20 nomes da bateria, e `drBoxClose` é reatribuído fora. Ficam para o passo 4.
+- **`relogio.js`**: `criarRelogio({ agora, ok })` devolve o `mkClock`. No `app.js`: `var mkClock = criarRelogio({ agora: () => actx.currentTime, ok: ctxOk })`. Quando `actx` e `ctxOk` descerem para o `audio.js` (passo 3), o `app.js` passa `Au.agora`/`Au.ok`, ou a bateria importa o áudio e cria o relógio ela mesma.
+- **`paradas.js`**: `aoParar(fn)` devolve a função que desfaz o registro. `pararTudo()` roda todas e relança o primeiro erro no fim. Hoje só o `auKill` está registrado (`aoParar(auKill)` logo depois dele, no `app.js`). **No passo 3 cuidado com o laço**: o `auKill` do áudio só deve cuidar do som; seqüência, estudo, progressões, MIDI e bateria se registram com `aoParar`, e quem hoje chama `auKill()` para "parar tudo" passa a chamar `pararTudo()`. O `auKill` registrado não pode chamar `pararTudo()` dentro de si, senão entra em laço.
+- **Numeração**: as linhas citadas neste plano são da 0.142.2. Na 0.144.0 o `app.js` tem ~15.930 linhas e cada faixa subiu ou desceu algumas dezenas. Achar de novo com `grep -n` (`function auKill`, `var mkClock`, `function midiPanic`…) antes de rodar o `deps-app`.
+- **`deps-app.mjs`** agora aceita o `import` no topo do `app.js` (lê como módulo) e não conta nome importado como global.
+
 ## Passos
 
 | # | O quê | Pronto quando | Modelo |
 |---|---|---|---|
 | 0 | Medir e preparar: ferramenta `tools/deps-app.mjs` (analisa o escopo do fechamento com `acorn` e diz, para uma faixa de linhas, o que ela usa de fora e o que é usado fora; substitui a busca por regex usada neste plano); `'use strict'` no fechamento; `rglob` no `versao.py`; `npm test` inteiro verde | Testes verdes com modo estrito; a ferramenta reproduz as tabelas acima | Sonnet |
 | 1 (feito, 0.143.0) | Carga: import map, `app.js` como `type="module"` (o fechamento inteiro, ainda sem dividir), `defer` nos clássicos de depois, conferência dos inline, `ponte.js` com os 24 `window.*`, `teste-modulos.mjs`, README e `PUBLICACAO.md` sobre o servidor local | App igual ao de antes; `test:ci` e `npm test` verdes; offline funciona (abrir, desligar a rede, recarregar) | Sonnet |
-| 2 | Base: `nucleo.js` (linhas 1–72, mais `mark`, `hx`, `fit`, `drBox`/`drBoxClose` se só dependem da base), `relogio.js` (`mkClock`) e `paradas.js` | `deps-app` mostra que a base não usa nada de fora dela | Sonnet |
+| 2 (feito, 0.144.0) | Base: `nucleo.js` (linhas 1–72, mais `mark`, `hx`, `fit`, `drBox`/`drBoxClose` se só dependem da base), `relogio.js` (`mkClock`) e `paradas.js` | `deps-app` mostra que a base não usa nada de fora dela | Sonnet |
 | 3 | Som: `audio.js` (5.071–5.756, mais `actx`/`ctxOk` e a bateria sintetizada de 5.757–5.975 sem as funções das Cadências) e `midi.js` (6.663–6.875), com `auKill` chamando `pararTudo()` | Áudio e MIDI não importam nada acima deles; som, MIDI e "parar" iguais nos testes | Sonnet |
 | 4 | Bateria: `bateria/dados.js` (tabelas `DRL`, `DM`, `DPRE`, `DIC`…), `bateria/motor.js` (`Dru`, tocar, gravar) e `bateria/telas.js` (o resto do bloco 8.456–12.401). A `FrettaAPI` passa a importar da bateria | Bateria só importa de base e som; `teste-*` da bateria verdes | Opus (bloco maior e mais amarrado) |
 | 5 | Fechar: README com o diagrama das camadas, por que módulos ES sem build, o que custou (servidor local, ordem de carga) e o que falta (Cadências, Progressões, Escalas, converter os clássicos) | Quem lê o README responde "como está modularizado e por quê?" | Sonnet |

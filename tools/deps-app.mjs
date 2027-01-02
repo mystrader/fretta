@@ -24,7 +24,12 @@ const numeros = args.filter((a) => /^\d+$/.test(a)).map(Number);
 const arquivo = path.resolve(RAIZ, opt('--arquivo', 'app/js/app.js'));
 
 export function analisar(fonte, indiceFecho) {
-  const ast = acorn.parse(fonte, { ecmaVersion: 'latest', sourceType: 'script', locations: true, allowReturnOutsideFunction: true });
+  // o app.js agora é módulo (import no topo); um arquivo antigo, só script, também passa
+  const ast = /^\s*import\s/m.test(fonte)
+    ? acorn.parse(fonte, { ecmaVersion: 'latest', sourceType: 'module', locations: true })
+    : acorn.parse(fonte, { ecmaVersion: 'latest', sourceType: 'script', locations: true, allowReturnOutsideFunction: true });
+  const importados = new Set();
+  for (const n of ast.body) if (n.type === 'ImportDeclaration') for (const s of n.specifiers) importados.add(s.local.name);
   // IIFEs do topo: (function () { ... })();
   const fechos = ast.body.filter((n) => n.type === 'ExpressionStatement' && n.expression.type === 'CallExpression'
     && /^(Function|ArrowFunction)Expression$/.test(n.expression.callee.type));
@@ -119,7 +124,7 @@ export function analisar(fonte, indiceFecho) {
   const topo = funcao(fecho, global);
   const resolvido = refs.map((r) => {
     let e = r.e; while (e && !e.nomes.has(r.nome)) e = e.pai;
-    return { nome: r.nome, linha: r.linha, escrita: r.escrita, onde: !e ? 'global' : e === topo ? 'topo' : 'local' };
+    return { nome: r.nome, linha: r.linha, escrita: r.escrita, onde: !e ? (importados.has(r.nome) ? 'importado' : 'global') : e === topo ? 'topo' : 'local' };
   });
   const estrito = fecho.body.body.length > 0 && fecho.body.body[0].type === 'ExpressionStatement' && fecho.body.body[0].directive === 'use strict';
   return {

@@ -1,75 +1,8 @@
+import { NS, $, svg, ROOT_BY_PC, DEG_LB, S, FONTS, mkRoot, chRoot, scRoot, rtPlain, degRoot, scNm, rootNames, mark, hx, fit } from 'fretta/nucleo';
+import { criarRelogio } from 'fretta/relogio';
+import { aoParar } from 'fretta/paradas';
 (function () {
   'use strict';
-  var NS = 'http://www.w3.org/2000/svg';
-  var $ = function (id) { return document.getElementById(id); };
-  var svg = $('neck');
-  var ROOT_BY_PC = {};
-  ROOTS.forEach(function (r) { ROOT_BY_PC[r.pc] = r; });
-  /* ---------- grafia das notas: um lugar só ----------
-     chRoot: acorde solto (Dó sustenido menor, mas Ré bemol maior) · scRoot: escala, com menos acidentes · degRoot: acorde dentro de um tom */
-  function mkRoot(sym) { return { sym: sym, pc: rootPcOf(sym), pt: ptName(sym) }; }
-  var RT_ALT = { Db: 'C#', Eb: 'D#', 'F#': 'Gb', Ab: 'G#', Bb: 'A#' }, RT_C = {}, DEG_LB = ['1', 'b2', '2', 'b3', '3', '4', '#4', '5', 'b6', '6', 'b7', '7'];
-  function rtCost(sym, semis, labs) {
-    return semis.reduce(function (n, v, i) {
-      var num = parseInt(String(labs[i]).replace(/[^0-9]/g, ''), 10) || 1, l = LETTERS[(LETTERS.indexOf(sym[0]) + (num - 1) % 7) % 7], d = ((rootPcOf(sym) + v - NAT[l]) % 12 + 12) % 12;
-      if (d > 6) d = 12 - d; return n + (d > 1 ? d + 2 : d);
-    }, 0);
-  }
-  function rtBest(key, pc, only, semis, labs) {
-    if (RT_C[key]) return RT_C[key];
-    var a = ROOT_BY_PC[pc].sym, b = RT_ALT[a], menor = (a === 'Db' || a === 'Ab') && semis.indexOf(3) >= 0 && semis.indexOf(4) < 0;   /* Dó# e Sol# menor são os nomes usuais */
-    return (RT_C[key] = mkRoot(b && only.indexOf(a) >= 0 && (menor || rtCost(b, semis, labs) < rtCost(a, semis, labs)) ? b : a));
-  }
-  function chRoot(pc, qid) { pc = ((pc % 12) + 12) % 12; var q = QUALITY_BY_ID[qid] || QUALITY_BY_ID.maj; return rtBest('c' + pc + q.id, pc, ['Db', 'Ab'], q.iv, q.iv.map(function (v) { return labelOf(q, v); })); }
-  function scRoot(pc, sid) { pc = ((pc % 12) + 12) % 12; var s = SCALE_BY_ID[sid] || SCALE_BY_ID.maj; return rtBest('s' + pc + s.id, pc, ['Db', 'Eb', 'F#', 'Ab', 'Bb'], s.semis, s.degs); }
-  /* nome simples: sem Dó bemol, Fá bemol, Mi sustenido e Si sustenido na tônica de um acorde */
-  function rtPlain(s) { return { Cb: 'B', Fb: 'E', 'E#': 'F', 'B#': 'C' }[s] || s; }
-  function degRoot(keySym, pc, qid) {
-    var d = ((pc - rootPcOf(keySym)) % 12 + 12) % 12, iv = (QUALITY_BY_ID[qid] || QUALITY_BY_ID.maj).iv, lb = DEG_LB[d];
-    if (iv.indexOf(3) >= 0 && iv.indexOf(4) < 0) { if (d === 1) lb = '#1'; else if (d === 8) lb = '#5'; }
-    return mkRoot(rtPlain(spell(keySym, d, lb)));
-  }
-  /* nota pc com o nome que ela tem na escala sc a partir de sym */
-  function scNm(sc, sym, pc) { var n = scaleNotes(sc, sym).filter(function (x) { return x.pc === ((pc % 12) + 12) % 12; })[0]; return n ? n.name : ROOT_BY_PC[((pc % 12) + 12) % 12].sym; }
-  /* botões de tônica acompanham a grafia do tipo ou da escala escolhida */
-  function rootNames(id, fn) { [].forEach.call($(id).querySelectorAll('button'), function (b) { var r = fn(+b.dataset.id); if (b.textContent !== r.sym) { b.textContent = r.sym; b.setAttribute('aria-label', r.pt); } }); }
-
-  var FONTS = {
-    inter: { name: 'Inter', fam: "'Inter'", w1: 300, w2: 400, ui: true, g: 'Tradicionais' },
-    dmsans: { name: 'DM Sans', fam: "'DM Sans'", w1: 300, w2: 400, ui: true, g: 'Tradicionais' },
-    manrope: { name: 'Manrope', fam: "'Manrope'", w1: 300, w2: 400, ui: true, g: 'Tradicionais' },
-    plex: { name: 'IBM Plex Sans', fam: "'IBM Plex Sans'", w1: 300, w2: 400, ui: true, g: 'Tradicionais' },
-    lato: { name: 'Lato', fam: "'Lato'", w1: 300, w2: 400, ui: true, g: 'Tradicionais' },
-    montserrat: { name: 'Montserrat', fam: "'Montserrat'", w1: 300, w2: 400, ui: true, g: 'Tradicionais' },
-    poppins: { name: 'Poppins', fam: "'Poppins'", w1: 300, w2: 400, ui: true, g: 'Modernas' },
-    jakarta: { name: 'Plus Jakarta Sans', fam: "'Plus Jakarta Sans'", w1: 300, w2: 400, ui: true, g: 'Modernas' },
-    figtree: { name: 'Figtree', fam: "'Figtree'", w1: 300, w2: 400, ui: true, g: 'Modernas' },
-    urbanist: { name: 'Urbanist', fam: "'Urbanist'", w1: 300, w2: 400, ui: true, g: 'Modernas' },
-    nunito: { name: 'Nunito Sans', fam: "'Nunito Sans'", w1: 300, w2: 400, ui: true, g: 'Modernas' },
-    raleway: { name: 'Raleway', fam: "'Raleway'", w1: 300, w2: 400, ui: true, g: 'Modernas' },
-    redhat: { name: 'Red Hat Display', fam: "'Red Hat Display'", w1: 300, w2: 400, ui: true, g: 'Modernas' },
-    grotesk: { name: 'Space Grotesk', fam: "'Space Grotesk'", w1: 300, w2: 400, ui: true, g: 'Com personalidade' },
-    lexend: { name: 'Lexend', fam: "'Lexend'", w1: 300, w2: 400, ui: true, g: 'Com personalidade' },
-    bricolage: { name: 'Bricolage Grotesque', fam: "'Bricolage Grotesque'", w1: 300, w2: 400, ui: true, g: 'Com personalidade' },
-    syne: { name: 'Syne', fam: "'Syne'", w1: 400, w2: 600, g: 'Com personalidade' },
-    jbmono: { name: 'JetBrains Mono', fam: "'JetBrains Mono'", w1: 200, w2: 400, g: 'Com personalidade' },
-    sora: { name: 'Sora', fam: "'Sora'", w1: 100, w2: 300, g: 'Futuristas' },
-    outfit: { name: 'Outfit', fam: "'Outfit'", w1: 100, w2: 300, g: 'Futuristas' },
-    tomorrow: { name: 'Tomorrow', fam: "'Tomorrow'", w1: 100, w2: 300, g: 'Futuristas' },
-    jura: { name: 'Jura', fam: "'Jura'", w1: 300, w2: 500, g: 'Futuristas' },
-    unbounded: { name: 'Unbounded', fam: "'Unbounded'", w1: 200, w2: 400, g: 'Futuristas' },
-    oxanium: { name: 'Oxanium', fam: "'Oxanium'", w1: 200, w2: 300, g: 'Futuristas' }
-  };
-
-  var S = {
-    tab: 'chords', label: 'iv', font: 'manrope', fing: '3nps',
-    c: { root: 0, q: 'maj', shape: 'E', all: false, ghost: true, bars: true },
-    i: { root: 0, q: 'maj', inv: 0, set: 0, all: true, fing: false, focus: null },
-    a: { root: 0, q: 'maj7', ov: -1, base: true, div: true, pos: 0, mod: 'caged', fing: false },
-    k: { root: 0, q: 'maj7', si: 0, info: 'why', view: 'bloco', pos: 0, qtab: 'Maiores' },
-    p: { root: 0, grp: 'jazz', bass: 0, rhythm: 'block', click: false, id: 'maj251', step: 0, playing: false, speed: 1800, guia: true, lig: true, sound: true, info: 'como', vs: 'auto' },
-    s: { root: 0, id: 'dorb2', stack: 4, deg: 0, div: true, pos: 0, others: false, overlay: true, anchor: null, blue: true, auto: true, bghost: false, vi: 0, tp: false, dq: null }
-  };
 
   /* ---------- braço (estático) ---------- */
   var X0 = 76, XW = 908, TOP = 44, BOT = 296;
@@ -166,10 +99,6 @@
       gr.items.forEach(function (it) { seg.appendChild(mkBtn(it, '', onPick)); });
       d.appendChild(cap); d.appendChild(seg); host.appendChild(d);
     });
-  }
-  function mark(id, val) {
-    var btns = $(id).querySelectorAll('button');
-    for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', String(btns[i].dataset.id === String(val)));
   }
   function groupBy(list, keyFn) {
     var order = [], map = {};
@@ -5173,6 +5102,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     try { o.gain.cancelScheduledValues(actx.currentTime); o.gain.setTargetAtTime(0, actx.currentTime, 0.015); } catch (e) { /* ok */ }
     setTimeout(function () { try { o.disconnect(); } catch (e) { /* ok */ } }, 400);
   }
+  aoParar(auKill); /* o relógio e quem mais precisar parar o som chamam pararTudo() */
   function mhz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
   /* instrumento do som: guitarra (corda), piano ou órgão */
   var INSTS = [{ id: 'guitar', text: 'Guitarra' }, { id: 'piano', text: 'Piano' }, { id: 'organ', text: 'Órgão' }];
@@ -5796,21 +5726,7 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     c: function (t, v) { drNoise(t, 1.4, v, { hp: 4300, peak: 0.3, att: 0.004 }); drNoise(t, 0.6, v, { bp: 8200, q: 2, peak: 0.1, att: 0.004 }); }
   };
   /* relógio de precisão: agenda um pouco à frente no tempo do áudio e sincroniza o visual */
-  function mkClock(cfg) {
-    var timer = null, raf = 0, next = 0, i = 0, vq = [], on = false;
-    function pump() { while (next < actx.currentTime + 0.14) { cfg.tick(i, next); vq.push([next, i]); next += cfg.dur(); i++; } }
-    function frame() {
-      if (!on) return;
-      var now = actx.currentTime;
-      while (vq.length && vq[0][0] <= now + 0.004) cfg.vis(vq.shift()[1]);
-      raf = requestAnimationFrame(frame);
-    }
-    return {
-      start: function () { ctxOk(); on = true; i = 0; vq = []; next = actx.currentTime + 0.08; pump(); timer = setInterval(pump, 25); raf = requestAnimationFrame(frame); if (cfg.begin) cfg.begin(); },
-      stop: function () { if (!on) return; on = false; clearInterval(timer); cancelAnimationFrame(raf); vq = []; auKill(); if (cfg.end) cfg.end(); },
-      isOn: function () { return on; }
-    };
-  }
+  var mkClock = criarRelogio({ agora: function () { return actx.currentTime; }, ok: ctxOk });
 
   /* =====================================================================
      CADÊNCIAS: montador de sequência de acordes com duração por acorde
@@ -15195,7 +15111,6 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     if (n === E.q.n) { E.ok++; E.streak++; E.best = Math.max(E.best, E.streak); } else E.streak = 0;
     earUI(); renderEar();
   }
-  function hx(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
   function earBuildAns() {
     var host = $('e-ans'); host.textContent = '';
     LEVELS[S.e.level].forEach(function (n) {
@@ -15596,28 +15511,6 @@ var fio = function (sim) { return [1, 2, 3, 4, 5, 6].filter(function (s) { retur
     if (e.code === 'Space' && S.tab === 'cad' && e.target.closest && e.target.closest('#cad-board')) e.preventDefault();
   });
 
-  /* ---------- tamanho da letra do acorde ---------- */
-  function fit() {
-    var chord = document.querySelector('.chord'), name = $('c-name');
-    var h = svg.getBoundingClientRect().height;
-    if (!h) return;
-    var wide = window.matchMedia('(min-width: 1081px)').matches;
-    var fs = wide ? h * 0.52 : Math.min(window.innerWidth * 0.22, 104);
-    chord.style.setProperty('--fs', Math.round(fs) + 'px');
-    chord.style.setProperty('--ct', wide ? Math.round(h * 0.13) + 'px' : '0px');
-    chord.style.setProperty('--cb', '0px');
-    var extra = wide ? Math.max(0, chord.getBoundingClientRect().bottom - svg.getBoundingClientRect().bottom) : 0;
-    chord.style.setProperty('--cb', '0px');
-    /* alinhamento óptico: tira o espaço interno da fonte à esquerda da letra */
-    try {
-      var rc = $('c-root'), cs = getComputedStyle(rc), cx = (fit.cv = fit.cv || document.createElement('canvas').getContext('2d'));
-      cx.font = cs.fontWeight + ' ' + Math.round(fs) + 'px ' + cs.fontFamily;
-      var mt = cx.measureText(rc.textContent);
-      chord.style.setProperty('--lb', (-Math.max(0, -mt.actualBoundingBoxLeft)).toFixed(1) + 'px');
-    } catch (e) { /* mantém o padrão */ }
-    var avail = chord.clientWidth;
-    if (avail && name.scrollWidth > avail) chord.style.setProperty('--fs', Math.floor(fs * avail / name.scrollWidth * 0.97) + 'px');
-  }
   if (window.ResizeObserver) new ResizeObserver(fit).observe(svg);
   /* braço fixo ao rolar */
   (function () {

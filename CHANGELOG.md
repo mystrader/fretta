@@ -2,6 +2,12 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.144.0 (02/01/2027)
+
+- Por dentro, sem mudar a tela: a base saiu do `app.js` e virou três módulos. `nucleo.js` (o atalho `$`, o braço `svg`, o estado `S`, a grafia das notas, as fontes, `mark`, `hx` e `fit`), `relogio.js` (o relógio de precisão `mkClock`, agora uma fábrica que recebe o áudio por parâmetro) e `paradas.js` (`aoParar` e `pararTudo`, o "parar tudo" sem ciclo). O `auKill` se registra em `aoParar` e o relógio chama `pararTudo()`.
+- O código foi movido por script, sem redigitar. `drBox` e `drBoxClose` ficaram no `app.js`: dependem da bateria (`Dru`, `dBx`, `dLv`…) e descem no passo 4.
+- `tools/deps-app.mjs` passou a ler o `app.js` como módulo (aceita o `import` no topo) e separa os nomes importados dos globais.
+
 ## 0.143.0 (01/01/2027)
 
 - Por dentro, sem mudar a tela: o app passa a carregar como módulo ES (import map + `js/ponte.js` como entrada, que importa o `app.js`). Os scripts que vêm depois ganham `defer` e os blocos `<script>` do meio do HTML viram módulos, para continuarem rodando depois do app. A `ponte.js` guarda a lista dos 24 `window.*` que o app expõe. O `app.js` continua um fechamento só; a divisão em camadas vem nos próximos passos (`docs/MODULOS-PLANO.md`).
