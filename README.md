@@ -61,7 +61,8 @@ flowchart TB
 
 | Decisão | Ganho | Custo |
 |---|---|---|
-| JavaScript puro, sem build | Publica os arquivos como estão; nada para atualizar no front | `app.js` concentra quase todo o código; dividir em módulos é o próximo passo |
+| JavaScript puro, sem build | Publica os arquivos como estão; nada para atualizar no front | `app.js` concentra quase todo o código; está sendo dividido em módulos (abaixo) |
+| Módulos ES nativos, sem bundler (desde a 0.143.0) | O navegador carrega os módulos direto; a versão de cada arquivo fica num import map só (`app/index.html`), então um `import` esquecido não carrega o módulo duas vezes | `app/index.html` não abre mais pelo disco (`file://`): precisa de servidor, mesmo local. A ordem de carga passou a importar (veja abaixo) |
 | Site estático no GitHub Pages | Hospedagem gratuita e simples | Sem servidor próprio: o que precisa de backend vai para o Worker |
 | MCP age sobre o app aberto | O som sai no aparelho da pessoa, sem duplicar a lógica no servidor | Sem o Fretta aberto e conectado, as ferramentas não tocam |
 | Dois servidores MCP com o mesmo catálogo | Local para desenvolver, remoto para usar de qualquer lugar | Dois transportes para manter |
@@ -80,7 +81,14 @@ npm run test:ci    # testes rápidos
 npm test           # suíte completa (cerca de 40 min)
 ```
 
-Para ver o app, sirva a pasta com qualquer servidor estático (ex.: `npx serve .`) e abra `/app/`.
+Para ver o app, **sirva a pasta por um servidor**: o Chrome bloqueia módulos ES em `file://`, então abrir `app/index.html` com dois cliques mostra a tela parada e o erro de CORS no console.
+
+```bash
+python3 -m http.server -d app 8000   # e abra http://localhost:8000
+npx serve app                        # alternativa
+```
+
+Como o app carrega (desde a 0.143.0): `smplr.js`, `modelo-caged.js`, `sequencias.js` e `tablatura-melodia.js` são scripts clássicos e rodam primeiro, porque o app lê os globais deles. Depois vem o import map, o módulo de entrada `js/ponte.js` (que importa `js/app.js` pelo nome `fretta/app`) e, na mesma ordem de antes, os demais scripts, agora com `defer`. Os blocos `<script>` que ficam no meio do HTML também são módulos, para rodarem depois do app. O `app.js` ainda é um fechamento só: dividi-lo em camadas (base, som, bateria) é o plano de [`docs/MODULOS-PLANO.md`](docs/MODULOS-PLANO.md). `npm test -- modulos carga` confere a carga.
 
 A cada push na `main`, o [workflow](.github/workflows/publicar.yml) roda os testes rápidos e só publica o site se passarem. O Worker é publicado à parte, com `npm run publicar` em `remoto/`.
 

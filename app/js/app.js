@@ -1869,7 +1869,8 @@
       mk.addEventListener('click', toLanding); mk.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toLanding(); } }); }
     watch('e-score', 'ear'); watch('n-score', 'nt'); watch('f-score', 'fun');
     function boot() { if (location.hash === '#explorar') return; setTab('home'); }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+    /* módulo roda com o HTML já lido (readyState 'interactive'), mas antes do DOMContentLoaded: o boot tem de esperar o fim do fechamento */
+    document.addEventListener('DOMContentLoaded', boot);
     /* ---- o que a tela Início precisa saber ---- */
     /* o assunto da etapa, sem mexer no que está nas outras abas: roda o set numa cópia */
     function assunto(s) {

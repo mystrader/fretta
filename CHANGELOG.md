@@ -2,6 +2,13 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.143.0 (01/01/2027)
+
+- Por dentro, sem mudar a tela: o app passa a carregar como módulo ES (import map + `js/ponte.js` como entrada, que importa o `app.js`). Os scripts que vêm depois ganham `defer` e os blocos `<script>` do meio do HTML viram módulos, para continuarem rodando depois do app. A `ponte.js` guarda a lista dos 24 `window.*` que o app expõe. O `app.js` continua um fechamento só; a divisão em camadas vem nos próximos passos (`docs/MODULOS-PLANO.md`).
+- O boot do app passou a esperar o `DOMContentLoaded` sempre (módulo roda com o HTML já lido; antes a tela inicial abria no meio do carregamento e quebrava).
+- Atenção: **`app/index.html` não abre mais direto do disco (`file://`)**; use um servidor local (README e `docs/PUBLICACAO.md`).
+- Novos testes rápidos: `tools/teste-modulos.mjs` (import map, `SHELL`, camadas, ordem de carga) e `tools/teste-carga.mjs` (abre sem erro, cada arquivo pedido uma vez, abre offline).
+
 ## 0.142.4 (01/01/2027)
 
 - Por dentro, sem mudar a tela: o código do app passa a rodar em modo estrito (preparo para dividir o `app.js` em módulos). Nova ferramenta `tools/deps-app.mjs` (o que uma faixa de linhas usa de fora e o que é usado fora). `tools/versao.py` agora também versiona arquivos em subpastas de `app/js/`.

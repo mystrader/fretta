@@ -1,39 +1,47 @@
 # Próximo passo
 
-Atualizado em 01/01/2027, na v0.142.4. Este arquivo é reescrito no fim de cada pedido: diz o que acabou, o que vem agora e o prompt pronto.
+Atualizado em 01/01/2027, na v0.143.0. Este arquivo é reescrito no fim de cada pedido: diz o que acabou, o que vem agora e o prompt pronto.
 
 ## Acabou de ficar pronto
-- **Etapa 3, passo 0 (0.142.4):**
-  - `tools/deps-app.mjs` (usa `acorn`, agora devDependency): `node tools/deps-app.mjs 5071 5756` mostra o que a faixa declara, usa de fora e é usado fora; `--janela` lista os `window.X`; `--info` dá o tamanho do fechamento e o modo estrito. Bate com as tabelas do plano (Au 131, sampWarm 48, auKill 38, pluck 26).
-  - `'use strict'` na primeira linha do fechamento do `app.js` (ainda script clássico). A busca estática não achou atribuição a variável não declarada.
-  - `tools/versao.py` agora usa `rglob` (pega `app/js/bateria/*.js` e afins).
-- **Achados para os próximos passos:**
-  - São **24** `window.X` criados no fechamento, não 21: além dos do plano há `GravaVoz`, `FrettaStudy`, `drPselSync`, `drPselFill` e os internos `__vkey`, `_tp*`. Só `GravaVoz` (testes) é usado fora sem estar na lista do plano; ir no `ponte.js` do passo 1 (`node tools/deps-app.mjs --janela`).
-  - Na faixa da bateria (8456–12401), **15 nomes são reatribuídos fora dela** e não podem virar `import` simples: `dOpen, drChordPaint, dCols, dHead, dCell, dPrev, dChord, dBassEl, dKHold, dKTm, dTabs, DUSR, DFAV, dStar, BSQ`. Tratar no passo 4 (objeto de estado ou `setX`).
+- **Etapa 3, passo 1 (0.143.0): o app carrega por módulos.**
+  - `app/index.html`: import map (`fretta/app`, `fretta/ponte`), `js/ponte.js` como entrada `type="module"`, `defer` em `voz`, `celular-menu`, `cadencias-tela`, `toque-acordes`, `celular`, `inicio`, `usuario`, `claude` e `dock`. Os 7 `<script>` inline do meio do HTML viraram `type="module"` (para rodar depois do app, na ordem de antes); só o registro do service worker ficou clássico.
+  - `app/js/ponte.js`: importa o app e guarda a tabela `JANELA` com os 24 `window.*` (quem usa e quais nascem tarde). Por enquanto só confere; quem cria os nomes ainda é o fechamento (ver `MODULOS-PLANO.md`, "Passo 1 feito").
+  - **Conserto necessário:** o `boot` do `app.js` (`readyState === 'loading'`) rodava no meio do fechamento quando o script vira módulo (o `readyState` já é `interactive`) e a página quebrava. Agora espera sempre o `DOMContentLoaded`.
+  - `app/sw.js`: `js/ponte.js` entrou em `SHELL`. `README.md` e `docs/PUBLICACAO.md` explicam o servidor local (`python3 -m http.server -d app 8000`): **`app/index.html` não abre mais por `file://`**.
+  - Testes novos, já no `test:ci`: `tools/teste-modulos.mjs` (import map, `SHELL`, camadas, ordem de carga, inline, tabela da ponte) e `tools/teste-carga.mjs` (sem erro, cada `.js` pedido uma vez, abre offline pelo service worker).
 
-## Testes do passo 0 (nesta máquina, 01/01/2027)
-35 de 40 passaram; 1 reprovou; 4 não couberam no limite de 3 min por comando daqui.
-- **Reprovou:** `teste-teclado` (celular 375×812 e 360×640: a altura passa 1–2 px). Reprova igual sem o `'use strict'` e varia de uma rodada para outra, então parece diferença de fonte desta máquina Linux.
-- **Não rodaram aqui:** `teste-arpejo-tablatura`, `teste-baixo`, `teste-estudo`, `teste-passada`. Os testes do `remoto/` também não.
+## Testes do passo 1 (nesta máquina, 01/01/2027)
+37 de 42 passaram sem nenhuma falha nova, incluindo `modulos` e `carga`.
+- **Reprova igual ao código anterior:** `teste-teclado` (celular 360×640 e às vezes 375×812: a altura passa 0,3 a 1 px; reprova também na 0.142.4, copia do `HEAD`, e varia de uma rodada para outra; parece fonte desta máquina Linux).
+- **Não couberam no limite de 3 min por comando daqui** (rodaram sem nenhum `REPROVOU` até serem cortados, mas não terminaram): `teste-arpejo-tablatura`, `teste-baixo`, `teste-estudo`, `teste-passada`.
+- **Não rodam aqui:** os testes do `remoto/` (o `workerd` em `remoto/node_modules` foi instalado para outra plataforma).
 
 ## No Mac (você)
-1. Rodar: `npm test -- arpejo-tablatura baixo estudo passada teclado` e ver se passam. Se `teclado` reprovar aí também, diga (foi o único ponto de dúvida).
-2. `git push` (o commit do passo 0 está local).
+1. Abrir o app por servidor, não por duplo clique: `python3 -m http.server -d app 8000` e `http://localhost:8000`. Ver se a tela Início, o som e a bateria se comportam como antes.
+2. Rodar: `npm test -- arpejo-tablatura baixo estudo passada teclado remoto`. Se `teclado` reprovar aí também, diga (é o ponto de dúvida desde o passo 0).
+3. Testar o offline de verdade no Chrome: abrir, esperar uns segundos, desligar a rede, recarregar. O `teste-carga` já faz isso, mas vale uma vez com os olhos.
+4. `git push` (os commits dos passos 0 e 1 estão locais). Depois do push, o Pages serve o `?v=0.143.0`; conferir o rodapé.
 
-## Agora: etapa 3, passo 1 (carga e import map)
+## Agora: etapa 3, passo 2 (base: `nucleo.js`, `relogio.js`, `paradas.js`)
 Modelo: **Sonnet**. Conversa nova, com a pasta do Fretta conectada:
 
-> Projeto Fretta, na pasta conectada. Leia CLAUDE.md, docs/PROXIMO.md e docs/MODULOS-PLANO.md. Faça o passo 1: import map, app.js como type="module" (o fechamento inteiro, sem dividir ainda), defer nos scripts clássicos de depois, conferência dos scripts inline, ponte.js com os window.* (use node tools/deps-app.mjs --janela; são 24), tools/teste-modulos.mjs, README e PUBLICACAO.md sobre o servidor local. Sobe para 0.143.0. Não leia o app.js inteiro. Commit no fim, sem push, e atualize o docs/PROXIMO.md.
+> Projeto Fretta, na pasta conectada. Leia CLAUDE.md, docs/PROXIMO.md e docs/MODULOS-PLANO.md. Faça o passo 2: nucleo.js (linhas 1–72 do fechamento, mais mark, hx, fit e drBox/drBoxClose se só dependerem da base), relogio.js (mkClock) e paradas.js (aoParar e pararTudo), com os nomes no import map, em SHELL e em CAMADAS do tools/teste-modulos.mjs. Use node tools/deps-app.mjs para conferir o que cada faixa usa de fora; não leia o app.js inteiro. Sobe para 0.144.0. Commit no fim, sem push, e atualize o docs/PROXIMO.md.
 
-Aviso para quem roda aqui: os comandos desta máquina têm limite de 3 min e não deixam processo em segundo plano; para os testes usar `PLAYWRIGHT_BROWSERS_PATH=$HOME/pw` (instalar com `npx playwright install chromium`) e rodar em lotes.
+Lembretes para quem fizer o passo 2:
+- O fechamento ainda é um só; `import` de um módulo novo para dentro dele vira `import` no topo do `app.js` (já é módulo). Os módulos importam só por nome do import map, nunca por caminho com `?v=`.
+- `grep -n readyState app/js/*.js` antes de cortar: qualquer código que decide "já carregou?" se comporta diferente em módulo.
+- `tools/versao.py` sobe o `?v=` do import map sozinho; o `teste-modulos` reprova se o `SHELL` divergir.
+- Os 15 nomes da bateria reatribuídos fora dela (`dOpen`, `drChordPaint`, `dCols`…) ficam para o passo 4.
 
-Passos seguintes (um por conversa): 2 base (Sonnet), 3 áudio e MIDI (Sonnet), 4 bateria (Opus), 5 README (Sonnet).
+Aviso para quem roda aqui: os comandos desta máquina têm limite de 3 min e não deixam processo em segundo plano; para os testes usar `PLAYWRIGHT_BROWSERS_PATH=$HOME/pw` (instalar com `npx playwright install chromium`) e rodar em lotes. Os comandos `rm` em pasta conectada pedem permissão.
+
+Passos seguintes (um por conversa): 3 áudio e MIDI (Sonnet), 4 bateria (Opus), 5 README (Sonnet).
 
 ## Fila
 
 | Ordem | O quê | Modelo | Plano |
 |---|---|---|---|
-| 1 | Portfólio, etapa 3: dividir o `app.js` (passos 1 a 5) | Sonnet; Opus no passo 4 | `MODULOS-PLANO.md` |
+| 1 | Portfólio, etapa 3: dividir o `app.js` (passos 2 a 5) | Sonnet; Opus no passo 4 | `MODULOS-PLANO.md` |
 | 2 | Ajustes do Início depois do uso (anotar antes o que incomodou) | Sonnet | `TELA-INICIAL-PLANO.md`, etapa 3 |
 | 3 | Backing tracks em "Tocar junto" (tocador antigo desligado em `app.js`, `BT`) | Opus | sem plano |
 | 4 | Portfólio, etapa 4: RAG | Opus | `PORTFOLIO-PLANO.md` |

@@ -78,12 +78,20 @@ Os testes de navegador (`tools/app-simulado.mjs`) já servem por `http://127.0.0
 - Se alguma versão ainda for publicada como artefato de arquivo único no claude.ai, ela deixa de funcionar com módulos. O caminho é o Pages.
 - Nada muda na tela. O rodapé sobe de versão a cada passo, como sempre.
 
+## Passo 1 feito (0.143.0): o que mudou no plano
+
+- **Entrada:** o HTML carrega só `js/ponte.js` (`type="module"`); a ponte importa `fretta/app` pelo import map. O import map já tem `fretta/app` e `fretta/ponte`; cada módulo novo entra nele, em `SHELL` e na tabela `CAMADAS` do `tools/teste-modulos.mjs`.
+- **`ponte.js` por enquanto só declara e confere os 24 `window.*`** (tabela `JANELA`, com quem usa e quais nascem tarde: `__vkey`, `_tp*`). Quem cria os nomes ainda é o fechamento: há ~15 leituras `window.X` dentro dele (`window.PlanBase`, `window.Tun`, `window.SEC_H`…) e `__vkey`/`_tp*` são estado mutável em `window`. Mover a criação para a ponte é parte dos passos 2 a 4, junto com cada peça que sair do fechamento. `SEC_H`, `kTabsSync` e outros nascem no boot (no `DOMContentLoaded`), por isso a conferência da ponte roda depois dele.
+- **Armadilha achada:** módulo roda com `readyState === 'interactive'`, antes do `DOMContentLoaded`. O `boot` do app (`if (readyState === 'loading') ... else boot()`) passou a rodar no meio do fechamento e quebrou (`hitT` ainda indefinido). Agora espera sempre o `DOMContentLoaded`. **Ao dividir o fechamento, procurar qualquer outro `readyState`** (`grep -n readyState app/js/*.js`; só restam `fx-sep` e o bloco `fretta-motion` do HTML, que não dependem disso).
+- **Blocos `<script>` inline do meio do HTML** (dicas, modos, bateria, boot, `fx-thl`, `fx-sep`) viraram `type="module"`: `defer` não existe para inline, e assim rodam depois do app, na ordem de antes. O registro do service worker continua clássico (espera o evento `load`). O `teste-modulos` cobra isso e procura atribuição a variável não declarada nos blocos (erro em módulo).
+- **Testes novos:** `teste-modulos.mjs` (sem navegador) e `teste-carga.mjs` (cada `.js` pedido uma vez, sem erro, abre offline de verdade pelo service worker). Os dois entram no `test:ci`.
+
 ## Passos
 
 | # | O quê | Pronto quando | Modelo |
 |---|---|---|---|
 | 0 | Medir e preparar: ferramenta `tools/deps-app.mjs` (analisa o escopo do fechamento com `acorn` e diz, para uma faixa de linhas, o que ela usa de fora e o que é usado fora; substitui a busca por regex usada neste plano); `'use strict'` no fechamento; `rglob` no `versao.py`; `npm test` inteiro verde | Testes verdes com modo estrito; a ferramenta reproduz as tabelas acima | Sonnet |
-| 1 | Carga: import map, `app.js` como `type="module"` (o fechamento inteiro, ainda sem dividir), `defer` nos clássicos de depois, conferência dos inline, `ponte.js` com os 21 `window.*`, `teste-modulos.mjs`, README e `PUBLICACAO.md` sobre o servidor local | App igual ao de antes; `test:ci` e `npm test` verdes; offline funciona (abrir, desligar a rede, recarregar) | Sonnet |
+| 1 (feito, 0.143.0) | Carga: import map, `app.js` como `type="module"` (o fechamento inteiro, ainda sem dividir), `defer` nos clássicos de depois, conferência dos inline, `ponte.js` com os 24 `window.*`, `teste-modulos.mjs`, README e `PUBLICACAO.md` sobre o servidor local | App igual ao de antes; `test:ci` e `npm test` verdes; offline funciona (abrir, desligar a rede, recarregar) | Sonnet |
 | 2 | Base: `nucleo.js` (linhas 1–72, mais `mark`, `hx`, `fit`, `drBox`/`drBoxClose` se só dependem da base), `relogio.js` (`mkClock`) e `paradas.js` | `deps-app` mostra que a base não usa nada de fora dela | Sonnet |
 | 3 | Som: `audio.js` (5.071–5.756, mais `actx`/`ctxOk` e a bateria sintetizada de 5.757–5.975 sem as funções das Cadências) e `midi.js` (6.663–6.875), com `auKill` chamando `pararTudo()` | Áudio e MIDI não importam nada acima deles; som, MIDI e "parar" iguais nos testes | Sonnet |
 | 4 | Bateria: `bateria/dados.js` (tabelas `DRL`, `DM`, `DPRE`, `DIC`…), `bateria/motor.js` (`Dru`, tocar, gravar) e `bateria/telas.js` (o resto do bloco 8.456–12.401). A `FrettaAPI` passa a importar da bateria | Bateria só importa de base e som; `teste-*` da bateria verdes | Opus (bloco maior e mais amarrado) |

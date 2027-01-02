@@ -9,6 +9,16 @@
 - Decisões e próximas etapas: `docs/ROADMAP.md`
 - Comandos do MCP: `docs/MCP.md`
 
+## Servidor local e módulos (desde a 0.143.0)
+
+O app carrega o JavaScript como módulos ES (import map + `<script type="module">`). Consequências para publicar e testar:
+
+- **`file://` não funciona.** Para ver o app no computador: `python3 -m http.server -d app 8000` (ou `npx serve app`) e abrir `http://localhost:8000`. Os testes de navegador já sobem o próprio servidor em `127.0.0.1`.
+- **O GitHub Pages serve como está**, sem mudança: é servidor de verdade. O caminho de publicação continua o mesmo.
+- **Artefato de arquivo único no claude.ai deixa de servir** ao app: módulos e import map precisam dos arquivos separados. O caminho é o Pages.
+- **Versão nova = `python3 tools/versao.py X.Y.Z`.** Ela troca o `?v=` do import map, de `index.html` e de `sw.js`; o `tools/teste-modulos.mjs` reprova se o import map e o `SHELL` do service worker divergirem (foi o que faria o offline quebrar sem erro).
+- **Módulo novo:** entra no import map, em `SHELL` (`app/sw.js`, mesmo endereço) e na tabela `CAMADAS` do `teste-modulos.mjs`.
+
 ## Situação hoje
 
 - O app já está no ar pelo GitHub Pages.
