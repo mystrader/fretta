@@ -1,7 +1,7 @@
 /* Fretta · relogio.js: o relógio de precisão (mkClock) usado por Cadências, metrônomo, ritmo e bateria.
-   Como `actx` e `ctxOk` ainda moram no app.js (descem para o audio.js no passo 3), o relógio recebe o áudio por
-   parâmetro: `criarRelogio({ agora: () => actx.currentTime, ok: ctxOk })` devolve o `mkClock`. Ao parar, chama
-   `pararTudo()` (o `auKill` se registra lá com `aoParar`). */
+   O relógio recebe o áudio por parâmetro (e não importa o audio.js, que fica acima dele): o audio.js chama
+   `criarRelogio({ agora: () => AC.c.currentTime, ok: ctxOk })` e exporta o `mkClock`. Ao parar, chama `pararTudo()`
+   (o `auKill` do audio.js e quem toca por cima dele se registram lá com `aoParar`). */
 import { pararTudo } from 'fretta/paradas';
 
 export function criarRelogio(audio) {

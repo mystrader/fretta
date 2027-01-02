@@ -5,6 +5,8 @@
 export var NS = 'http://www.w3.org/2000/svg';
 export var $ = function (id) { return document.getElementById(id); };
 export var svg = $('neck');
+/* o contexto de áudio: `AC.c` (criado por ctxOk no audio.js; midi.js e o app.js leem daqui, porque um `import` não pode ser reatribuído) */
+export var AC = { c: null };
 export var ROOT_BY_PC = {};
 ROOTS.forEach(function (r) { ROOT_BY_PC[r.pc] = r; });
 /* ---------- grafia das notas: um lugar só ----------

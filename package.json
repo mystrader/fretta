@@ -9,7 +9,7 @@
     "test": "node tools/rodar-testes.mjs",
     "servir": "python3 -m http.server -d app 8000",
     "test:pendentes": "node tools/rodar-testes.mjs arpejo-tablatura baixo estudo passada teclado remoto",
-    "test:ci": "node tools/rodar-testes.mjs modulos carga abas estilos progressao-topo mover limpar remoto"
+    "test:ci": "node tools/rodar-testes.mjs modulos carga som abas estilos progressao-topo mover limpar remoto"
   },
   "devDependencies": {
     "acorn": "^8.19.2",

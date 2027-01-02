@@ -2,6 +2,13 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.145.0 (02/01/2027)
+
+- Por dentro, sem mudar a tela: o som saiu do `app.js`. `audio.js` tem o contexto (`ctxOk`), o barramento `Au`, a guitarra, o synth, os efeitos, os samples, o metrônomo e a bateria sintetizada, mais o catálogo de instrumentos (`CH_INSTS`, `BS_INSTS`…), `OPENM2`, `DRVERB` e `rvBuf`. `midi.js` tem a saída MIDI (o motor: `MIDI`, `midiNote`, `midiPanic`, `midiEnsure`, `cadSiteOn`, `cadMidiOn`). O `mkClock` agora nasce no `audio.js`.
+- `actx` virou `AC.c` (`AC` mora no `nucleo.js`, porque um `import` não pode ser reatribuído). O `app.js` se liga ao som por `Fora` (`ocupado`, `drOn`, `novoCtx`, `ctxPronto`) e à saída MIDI por `MIDIG` (`entrada`, `teclado`, `tela`): os módulos não importam quem está acima deles.
+- `auKill` agora só corta o som e o MIDI. O que tocava por cima (`seqPara`, o estudo, `ipPlay`) se registra com `aoParar` no `app.js`, e quem queria "parar tudo" chama `pararTudo()` (37 chamadas trocadas). O efeito é o mesmo de antes.
+- Teste novo `tools/teste-som.mjs` (no `test:ci`): o primeiro som cria o contexto com o reforço de grave, parar a Bateria corta o som, e um FM-1 simulado conecta e recebe nota. `teste-modulos` ganhou `audio` e `midi` nas camadas.
+
 ## 0.144.0 (02/01/2027)
 
 - Por dentro, sem mudar a tela: a base saiu do `app.js` e virou três módulos. `nucleo.js` (o atalho `$`, o braço `svg`, o estado `S`, a grafia das notas, as fontes, `mark`, `hx` e `fit`), `relogio.js` (o relógio de precisão `mkClock`, agora uma fábrica que recebe o áudio por parâmetro) e `paradas.js` (`aoParar` e `pararTudo`, o "parar tudo" sem ciclo). O `auKill` se registra em `aoParar` e o relógio chama `pararTudo()`.

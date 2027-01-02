@@ -20,9 +20,10 @@ const conferir = (nome, ok, detalhe = '') => { if (!ok) falhas++; console.log((o
 /* quem pode importar quem: número maior importa de número menor. Acrescentar aqui cada módulo novo. */
 const CAMADAS = {
   'fretta/nucleo': 0, 'fretta/paradas': 0, 'fretta/relogio': 1, /* o relógio importa paradas */
-  'fretta/audio': 1, 'fretta/midi': 1,
-  'fretta/bateria/dados': 2, 'fretta/bateria/motor': 3, 'fretta/bateria/telas': 4,
-  'fretta/app': 5, 'fretta/ponte': 6,
+  'fretta/midi': 1, /* o MIDI importa só o núcleo */
+  'fretta/audio': 2, /* importa midi, relógio e paradas */
+  'fretta/bateria/dados': 3, 'fretta/bateria/motor': 4, 'fretta/bateria/telas': 5,
+  'fretta/app': 6, 'fretta/ponte': 7,
 };
 
 const html = le('app/index.html');
