@@ -5,7 +5,7 @@
    4. cada módulo é sintaxe de módulo válida (node --check);
    5. os <script> inline depois do módulo de entrada são módulos (rodam na ordem do app), sem atribuição a variável não declarada;
    6. scripts clássicos: antes da entrada, síncronos (o módulo lê os globais deles); depois dela, todos com `defer`;
-   7. a tabela JANELA do ponte.js bate com `node tools/deps-app.mjs --janela`. */
+   7. a tabela JANELA do ponte.js bate com `node tools/deps-app.mjs --janela` mais os `window.X =` que os módulos criam no nível de cima. */
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -131,8 +131,10 @@ try {
 } catch { /* a sintaxe já foi cobrada acima */ }
 const saida = spawnSync(process.execPath, ['tools/deps-app.mjs', '--janela'], { cwd: RAIZ, encoding: 'utf8' }).stdout;
 const reais = [...saida.matchAll(/^\s{2}(\S+)\s+\(linha \d+\)/gm)].map((m) => m[1]);
+/* nomes que um módulo já cria sozinho, fora do fechamento (`window.X = ...` no nível de cima do arquivo) */
+for (const [n, t] of Object.entries(fonteDe)) if (n !== 'fretta/app' && n !== 'fretta/ponte') for (const m of t.matchAll(/^window\.(\w+)\s*=/gm)) if (!reais.includes(m[1])) reais.push(m[1]);
 const soTabela = tabela.filter((n) => !reais.includes(n)), soReais = reais.filter((n) => !tabela.includes(n));
-conferir(`JANELA do ponte.js tem os ${reais.length} window.X que o fechamento cria`, reais.length > 0 && !soTabela.length && !soReais.length,
+conferir(`JANELA do ponte.js tem os ${reais.length} window.X que o app e os módulos criam`, reais.length > 0 && !soTabela.length && !soReais.length,
   [soTabela.length ? 'só na tabela: ' + soTabela.join(', ') : '', soReais.length ? 'só no app: ' + soReais.join(', ') : ''].filter(Boolean).join(' | '));
 
 console.log(falhas ? `\n${falhas} falha(s).` : '\nTudo certo.');

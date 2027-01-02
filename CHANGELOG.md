@@ -2,6 +2,13 @@
 
 Histórico do Fretta, do mais recente para o mais antigo. A lista completa vem do `git log`.
 
+## 0.146.0 (02/01/2027)
+
+- Por dentro, sem mudar a tela: a Bateria saiu do `app.js` (de ~15.060 para ~9.400 linhas) e virou três módulos em `app/js/bateria/`. `dados.js` (camada 3): as tabelas (`DRL`, `DM`, `DLV`, `DPRE`, `DIC`, harmonia dos estilos…) e as funções puras que as leem. `motor.js` (camada 4): `Dru`, tocar uma peça, baixo, acordes, melodia e gravação. `telas.js` (camada 5): o resto (grade, estrutura, gerar batida, rolo, acordes, ajustar som, pinos, `drBox`/`drBoxClose`).
+- O corte foi feito por análise de dependência (o que o `Dru` alcança sem tocar em tela), não por faixa de linhas. Variáveis reatribuídas por outro módulo (`dOpen`, `dPrev`, `dPad`, `dCell`, `dChord`, `dBassEl`, `dTabs`, `BSQ`) viraram propriedades de `DV` (em `dados.js`). O que a Bateria usa de cima (`Met`, `Rit`, `setBpm`, `setTab`, `cadKeySym`… 30 nomes) entra por `LIG`, com `ligar(nome, pega, poe)`; o `app.js` registra esses ganchos no ponto onde o bloco começava, e `telas.js` registra `drVis`, `drPage`, `drStSync`, `drHistUI`, `drSrc` para o motor.
+- Todo código solto que roda na carga e depende de ordem (restaurar a bateria salva, `drApply`, a ligação dos botões, `buildSeg`) ficou no `app.js`, na mesma ordem de antes. A `FrettaAPI` e a ponte MCP também ficaram e agora importam da Bateria.
+- `teste-modulos` passou a contar os `window.X` que os módulos criam (`frettaKw`, `GravaVoz`).
+
 ## 0.145.0 (02/01/2027)
 
 - Por dentro, sem mudar a tela: o som saiu do `app.js`. `audio.js` tem o contexto (`ctxOk`), o barramento `Au`, a guitarra, o synth, os efeitos, os samples, o metrônomo e a bateria sintetizada, mais o catálogo de instrumentos (`CH_INSTS`, `BS_INSTS`…), `OPENM2`, `DRVERB` e `rvBuf`. `midi.js` tem a saída MIDI (o motor: `MIDI`, `midiNote`, `midiPanic`, `midiEnsure`, `cadSiteOn`, `cadMidiOn`). O `mkClock` agora nasce no `audio.js`.

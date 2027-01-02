@@ -60,7 +60,7 @@ export function analisar(fonte, indiceFecho) {
   function alvo(n, e) { // lado esquerdo de uma atribuição: escrita
     if (!n) return;
     switch (n.type) {
-      case 'Identifier': refs.push({ nome: n.name, linha: n.loc.start.line, escrita: true, e }); break;
+      case 'Identifier': refs.push({ nome: n.name, linha: n.loc.start.line, escrita: true, pos: n.start, fim: n.end, e }); break;
       case 'MemberExpression': visitar(n, e); break;
       case 'ObjectPattern': for (const x of n.properties) {
         if (x.type === 'RestElement') alvo(x.argument, e); else { if (x.computed) visitar(x.key, e); alvo(x.value, e); }
@@ -89,7 +89,7 @@ export function analisar(fonte, indiceFecho) {
   function visitar(n, e) {
     if (!n) return;
     switch (n.type) {
-      case 'Identifier': refs.push({ nome: n.name, linha: n.loc.start.line, escrita: false, e }); return;
+      case 'Identifier': refs.push({ nome: n.name, linha: n.loc.start.line, escrita: false, pos: n.start, fim: n.end, curto: !!n.__curto, e }); return;
       case 'FunctionDeclaration': declarar(funcEscopo(e), n.id.name, n.loc.start.line); funcao(n, e); return;
       case 'FunctionExpression': case 'ArrowFunctionExpression': funcao(n, e); return;
       case 'VariableDeclaration': {
@@ -108,7 +108,7 @@ export function analisar(fonte, indiceFecho) {
       }
       case 'CatchClause': { const b = novo(e, 'bloco'); if (n.param) declPadrao(n.param, b, n.loc.start.line); visitar(n.body, b); return; }
       case 'MemberExpression': visitar(n.object, e); if (n.computed) visitar(n.property, e); return;
-      case 'Property': if (n.computed) visitar(n.key, e); visitar(n.value, e); return;
+      case 'Property': if (n.computed) visitar(n.key, e); if (n.shorthand && n.value.type === 'Identifier') n.value.__curto = true; visitar(n.value, e); return;
       case 'AssignmentExpression':
         if (n.left.type === 'MemberExpression' && n.left.object.type === 'Identifier' && n.left.object.name === 'window' && !n.left.computed && n.left.property.type === 'Identifier')
           janela.push({ nome: n.left.property.name, linha: n.loc.start.line });
@@ -124,7 +124,8 @@ export function analisar(fonte, indiceFecho) {
   const topo = funcao(fecho, global);
   const resolvido = refs.map((r) => {
     let e = r.e; while (e && !e.nomes.has(r.nome)) e = e.pai;
-    return { nome: r.nome, linha: r.linha, escrita: r.escrita, onde: !e ? (importados.has(r.nome) ? 'importado' : 'global') : e === topo ? 'topo' : 'local' };
+    let prof = 0; for (let x = r.e; x && x !== topo; x = x.pai) if (x.tipo === 'funcao') prof++;
+    return { nome: r.nome, linha: r.linha, escrita: r.escrita, pos: r.pos, fim: r.fim, curto: r.curto, prof, onde: !e ? (importados.has(r.nome) ? 'importado' : 'global') : e === topo ? 'topo' : 'local' };
   });
   const estrito = fecho.body.body.length > 0 && fecho.body.body[0].type === 'ExpressionStatement' && fecho.body.body[0].directive === 'use strict';
   return {

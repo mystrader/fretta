@@ -105,6 +105,15 @@ Os testes de navegador (`tools/app-simulado.mjs`) já servem por `http://127.0.0
 - **`midi.js` é só o motor** (o plano dizia 6.663–6.875, mas a tela `midiUI`, `outUI` e `latUI` usa `buildSeg` e `sampPaint` e ficou no `app.js`). A nota do passo sobre `DRSTU`, `drChoke` e `DRTRIM` não valeu: quem os usa é `cadHit` (Cadências), não o MIDI. O motor chama `MIDIG.entrada`, `MIDIG.teclado` e `MIDIG.tela`, que o `app.js` preenche.
 - **Armadilha achada:** o `mkClock` e o catálogo de instrumentos rodam no carregamento do `audio.js`, antes do `app.js`. O `audio.js` só lê o DOM estático (`c-instv`) e o `S` vazio; qualquer leitura nova do estado do app em nível de módulo quebraria.
 
+## Passo 4 feito (0.146.0): o que mudou no plano
+
+- **Módulos novos** (import map, `SHELL`, `CAMADAS`): `fretta/bateria/dados` (3), `fretta/bateria/motor` (4), `fretta/bateria/telas` (5). Tudo num passo só; o `app.js` ficou com ~9.400 linhas, `dados.js` ~1.330, `motor.js` ~440, `telas.js` ~3.950.
+- **Como cortou:** analisador de escopo sobre o `app.js` (como o `deps-app`, com posição de cada nome). `dados` = declarações sem tela, sem som e sem reatribuição, fechadas entre si; `motor` = o que o `Dru` alcança sem tocar em `$`/`hx`/`svg`…; `telas` = o resto. A região real da Bateria não era 8.456–12.401: ia de "BATERIA" até o `drMixBuild(); drBuild()…` do fim (~6.700 linhas, com a `FrettaAPI` no meio).
+- **`DV` e `LIG`** moram em `dados.js`. `DV.x` = variável reatribuída por outro módulo (o nome vira propriedade em todos os usos). `LIG.x` = gancho para quem está acima (getter, e setter só se alguém reatribui): o `app.js` registra os seus, `telas.js` registra os que o motor chama. Ninguém em módulo lê `LIG` na carga.
+- **Ficou no `app.js`:** `FrettaAPI` e ponte MCP; os executáveis que dependem de ordem ou do app (wakeLock, `DUSR`/`DFAV`/`S.dr =`, `drApply(rock8)` e a restauração de `fretta_dru`, `drH.last = drSnap()`, as normalizações de `S.dr`, a ligação final dos botões com `buildSeg`). Executáveis só de ouvinte (grade, `d-new`, mixer, pinos, `GravaVoz`, `frettaKw`, os envoltórios de `drChordPaint`/`drBoxClose`) foram para `telas.js`.
+- **Armadilha:** os dois envoltórios de `drChordPaint` (antes 9.661 e 11.643) têm que ficar no mesmo módulo e na mesma ordem. `DFAV` lê `DPRE_BY` na carga e depende de `DUSR.forEach`; por isso o grupo `DUSR`/`DFAV` ficou junto no app.
+- **Não conferido aqui:** a suíte completa. Passaram: `modulos`, `carga`, `som`, `abas`, `bateria-cadencias`, `levadas`, `estilos`, `gravar`, `limpar`, `mover`, `acordes`, `baixo-app`, `progressao-topo`, `ferramentas`, `inicio`, `circulo`, `treino`. Não terminaram nesta máquina: `escalas` (lento), `remoto` (falha nesta máquina; não mexe em `app/js`).
+
 ## Passos
 
 | # | O quê | Pronto quando | Modelo |
@@ -113,7 +122,7 @@ Os testes de navegador (`tools/app-simulado.mjs`) já servem por `http://127.0.0
 | 1 (feito, 0.143.0) | Carga: import map, `app.js` como `type="module"` (o fechamento inteiro, ainda sem dividir), `defer` nos clássicos de depois, conferência dos inline, `ponte.js` com os 24 `window.*`, `teste-modulos.mjs`, README e `PUBLICACAO.md` sobre o servidor local | App igual ao de antes; `test:ci` e `npm test` verdes; offline funciona (abrir, desligar a rede, recarregar) | Sonnet |
 | 2 (feito, 0.144.0) | Base: `nucleo.js` (linhas 1–72, mais `mark`, `hx`, `fit`, `drBox`/`drBoxClose` se só dependem da base), `relogio.js` (`mkClock`) e `paradas.js` | `deps-app` mostra que a base não usa nada de fora dela | Sonnet |
 | 3 (feito, 0.145.0) | Som: `audio.js` (5.071–5.756, mais `actx`/`ctxOk` e a bateria sintetizada de 5.757–5.975 sem as funções das Cadências) e `midi.js` (6.663–6.875), com `auKill` chamando `pararTudo()` | Áudio e MIDI não importam nada acima deles; som, MIDI e "parar" iguais nos testes | Sonnet |
-| 4 | Bateria: `bateria/dados.js` (tabelas `DRL`, `DM`, `DPRE`, `DIC`…), `bateria/motor.js` (`Dru`, tocar, gravar) e `bateria/telas.js` (o resto do bloco 8.456–12.401). A `FrettaAPI` passa a importar da bateria | Bateria só importa de base e som; `teste-*` da bateria verdes | Opus (bloco maior e mais amarrado) |
+| 4 (feito, 0.146.0) | Bateria: `bateria/dados.js` (tabelas `DRL`, `DM`, `DPRE`, `DIC`…), `bateria/motor.js` (`Dru`, tocar, gravar) e `bateria/telas.js` (o resto do bloco 8.456–12.401). A `FrettaAPI` passa a importar da bateria | Bateria só importa de base e som; `teste-*` da bateria verdes | Opus (bloco maior e mais amarrado) |
 | 5 | Fechar: README com o diagrama das camadas, por que módulos ES sem build, o que custou (servidor local, ordem de carga) e o que falta (Cadências, Progressões, Escalas, converter os clássicos) | Quem lê o README responde "como está modularizado e por quê?" | Sonnet |
 
 Cada passo é uma conversa nova, com commit ao fim e versão nova no rodapé (passo 1 sobe para 0.143.0). Se o passo 4 ficar grande demais numa conversa, dividir em dados + motor e depois telas.
